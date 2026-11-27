@@ -14,6 +14,7 @@ import { consultant07 } from './consultant-07';
 import { beauty08 } from './beauty-08';
 import { wedding09 } from './wedding-09';
 import { plumbing10 } from './plumbing-10';
+import { kitchens13 } from './kitchens-13';
 import { pasta14 } from './pasta-14';
 import { repairs15 } from './repairs-15';
 import { driving16 } from './driving-16';
@@ -46,6 +47,7 @@ export const templateBriefSchemas: Record<string, TemplateBriefSchema> = Object.
     beauty08,
     wedding09,
     plumbing10,
+    kitchens13,
     pasta14,
     repairs15,
     driving16,
