@@ -82,6 +82,7 @@ export const locations: LocationPage[] = [
       .replace(/^-|-$/g, ''),
     isBase: name === 'Dundee',
   };
+  const includesRegisteredOffice = city.isBase || city.name === 'Scotland';
   return {
     name: city.name,
     slug: city.slug,
@@ -93,7 +94,7 @@ export const locations: LocationPage[] = [
       ? `A software company in ${city.name} for websites, apps and automation.`
       : `Software and digital services for ${city.name} businesses.`,
     intro: `Plan a website, mobile app or automation workflow for your ${city.name} business. FinTaxTech helps define the tasks, content and integrations before agreeing the project scope.`,
-    availability: city.isBase
+    availability: includesRegisteredOffice
       ? 'Based in Dundee, Scotland. Projects are delivered remotely, with email, WhatsApp and Zoom available to discuss your requirements.'
       : `FinTaxTech is based in Dundee and works remotely with businesses in ${city.name}. We do not have an office in ${city.name}.`,
     sectionTitle: `Planning a remote project for your ${city.name} business`,
@@ -105,7 +106,7 @@ export const locations: LocationPage[] = [
     faqs: [
       [
         `Do you have an office in ${city.name}?`,
-        city.isBase
+        includesRegisteredOffice
           ? `Yes. Our registered office is ${company.address}. Projects are delivered remotely; the registered office is not advertised as a walk-in customer location.`
           : `No. FinTaxTech is based in Dundee and serves ${city.name} businesses remotely. This page describes our service area, not a local branch or walk-in office.`,
       ],

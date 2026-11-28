@@ -27,6 +27,8 @@ export const ui = {
   start: 'Start Your Project',
   choose: 'Choose a service',
   bookAppointment: 'Book an appointment',
+  bookingExternal: 'Open Google Calendar in a new tab',
+  bookingClose: 'Close booking',
   explore: 'View service',
   requirements: 'Start requirements',
   menu: 'Menu',

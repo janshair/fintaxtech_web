@@ -8,6 +8,29 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
 });
 
+test('appointment booking opens over the homepage and returns focus on close', async ({ page }) => {
+  await page.route(company.bookingURL, (route) =>
+    route.fulfill({ contentType: 'text/html', body: '<h1>Google Calendar booking</h1>' }),
+  );
+  await page.goto('/');
+  const trigger = page.getByRole('link', { name: ui.bookAppointment });
+  const dialog = page.getByRole('dialog', { name: ui.bookAppointment });
+  await expect(page.locator('#appointment-booking iframe')).not.toHaveAttribute('src');
+  await trigger.click();
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('iframe').contentFrame().getByRole('heading')).toHaveText(
+    'Google Calendar booking',
+  );
+  await expect(dialog.getByRole('link', { name: ui.bookingExternal })).toHaveAttribute(
+    'href',
+    company.bookingURL,
+  );
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await expect(page).toHaveURL(/\/$/);
+});
+
 test('homepage explains all services, links to appointment booking and presents genuine work', async ({
   page,
 }) => {

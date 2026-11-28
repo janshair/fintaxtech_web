@@ -91,9 +91,17 @@ describe('static location pages', () => {
       expect(breadcrumb.itemListElement?.at(-1)?.item).toBe(location.canonical);
       if (location.slug !== 'dundee') {
         expect(location.office).toBeUndefined();
-        expect(location.availability).toContain('based in Dundee');
-        expect(location.availability).toContain(`do not have an office in ${location.name}`);
+        if (location.slug !== 'scotland') {
+          expect(location.availability).toContain('based in Dundee');
+          expect(location.availability).toContain(`do not have an office in ${location.name}`);
+        }
       }
     }
+  });
+  it('uses the Dundee registered-office wording on the Scotland page', () => {
+    const scotland = locationFromSlug('scotland')!;
+    const dundee = locationFromSlug('dundee')!;
+    expect(scotland.faqs[0]).toEqual(['Do you have an office in Scotland?', dundee.faqs[0][1]]);
+    expect(scotland.availability).toBe(dundee.availability);
   });
 });

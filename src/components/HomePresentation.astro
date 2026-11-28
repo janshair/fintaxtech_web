@@ -12,6 +12,7 @@ import HomeScopeVisual from './HomeScopeVisual.astro';
 import HomeAnswersVisual from './HomeAnswersVisual.astro';
 import { pages } from '../content/pages';
 import { locationStartURL, type LocationPage } from '../content/locations';
+import AppointmentBooking from './AppointmentBooking.astro';
 interface Props {
   location?: LocationPage;
 }
@@ -26,7 +27,7 @@ const startHref = location ? locationStartURL(location) : '/start/';
     </p><p class="muted hero-location">
       {location?.availability ?? c.serviceArea}
     </p><div class="actions">
-      <a class="button primary" href={company.bookingURL}>{ui.bookAppointment}</a>
+      <AppointmentBooking />
       {
         location && (
           <a class="button" href={startHref}>
