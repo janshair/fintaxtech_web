@@ -278,8 +278,8 @@ const theme = templateTheme('juice-bar-05', THEME);
                 {
                   c.bases.map((base, i) => (
                     <label>
-                      <input type="radio" name="base" value={base} checked={i === 0} />
-                      <span>{base}</span>
+                      <input type="radio" name="base" value={base.label} checked={i === 0} />
+                      <span>{base.label}</span>
                     </label>
                   ))
                 }
@@ -291,8 +291,8 @@ const theme = templateTheme('juice-bar-05', THEME);
                 {
                   c.boosts.map((boost, i) => (
                     <label>
-                      <input type="radio" name="boost" value={boost} checked={i === 0} />
-                      <span>{boost}</span>
+                      <input type="radio" name="boost" value={boost.label} checked={i === 0} />
+                      <span>{boost.label}</span>
                     </label>
                   ))
                 }

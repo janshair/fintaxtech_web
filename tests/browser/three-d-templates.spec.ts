@@ -89,6 +89,28 @@ test('every order button opens the same builder', async ({ page }) => {
   }
 });
 
+test('fruit in the air still lands if 3D falls back', async ({ page }) => {
+  await page.goto(route + '?name=Flight%20Test#build');
+  await page.waitForFunction(() =>
+    ['live', 'fallback', 'static'].includes(document.documentElement.dataset.three || ''),
+  );
+  test.skip(
+    (await page.locator('html').getAttribute('data-three')) !== 'live',
+    'Needs live 3D to have a fruit in the air',
+  );
+  await page.locator('[data-fruit="mango"]').click();
+  // Lose the WebGL context while the mango is still flying.
+  await page.evaluate(() =>
+    document
+      .querySelector('[data-stage] canvas')!
+      .dispatchEvent(new Event('webglcontextlost', { cancelable: true })),
+  );
+  await expect(page.locator('html')).toHaveAttribute('data-three', 'fallback');
+  await expect(page.locator('#build [data-flat-layers] rect')).toHaveCount(2);
+  await page.locator('[data-fruit="banana"]').click();
+  await expect(page.locator('#build [data-flat-layers] rect')).toHaveCount(3);
+});
+
 test('the builder works by keyboard alone', async ({ page }) => {
   await page.goto(route + '?name=Key%20Test#build');
   await page.locator('[data-fruit="strawberry"]').focus();

@@ -93,17 +93,15 @@ const rowWatcher = new IntersectionObserver(
 drinkButtons.forEach((button) => rowWatcher.observe(button));
 
 // BUILD
-const baseColours: Record<string, string> = {
-  'Apple juice': '#f6e7a1',
-  'Orange juice': '#ffb347',
-  'Coconut water': '#f4f1e6',
-  'Oat drink': '#eadbc0',
-};
+// Colours and toppings come from the content file, looked up by the label
+// the radio button carries, so renaming one there can't break the cup.
+const baseColour = (label: string) => (c.bases.find((b) => b.label === label) ?? c.bases[0]).colour;
+const boostId = (label: string) => c.boosts.find((b) => b.label === label)?.id ?? '';
 const build = {
   fruits: [] as string[],
   landed: 0,
-  base: c.bases[0],
-  boost: c.boosts[0],
+  base: c.bases[0].label as string,
+  boost: c.boosts[0].label as string,
   blended: false,
   blending: false,
 };
@@ -124,14 +122,14 @@ function cupName() {
 }
 function mixColour() {
   return mix([
-    [baseColours[build.base], 0.6],
+    [baseColour(build.base), 0.6],
     ...build.fruits.map((id) => [fruitInfo(id).liquid, 1] as [string, number]),
   ]);
 }
 function bands(): Band[] {
   if (build.blended) return [{ colour: mixColour(), height: BASE + build.fruits.length * PIECE }];
   return [
-    { colour: baseColours[build.base], height: BASE },
+    { colour: baseColour(build.base), height: BASE },
     ...build.fruits
       .slice(0, build.landed)
       .map((id) => ({ colour: fruitInfo(id).liquid, height: PIECE })),
@@ -220,19 +218,13 @@ undo.addEventListener('click', () => {
   }
   refresh();
 });
-const boostKind: Record<string, string> = {
-  'Fresh mint': 'mint',
-  'Squeeze of lime': 'lime',
-  Vanilla: 'vanilla',
-  Cinnamon: 'cinnamon',
-};
-stage.setBoost(boostKind[build.boost] ?? '');
+stage.setBoost(boostId(build.boost));
 form.addEventListener('change', (event) => {
   const input = event.target as HTMLInputElement;
   if (input.name === 'base') build.base = input.value;
   if (input.name === 'boost') {
     build.boost = input.value;
-    stage.setBoost(boostKind[input.value] ?? '', input.closest('label') ?? input);
+    stage.setBoost(boostId(input.value), input.closest('label') ?? input);
   }
   refresh();
 });

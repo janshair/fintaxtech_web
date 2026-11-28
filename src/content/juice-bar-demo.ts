@@ -86,8 +86,20 @@ export const juiceBarDemo = {
     ['Base', 'Apple, orange, coconut water or oat drink.'],
     ['Fruit', 'Up to four. Chopped this morning, blended when you ask.'],
   ],
-  bases: ['Apple juice', 'Orange juice', 'Coconut water', 'Oat drink'],
-  boosts: ['Fresh mint', 'Squeeze of lime', 'Vanilla', 'Cinnamon'],
+  // Each base's colour is its layer in the cup.
+  bases: [
+    { label: 'Apple juice', colour: '#f6e7a1' },
+    { label: 'Orange juice', colour: '#ffb347' },
+    { label: 'Coconut water', colour: '#f4f1e6' },
+    { label: 'Oat drink', colour: '#eadbc0' },
+  ],
+  // Each boost's id picks the topping that flies into the cup.
+  boosts: [
+    { label: 'Fresh mint', id: 'mint' },
+    { label: 'Squeeze of lime', id: 'lime' },
+    { label: 'Vanilla', id: 'vanilla' },
+    { label: 'Cinnamon', id: 'cinnamon' },
+  ] as const,
   times: ['In 10 minutes', 'In 20 minutes', 'Lunch, 12:30', 'After work, 17:15'],
   allergens: 'Ask us about allergens. Full allergen information is kept behind the counter.',
   hours: [

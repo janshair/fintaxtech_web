@@ -277,6 +277,17 @@ describe('3D juice bar demonstration content and budgets', () => {
       /detox|boost immunity|burn fat|aid recovery|increase energy|superfood|cleanse|guilt.free|allergen.free|healthy/i,
     );
   });
+  it('keeps each base colour and boost topping beside its label', async () => {
+    const { juiceBarDemo } = await import('../src/content/juice-bar-demo');
+    const labels = [...juiceBarDemo.bases, ...juiceBarDemo.boosts].map((x) => x.label);
+    expect(new Set(labels).size).toBe(labels.length);
+    for (const base of juiceBarDemo.bases) expect(base.colour).toMatch(/^#[0-9a-f]{6}$/i);
+    const ids = juiceBarDemo.boosts.map((b) => b.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    // Every boost has a 3D model to fly into the cup.
+    const scene = readFileSync(`src/pages${route}_runtime/scene.ts`, 'utf8');
+    for (const id of ids) expect(scene).toContain(`kind === '${id}'`);
+  });
 });
 
 describe('wedding supplier demonstration content', () => {

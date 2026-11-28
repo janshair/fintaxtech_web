@@ -47,6 +47,18 @@ let ready = false,
 const name = () => window.juiceIdentity.read().name || window.juiceIdentity.sample;
 const dpr = () => Math.min(devicePixelRatio || 1, phone.matches ? 1.5 : 2);
 
+// Landings still waiting on a flight. If 3D falls back mid-flight they run at
+// once, so the page never waits for a fruit that will not arrive.
+const landings = new Set<() => void>();
+function landOnce(land: () => void) {
+  const done = () => {
+    if (!landings.delete(done)) return;
+    land();
+  };
+  landings.add(done);
+  return done;
+}
+
 function kick(ms = 600) {
   if (!ready || !scene) return;
   busyUntil = Math.max(busyUntil, performance.now() + ms);
@@ -75,17 +87,17 @@ export const stage = {
   fly(kind: string, from: Element, land: () => void) {
     if (!scene || mode !== 'build') return land();
     const r = from.getBoundingClientRect();
-    scene.fly(kind as FruitKind, r.left + r.width / 2, r.top + r.height / 2, land);
+    scene.fly(kind as FruitKind, r.left + r.width / 2, r.top + r.height / 2, landOnce(land));
     kick(1500);
   },
   // A boost flies in from its button, like fruit, and stays on top.
-  setBoost(kind: string, from?: Element) {
-    model.boost = kind as BoostKind | '';
+  setBoost(kind: BoostKind | '', from?: Element) {
+    model.boost = kind;
     if (!scene || mode !== 'build') return;
     if (!from || !kind) return scene.setTopping(model.boost);
     const r = from.getBoundingClientRect();
-    scene.fly(kind as BoostKind, r.left + r.width / 2, r.top + r.height / 2, () => {
-      if (model.boost === kind) scene?.setTopping(kind as BoostKind);
+    scene.fly(kind, r.left + r.width / 2, r.top + r.height / 2, () => {
+      if (model.boost === kind) scene?.setTopping(kind);
       kick(800);
     });
     kick(1500);
@@ -259,6 +271,7 @@ function fallback(reason: string) {
   scene = undefined;
   canvas?.remove();
   canvas = undefined;
+  [...landings].forEach((land) => land());
 }
 
 function resize() {
