@@ -1,0 +1,37 @@
+---
+import { booking, company, ui } from '../content/site';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout title={ui.bookAppointment} description={booking.description}>
+  <section class="container section booking-page">
+    <a href="/" class="text-link">{ui.backHome}</a>
+    <h1>{ui.bookAppointment}</h1>
+    <p class="lead">{booking.description}</p>
+    <iframe src={company.bookingURL} title={ui.bookAppointment}></iframe>
+    <a class="text-link" href={company.bookingURL} target="_blank" rel="noopener noreferrer">
+      {booking.externalLabel}
+    </a>
+  </section>
+</SiteLayout>
+
+<style>
+  .booking-page iframe {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 58rem;
+    height: max(58rem, 85svh);
+    margin-block: 1.5rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: white;
+  }
+
+  @media (max-width: 46rem) {
+    .booking-page iframe {
+      height: 94rem;
+      height: max(94rem, 85svh);
+    }
+  }
+</style>

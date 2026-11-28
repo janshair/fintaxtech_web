@@ -27,8 +27,6 @@ export const ui = {
   start: 'Start Your Project',
   choose: 'Choose a service',
   bookAppointment: 'Book an appointment',
-  bookingExternal: 'Open Google Calendar in a new tab',
-  bookingClose: 'Close booking',
   explore: 'View service',
   requirements: 'Start requirements',
   menu: 'Menu',
@@ -58,6 +56,11 @@ export const ui = {
   pricing: 'Pricing',
   about: 'About',
   nojs: 'The information on this site is available without JavaScript. To use the questionnaire and create a PDF, enable JavaScript or contact us by email or WhatsApp.',
+};
+export const booking = {
+  route: '/book/',
+  description: 'Choose an available time to speak with FinTaxTech about your project.',
+  externalLabel: 'Open Google Calendar in a new tab',
 };
 export const contactRedirect = {
   legacyRoute: '/contact.html',

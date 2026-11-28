@@ -5,14 +5,13 @@ import '../styles/home-motion.css';
 import ServiceSelector from './ServiceSelector.astro';
 import FinalCTA from './FinalCTA.astro';
 import LatestArticles from './blog/LatestArticles.astro';
-import { company, ui, home as c } from '../content/site';
+import { booking, company, ui, home as c } from '../content/site';
 import HomeWork from './HomeWork.astro';
 import HomeQuestionVisual from './HomeQuestionVisual.astro';
 import HomeScopeVisual from './HomeScopeVisual.astro';
 import HomeAnswersVisual from './HomeAnswersVisual.astro';
 import { pages } from '../content/pages';
 import { locationStartURL, type LocationPage } from '../content/locations';
-import AppointmentBooking from './AppointmentBooking.astro';
 interface Props {
   location?: LocationPage;
 }
@@ -27,7 +26,7 @@ const startHref = location ? locationStartURL(location) : '/start/';
     </p><p class="muted hero-location">
       {location?.availability ?? c.serviceArea}
     </p><div class="actions">
-      <AppointmentBooking />
+      <a class="button primary" href={booking.route}>{ui.bookAppointment}</a>
       {
         location && (
           <a class="button" href={startHref}>

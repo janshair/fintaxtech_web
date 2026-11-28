@@ -31,7 +31,7 @@ import { pages } from './pages';
 import { pricingCopy } from './pricing';
 import { blogCopy } from './blog';
 import { services } from './services';
-import { company, contactRedirect, ui } from './site';
+import { booking, company, contactRedirect, ui } from './site';
 import { showcase, showcaseIndex, workRedirects } from '../data/showcase';
 import { featuredWork } from './work';
 export const seoCopy = {
@@ -48,6 +48,7 @@ export interface PageSEO {
   canonical?: string;
 }
 export const seoPages: Record<string, PageSEO> = {
+  [booking.route]: { title: ui.bookAppointment, description: booking.description },
   [northernIrelandRedirect.route]: {
     title: northernIrelandRedirect.title,
     description: northernIrelandRedirect.message,

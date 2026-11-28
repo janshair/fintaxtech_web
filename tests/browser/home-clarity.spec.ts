@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { home, company, ui } from '../../src/content/site';
+import { booking, home, company, ui } from '../../src/content/site';
 import { services, serviceVisuals } from '../../src/content/services';
 import { featuredWork } from '../../src/content/work';
 
@@ -8,27 +8,30 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
 });
 
-test('appointment booking opens over the homepage and returns focus on close', async ({ page }) => {
+test('appointment booking stays on the website and offers a link back home', async ({ page }) => {
   await page.route(company.bookingURL, (route) =>
     route.fulfill({ contentType: 'text/html', body: '<h1>Google Calendar booking</h1>' }),
   );
   await page.goto('/');
-  const trigger = page.getByRole('link', { name: ui.bookAppointment });
-  const dialog = page.getByRole('dialog', { name: ui.bookAppointment });
-  await expect(page.locator('#appointment-booking iframe')).not.toHaveAttribute('src');
-  await trigger.click();
-  await expect(dialog).toBeVisible();
-  await expect(dialog.locator('iframe').contentFrame().getByRole('heading')).toHaveText(
+  await expect(page.locator(`iframe[src="${company.bookingURL}"]`)).toHaveCount(0);
+  await page.locator('.hero').getByRole('link', { name: ui.bookAppointment }).click();
+  await expect(page).toHaveURL(booking.route);
+  await expect(page.getByRole('heading', { name: ui.bookAppointment })).toBeVisible();
+  await expect(page.frameLocator('iframe').getByRole('heading')).toHaveText(
     'Google Calendar booking',
   );
-  await expect(dialog.getByRole('link', { name: ui.bookingExternal })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: booking.externalLabel })).toHaveAttribute(
     'href',
     company.bookingURL,
   );
-  await page.keyboard.press('Escape');
-  await expect(dialog).toBeHidden();
-  await expect(trigger).toBeFocused();
-  await expect(page).toHaveURL(/\/$/);
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    );
+  }
+  await page.getByRole('link', { name: ui.backHome }).click();
+  await expect(page).toHaveURL('/');
 });
 
 test('homepage explains all services, links to appointment booking and presents genuine work', async ({
@@ -42,7 +45,7 @@ test('homepage explains all services, links to appointment booking and presents 
   await expect(heroActions.getByRole('link')).toHaveCount(1);
   await expect(heroActions.getByRole('link', { name: ui.bookAppointment })).toHaveAttribute(
     'href',
-    company.bookingURL,
+    booking.route,
   );
   await expect(page.locator('.steps li')).toHaveText([
     'Choose what you need',
