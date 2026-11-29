@@ -112,7 +112,7 @@ for (const file of (await files('dist')).filter((f) => f.endsWith('.html'))) {
     ),
     path,
   );
-  if (path === '/templates/website/motion/') {
+  if (path === '/' || path === '/templates/website/motion/') {
     const faq = graph.find((n) => [n['@type']].flat().includes('FAQPage'));
     const details = elements(doc, 'main').flatMap((n) => elements(n, 'details'));
     assert.equal(faq?.mainEntity.length, 5);

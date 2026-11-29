@@ -60,7 +60,7 @@ export const ui = {
 export const booking = {
   route: '/book/',
   description: 'Choose an available time to speak with FinTaxTech about your project.',
-  externalLabel: 'Open Google Calendar in a new tab',
+  closeLabel: 'Close booking and return to home',
 };
 export const contactRedirect = {
   legacyRoute: '/contact.html',
@@ -80,6 +80,11 @@ export const navigation = [
   ['/blog/', blogCopy.label],
   ['/contact/', 'Contact'],
 ];
+const paymentFaq = [
+  'How do payments work?',
+  'Normally 50% before work begins and 50% at final approval, before launch or unrestricted delivery. Third-party costs are separate.',
+];
+
 export const home = {
   headline: 'Technology That Connects Your Business and Powers',
   headlineWords: ['Growth', 'Productivity', 'Efficiency', 'Innovation'],
@@ -127,10 +132,7 @@ export const home = {
       'Who owns the finished work?',
       'After full payment, you own the agreed final deliverables, subject to third-party licences. Internal prompts, workflows, and methods remain ours.',
     ],
-    [
-      'How do payments work?',
-      'Normally 50% before work begins and 50% at final approval, before launch or unrestricted delivery. Third-party costs are separate.',
-    ],
+    paymentFaq,
     [
       'Can you fix my existing website or app?',
       'We accept new builds and complete redesigns or rebuilds. Legacy-code repairs and partial rescue projects are outside our scope.',
@@ -145,6 +147,8 @@ export const home = {
     ],
   ],
 };
+export const homepageFaqs = home.faqs.filter((faq) => faq !== paymentFaq);
+
 export const consentCopy = {
   title: 'Your privacy, your choice.',
   description:

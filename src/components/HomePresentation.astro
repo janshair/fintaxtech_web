@@ -6,7 +6,7 @@ import ServiceSelector from './ServiceSelector.astro';
 import HomeServices from './HomeServices.astro';
 import FinalCTA from './FinalCTA.astro';
 import LatestArticles from './blog/LatestArticles.astro';
-import { booking, company, ui, home as c } from '../content/site';
+import { booking, company, ui, home as c, homepageFaqs } from '../content/site';
 import HomeWork from './HomeWork.astro';
 import HomeQuestionVisual from './HomeQuestionVisual.astro';
 import HomeScopeVisual from './HomeScopeVisual.astro';
@@ -60,7 +60,7 @@ const startHref = location ? locationStartURL(location) : '/start/';
             </a>
           </>
         ) : (
-          <a class="button primary" href="/contact/">
+          <a class="button primary" href={booking.route}>
             {c.contactLabel}
           </a>
         )
@@ -150,11 +150,11 @@ const startHref = location ? locationStartURL(location) : '/start/';
 <HomeWork />
 <section class:list={['section', { 'home-section home-questions': !location }]}>
   <div class="container split">
-    <div><h2>{c.faqTitle}</h2><HomeAnswersVisual /></div><div
+    <div><h2>{c.faqTitle}</h2><HomeAnswersVisual includePayment={Boolean(location)} /></div><div
       class={location ? undefined : 'home-faq-list'}
     >
       {
-        c.faqs.map(([q, a]) => (
+        (location ? c.faqs : homepageFaqs).map(([q, a]) => (
           <details>
             <>
               <summary>{q}</summary>

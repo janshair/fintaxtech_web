@@ -1,13 +1,13 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { booking, home, company, ui } from '../../src/content/site';
+import { booking, home, company, homepageFaqs, ui } from '../../src/content/site';
 import { featuredWork } from '../../src/content/work';
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
 });
 
-test('appointment booking stays on the website and offers a link back home', async ({ page }) => {
+test('closing the appointment booking page returns home', async ({ page }) => {
   await page.route(company.bookingURL, (route) =>
     route.fulfill({ contentType: 'text/html', body: '<h1>Google Calendar booking</h1>' }),
   );
@@ -17,29 +17,33 @@ test('appointment booking stays on the website and offers a link back home', asy
   for (const title of [home.whyTitle, home.processTitle, home.priceTitle]) {
     await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
   }
+  await expect(page.locator('summary').filter({ hasText: 'How do payments work?' })).toBeVisible();
   await page.locator('.hero').getByRole('link', { name: ui.bookAppointment }).click();
   await expect(page).toHaveURL(booking.route);
   await expect(page.getByRole('heading', { name: ui.bookAppointment })).toBeVisible();
   await expect(page.frameLocator('iframe').getByRole('heading')).toHaveText(
     'Google Calendar booking',
   );
-  await expect(page.getByRole('link', { name: booking.externalLabel })).toHaveAttribute(
-    'href',
-    company.bookingURL,
+  await expect(page.getByRole('link', { name: 'Open Google Calendar in a new tab' })).toHaveCount(
+    0,
   );
+  await expect(page.getByRole('link', { name: ui.backHome, exact: true })).toHaveCount(0);
+  const close = page.getByRole('link', { name: booking.closeLabel });
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       width,
     );
+    await expect(close).toBeVisible();
   }
-  await page.getByRole('link', { name: ui.backHome }).click();
+  await close.press('Enter');
   await expect(page).toHaveURL('/');
 });
 
-test('homepage explains all services, links to contact and presents genuine work', async ({
+test('homepage explains all services, links to booking and presents genuine work', async ({
   page,
 }) => {
+  await page.route(company.bookingURL, (route) => route.fulfill({ body: '' }));
   await page.goto('/');
   await expect(page.locator('h1')).toHaveAccessibleName(
     'Technology That Connects Your Business and Powers Growth.',
@@ -50,8 +54,8 @@ test('homepage explains all services, links to contact and presents genuine work
   await expect(page.locator('.hero-location')).toHaveText(home.serviceArea);
   const heroActions = page.locator('.hero .actions');
   await expect(heroActions.getByRole('link')).toHaveCount(1);
-  const contact = heroActions.getByRole('link', { name: 'Discuss Your Requirements' });
-  await expect(contact).toHaveAttribute('href', '/contact/');
+  const bookingLink = heroActions.getByRole('link', { name: home.contactLabel });
+  await expect(bookingLink).toHaveAttribute('href', booking.route);
   for (const title of [
     'Know how your project will be delivered.',
     home.processTitle,
@@ -99,8 +103,9 @@ test('homepage explains all services, links to contact and presents genuine work
       .poll(() => img.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0))
       .toBe(true);
   }
-  await contact.click();
-  await expect(page).toHaveURL('/contact/');
+  await bookingLink.click();
+  await expect(page).toHaveURL(booking.route);
+  await expect(page.getByRole('heading', { name: ui.bookAppointment, level: 1 })).toBeVisible();
 });
 
 for (const width of [320, 390, 768, 1440]) {
@@ -116,6 +121,19 @@ for (const width of [320, 390, 768, 1440]) {
       await grid.evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length),
     ).toBe(width >= 1024 ? 3 : width >= 768 ? 2 : 1);
     await expect(grid.locator('.service-card').first()).toHaveCSS('transition-duration', '0s');
+    const faq = page.locator('.home-questions');
+    const summaries = faq.locator('summary');
+    await expect(summaries).toHaveCount(5);
+    await expect(summaries).toHaveText(homepageFaqs.map(([question]) => question));
+    await expect(faq).not.toContainText('How do payments work?');
+    await expect(faq.locator('.answers-visual')).not.toHaveAttribute('aria-label', /payments/);
+    const answer = faq.locator('details p').first();
+    await expect(answer).toBeHidden();
+    await summaries.first().click();
+    await expect(answer).toHaveText(homepageFaqs[0][1]);
+    await expect(answer).toBeVisible();
+    await summaries.first().press('Enter');
+    await expect(answer).toBeHidden();
     for (const theme of ['light', 'dark']) {
       await page.evaluate((theme) => {
         document.documentElement.dataset.theme = theme;

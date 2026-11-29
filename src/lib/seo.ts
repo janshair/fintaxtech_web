@@ -4,7 +4,7 @@ import { mobileAppGallery } from '../content/mobile-app-templates';
 import { industryDirectory } from '../content/automation-industries';
 import { brandingGallery, logoGallery } from '../content/branding-gallery';
 import { locationFromPath } from '../content/locations';
-import { company, home, ui } from '../content/site';
+import { company, homepageFaqs, ui } from '../content/site';
 import { seoPages } from '../content/seo';
 import { publicProfiles } from '../content/social';
 import { services } from '../content/services';
@@ -94,7 +94,7 @@ export function structuredData(
       : isPricing
         ? pricingFaqs
         : path === '/'
-          ? home.faqs
+          ? homepageFaqs
           : undefined;
   return {
     '@context': 'https://schema.org',

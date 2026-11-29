@@ -2,7 +2,6 @@
 import { promoCopy } from '../content/promo';
 import { seoCopy, seoPages, appPolicyPaths } from '../content/seo';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import SocialLinks from '../components/SocialLinks.astro';
 import FinalCTA from '../components/FinalCTA.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { pages } from '../content/pages';
@@ -50,7 +49,6 @@ const isPricing = Astro.params.slug === 'pricing';
             {' · '}
             <a href={`https://wa.me/${company.whatsapp}`}>{ui.whatsapp}</a>
           </p>
-          <SocialLinks />
           <ContactForm />
         </>
       )
