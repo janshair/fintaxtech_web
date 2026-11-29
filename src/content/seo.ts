@@ -256,7 +256,7 @@ export const seoPages: Record<string, PageSEO> = {
   '/about/': {
     title: 'About FinTaxTech | Web & App Agency, Dundee',
     description:
-      'FinTaxTech is a web and mobile app agency based in Dundee, Scotland. Learn about our human-reviewed approach and customer-owned business accounts.',
+      'FinTaxTech is a web and mobile app agency based in Dundee, Scotland. Learn how we plan projects, use AI during delivery and keep business accounts in your name.',
   },
   [contactRedirect.legacyRoute]: {
     title: contactRedirect.title,

@@ -110,7 +110,7 @@ If the brand is central to a long-term plan — for example, you intend to franc
 
 ## How we use AI-assisted concepts
 
-We use AI tools in the early stages of identity work, and we're straightforward about where they help and where they don't.
+We start with the agreed brand brief and plan the visual directions to explore. If we use AI tools, that plan becomes a prompt shaped by the audience, brand goals and design constraints.
 
 **Where they help.** Exploring early visual directions, colour combinations and layout possibilities. They can give us material to discuss before we develop a selected direction. The number of concepts, revisions and deliverables is set in the project proposal, not assumed from the use of AI.
 

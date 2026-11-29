@@ -140,7 +140,7 @@ If you are paying for AI-assisted content rather than doing it yourself, it is f
 - **What happens with sensitive material?** Some content should not go through a general tool at all.
 - **Who owns the finished work, and when?** Get the answer in the written proposal.
 
-At FinTaxTech, our Prompt Services work is a managed service rather than a product you buy off a shelf: we do the drafting and checking with you, we do not sell prompt packs or prompt libraries, and we may decline sensitive or regulated material where we cannot review it responsibly. Documents are transferred only through a secure route once an engagement is in place. Ownership of the agreed final deliverables passes to you after full payment, on the terms set out in the written proposal — and, again, that is a commercial arrangement to confirm in writing rather than legal advice from a blog post.
+At FinTaxTech, we agree the deliverables, sources and checks before drafting. That plan becomes a prompt for the AI-assisted work, and we review the draft with you. We may decline sensitive or regulated material where we cannot review it responsibly. Documents are transferred through a secure route once an engagement is in place. Ownership of the agreed final deliverables passes to you after full payment, on the terms set out in the written proposal.
 
 ## Keep a short record
 

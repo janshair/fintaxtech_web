@@ -182,11 +182,11 @@ Ask what each moving part does for a user. Parts that can't answer shouldn't be 
 
 ## 12. How AI assists delivery while people remain responsible for architecture and security
 
-AI tooling can accelerate parts of web delivery: page scaffolding, component code, content drafts, test preparation and routine migrations. FinTaxTech uses it to make delivery more focused while keeping people responsible for the result.
+At FinTaxTech, we start with the agreed requirements and plan the implementation. For tasks where AI can help, the plan becomes a prompt that sets out what to build, which constraints apply and how to check the result. Our internal tools and reusable skills help AI follow the same coding conventions and implementation patterns we use ourselves. This speeds up tasks such as building components, preparing tests and carrying out routine migrations.
 
 AI should not own the consequential decisions: whether a login is needed, how read-only access should work, where personal data lives, how long it is retained, or what happens to a half-finished submission when the connection drops. Those architecture and security choices require informed human accountability.
 
-Generated code may compile and appear to work. Whether it is safe to place customer records behind it is a separate question, answered through architecture, review and testing rather than output alone. We use AI to accelerate mechanical work while retaining human accountability for consequential decisions.
+Working code still needs review and testing against the agreed requirements. When an application handles customer records, that includes checking who can access them and whether the application behaves as expected when a request fails. Our team owns those decisions and the checks before delivery.
 
 ---
 

@@ -16,7 +16,7 @@ export const company = {
   bookingURL:
     'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1bPB3zkV37qZYkX-F8pplsZjHiMOCKoPVz9rT_ZNEqtD2aHW0t-ga3Iaj2ClvE0LZzpZhvpcgA?gv=true',
   description:
-    'FinTaxTech is a digital agency based in Dundee, Scotland. It provides branding and graphic design, website development, mobile app development and AI automation to clients across the UK and internationally. People set project requirements and review AI-assisted work before delivery.',
+    'FinTaxTech is a digital agency based in Dundee, Scotland. It provides branding and graphic design, website development, mobile app development and AI automation to clients across the UK and internationally. The team plans the work first, turns the plan into prompts for AI-assisted tasks and reviews the results before delivery.',
   registryName: 'Companies House',
   registryURL: 'https://find-and-update.company-information.service.gov.uk/company/SC807896',
 };
@@ -102,8 +102,8 @@ export const home = {
       'One question at a time, mostly by choosing, so your requirements are easier to explain.',
     ],
     [
-      'AI supports the process. A person reviews the work.',
-      'AI output is a starting point. We refine, check, and take responsibility for the work.',
+      'Planning guides how we use AI.',
+      'We agree the brief and plan the work. Where AI can help, the plan becomes a prompt that guides the task. Our team checks the result and takes responsibility for delivery.',
     ],
     [
       'Your business accounts stay yours.',
@@ -139,7 +139,7 @@ export const home = {
     ],
     [
       'How do you use AI?',
-      'We use AI to help draft, design and build from an agreed brief. A person reviews the output, makes revisions and checks the final work against your requirements. FinTaxTech takes responsibility for delivery.',
+      'We start with your requirements and plan the work. Where we use AI, that plan becomes a prompt that guides the task. Our tools and reusable skills help us write code to our standards more quickly. We review and test the work before delivery.',
     ],
     [
       'What happens after I create the PDF?',

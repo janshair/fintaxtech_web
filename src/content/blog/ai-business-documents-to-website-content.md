@@ -159,10 +159,11 @@ If you're planning a whole new site rather than just the copy, our [website laun
 1. **Enquiry.** You describe the business, the audience and roughly what you have. No source files through the public form.
 2. **Scope and quote.** We agree which pages are being produced, how many rounds of revision, the timeline, and what counts as done. The price is confirmed in a written proposal.
 3. **Source transfer.** We agree an appropriate channel and you send the approved material. We also agree how any personal data will be handled before transfer.
-4. **AI-assisted drafting.** Extraction, structuring and first-pass copy.
-5. **Human review.** Claims traced to sources, inconsistencies surfaced, clarity and tone worked on, gaps marked.
-6. **Your feedback.** You correct facts, answer the flagged questions and tell us what's off.
-7. **Final delivery.** Finished copy in a usable format, ready to go into your site.
+4. **Planning.** We map the approved sources to the pages and write a prompt covering the audience, structure, tone and questions to flag.
+5. **AI-assisted drafting.** We use the prompt to help extract and organise information and draft the copy.
+6. **Human review.** We trace claims to sources, flag inconsistencies and gaps, and refine the wording.
+7. **Your feedback.** You correct facts, answer the flagged questions and tell us what's off.
+8. **Final delivery.** Finished copy in a usable format, ready to go into your site.
 
 One thing stated plainly, because it's occasionally asked: **what you're buying is reviewed content.** Not prompts, not access to our internal tooling, not a system for generating copy yourself. The tools are how we work efficiently. The deliverable is pages you can publish, checked by a person, approved by you.
 

@@ -34,7 +34,7 @@ export const pages: Record<string, InfoPage> = {
       ],
       [
         '06 · Production and review',
-        'Approve the brief, content, visual direction, and functional work at the agreed stages. Each revision round is one consolidated feedback list.',
+        'We turn the brief into a production plan. Where we use AI, the plan becomes a prompt that sets out the task, constraints and checks. You approve the brief, content, visual direction and functional work at the agreed stages. Each revision round uses one consolidated feedback list.',
       ],
       [
         '07 · Final approval and balance',
@@ -110,7 +110,7 @@ export const pages: Record<string, InfoPage> = {
       ],
       [
         `What does “${company.tagline}” mean?`,
-        'We agree the requirements and quality standards with you. Structured processes and AI tools help us do the work. A person reviews the decisions, refines the results and checks the final delivery against your brief.',
+        'We agree the requirements and quality standards with you, then plan the work. When we use AI, the plan becomes a prompt that guides the task. Our internal tools and reusable skills help us apply our engineering standards more quickly. Our team reviews the results and checks the final delivery against your brief.',
       ],
       [
         'Your project, your business accounts',
@@ -243,12 +243,20 @@ export const pages: Record<string, InfoPage> = {
   },
   'ai-content-policy': {
     title: 'AI use and content policy',
-    intro: 'AI-assisted delivery, with human review and accountability.',
+    intro: 'We plan the work first, use AI to speed up parts of delivery, and review the result against your requirements.',
     legal: true,
     sections: [
       [
-        'Our approach',
-        'AI output is a starting point. We review, refine, or recreate work and check spelling, usability, and suitability. AI-generated content may contain errors; any fact-checking scope is agreed in the proposal.',
+        'Planning before production',
+        'We start with your requirements, agree what the work needs to achieve and plan how to deliver it. For tasks we carry out with AI assistance, planning produces a prompt that sets out what to build or write, the constraints to follow and how we will check the result.',
+      ],
+      [
+        'Internal systems and reusable skills',
+        'We build internal systems and Model Context Protocol (MCP) integrations that connect AI tools to our development workflow. Our reusable skills give those tools our coding conventions, implementation patterns and checks. This speeds up development and helps AI-assisted code follow the same standards we use when writing it ourselves.',
+      ],
+      [
+        'Review and accountability',
+        'Our team makes the design and engineering decisions, reviews code and tests it against the agreed requirements. We check content for clarity, spelling and suitability, and revise it where needed. AI-assisted work can contain errors, so we agree any fact-checking scope in the proposal. FinTaxTech is responsible for the work it delivers.',
       ],
       [
         'Your authority and privacy',

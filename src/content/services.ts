@@ -13,7 +13,7 @@ export const services = [
       'Brand direction and visual strategy',
       'Stationery and marketing assets',
       'Compact or extended brand guidelines',
-      'Human refinement of AI-assisted concepts',
+      'Visual concept development and refinement',
     ],
     suits:
       'New businesses, growing brands, new products, and organisations ready for a clearer visual direction.',
