@@ -381,7 +381,7 @@ test('motion is homepage-only and keyboard card activation is unchanged', async 
   await card.focus();
   await expect(card).toBeFocused();
   await card.press('Enter');
-  await expect(page).toHaveURL(/\/services\/branding\/$/);
+  await expect(page).toHaveURL(/\/services\/mobile-apps\/$/);
 });
 
 for (const width of [320, 390, 768, 1024, 1440]) {

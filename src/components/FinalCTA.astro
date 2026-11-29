@@ -5,17 +5,50 @@ interface Props {
   description?: string;
   href?: string;
   label?: string;
+  inline?: boolean;
 }
 const {
   title = ui.finalTitle,
   description = ui.finalText,
   href = '/start/',
   label = ui.start,
+  inline = false,
 } = Astro.props;
 ---
 
-<section class="final-cta">
+<section class:list={['final-cta', { 'final-cta-inline': inline }]}>
   <div class="container">
     <h2>{title}</h2><p>{description}</p><a class="button primary" href={href}>{label}</a>
   </div>
 </section>
+
+<style>
+  .final-cta-inline {
+    padding-block: clamp(var(--space-7), 6vw, var(--space-9));
+    padding-inline: 0;
+    border-top: 1px solid var(--border);
+  }
+  .final-cta-inline .container {
+    display: grid;
+    gap: var(--space-3) var(--space-7);
+    align-items: center;
+    padding-inline: var(--gutter);
+  }
+  .final-cta-inline :is(h2, p) {
+    margin: 0;
+  }
+  .final-cta-inline a {
+    justify-self: start;
+  }
+  @media (--tablet) {
+    .final-cta-inline .container {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .final-cta-inline :is(h2, p) {
+      grid-column: 1;
+    }
+    .final-cta-inline a {
+      grid-area: 1 / 2 / span 2;
+    }
+  }
+</style>

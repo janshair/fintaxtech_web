@@ -2,12 +2,19 @@
 import ArticleList from './ArticleList.astro';
 import { getPublishedPosts } from '../../lib/blog';
 import { blogCopy } from '../../content/blog';
+interface Props {
+  overview?: boolean;
+}
+const { overview = false } = Astro.props;
 const posts = (await getPublishedPosts()).slice(0, 3);
 ---
 
 {
   posts.length > 0 && (
-    <section class="section latest-articles" aria-labelledby="latest-articles">
+    <section
+      class:list={['section latest-articles', { 'latest-articles-overview': overview }]}
+      aria-labelledby="latest-articles"
+    >
       <div class="container">
         <h2 id="latest-articles">{blogCopy.latest}</h2>
         <ArticleList posts={posts} heading="h3" />
@@ -22,9 +29,28 @@ const posts = (await getPublishedPosts()).slice(0, 3);
 }
 
 <style>
+  .latest-articles-overview {
+    padding-block: clamp(var(--space-7), 6vw, var(--space-9));
+  }
+  .latest-articles-overview :global(.article-list) {
+    gap: var(--space-3);
+  }
+  .latest-articles-overview :global(.article-card > a) {
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border-radius: 0.75rem;
+  }
+  .latest-articles-overview .actions {
+    margin-bottom: 0;
+  }
   @media (--tablet) {
-    .latest-articles :global(.article-list > li:nth-child(n + 3)) {
+    .latest-articles:not(.latest-articles-overview) :global(.article-list > li:nth-child(n + 3)) {
       display: none;
+    }
+  }
+  @media (--selector-desktop) {
+    .latest-articles-overview :global(.article-list) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 </style>

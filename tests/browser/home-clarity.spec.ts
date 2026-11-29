@@ -1,7 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { booking, home, company, ui } from '../../src/content/site';
-import { services, serviceVisuals } from '../../src/content/services';
 import { featuredWork } from '../../src/content/work';
 
 test.beforeEach(async ({ page }) => {
@@ -55,12 +54,30 @@ test('homepage explains all services, links to contact and presents genuine work
     'Answer straightforward questions',
     'Receive a clear proposal',
   ]);
-  for (const service of services) {
-    const card = page.locator(`.service-card[href="/services/${service.id}/"]`);
-    await expect(card.locator('p')).toHaveText(service.description);
-    await expect(card.getByRole('img')).toHaveAccessibleName(serviceVisuals[service.id]);
-    expect(await card.locator('svg').getAttribute('viewBox')).toBe('0 0 240 160');
+  const capabilities = [
+    ['Mobile Apps', '/services/mobile-apps/'],
+    ['Custom Software', '/services/websites/'],
+    ['AI Automation', '/services/ai-automation/'],
+    ['Integrations', '/services/ai-automation/'],
+    ['Websites', '/services/websites/'],
+    ['Branding', '/services/branding/'],
+  ];
+  const services = page.locator('#choose');
+  await expect(services.locator('h3')).toHaveText(capabilities.map(([name]) => name));
+  for (const [name, href] of capabilities) {
+    const card = services.getByRole('link', { name: new RegExp(`^${name} Explore`) });
+    await expect(card).toHaveAttribute('href', href);
+    await expect(card.locator('svg')).toHaveCount(1);
+    await expect(card.locator('.card-outcome')).not.toBeEmpty();
   }
+  await expect(services.locator('a[href="/templates/website/motion/"]')).toBeVisible();
+  await expect(services.getByRole('link', { name: ui.notSure, exact: true })).toHaveAttribute(
+    'href',
+    '/enquiry/?route=help',
+  );
+  await expect(
+    page.locator('.final-cta').getByRole('link', { name: home.contactLabel }),
+  ).toHaveAttribute('href', '/contact/');
   const work = page.locator('.home-work');
   await expect(work.locator('.project-preview')).toHaveCount(2);
   await expect(work.locator('blockquote')).toHaveText(featuredWork.feedback.quote);
@@ -89,6 +106,11 @@ for (const width of [320, 390, 768, 1440]) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
+    const grid = page.locator('#choose .service-grid');
+    expect(
+      await grid.evaluate((node) => getComputedStyle(node).gridTemplateColumns.split(' ').length),
+    ).toBe(width >= 1024 ? 3 : width >= 768 ? 2 : 1);
+    await expect(grid.locator('.service-card').first()).toHaveCSS('transition-duration', '0s');
     for (const theme of ['light', 'dark']) {
       await page.evaluate((theme) => {
         document.documentElement.dataset.theme = theme;

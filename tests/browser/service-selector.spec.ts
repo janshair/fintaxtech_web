@@ -1,6 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
 import sharp from 'sharp';
-import { mkdir } from 'node:fs/promises';
 import { services } from '../../src/content/services';
 import { selectorCopy, ui } from '../../src/content/site';
 import { quizCopy } from '../../src/content/questionnaire';
@@ -70,7 +69,7 @@ async function selectorMetrics(page: Page) {
 for (const width of [1024, 1280, 1440, 320, 390]) {
   for (const theme of ['light', 'dark']) {
     test(`shared selector matches at ${width}px in ${theme} mode`, async ({ page }, testInfo) => {
-      // Compare final artwork: only the homepage opts into the entrance animation.
+      // Compare final artwork: location pages opt into the entrance animation.
       // Playback, pause/resume and no-JS behaviour are covered by home-motion.spec.ts.
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.setViewportSize({ width, height: 1000 });
@@ -81,7 +80,7 @@ for (const width of [1024, 1280, 1440, 320, 390]) {
       const captures: Buffer[] = [];
       const results: Awaited<ReturnType<typeof selectorMetrics>>[] = [];
       for (const [name, route] of [
-        ['home', '/'],
+        ['location', '/locations/dundee/'],
         ['start', '/start/'],
       ]) {
         await page.goto(route);
@@ -104,13 +103,12 @@ for (const width of [1024, 1280, 1440, 320, 390]) {
           expect(notice!.y + notice!.height).toBeLessThan(grid!.y);
         }
         if (testInfo.project.name === 'chromium') {
-          await mkdir('docs/visual-checks/service-selector', { recursive: true });
           // Geometry above is checked in each real page. Capture the selector alone
           // at the same document origin so page offsets cannot change rasterisation.
           await selector.evaluate((section) => document.body.replaceChildren(section));
           captures.push(
             await selector.locator('.container').screenshot({
-              path: `docs/visual-checks/service-selector/${name}-${width}-${theme}.png`,
+              path: testInfo.outputPath(`${name}-${width}-${theme}.png`),
             }),
           );
         }
@@ -119,7 +117,7 @@ for (const width of [1024, 1280, 1440, 320, 390]) {
       expect(new Set(results[0].cards.map((card) => card.y)).size).toBe(width >= 1024 ? 1 : 4);
       expect(results[0].metrics['.service-card'].textAlign).toBe('left');
       if (captures.length) {
-        const home = await sharp(captures[0])
+        const location = await sharp(captures[0])
           .ensureAlpha()
           .raw()
           .toBuffer({ resolveWithObject: true });
@@ -127,12 +125,12 @@ for (const width of [1024, 1280, 1440, 320, 390]) {
           .ensureAlpha()
           .raw()
           .toBuffer({ resolveWithObject: true });
-        expect(start.info.width).toBe(home.info.width);
-        expect(Math.abs(start.info.height - home.info.height)).toBeLessThanOrEqual(1);
+        expect(start.info.width).toBe(location.info.width);
+        expect(Math.abs(start.info.height - location.info.height)).toBeLessThanOrEqual(1);
         // A fractional document Y-coordinate can add a crop row or shift rasterisation by one pixel.
         // Geometry and computed styles above must still match exactly to 0.01px.
-        const height = Math.min(start.info.height, home.info.height) - 1;
-        const width = home.info.width;
+        const height = Math.min(start.info.height, location.info.height) - 1;
+        const width = location.info.width;
         const ratios = [-1, 0, 1].map((offset) => {
           let different = 0;
           for (let y = 0; y < height; y++)
@@ -140,8 +138,9 @@ for (const width of [1024, 1280, 1440, 320, 390]) {
               const a = ((y + Math.max(0, -offset)) * width + x) * 4;
               const b = ((y + Math.max(0, offset)) * width + x) * 4;
               if (
-                Math.max(...[0, 1, 2].map((c) => Math.abs(home.data[a + c] - start.data[b + c]))) >
-                40
+                Math.max(
+                  ...[0, 1, 2].map((c) => Math.abs(location.data[a + c] - start.data[b + c])),
+                ) > 40
               )
                 different++;
             }
@@ -183,7 +182,7 @@ test('shared card links preserve keyboard activation and questionnaire back navi
   await expect(page.locator('#questionnaire h1')).toHaveText(quizCopy.routingTitle);
   await page.getByRole('button', { name: quizCopy.back, exact: true }).click();
   await expect(page.locator('.service-selector h2')).toHaveText(selectorCopy.title);
-  await page.goto('/');
+  await page.goto('/locations/dundee/');
   await page.locator('.service-card').first().press('Enter');
   await expect(page).toHaveURL(/\/services\/branding\/$/);
 });

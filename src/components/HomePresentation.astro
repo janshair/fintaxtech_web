@@ -3,6 +3,7 @@ import HeroProcessVisual from './HeroProcessVisual.astro';
 import HomeProcessSteps from './HomeProcessSteps.astro';
 import '../styles/home-motion.css';
 import ServiceSelector from './ServiceSelector.astro';
+import HomeServices from './HomeServices.astro';
 import FinalCTA from './FinalCTA.astro';
 import LatestArticles from './blog/LatestArticles.astro';
 import { booking, company, ui, home as c } from '../content/site';
@@ -97,13 +98,25 @@ const startHref = location ? locationStartURL(location) : '/start/';
     </section>
   )
 }
-<ServiceSelector id="choose" animated />
-<p class="container"><a href="/templates/website/motion/">Browse animated website templates</a></p>
-<section class="section">
+{
+  location ? (
+    <>
+      <ServiceSelector id="choose" animated />
+      <p class="container">
+        <a href="/templates/website/motion/">Browse animated website templates</a>
+      </p>
+    </>
+  ) : (
+    <HomeServices />
+  )
+}
+<section class:list={['section', { 'home-section': !location }]}>
   <div class="container split">
     <div>
-      <p class="eyebrow">{c.why}</p><h2>{c.whyTitle}</h2><HomeQuestionVisual />
-    </div><div>
+      <p class="eyebrow">{c.why}</p><h2>
+        {location ? c.whyTitle : 'Know how your project will be delivered.'}
+      </h2><HomeQuestionVisual />
+    </div><div class={location ? undefined : 'home-reasons'}>
       {
         c.reasons.map(([title, text]) => (
           <article class="reason">
@@ -117,16 +130,16 @@ const startHref = location ? locationStartURL(location) : '/start/';
     </div>
   </div>
 </section>
-<section class="section">
+<section class:list={['section', { 'home-section home-process': !location }]}>
   <div class="container">
     <p class="eyebrow">{ui.process}</p><h2>{c.processTitle}</h2><HomeProcessSteps /><p
-      class="muted"
+      class:list={['muted', { 'process-note': !location }]}
     >
       {c.pdfNotice}
     </p>
   </div>
 </section>
-<section class="section">
+<section class:list={['section', { 'home-section home-scope': !location }]}>
   <div class="container split">
     <h2>{c.priceTitle}</h2><div>
       <p class="lead">{c.priceText}</p><a class="text-link" href="/pricing/"
@@ -136,9 +149,11 @@ const startHref = location ? locationStartURL(location) : '/start/';
   </div>
 </section>
 <HomeWork />
-<section class="section">
+<section class:list={['section', { 'home-section home-questions': !location }]}>
   <div class="container split">
-    <div><h2>{c.faqTitle}</h2><HomeAnswersVisual /></div><div>
+    <div><h2>{c.faqTitle}</h2><HomeAnswersVisual /></div><div
+      class={location ? undefined : 'home-faq-list'}
+    >
       {
         c.faqs.map(([q, a]) => (
           <details>
@@ -151,7 +166,19 @@ const startHref = location ? locationStartURL(location) : '/start/';
       }
     </div>
   </div>
-</section><LatestArticles /><FinalCTA href={startHref} />
+</section><LatestArticles overview={!location} />
+{
+  location ? (
+    <FinalCTA href={startHref} />
+  ) : (
+    <FinalCTA
+      inline
+      href="/contact/"
+      label={c.contactLabel}
+      description="Share the problem you want to solve and what your team uses today."
+    />
+  )
+}
 
 <script>
   import '../scripts/home-motion';
@@ -192,6 +219,81 @@ const startHref = location ? locationStartURL(location) : '/start/';
   @media (--selector-desktop) {
     .hero {
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    }
+  }
+  .home-section {
+    padding-block: clamp(var(--space-7), 6vw, var(--space-9));
+  }
+  .home-section .split {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(var(--space-5), 4vw, var(--space-8));
+  }
+  .home-section .eyebrow {
+    margin-bottom: var(--space-2);
+    color: var(--accent);
+  }
+  .home-reasons,
+  .home-faq-list {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .home-reasons .reason {
+    min-width: 0;
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: 0.625rem;
+  }
+  .home-reasons h3 {
+    margin-bottom: var(--space-2);
+    font-size: 1.125rem;
+    line-height: 1.25;
+  }
+  .home-process {
+    background: var(--soft);
+  }
+  .process-note {
+    max-width: var(--reading);
+    margin-bottom: 0;
+    padding: var(--space-3) var(--space-4);
+    border-inline-start: 2px solid var(--accent);
+    background: var(--surface);
+    font-size: var(--small);
+  }
+  .home-scope .lead {
+    margin-top: 0;
+  }
+  .home-questions {
+    background: color-mix(in srgb, var(--soft) 45%, var(--bg));
+  }
+  .home-faq-list details {
+    min-width: 0;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: 0.625rem;
+    background: var(--surface);
+  }
+  .home-faq-list details[open] {
+    border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+  }
+  .home-faq-list summary {
+    min-height: 34px;
+    padding-block: var(--space-1);
+  }
+  .home-faq-list summary::marker {
+    color: var(--accent);
+  }
+  .home-faq-list details p {
+    margin-top: var(--space-2);
+  }
+  @media (--tablet) {
+    .home-reasons {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (--selector-desktop) {
+    .home-section .split {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     }
   }
 </style>
