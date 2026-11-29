@@ -105,49 +105,48 @@ const startHref = location ? locationStartURL(location) : '/start/';
       <p class="container">
         <a href="/templates/website/motion/">Browse animated website templates</a>
       </p>
+      <section class="section">
+        <div class="container split">
+          <div>
+            <p class="eyebrow">{c.why}</p>
+            <h2>{c.whyTitle}</h2>
+            <HomeQuestionVisual />
+          </div>
+          <div>
+            {c.reasons.map(([title, text]) => (
+              <article class="reason">
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <p class="eyebrow">{ui.process}</p>
+          <h2>{c.processTitle}</h2>
+          <HomeProcessSteps />
+          <p class="muted">{c.pdfNotice}</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container split">
+          <h2>{c.priceTitle}</h2>
+          <div>
+            <p class="lead">{c.priceText}</p>
+            <a class="text-link" href="/pricing/">
+              {pages.pricing.title} →
+            </a>
+            <HomeScopeVisual />
+          </div>
+        </div>
+      </section>
     </>
   ) : (
     <HomeServices />
   )
 }
-<section class:list={['section', { 'home-section': !location }]}>
-  <div class="container split">
-    <div>
-      <p class="eyebrow">{c.why}</p><h2>
-        {location ? c.whyTitle : 'Know how your project will be delivered.'}
-      </h2><HomeQuestionVisual />
-    </div><div class={location ? undefined : 'home-reasons'}>
-      {
-        c.reasons.map(([title, text]) => (
-          <article class="reason">
-            <>
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </>
-          </article>
-        ))
-      }
-    </div>
-  </div>
-</section>
-<section class:list={['section', { 'home-section home-process': !location }]}>
-  <div class="container">
-    <p class="eyebrow">{ui.process}</p><h2>{c.processTitle}</h2><HomeProcessSteps /><p
-      class:list={['muted', { 'process-note': !location }]}
-    >
-      {c.pdfNotice}
-    </p>
-  </div>
-</section>
-<section class:list={['section', { 'home-section home-scope': !location }]}>
-  <div class="container split">
-    <h2>{c.priceTitle}</h2><div>
-      <p class="lead">{c.priceText}</p><a class="text-link" href="/pricing/"
-        >{pages.pricing.title} →</a
-      ><HomeScopeVisual />
-    </div>
-  </div>
-</section>
 <HomeWork />
 <section class:list={['section', { 'home-section home-questions': !location }]}>
   <div class="container split">
@@ -229,39 +228,12 @@ const startHref = location ? locationStartURL(location) : '/start/';
     align-items: start;
     gap: clamp(var(--space-5), 4vw, var(--space-8));
   }
-  .home-section .eyebrow {
-    margin-bottom: var(--space-2);
-    color: var(--accent);
+  :global(.home-services + .home-work) {
+    padding-block-start: clamp(var(--space-6), 5vw, var(--space-8));
   }
-  .home-reasons,
   .home-faq-list {
     display: grid;
     gap: var(--space-3);
-  }
-  .home-reasons .reason {
-    min-width: 0;
-    padding: var(--space-4);
-    border: 1px solid var(--border);
-    border-radius: 0.625rem;
-  }
-  .home-reasons h3 {
-    margin-bottom: var(--space-2);
-    font-size: 1.125rem;
-    line-height: 1.25;
-  }
-  .home-process {
-    background: var(--soft);
-  }
-  .process-note {
-    max-width: var(--reading);
-    margin-bottom: 0;
-    padding: var(--space-3) var(--space-4);
-    border-inline-start: 2px solid var(--accent);
-    background: var(--surface);
-    font-size: var(--small);
-  }
-  .home-scope .lead {
-    margin-top: 0;
   }
   .home-questions {
     background: color-mix(in srgb, var(--soft) 45%, var(--bg));
@@ -285,11 +257,6 @@ const startHref = location ? locationStartURL(location) : '/start/';
   }
   .home-faq-list details p {
     margin-top: var(--space-2);
-  }
-  @media (--tablet) {
-    .home-reasons {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
   }
   @media (--selector-desktop) {
     .home-section .split {

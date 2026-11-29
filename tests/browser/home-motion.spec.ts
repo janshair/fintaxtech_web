@@ -367,7 +367,7 @@ test('reduced motion and JavaScript unavailable both show the final artwork', as
     await expect(row).toHaveCSS('opacity', '1');
   }
   await expect(demo.getByRole('button')).toHaveCount(0);
-  await expect(staticPage.locator('.step-content').last()).toHaveCSS('opacity', '1');
+  await expect(staticPage.locator('.answers-visual .reply').last()).toBeVisible();
   await context.close();
 });
 
@@ -416,14 +416,7 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     }
     for (const theme of ['light', 'dark']) {
       await page.evaluate((theme) => (document.documentElement.dataset.theme = theme), theme);
-      for (const selector of [
-        '[data-hero-demo]',
-        '.service-grid',
-        '.home-process-steps',
-        '.question-visual',
-        '.scope-visual',
-        '.answers-visual',
-      ]) {
+      for (const selector of ['[data-hero-demo]', '.service-grid', '.answers-visual']) {
         const section = page.locator(selector);
         await section.scrollIntoViewIfNeeded();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
@@ -438,10 +431,6 @@ for (const width of [320, 390, 768, 1024, 1440]) {
           });
         }
       }
-      await expect(page.locator('.step-connection path').first()).toHaveCSS(
-        'vector-effect',
-        'non-scaling-stroke',
-      );
     }
   });
 }
@@ -451,9 +440,13 @@ for (const width of [390, 768, 1440, 1920]) {
     page,
   }, testInfo) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
+    await page.goto('/locations/dundee/');
     await page.evaluate(() => document.fonts.ready);
     const process = page.locator('.home-process-steps');
+    await expect(process.locator('.step-connection path').first()).toHaveCSS(
+      'vector-effect',
+      'non-scaling-stroke',
+    );
     await process.scrollIntoViewIfNeeded();
     await expect(process).toHaveAttribute('data-motion-state', 'running');
     const dots = process.locator('.step-number');

@@ -14,6 +14,9 @@ test('appointment booking stays on the website and offers a link back home', asy
   await page.goto('/');
   await expect(page.locator(`iframe[src="${company.bookingURL}"]`)).toHaveCount(0);
   await page.goto('/locations/dundee/');
+  for (const title of [home.whyTitle, home.processTitle, home.priceTitle]) {
+    await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
+  }
   await page.locator('.hero').getByRole('link', { name: ui.bookAppointment }).click();
   await expect(page).toHaveURL(booking.route);
   await expect(page.getByRole('heading', { name: ui.bookAppointment })).toBeVisible();
@@ -49,11 +52,13 @@ test('homepage explains all services, links to contact and presents genuine work
   await expect(heroActions.getByRole('link')).toHaveCount(1);
   const contact = heroActions.getByRole('link', { name: 'Discuss Your Requirements' });
   await expect(contact).toHaveAttribute('href', '/contact/');
-  await expect(page.locator('.steps li')).toHaveText([
-    'Choose what you need',
-    'Answer straightforward questions',
-    'Receive a clear proposal',
-  ]);
+  for (const title of [
+    'Know how your project will be delivered.',
+    home.processTitle,
+    home.priceTitle,
+  ]) {
+    await expect(page.getByRole('heading', { name: title, exact: true })).toHaveCount(0);
+  }
   const capabilities = [
     ['Mobile Apps', '/services/mobile-apps/'],
     ['Custom Software', '/services/websites/'],
@@ -78,7 +83,7 @@ test('homepage explains all services, links to contact and presents genuine work
   await expect(
     page.locator('.final-cta').getByRole('link', { name: home.contactLabel }),
   ).toHaveAttribute('href', '/contact/');
-  const work = page.locator('.home-work');
+  const work = page.locator('#choose + .home-work');
   await expect(work.locator('.project-preview')).toHaveCount(2);
   await expect(work.locator('blockquote')).toHaveText(featuredWork.feedback.quote);
   await expect(work.locator('figcaption')).toContainText(featuredWork.feedback.attribution);
