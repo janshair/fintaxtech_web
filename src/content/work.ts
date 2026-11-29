@@ -37,20 +37,80 @@ export const featuredWork = {
   category: 'Branding, website and AI automation',
   summary:
     'A logo, brand identity, responsive website and AI blog writing for a London appliance repair business. Visitors can explore repair services, check the London service area and find a way to get in touch.',
-  projectDetails: [
-    [
-      'What does the website help visitors do?',
-      'Visitors can explore domestic appliance repair services, check whether the business covers their part of London and find a way to get in touch. These tasks give the website a clear service-enquiry focus.',
+  caseStudy: {
+    name: 'Ask Appliance Repairs case study',
+    summary:
+      'A repair website that gathers the fault details upfront, backed by branding, useful articles and short videos. Ask Appliance Repairs reported receiving calls from people who had watched its TikTok videos.',
+    overview:
+      'We helped a London and Surrey appliance repair business show customers how it works and make repair enquiries easier to explain. The new website, branding, search optimisation, articles and videos gave customers several ways to learn about the business before calling or sending a message.',
+    industry: 'Domestic appliance repair',
+    serviceArea: 'London and Surrey',
+    discovery: [
+      [
+        'Search engine optimisation (SEO)',
+        'Clear page titles and descriptions, canonical URLs and a sitemap help search engines discover and understand service pages and repair guides.',
+      ],
+      [
+        'Answer engine optimisation (AEO)',
+        'Plain-English headings, quick answers and frequently asked questions respond directly to common repair queries before giving the technical detail.',
+      ],
+      [
+        'Generative engine optimisation (GEO)',
+        'Consistent business and service information, structured data and an llms.txt guide make the site’s published information easier for AI-assisted tools to interpret.',
+      ],
     ],
-    [
-      'What did FinTaxTech deliver?',
-      'FinTaxTech designed the Ask Appliance Repairs logo and brand identity, then built the responsive website. The brand work includes a 12-page brand guide, business cards and a Google Maps promotion graphic. An AI automation turns customer reviews and job photos into blog articles. The desktop and mobile screenshots show the repair-service hero and service cards, and the linked business website shows the live project.',
+    videos: [
+      {
+        label: 'Siemens tumble dryer drive belt repair on TikTok',
+        url: 'https://www.tiktok.com/@ask.appliance.rep/video/7712267044909075734',
+      },
+      {
+        label: 'Bosch washing machine inlet fault on TikTok',
+        url: 'https://www.tiktok.com/@ask.appliance.rep/video/7708384593921068310',
+      },
     ],
-    [
-      'What evidence is available?',
-      'The project is supported by the brand files shown below, desktop and mobile screenshots, a link to the business website and feedback attributed to its owner, Usman Riaz. The feedback describes the client experience; it is not a measurement of enquiry growth or sales.',
+    impact: [
+      {
+        source: 'Client reported',
+        title: 'Telephone enquiries after TikTok videos',
+        text: 'Ask Appliance Repairs reported receiving calls from customers who had watched its TikTok videos.',
+      },
+      {
+        source: 'Observed in the enquiry flow',
+        title: 'Better-qualified website enquiries',
+        text: 'The website asks for the appliance type, fault description and postcode before opening WhatsApp. When customers send the message, the engineer has those details upfront and has fewer basic questions to ask on an initial call.',
+      },
+      {
+        source: 'Client reported',
+        title: 'Greater discoverability and trust',
+        text: 'The client said that the repair blog helped improve the website’s visibility and gave customers more confidence in the business.',
+      },
+      {
+        source: 'Qualitative observation',
+        title: 'A more professional digital presence',
+        text: 'The consistent branding, website, repair articles and videos give customers several ways to understand the business, its services and its approach to repairs before making contact.',
+      },
     ],
-  ],
+    audit: {
+      url: 'https://pagespeed.web.dev/analysis/https-askappliancerepairs-com/dgemd3w92nkh1vzkkto77s?form_factor=desktop',
+      date: '2026-11-29',
+      dateLabel: '29 November 2026',
+      scores: [
+        { label: 'Performance', value: 100, maximum: 100 },
+        { label: 'Accessibility', value: 97, maximum: 100 },
+        { label: 'Best Practices', value: 100, maximum: 100 },
+        { label: 'SEO', value: 100, maximum: 100 },
+        { label: 'Agentic Browsing', value: 3, maximum: 3, unit: 'checks' },
+      ],
+      metrics: [
+        ['First Contentful Paint', '0.5 seconds'],
+        ['Largest Contentful Paint', '0.5 seconds'],
+        ['Total Blocking Time', '0 milliseconds'],
+        ['Cumulative Layout Shift', '0.035'],
+        ['Speed Index', '0.5 seconds'],
+      ],
+    },
+  },
   url: 'https://askappliancerepairs.com/',
   visitLabel: 'Visit Ask Appliance Repairs',
   desktopAlt:
@@ -59,15 +119,10 @@ export const featuredWork = {
     'Mobile view of the Ask Appliance Repairs website showing its repair booking hero and service cards.',
   desktopCaption: 'Desktop website',
   mobileCaption: 'Mobile website',
-  websiteTitle: 'Website',
   brand: {
-    title: 'Logo and brand identity',
-    intro:
-      'We designed the logo, then wrote a brand guide so the business, its printers and its web pages use it the same way. Business cards and a Google Maps promotion followed from the same system.',
     logoAlt:
       'Ask Appliance Repairs Ltd logo: a navy washing machine outline with a teal drum beside the word Ask and the full business name.',
     logoCaption: 'Primary logo',
-    guideTitle: 'Brand guidelines (12 pages)',
     guide: [
       [
         'cover',
@@ -87,28 +142,8 @@ export const featuredWork = {
     ],
   },
   automation: {
-    title: 'AI automation: blog articles from reviews and job photos',
-    intro:
-      'Every repair is a story worth telling, but an engineer on the road has no time to write. We set up an AI workflow that turns a finished job into a blog article for the website.',
-    stepsLabel: 'How it works',
-    steps: [
-      [
-        'Paste the review and photos',
-        'The business pastes the customer’s review and the photos taken on the job.',
-      ],
-      [
-        'AI writes the article',
-        'It explains the fault, how it was diagnosed and how it was fixed, with a search-friendly title, description and photo captions.',
-      ],
-      [
-        'Published on the website',
-        'Photos are resized and compressed, and the article goes live on the blog, RSS feed, sitemap and llms.txt.',
-      ],
-    ],
-    inputLabel: 'In: a photo from the job',
     inputAlt:
       'Job photo: the engineer holds the new De’Longhi dual grill element next to the old one, with the open oven and tool bag behind.',
-    outputLabel: 'Out: a published article',
     outputAlt:
       'The published Ask Appliance Repairs blog article “De’Longhi Cooker Tripping the Electrics: How We Found and Fixed the Fault”, with the cooker photo below the title.',
     articleURL: 'https://askappliancerepairs.com/blog/delonghi-cooker-tripping-electrics/',

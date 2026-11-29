@@ -1,6 +1,8 @@
 ---
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import ClientProject from '../../../components/ClientProject.astro';
+import FinalCTA from '../../../components/FinalCTA.astro';
+import { booking, home } from '../../../content/site';
 import { featuredWork as work } from '../../../content/work';
 ---
 
@@ -8,6 +10,13 @@ import { featuredWork as work } from '../../../content/work';
   <div class="container project-page">
     <ClientProject />
   </div>
+  <FinalCTA
+    inline
+    title="Make it easier for customers to find and contact you"
+    description="Tell us how customers find you today and where the enquiry process could work better."
+    label={home.contactLabel}
+    href={booking.route}
+  />
 </SiteLayout>
 
 <style>

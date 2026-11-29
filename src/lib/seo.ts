@@ -86,6 +86,7 @@ export function structuredData(
   const location = locationFromPath(path);
   const service = services.find((s) => path === `/services/${s.id}/`);
   const kit = showcase.find((entry) => entry.url === path);
+  const clientProject = path === featuredWork.route ? featuredWork : undefined;
   const isShowcaseIndex = path === showcaseIndex.route;
   const isPricing = path === '/pricing/';
   const pageFaqs =
@@ -158,6 +159,7 @@ export function structuredData(
         ...(crumbs.length ? { breadcrumb: { '@id': url + '#breadcrumb' } } : {}),
         ...(service || location ? { mainEntity: { '@id': url + '#service' } } : {}),
         ...(article ? { mainEntity: { '@id': url + '#article' } } : {}),
+        ...(clientProject ? { mainEntity: { '@id': url + '#case-study' } } : {}),
         ...(jobPosting ? { mainEntity: { '@id': jobPosting['@id'] } } : {}),
         ...(kit
           ? {
@@ -180,6 +182,26 @@ export function structuredData(
             }
           : {}),
       },
+      ...(clientProject
+        ? [
+            {
+              '@type': 'CreativeWork',
+              '@id': url + '#case-study',
+              url,
+              name: clientProject.caseStudy.name,
+              description: clientProject.caseStudy.overview,
+              inLanguage: 'en-GB',
+              creator: { '@id': organization },
+              mainEntityOfPage: { '@id': url + '#webpage' },
+              about: {
+                '@type': 'Organization',
+                name: clientProject.name,
+                url: clientProject.url,
+              },
+              citation: clientProject.caseStudy.audit.url,
+            },
+          ]
+        : []),
       ...(isPricing
         ? [
             {

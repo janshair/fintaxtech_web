@@ -1,0 +1,171 @@
+---
+import { featuredWork } from '../content/work';
+
+const { audit } = featuredWork.caseStudy;
+---
+
+<section class="technical-quality" id="technical-quality" aria-labelledby="technical-quality-title">
+  <header class="audit-header">
+    <div>
+      <h2 id="technical-quality-title">Technical quality</h2>
+      <p>Desktop Lighthouse results · <time datetime={audit.date}>{audit.dateLabel}</time></p>
+    </div>
+    <a class="text-link" href={audit.url}>
+      View the original PageSpeed Insights report <span aria-hidden="true">↗</span>
+    </a>
+  </header>
+
+  <dl class="audit-scores">
+    {
+      audit.scores.map((score) => (
+        <div class="audit-score-card">
+          <dt>{score.label}</dt>
+          <dd class="audit-score" style={`--score-fill: ${(score.value / score.maximum) * 100}%`}>
+            <span class="audit-number">
+              <>
+                <strong>{score.value}</strong>
+                <span> / {score.maximum}</span>
+              </>
+            </span>
+          </dd>
+          {'unit' in score && <dd class="audit-unit">{score.unit} passed</dd>}
+        </div>
+      ))
+    }
+  </dl>
+
+  <h3>Desktop lab metrics</h3>
+  <dl class="audit-metrics">
+    {
+      audit.metrics.map(([label, value]) => (
+        <div>
+          <>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </>
+        </div>
+      ))
+    }
+  </dl>
+  <p class="audit-note">
+    These are lab measurements from one desktop test of the client’s homepage. Scores can vary
+    between runs. The test measures technical quality, and customer feedback is reported separately
+    above.
+  </p>
+</section>
+
+<style>
+  .technical-quality {
+    margin-top: clamp(var(--space-7), 6vw, var(--space-9));
+    padding: clamp(var(--space-4), 4vw, var(--space-7));
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--surface);
+    scroll-margin-block-start: var(--space-5);
+  }
+  .audit-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-5);
+    margin-bottom: var(--space-5);
+  }
+  .audit-header h2 {
+    margin-bottom: var(--space-2);
+  }
+  .audit-header p,
+  .audit-note {
+    margin: 0;
+    color: var(--muted);
+  }
+  .audit-header a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+  }
+  .audit-scores,
+  .audit-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin: 0 0 var(--space-5);
+  }
+  .audit-score-card,
+  .audit-metrics div {
+    min-width: 0;
+    padding: var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: 0.625rem;
+    background: var(--bg);
+  }
+  .audit-score-card {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    justify-items: center;
+    gap: var(--space-2);
+    text-align: center;
+  }
+  .audit-score-card:last-child,
+  .audit-metrics > div:last-child {
+    grid-column: span 2;
+  }
+  .audit-score-card dt,
+  .audit-metrics dt {
+    font-size: var(--small);
+    font-weight: var(--weight-strong);
+  }
+  .audit-score {
+    display: grid;
+    place-items: center;
+    align-self: center;
+    width: min(100%, 5rem);
+    aspect-ratio: 1;
+    margin: 0;
+    padding: 3px;
+    border-radius: 50%;
+    background: conic-gradient(var(--accent) var(--score-fill), var(--border) 0);
+  }
+  .audit-number {
+    display: grid;
+    align-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--text);
+    font-size: var(--caption);
+    line-height: 1.15;
+  }
+  .audit-number strong {
+    font: var(--weight-strong) 1.45rem / 1.1 var(--font-heading);
+    font-variant-numeric: tabular-nums;
+  }
+  .audit-unit {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--caption);
+  }
+  .audit-metrics dd {
+    margin: var(--space-1) 0 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .audit-note {
+    max-width: var(--reading);
+    font-size: var(--small);
+  }
+  @media (width >= 42rem) {
+    .audit-scores,
+    .audit-metrics {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .audit-score-card {
+      grid-template-rows: minmax(2rem, auto) 1fr 1rem;
+    }
+    .audit-score-card:last-child,
+    .audit-metrics > div:last-child {
+      grid-column: auto;
+    }
+  }
+</style>

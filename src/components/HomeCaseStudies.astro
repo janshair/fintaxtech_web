@@ -1,0 +1,391 @@
+---
+import { Image } from 'astro:assets';
+import ClientFeedback from './ClientFeedback.astro';
+import article from '../assets/work/ask-appliance-repairs-blog-article.webp';
+import brandGuide from '../assets/work/ask-appliance-repairs-guidelines-cover.webp';
+import safosClients from '../assets/safos/03-clients.webp';
+import safosSettings from '../assets/safos/05-settings.webp';
+import { featuredWork, homeWorkCopy } from '../content/work';
+import { metoni } from '../content/metoni';
+import { metoniMedia } from '../content/metoni-media';
+import { safos } from '../content/safos';
+
+const projects = [
+  {
+    id: 'ask-appliance-repairs',
+    tab: featuredWork.name,
+    title: featuredWork.name,
+    kind: 'Client project',
+    description: featuredWork.caseStudy.summary,
+    technologies: ['Structured enquiries', 'Brand identity', 'Search and content'],
+    href: featuredWork.route,
+    link: homeWorkCopy.websiteLink,
+    layout: 'website',
+    images: [
+      { image: article, alt: featuredWork.automation.outputAlt, widths: [320, 640, 960] },
+      { image: brandGuide, alt: featuredWork.brand.guide[0][1] },
+    ],
+  },
+  {
+    id: 'metoni',
+    tab: 'Metoni',
+    title: metoni.name,
+    kind: 'FinTaxTech product',
+    description: metoni.intro,
+    technologies: ['iOS and Android', 'On-device storage', 'Rule-based weight suggestions'],
+    href: metoni.route,
+    link: metoni.exploreLabel,
+    layout: 'phones',
+    images: [metoniMedia.screenshots[0], metoniMedia.screenshots[2]],
+  },
+  {
+    id: 'safos',
+    tab: 'Safos',
+    title: safos.name,
+    kind: 'FinTaxTech product',
+    description: safos.intro,
+    technologies: ['iOS and Android', 'Native iOS interface', 'PDF generation'],
+    href: safos.route,
+    link: 'Explore Safos',
+    layout: 'phones',
+    images: [
+      {
+        image: safosClients,
+        alt: 'Safos iOS client list, with options to add or import a client.',
+      },
+      {
+        image: safosSettings,
+        alt: 'Safos iOS settings with business details and document branding options.',
+      },
+    ],
+  },
+];
+---
+
+<section
+  class="section home-work"
+  id="case-studies"
+  data-case-studies
+  aria-labelledby="home-work-title"
+>
+  <div class="container">
+    <div class="case-study-header">
+      <h2 id="home-work-title">Case Studies</h2>
+      <a class="text-link portfolio-link" href="/work/">
+        {homeWorkCopy.allWorkLink}
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="case-study-tabs" role="tablist" aria-label="Projects" hidden>
+      {
+        projects.map(({ id, tab }, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`case-tab-${id}`}
+            aria-controls={`case-panel-${id}`}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            tabindex={index === 0 ? 0 : -1}
+          >
+            {tab}
+          </button>
+        ))
+      }
+    </div>
+    <div class="case-study-panels">
+      {
+        projects.map((project) => (
+          <div class="case-study-panel" id={`case-panel-${project.id}`}>
+            <article class="case-study-content" aria-labelledby={`case-title-${project.id}`}>
+              <div class="case-study-intro">
+                <p
+                  class:list={[
+                    'case-study-kind',
+                    { client: project.id === 'ask-appliance-repairs' },
+                  ]}
+                >
+                  {project.kind}
+                </p>
+                <h3 id={`case-title-${project.id}`}>{project.title}</h3>
+                <p class="muted">{project.description}</p>
+              </div>
+              <div class="case-study-visual" data-layout={project.layout}>
+                {project.images.map((shot, index) => (
+                  <div class="case-study-shot">
+                    <Image
+                      src={shot.image}
+                      alt={shot.alt}
+                      widths={'widths' in shot ? shot.widths : [160, 320, 480]}
+                      sizes={
+                        project.layout === 'website' && index === 0
+                          ? '(min-width: 74rem) 480px, (min-width: 48rem) 38vw, 62vw'
+                          : '(min-width: 74rem) 240px, (min-width: 48rem) 20vw, 46vw'
+                      }
+                      format="webp"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                ))}
+              </div>
+              <div class="case-study-details">
+                <ul class="case-study-tags" role="list">
+                  {project.technologies.map((technology) => (
+                    <li>{technology}</li>
+                  ))}
+                </ul>
+                <a class="text-link case-study-link" href={project.href}>
+                  {project.link} <span aria-hidden="true">→</span>
+                </a>
+                {project.id === 'ask-appliance-repairs' && <ClientFeedback />}
+              </div>
+            </article>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const section = document.querySelector('[data-case-studies]');
+  const tablist = section?.querySelector<HTMLElement>('[role="tablist"]');
+  const tabs = Array.from(tablist?.querySelectorAll<HTMLButtonElement>('[role="tab"]') ?? []);
+  const panels = Array.from(section?.querySelectorAll<HTMLElement>('.case-study-panel') ?? []);
+
+  if (tablist && tabs.length && tabs.length === panels.length) {
+    let active = 0;
+
+    for (const [index, panel] of panels.entries()) {
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tabs[index].id);
+      panel.tabIndex = 0;
+      panel.hidden = index !== active;
+    }
+    tablist.hidden = false;
+
+    const select = (index: number) => {
+      if (index !== active) {
+        tabs[active].tabIndex = -1;
+        tabs[active].setAttribute('aria-selected', 'false');
+        panels[active].hidden = true;
+        active = index;
+        tabs[active].tabIndex = 0;
+        tabs[active].setAttribute('aria-selected', 'true');
+        panels[active].setAttribute('data-entering', '');
+        panels[active].hidden = false;
+      }
+      tabs[active].focus();
+    };
+
+    for (const [index, tab] of tabs.entries()) tab.addEventListener('click', () => select(index));
+
+    tablist.addEventListener('keydown', (event) => {
+      switch (event.key) {
+        case 'ArrowLeft':
+          select((active - 1 + tabs.length) % tabs.length);
+          break;
+        case 'ArrowRight':
+          select((active + 1) % tabs.length);
+          break;
+        case 'Home':
+          select(0);
+          break;
+        case 'End':
+          select(tabs.length - 1);
+          break;
+        default:
+          return;
+      }
+      event.preventDefault();
+    });
+  }
+</script>
+
+<style>
+  .case-study-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin-bottom: var(--space-5);
+  }
+  .case-study-header h2 {
+    margin: 0;
+  }
+  .portfolio-link,
+  .case-study-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+  }
+  .case-study-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-1);
+    padding: var(--space-1);
+    margin-bottom: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+    background: var(--surface);
+  }
+  .case-study-tabs button {
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-1);
+    border: 1px solid transparent;
+    border-radius: 0.625rem;
+    background: transparent;
+    color: var(--muted);
+    font-weight: var(--weight-strong);
+    line-height: var(--line-control);
+    overflow-wrap: anywhere;
+  }
+  .case-study-tabs button:hover {
+    background: var(--bg);
+    color: var(--text);
+  }
+  .case-study-tabs button[aria-selected='true'] {
+    border-color: var(--accent);
+    background: var(--soft);
+    color: var(--accent);
+  }
+  .case-study-tabs button:focus-visible {
+    outline-offset: -3px;
+  }
+  .case-study-panels {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .case-study-content {
+    display: grid;
+    grid-template: 'intro' 'visual' 'details' / minmax(0, 1fr);
+    gap: var(--space-4);
+    padding: clamp(var(--space-4), 3vw, var(--space-6));
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--surface);
+  }
+  .case-study-intro {
+    grid-area: intro;
+  }
+  .case-study-intro h3 {
+    margin: var(--space-3) 0 var(--space-2);
+    font-size: clamp(1.4rem, 2.7vw, 2rem);
+  }
+  .case-study-intro p {
+    margin-bottom: 0;
+  }
+  .case-study-kind {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    border-radius: 2rem;
+    color: var(--accent-secondary);
+    background: color-mix(in srgb, var(--accent-secondary) 9%, var(--surface));
+    font-size: var(--small);
+    font-weight: var(--weight-strong);
+  }
+  .case-study-kind.client {
+    color: var(--accent);
+    background: var(--soft);
+  }
+  .case-study-visual {
+    grid-area: visual;
+    align-self: center;
+    display: grid;
+    grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr));
+    gap: clamp(var(--space-2), 2vw, var(--space-5));
+    aspect-ratio: 16 / 10;
+    padding: clamp(var(--space-3), 2.8vw, var(--space-6));
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: linear-gradient(145deg, var(--soft), var(--bg));
+  }
+  .case-study-visual[data-layout='website'] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 34%);
+  }
+  .case-study-visual[data-layout='phones'] {
+    grid-template-columns: repeat(2, minmax(0, 30%));
+    justify-content: center;
+  }
+  .case-study-shot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 0;
+  }
+  .case-study-shot img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--text) 12%, transparent);
+  }
+  [data-layout='website'] .case-study-shot:first-child img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .case-study-details {
+    grid-area: details;
+  }
+  .case-study-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .case-study-tags li {
+    margin: 0;
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    font-size: var(--small);
+  }
+  .case-study-link {
+    margin-top: var(--space-2);
+  }
+  .case-study-details :global(.work-feedback) {
+    margin-top: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: var(--soft);
+  }
+  .case-study-details :global(.work-feedback-label),
+  .case-study-details :global(.work-feedback blockquote) {
+    margin-bottom: var(--space-2);
+  }
+  .case-study-details :global(.work-feedback blockquote) {
+    font-size: var(--body);
+  }
+  @media (width < 56rem) {
+    .case-study-visual[data-layout='phones'] {
+      aspect-ratio: 5 / 4;
+      grid-template-columns: repeat(2, minmax(0, 41%));
+    }
+  }
+  @media (width >= 48rem) {
+    .case-study-content {
+      grid-template: 'intro visual' auto 'details visual' 1fr / minmax(0, 2fr) minmax(0, 3fr);
+      column-gap: clamp(var(--space-4), 4vw, var(--space-8));
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .case-study-panel[data-entering] {
+      animation: case-study-enter 200ms ease-out;
+    }
+    @keyframes case-study-enter {
+      from {
+        opacity: 0.65;
+        transform: translateY(4px);
+      }
+    }
+  }
+</style>

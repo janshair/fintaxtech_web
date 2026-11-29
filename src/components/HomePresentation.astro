@@ -8,6 +8,7 @@ import FinalCTA from './FinalCTA.astro';
 import LatestArticles from './blog/LatestArticles.astro';
 import { booking, company, ui, home as c, homepageFaqs } from '../content/site';
 import HomeWork from './HomeWork.astro';
+import HomeCaseStudies from './HomeCaseStudies.astro';
 import HomeQuestionVisual from './HomeQuestionVisual.astro';
 import HomeScopeVisual from './HomeScopeVisual.astro';
 import HomeAnswersVisual from './HomeAnswersVisual.astro';
@@ -147,7 +148,7 @@ const startHref = location ? locationStartURL(location) : '/start/';
     <HomeServices />
   )
 }
-<HomeWork />
+{location ? <HomeWork /> : <HomeCaseStudies />}
 <section class:list={['section', { 'home-section home-questions': !location }]}>
   <div class="container split">
     <div><h2>{c.faqTitle}</h2><HomeAnswersVisual includePayment={Boolean(location)} /></div><div

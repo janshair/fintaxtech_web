@@ -1,17 +1,32 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { parse, type DefaultTreeAdapterMap } from 'parse5';
 import { booking, home, company, homepageFaqs, ui } from '../../src/content/site';
 import { featuredWork } from '../../src/content/work';
+import { metoni } from '../../src/content/metoni';
+import { safos } from '../../src/content/safos';
 
-test.beforeEach(async ({ page }) => {
+const caseStudies = [
+  {
+    tab: featuredWork.name,
+    name: featuredWork.name,
+    href: featuredWork.route,
+    kind: 'Client project',
+  },
+  { tab: 'Metoni', name: metoni.name, href: metoni.route, kind: 'FinTaxTech product' },
+  { tab: 'Safos', name: safos.name, href: safos.route, kind: 'FinTaxTech product' },
+];
+
+async function openHome(page: Page) {
   await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
-});
+  await page.goto('/');
+}
 
 test('closing the appointment booking page returns home', async ({ page }) => {
   await page.route(company.bookingURL, (route) =>
     route.fulfill({ contentType: 'text/html', body: '<h1>Google Calendar booking</h1>' }),
   );
-  await page.goto('/');
+  await openHome(page);
   await expect(page.locator(`iframe[src="${company.bookingURL}"]`)).toHaveCount(0);
   await page.goto('/locations/dundee/');
   for (const title of [home.whyTitle, home.processTitle, home.priceTitle]) {
@@ -44,7 +59,7 @@ test('homepage explains all services, links to booking and presents genuine work
   page,
 }) => {
   await page.route(company.bookingURL, (route) => route.fulfill({ body: '' }));
-  await page.goto('/');
+  await openHome(page);
   await expect(page.locator('h1')).toHaveAccessibleName(
     'Technology That Connects Your Business and Powers Growth.',
   );
@@ -87,25 +102,94 @@ test('homepage explains all services, links to booking and presents genuine work
   await expect(
     page.locator('.final-cta').getByRole('link', { name: home.contactLabel }),
   ).toHaveAttribute('href', '/contact/');
-  const work = page.locator('#choose + .home-work');
-  await expect(work.locator('.project-preview')).toHaveCount(2);
+  const work = page.locator('#choose + #case-studies');
+  await expect(work.getByRole('heading', { name: 'Case Studies', level: 2 })).toBeVisible();
+  await expect(work.getByRole('tab')).toHaveCount(caseStudies.length);
+  await expect(work.getByRole('tab', { selected: true })).toHaveText(featuredWork.name);
   await expect(work.locator('blockquote')).toHaveText(featuredWork.feedback.quote);
   await expect(work.locator('figcaption')).toContainText(featuredWork.feedback.attribution);
-  await expect(work.locator('a[href="/metoni/"]')).toHaveCount(1);
-  await expect(work.locator('a[href="/work/client-01/"]')).toHaveCount(1);
   await expect(work.locator('a[href="/work/"]')).toHaveCount(1);
-  for (const img of await work.locator('img').all()) {
-    await img.scrollIntoViewIfNeeded();
-    await expect(img).toHaveAttribute('alt', /\S/);
-    expect(Number(await img.getAttribute('width'))).toBeGreaterThan(0);
-    expect(Number(await img.getAttribute('height'))).toBeGreaterThan(0);
-    await expect
-      .poll(() => img.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0))
-      .toBe(true);
+  for (const { tab, name, href, kind } of caseStudies) {
+    const control = work.getByRole('tab', { name: tab, exact: true });
+    await control.click();
+    await expect(control).toHaveAttribute('aria-selected', 'true');
+    const panel = work.getByRole('tabpanel', { name: tab, exact: true });
+    await expect(work.getByRole('tabpanel')).toHaveCount(1);
+    await expect(panel.getByRole('heading', { name, level: 3 })).toBeVisible();
+    await expect(panel.getByText(kind, { exact: true })).toBeVisible();
+    await expect(panel.locator(`a[href="${href}"]`)).toBeVisible();
+    for (const img of await panel.locator('img').all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect(img).toHaveAttribute('alt', /\S/);
+      expect(Number(await img.getAttribute('width'))).toBeGreaterThan(0);
+      expect(Number(await img.getAttribute('height'))).toBeGreaterThan(0);
+      await expect
+        .poll(() =>
+          img.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0),
+        )
+        .toBe(true);
+    }
   }
   await bookingLink.click();
   await expect(page).toHaveURL(booking.route);
   await expect(page.getByRole('heading', { name: ui.bookAppointment, level: 1 })).toBeVisible();
+});
+
+test('case study tabs support arrow keys, Home, End and focus into the selected panel', async ({
+  page,
+}) => {
+  await openHome(page);
+  const work = page.locator('#case-studies');
+  const [ask, metoniTab, safosTab] = await work.getByRole('tab').all();
+  await ask.focus();
+  await ask.press('ArrowRight');
+  await expect(metoniTab).toBeFocused();
+  await expect(work.getByRole('tabpanel', { name: 'Metoni' })).toBeVisible();
+  await metoniTab.press('End');
+  await expect(safosTab).toBeFocused();
+  await safosTab.press('Home');
+  await expect(ask).toBeFocused();
+  await ask.press('ArrowLeft');
+  await expect(safosTab).toBeFocused();
+  await safosTab.press('Tab');
+  await expect(work.getByRole('tabpanel', { name: 'Safos' })).toBeFocused();
+});
+
+test('all three case studies have readable content and links in the initial HTML', async ({
+  request,
+}) => {
+  const response = await request.get('/');
+  expect(response.ok()).toBe(true);
+  const document = parse(await response.text());
+  function* elements(
+    node: DefaultTreeAdapterMap['node'],
+  ): Generator<DefaultTreeAdapterMap['element']> {
+    if ('tagName' in node) yield node;
+    if ('childNodes' in node) for (const child of node.childNodes) yield* elements(child);
+  }
+  const attribute = (node: DefaultTreeAdapterMap['element'], name: string) =>
+    node.attrs.find((attr) => attr.name === name)?.value;
+  const work = [...elements(document)].find((node) => attribute(node, 'id') === 'case-studies')!;
+  const projects = [...elements(work)];
+  const tablist = projects.find((node) => attribute(node, 'role') === 'tablist')!;
+  expect(attribute(tablist, 'hidden')).toBe('');
+  const articles = projects.filter((node) => node.tagName === 'article');
+  expect(articles).toHaveLength(caseStudies.length);
+  const text = (node?: DefaultTreeAdapterMap['element']) =>
+    node?.childNodes
+      .map((child) => ('value' in child ? child.value : ''))
+      .join('')
+      .trim();
+  for (const [index, { name, href, kind }] of caseStudies.entries()) {
+    const article = articles[index];
+    const content = [...elements(article)];
+    expect(text(content.find((node) => node.tagName === 'h3'))).toBe(name);
+    expect(content.some((node) => node.tagName === 'p' && text(node) === kind)).toBe(true);
+    expect(content.some((node) => attribute(node, 'href') === href)).toBe(true);
+    for (let parent = article.parentNode; parent && 'attrs' in parent; parent = parent.parentNode) {
+      expect(attribute(parent, 'hidden')).toBeUndefined();
+    }
+  }
 });
 
 for (const width of [320, 390, 768, 1440]) {
@@ -114,7 +198,7 @@ for (const width of [320, 390, 768, 1440]) {
   }, testInfo) => {
     await page.setViewportSize({ width, height: 1000 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
+    await openHome(page);
     await page.evaluate(() => document.fonts.ready);
     const grid = page.locator('#choose .service-grid');
     expect(
@@ -138,14 +222,15 @@ for (const width of [320, 390, 768, 1440]) {
       await page.evaluate((theme) => {
         document.documentElement.dataset.theme = theme;
       }, theme);
-      await page.locator('.home-work').scrollIntoViewIfNeeded();
-      await expect
-        .poll(() =>
-          page
-            .locator('.home-work img')
-            .evaluateAll((images) => images.every((img) => (img as HTMLImageElement).complete)),
-        )
-        .toBe(true);
+      const work = page.locator('#case-studies');
+      for (const { tab } of caseStudies) {
+        await work.getByRole('tab', { name: tab, exact: true }).click();
+        const panel = work.getByRole('tabpanel', { name: tab, exact: true });
+        await expect(panel).toBeVisible();
+        await expect(panel).toHaveCSS('animation-name', 'none');
+        expect(await panel.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);
+      }
+      await work.getByRole('tab', { name: featuredWork.name, exact: true }).click();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
       );
