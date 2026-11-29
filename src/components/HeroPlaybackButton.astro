@@ -1,0 +1,38 @@
+---
+interface Props {
+  target: 'headline' | 'demo';
+}
+
+const { target } = Astro.props;
+const label = target === 'headline' ? 'headline animation' : 'demonstration';
+---
+
+<button type="button" data-hero-playback={target} aria-label={`Pause ${label}`} hidden>
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">
+    <path class="pause-icon" d="M7 5h3v14H7zm7 0h3v14h-3z"></path>
+    <path class="play-icon" d="M8 5v14l11-7z"></path>
+  </svg>
+</button>
+
+<style>
+  button {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: 44px;
+    block-size: 44px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+  }
+  button:hover {
+    background: var(--soft);
+    color: var(--text);
+  }
+  button:not([data-paused]) .play-icon,
+  button[data-paused] .pause-icon {
+    display: none;
+  }
+</style>

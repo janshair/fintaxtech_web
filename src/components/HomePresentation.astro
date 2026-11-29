@@ -10,6 +10,9 @@ import HomeWork from './HomeWork.astro';
 import HomeQuestionVisual from './HomeQuestionVisual.astro';
 import HomeScopeVisual from './HomeScopeVisual.astro';
 import HomeAnswersVisual from './HomeAnswersVisual.astro';
+import HomeHeadline from './HomeHeadline.astro';
+import HomeHeroDemo from './HomeHeroDemo.astro';
+import HeroPlaybackButton from './HeroPlaybackButton.astro';
 import { pages } from '../content/pages';
 import { locationStartURL, type LocationPage } from '../content/locations';
 interface Props {
@@ -19,24 +22,51 @@ const { location } = Astro.props;
 const startHref = location ? locationStartURL(location) : '/start/';
 ---
 
-<section class="container hero">
+<section class:list={['container', 'hero', { 'hero-with-demo': !location }]}>
   <div>
-    <p class="eyebrow">{company.tagline}</p><h1>{location?.h1 ?? c.title}</h1><p class="lead">
+    {
+      location ? (
+        <>
+          <p class="eyebrow">{company.tagline}</p>
+          <h1>{location.h1}</h1>
+        </>
+      ) : (
+        <>
+          <div class="hero-heading-controls">
+            <p class="eyebrow">{company.tagline}</p>
+            <HeroPlaybackButton target="headline" />
+          </div>
+          <HomeHeadline />
+        </>
+      )
+    }
+    <p class="lead">
       {location?.intro ?? c.intro}
-    </p><p class="muted hero-location">
+    </p>
+    {!location && <p class="muted hero-supporting">{c.supportingIntro}</p>}
+    <p class="muted hero-location">
       {location?.availability ?? c.serviceArea}
-    </p><div class="actions">
-      <a class="button primary" href={booking.route}>{ui.bookAppointment}</a>
+    </p>
+    <div class="actions">
       {
-        location && (
-          <a class="button" href={startHref}>
-            {ui.start}
+        location ? (
+          <>
+            <a class="button primary" href={booking.route}>
+              {ui.bookAppointment}
+            </a>
+            <a class="button" href={startHref}>
+              {ui.start}
+            </a>
+          </>
+        ) : (
+          <a class="button primary" href="/contact/">
+            {c.contactLabel}
           </a>
         )
       }
     </div>
   </div><div class="hero-art">
-    <HeroProcessVisual />
+    {location ? <HeroProcessVisual /> : <HomeHeroDemo />}
   </div>
 </section>
 {
@@ -131,15 +161,33 @@ const startHref = location ? locationStartURL(location) : '/start/';
   .hero .eyebrow {
     color: var(--text);
   }
+  .hero-heading-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 44px;
+    margin-bottom: var(--space-2);
+  }
+  .hero-heading-controls .eyebrow {
+    margin: 0;
+  }
+  .hero-supporting,
+  .hero-location {
+    max-width: 56ch;
+  }
   .hero-location {
     font-size: var(--small);
-    max-width: 56ch;
   }
   .hero {
     grid-template-columns: minmax(0, 1fr);
   }
   .hero-art {
     min-width: 0;
+  }
+  @media (width < 64rem) {
+    .hero-with-demo {
+      padding-block-end: var(--space-6);
+    }
   }
   @media (--selector-desktop) {
     .hero {

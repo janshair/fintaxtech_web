@@ -14,6 +14,7 @@ test('appointment booking stays on the website and offers a link back home', asy
   );
   await page.goto('/');
   await expect(page.locator(`iframe[src="${company.bookingURL}"]`)).toHaveCount(0);
+  await page.goto('/locations/dundee/');
   await page.locator('.hero').getByRole('link', { name: ui.bookAppointment }).click();
   await expect(page).toHaveURL(booking.route);
   await expect(page.getByRole('heading', { name: ui.bookAppointment })).toBeVisible();
@@ -34,19 +35,21 @@ test('appointment booking stays on the website and offers a link back home', asy
   await expect(page).toHaveURL('/');
 });
 
-test('homepage explains all services, links to appointment booking and presents genuine work', async ({
+test('homepage explains all services, links to contact and presents genuine work', async ({
   page,
 }) => {
   await page.goto('/');
-  await expect(page.locator('h1')).toHaveText(home.title);
+  await expect(page.locator('h1')).toHaveAccessibleName(
+    'Technology That Connects Your Business and Powers Growth.',
+  );
   await expect(page.locator('.hero .eyebrow')).toHaveText(company.tagline);
   await expect(page.locator('.hero .lead')).toHaveText(home.intro);
+  await expect(page.locator('.hero-supporting')).toHaveText(home.supportingIntro);
+  await expect(page.locator('.hero-location')).toHaveText(home.serviceArea);
   const heroActions = page.locator('.hero .actions');
   await expect(heroActions.getByRole('link')).toHaveCount(1);
-  await expect(heroActions.getByRole('link', { name: ui.bookAppointment })).toHaveAttribute(
-    'href',
-    booking.route,
-  );
+  const contact = heroActions.getByRole('link', { name: 'Discuss Your Requirements' });
+  await expect(contact).toHaveAttribute('href', '/contact/');
   await expect(page.locator('.steps li')).toHaveText([
     'Choose what you need',
     'Answer straightforward questions',
@@ -74,6 +77,8 @@ test('homepage explains all services, links to appointment booking and presents 
       .poll(() => img.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 0))
       .toBe(true);
   }
+  await contact.click();
+  await expect(page).toHaveURL('/contact/');
 });
 
 for (const width of [320, 390, 768, 1440]) {
@@ -81,6 +86,7 @@ for (const width of [320, 390, 768, 1440]) {
     page,
   }, testInfo) => {
     await page.setViewportSize({ width, height: 1000 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     await page.evaluate(() => document.fonts.ready);
     for (const theme of ['light', 'dark']) {

@@ -1,0 +1,101 @@
+---
+import { home } from '../content/site';
+---
+
+<h1>
+  {home.headline}{' '}
+  <span class="sr-only">{home.headlineWords[0]}.</span>
+  <span class="headline-words" aria-hidden="true" data-headline-words>
+    {
+      home.headlineWords.map((word, index) => (
+        <span class="headline-word" data-current={index === 0 ? '' : undefined}>
+          {word}
+          <span class="headline-stop">.</span>
+        </span>
+      ))
+    }
+  </span>
+</h1>
+
+<script>
+  const track = document.querySelector<HTMLElement>('[data-headline-words]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-hero-playback="headline"]');
+
+  if (track && toggle) {
+    const words = [...track.querySelectorAll<HTMLElement>('.headline-word')];
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const transition = { duration: 117, easing: 'ease-in-out' };
+    let current = 0;
+    let paused = false;
+    let timer: number | undefined;
+
+    const rotate = () => {
+      const outgoing = words[current];
+      current = (current + 1) % words.length;
+      const incoming = words[current];
+      outgoing.removeAttribute('data-current');
+      incoming.setAttribute('data-current', '');
+      outgoing.animate(
+        [
+          { transform: 'translateY(0)', opacity: 1 },
+          { transform: 'translateY(-100%)', opacity: 0 },
+        ],
+        transition,
+      );
+      incoming.animate(
+        [
+          { transform: 'translateY(100%)', opacity: 0 },
+          { transform: 'translateY(0)', opacity: 1 },
+        ],
+        transition,
+      );
+    };
+
+    const syncMotion = () => {
+      window.clearInterval(timer);
+      toggle.hidden = reducedMotion.matches;
+      toggle.toggleAttribute('data-paused', paused);
+      toggle.setAttribute(
+        'aria-label',
+        paused ? 'Play headline animation' : 'Pause headline animation',
+      );
+
+      if (reducedMotion.matches) {
+        track.getAnimations({ subtree: true }).forEach((animation) => animation.cancel());
+        words[current].removeAttribute('data-current');
+        current = 0;
+        words[current].setAttribute('data-current', '');
+      } else if (!paused && !document.hidden) {
+        timer = window.setInterval(rotate, 1167);
+      }
+    };
+
+    toggle.addEventListener('click', () => {
+      paused = !paused;
+      syncMotion();
+    });
+    reducedMotion.addEventListener('change', syncMotion);
+    document.addEventListener('visibilitychange', syncMotion);
+    syncMotion();
+  }
+</script>
+
+<style>
+  .headline-words {
+    display: inline-grid;
+    overflow: clip;
+    vertical-align: bottom;
+    white-space: nowrap;
+    color: var(--accent);
+  }
+  .headline-word {
+    grid-area: 1 / 1;
+    opacity: 0;
+  }
+  .headline-word[data-current] {
+    opacity: 1;
+  }
+  .headline-stop {
+    color: var(--text);
+  }
+</style>

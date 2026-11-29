@@ -81,10 +81,14 @@ export const navigation = [
   ['/contact/', 'Contact'],
 ];
 export const home = {
-  title: 'Branding, websites, mobile apps and AI automation.',
+  headline: 'Technology That Connects Your Business and Powers',
+  headlineWords: ['Growth', 'Productivity', 'Efficiency', 'Innovation'],
   intro:
-    'We design brands and graphics, build websites and mobile apps, and automate business tasks with AI. Tell us what you need. We’ll help you define the brief and check the finished work against it.',
-  serviceArea: 'Based in Dundee, Scotland. Working with businesses across the UK and worldwide.',
+    'We design and develop mobile apps, websites and custom software that solve real business challenges, simplify everyday operations and support growth.',
+  supportingIntro:
+    'From brand identity to AI-powered automation, we bring design and engineering together to create digital solutions built around your needs.',
+  serviceArea: 'Based in Dundee, Scotland · Supporting businesses across the UK and beyond',
+  contactLabel: 'Discuss Your Requirements',
   why: 'Why FinTaxTech',
   whyTitle: 'A capable partner asking clear questions.',
   reasons: [

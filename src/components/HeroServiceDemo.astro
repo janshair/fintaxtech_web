@@ -1,0 +1,175 @@
+---
+interface Props {
+  id: string;
+  before: string;
+  beforeExamples: [string, string][];
+  after: string;
+  workflow: [string, string, string];
+}
+
+const { id, before, beforeExamples, after, workflow } = Astro.props;
+const views = [
+  { key: 'before', label: 'Before', description: before },
+  { key: 'after', label: 'With FinTaxTech', description: after },
+];
+---
+
+<div class="service-demo">
+  <div class="service-comparison" role="group" aria-label="Compare workflows">
+    {
+      views.map(({ key, label, description }) => (
+        <button
+          type="button"
+          data-demo-view={key}
+          aria-controls={`${id}-view-${key}`}
+          aria-pressed={key === 'after' ? 'true' : 'false'}
+        >
+          <span class="comparison-label">{label}</span>
+          <span>{description}</span>
+        </button>
+      ))
+    }
+  </div>
+  <div class="demo-workbench" data-demo-scene data-stage="0">
+    <div class="demo-view" id={`${id}-view-before`} data-demo-view-panel="before" inert>
+      <ul class="before-examples" role="list">
+        {
+          beforeExamples.map(([label, detail]) => (
+            <li>
+              <strong>{label}</strong>
+              <span>{detail}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="demo-view" id={`${id}-view-after`} data-demo-view-panel="after">
+      <slot />
+    </div>
+  </div>
+  <ol class="service-workflow" role="list" aria-label="Workflow">
+    {workflow.map((step) => <li>{step}</li>)}
+  </ol>
+</div>
+
+<style>
+  .service-demo {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .service-comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .service-comparison button {
+    display: grid;
+    align-content: start;
+    gap: var(--space-1);
+    min-width: 0;
+    padding: var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+    background: var(--surface);
+    color: var(--text);
+    font-size: var(--small);
+    line-height: 1.35;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .service-comparison button:hover {
+    border-color: var(--muted);
+    background: var(--bg);
+  }
+  .service-comparison button[aria-pressed='true'] {
+    border-color: var(--accent);
+    background: var(--soft);
+  }
+  .comparison-label {
+    color: var(--muted);
+    font-size: var(--caption);
+    font-weight: var(--weight-strong);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  button[aria-pressed='true'] .comparison-label {
+    color: var(--accent);
+  }
+  .demo-workbench {
+    display: grid;
+    min-width: 0;
+    align-items: center;
+    justify-items: center;
+    padding: var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+    background: radial-gradient(var(--border) 1px, transparent 1px) var(--bg);
+    background-size: 12px 12px;
+  }
+  .demo-view {
+    display: grid;
+    justify-items: center;
+    width: 100%;
+    min-width: 0;
+  }
+  .demo-view[inert] {
+    display: none;
+  }
+  .before-examples {
+    display: grid;
+    gap: var(--space-2);
+    width: min(100%, 20rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .before-examples li {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding: var(--space-2);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--surface);
+    font-size: var(--small);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .before-examples span {
+    color: var(--muted);
+  }
+  .service-workflow {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    margin: 0;
+    padding: var(--space-2) var(--space-1);
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+    background: var(--surface);
+    list-style: none;
+    text-align: center;
+  }
+  .service-workflow li {
+    position: relative;
+    margin: 0;
+    padding: var(--space-2);
+    font-size: var(--caption);
+    font-weight: var(--weight-strong);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .service-workflow li + li::before {
+    position: absolute;
+    top: calc(50% - 0.2rem);
+    left: -0.2rem;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-top: 1px solid var(--accent);
+    border-right: 1px solid var(--accent);
+    content: '';
+    transform: rotate(45deg);
+  }
+</style>

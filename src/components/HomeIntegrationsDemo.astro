@@ -1,0 +1,153 @@
+---
+import HeroServiceDemo from './HeroServiceDemo.astro';
+
+const systems = [
+  { name: 'Sales CRM', description: 'New booking', icon: 'M3 5h18v14H3z M3 9h18m-14 4h4m-4 3h8' },
+  {
+    name: 'Job scheduler',
+    description: 'Job record',
+    icon: 'M3 6h18v15H3z M7 3v6m10-6v6M3 10h18m-14 5h3m3 0h3',
+  },
+];
+---
+
+<HeroServiceDemo
+  id="integrations"
+  before="Staff copy data between disconnected systems."
+  beforeExamples={[
+    ['Sales CRM', 'Staff copy the booking details.'],
+    ['Job scheduler', 'Staff re-enter the same details to create a job record.'],
+  ]}
+  after="Connected systems securely exchange records through an API."
+  workflow={['Receive Data', 'Process via API', 'Update System']}
+>
+  <div class="integration-console">
+    <div class="system-diagram">
+      {
+        systems.map(({ name, description, icon }) => (
+          <div class="system-node">
+            <svg
+              viewBox="0 0 24 24"
+              width="21"
+              height="21"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path d={icon} />
+            </svg>
+            <strong>{name}</strong>
+            <span>{description}</span>
+          </div>
+        ))
+      }
+      <div class="api-connector">
+        <span>API</span>
+        <div class="api-route" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+    <div class="demo-screens transfer-status">
+      <div class="demo-screen" data-demo-step data-delay="733">
+        <h2 tabindex="-1" data-demo-focus>Booking received</h2>
+        <p>Sample record <strong>BK-1042</strong> is ready to sync.</p>
+        <button class="demo-action" type="button" data-demo-go="1">Process sample</button>
+      </div>
+      <div class="demo-screen" data-demo-step data-delay="667" inert>
+        <h2 tabindex="-1" data-demo-focus>Validating record</h2>
+        <p>Checking required fields before sending the update.</p>
+        <button class="demo-action" type="button" data-demo-go="2">Update system</button>
+      </div>
+      <div class="demo-screen" data-demo-step data-delay="1067" inert>
+        <h2 class="demo-status" tabindex="-1" data-demo-focus>✓ Job record updated</h2>
+        <p>The scheduler received booking <strong>BK-1042</strong>.</p>
+        <button class="demo-action" type="button" data-demo-go="0">Sync again</button>
+      </div>
+    </div>
+  </div>
+</HeroServiceDemo>
+
+<style>
+  .integration-console {
+    display: grid;
+    width: 100%;
+    gap: var(--space-2);
+  }
+  .system-diagram {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(2.5rem, 0.8fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .system-node {
+    display: grid;
+    grid-row: 1;
+    justify-items: center;
+    gap: var(--space-1);
+    min-width: 0;
+    padding: var(--space-2) var(--space-1);
+    border: 1px solid var(--border);
+    border-radius: 0.625rem;
+    background: var(--surface);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .system-node:first-child {
+    grid-column: 1;
+  }
+  .system-node:nth-child(2) {
+    grid-column: 3;
+  }
+  .system-node svg {
+    color: var(--accent);
+  }
+  .system-node strong,
+  .system-node span,
+  .api-connector {
+    font-size: var(--caption);
+    line-height: 1.3;
+  }
+  .system-node span {
+    color: var(--muted);
+  }
+  .api-connector {
+    grid-area: 1 / 2;
+    color: var(--accent);
+    font-weight: var(--weight-strong);
+    text-align: center;
+  }
+  .api-route {
+    position: relative;
+    height: 1px;
+    margin: var(--space-2) 0;
+    background: var(--accent);
+  }
+  .api-route i {
+    position: absolute;
+    top: -0.25rem;
+    left: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  :global([data-stage='1']) .api-route i {
+    left: calc(50% - 0.25rem);
+  }
+  :global([data-stage='2']) .api-route i {
+    left: calc(100% - 0.5rem);
+  }
+  :global([data-stage='2']) .system-node:nth-child(2) {
+    border-color: var(--accent);
+    background: var(--soft);
+  }
+  .transfer-status {
+    border: 1px solid var(--border);
+    border-radius: 0.625rem;
+    background: var(--surface);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .api-route i {
+      transition: left 187ms ease;
+    }
+  }
+</style>

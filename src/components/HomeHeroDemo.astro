@@ -1,0 +1,156 @@
+---
+import HeroPlaybackButton from './HeroPlaybackButton.astro';
+import HomeAutomationDemo from './HomeAutomationDemo.astro';
+import HomeMobileAppsDemo from './HomeMobileAppsDemo.astro';
+import HomeWebsitesDemo from './HomeWebsitesDemo.astro';
+import HomeIntegrationsDemo from './HomeIntegrationsDemo.astro';
+import '../styles/hero-service-demos.css';
+
+const scenarios = [
+  { id: 'automation', label: 'Automation', Demo: HomeAutomationDemo },
+  { id: 'mobile-apps', label: 'Mobile Apps', Demo: HomeMobileAppsDemo },
+  { id: 'websites', label: 'Websites', Demo: HomeWebsitesDemo },
+  { id: 'integrations', label: 'Integrations', Demo: HomeIntegrationsDemo },
+];
+---
+
+<figure class="hero-demo" data-hero-demo aria-labelledby="hero-demo-caption">
+  <div class="demo-header">
+    <span class="scenario-fallback" data-tab-fallback>{scenarios[0].label}</span>
+    <div class="demo-tabs" role="tablist" aria-label="Service demonstrations" hidden>
+      {
+        scenarios.map(({ id, label }, index) => (
+          <button
+            class="demo-tab"
+            type="button"
+            role="tab"
+            id={`demo-tab-${id}`}
+            aria-controls={`demo-panel-${id}`}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            tabindex={index === 0 ? 0 : -1}
+          >
+            {label}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+  <div class="demo-panels">
+    {
+      scenarios.map(({ id, Demo }, index) => (
+        <div
+          class="demo-panel"
+          data-demo-panel
+          id={`demo-panel-${id}`}
+          role="tabpanel"
+          aria-labelledby={`demo-tab-${id}`}
+          tabindex="0"
+          inert={index !== 0}
+        >
+          <Demo />
+        </div>
+      ))
+    }
+  </div>
+  <figcaption>
+    <span id="hero-demo-caption">Illustrative service demos</span>
+    <HeroPlaybackButton target="demo" />
+  </figcaption>
+</figure>
+
+<script>
+  import '../scripts/home-hero-demos';
+</script>
+
+<style>
+  .hero-demo {
+    container-type: inline-size;
+    width: min(100%, 39rem);
+    min-width: 0;
+    margin: 0;
+    padding: clamp(0.75rem, 2vw, 1.125rem);
+    border-radius: 1.25rem;
+    border: 1px solid var(--border);
+    background: linear-gradient(145deg, var(--soft), var(--surface) 59%);
+    box-shadow: 0 16px 40px color-mix(in srgb, var(--text) 9%, transparent);
+  }
+  .demo-header {
+    min-height: calc(2.75rem + 2 * var(--space-1) + 2px);
+    display: grid;
+    align-items: center;
+    margin-bottom: var(--space-3);
+  }
+  .scenario-fallback {
+    justify-self: start;
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+    border-radius: 2rem;
+    color: var(--accent);
+    background: var(--surface);
+    font-size: var(--small);
+    font-weight: var(--weight-strong);
+  }
+  .demo-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-1);
+    padding: var(--space-1);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--surface);
+  }
+  .demo-tab {
+    min-height: 2.75rem;
+    padding: var(--space-1) 0.125rem;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--muted);
+    font-size: var(--caption);
+    font-weight: var(--weight-strong);
+    line-height: var(--line-control);
+    overflow-wrap: anywhere;
+  }
+  .demo-tab:hover {
+    color: var(--text);
+    background: var(--bg);
+  }
+  .demo-tab[aria-selected='true'] {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--soft);
+  }
+  .demo-tab:focus-visible {
+    outline-offset: -3px;
+  }
+  .demo-panel {
+    min-width: 0;
+  }
+  .demo-panel[inert] {
+    display: none;
+  }
+  figcaption {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+    min-height: 44px;
+    margin-top: var(--space-2);
+    color: var(--muted);
+    font-size: var(--caption);
+    text-align: center;
+  }
+  figcaption span {
+    grid-column: 2;
+  }
+  figcaption :global(button) {
+    grid-column: 3;
+  }
+  @container (max-width: 19rem) {
+    .demo-header {
+      min-height: calc(5.5rem + 3 * var(--space-1) + 2px);
+    }
+    .demo-tabs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

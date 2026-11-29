@@ -1,0 +1,117 @@
+---
+import HeroServiceDemo from './HeroServiceDemo.astro';
+---
+
+<HeroServiceDemo
+  id="mobile-apps"
+  before="Customers make requests by phone and email."
+  beforeExamples={[
+    ['Phone call', 'The customer calls to report a cold radiator.'],
+    ['Email follow-up', 'The customer emails to ask for a progress update.'],
+  ]}
+  after="Customers submit requests and track progress in a dedicated app."
+  workflow={['Submit Request', 'Connect to Backend', 'Track Progress']}
+>
+  <div class="demo-phone">
+    <div class="app-header">
+      <span class="app-icon" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          width="16"
+          height="16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+        >
+          <path d="M4 7h16v13H4z M8 7V4h8v3 M4 12h16m-10 0v2h4v-2"></path>
+        </svg>
+      </span>
+      Service Desk
+    </div>
+    <div class="demo-screens">
+      <div class="demo-screen" data-demo-step data-delay="867">
+        <h2 tabindex="-1" data-demo-focus>New request</h2>
+        <dl class="request-fields">
+          <div class="demo-field">
+            <dt>Service</dt>
+            <dd>Heating repair</dd>
+          </div>
+          <div class="demo-field">
+            <dt>Details</dt>
+            <dd>Radiator stays cold</dd>
+          </div>
+        </dl>
+        <button class="demo-action" type="button" data-demo-go="1">Submit sample request</button>
+      </div>
+      <div class="demo-screen" data-demo-step data-delay="667" inert>
+        <span class="confirmation-mark" aria-hidden="true">✓</span>
+        <h2 tabindex="-1" data-demo-focus>Request submitted</h2>
+        <p>Reference <strong>SR-1042</strong> received by the service team.</p>
+        <button class="demo-action" type="button" data-demo-go="2">Track request</button>
+      </div>
+      <div class="demo-screen" data-demo-step data-delay="1067" inert>
+        <h2 tabindex="-1" data-demo-focus>Track request</h2>
+        <ol class="request-timeline" role="list">
+          <li>Request received</li>
+          <li>Assigned to an engineer</li>
+          <li class="demo-status" aria-current="step">In progress</li>
+        </ol>
+        <button class="demo-action" type="button" data-demo-go="0">New request</button>
+      </div>
+    </div>
+  </div>
+</HeroServiceDemo>
+
+<style>
+  .demo-phone {
+    width: min(100%, 13.5rem);
+    padding: var(--space-2);
+    border: 2px solid var(--muted);
+    border-radius: 1.5rem;
+    background: var(--surface);
+    box-shadow: 0 8px 18px color-mix(in srgb, var(--text) 11%, transparent);
+  }
+  .app-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-2) var(--space-2);
+    border-bottom: 1px solid var(--border);
+    font-size: var(--small);
+    font-weight: var(--weight-strong);
+  }
+  .app-icon,
+  .confirmation-mark {
+    display: grid;
+    width: 1.75rem;
+    height: 1.75rem;
+    place-items: center;
+    border-radius: 0.5rem;
+    background: var(--soft);
+    color: var(--accent);
+  }
+  .request-fields {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .request-timeline {
+    padding-left: var(--space-5);
+    font-size: var(--small);
+    list-style: none;
+  }
+  .request-timeline li {
+    position: relative;
+  }
+  .request-timeline li + li {
+    margin-top: var(--space-2);
+  }
+  .request-timeline li::before {
+    position: absolute;
+    left: -1rem;
+    color: var(--accent);
+    content: '✓';
+  }
+  .request-timeline li[aria-current]::before {
+    content: '●';
+  }
+</style>

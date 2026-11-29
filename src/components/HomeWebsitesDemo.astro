@@ -1,0 +1,194 @@
+---
+import HeroServiceDemo from './HeroServiceDemo.astro';
+---
+
+<HeroServiceDemo
+  id="websites"
+  before="Unclear pages make services and key business details hard to find."
+  beforeExamples={[
+    ['Page structure', 'Generic headings bury repair and maintenance details.'],
+    ['Common questions', 'Opening hours and booking information are hard to find.'],
+    ['Structured data', 'Search and answer tools have few clearly labelled business details.'],
+  ]}
+  after="Clear service pages help people and search tools understand the business."
+  workflow={['Explore Services', 'Find Information', 'Send Enquiry']}
+>
+  <div class="website-example">
+    <div class="demo-browser">
+      <div class="browser-chrome">
+        <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        example.com
+      </div>
+      <div class="demo-screens">
+        <div class="demo-screen" data-demo-step data-delay="867">
+          <header class="sample-nav">
+            <strong>Example Business</strong>
+            <button class="demo-action" type="button" data-demo-go="1">Services</button>
+          </header>
+          <div class="site-preview">
+            <h2 tabindex="-1" data-demo-focus>Property care</h2>
+            <div class="sample-services">
+              <span>Repairs</span><span>Maintenance</span>
+            </div>
+          </div>
+        </div>
+        <div class="demo-screen" data-demo-step data-delay="800" inert>
+          <h2 tabindex="-1" data-demo-focus>Repairs &amp; maintenance</h2>
+          <p>Home repair visits and routine property care.</p>
+          <p><strong>When can I book?</strong> Mon–Fri, 9am–5pm.</p>
+          <button class="demo-action" type="button" data-demo-go="2">Enquire</button>
+        </div>
+        <div class="demo-screen" data-demo-step data-delay="733" inert>
+          <h2 tabindex="-1" data-demo-focus>New enquiry</h2>
+          <dl class="demo-field">
+            <dt>Message</dt>
+            <dd>Can I book a repair visit?</dd>
+          </dl>
+          <button class="demo-action" type="button" data-demo-go="3">Send sample enquiry</button>
+        </div>
+        <div class="demo-screen" data-demo-step data-delay="933" inert>
+          <span class="demo-status" aria-hidden="true">✓</span>
+          <h2 tabindex="-1" data-demo-focus>Enquiry sent</h2>
+          <p>The business can review your message and reply.</p>
+          <button class="demo-action" type="button" data-demo-go="0">Back to website</button>
+        </div>
+      </div>
+    </div>
+    <section class="discoverability" aria-labelledby="website-demo-discoverability">
+      <h2 id="website-demo-discoverability">Help people discover your website</h2>
+      <dl>
+        <div>
+          <dt>SEO</dt>
+          <dd>
+            Clear headings and relevant service pages help search engines understand what you offer.
+          </dd>
+        </div>
+        <div>
+          <dt>AEO</dt>
+          <dd>
+            Direct answers to questions, such as when customers can book, make details easier to
+            find.
+          </dd>
+        </div>
+        <div>
+          <dt>GEO</dt>
+          <dd>
+            Structured data gives search and AI tools clearly labelled facts about your business.
+          </dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</HeroServiceDemo>
+
+<style>
+  .website-example {
+    container-type: inline-size;
+    display: grid;
+    justify-items: center;
+    width: 100%;
+    min-width: 0;
+    gap: var(--space-2);
+  }
+  .demo-browser {
+    --compact-browser: max(65cqw, min(100cqw, 11rem));
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--surface);
+    box-shadow: 0 8px 18px color-mix(in srgb, var(--text) 11%, transparent);
+  }
+  :global([data-demo-scene]:not([data-stage='0'])) .demo-browser {
+    width: var(--compact-browser);
+  }
+  .demo-browser .demo-screens {
+    /* Measure all frames at the compact width so the viewport animation cannot reflow them. */
+    width: calc(var(--compact-browser) - 2px);
+    margin-inline: auto;
+  }
+  .browser-chrome {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-2);
+    border-bottom: 1px solid var(--border);
+    border-radius: 0.75rem 0.75rem 0 0;
+    background: var(--soft);
+    color: var(--muted);
+    font: var(--caption) var(--font-mono);
+  }
+  .browser-dots {
+    display: flex;
+    gap: 0.2rem;
+  }
+  .browser-dots i {
+    width: 0.3rem;
+    height: 0.3rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .sample-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-1);
+    font-size: var(--small);
+  }
+  .site-preview {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-2);
+    border-radius: 0.375rem;
+    background: var(--soft);
+  }
+  .sample-services {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-1);
+    font-size: var(--caption);
+  }
+  .sample-services span {
+    padding: var(--space-1);
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background: var(--surface);
+  }
+  .discoverability {
+    width: 100%;
+    padding: var(--space-2);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--surface);
+  }
+  .discoverability h2 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--small);
+  }
+  .discoverability dl {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+  }
+  .discoverability dl > div {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-2);
+    font-size: var(--caption);
+    line-height: 1.35;
+  }
+  .discoverability dt {
+    color: var(--accent);
+    font-weight: var(--weight-strong);
+  }
+  .discoverability dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global([data-hero-demo][data-playback='running']) .demo-browser {
+      transition: width 127ms ease;
+    }
+  }
+</style>
