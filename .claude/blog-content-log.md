@@ -5,7 +5,7 @@ working record for the daily article task.
 
 ## Published (as at 2026-10-19)
 
-Mobile App Development (13): app-wireframes-before-you-build, does-your-app-need-an-admin-panel, mobile-app-requirements-checklist,
+Mobile App Development (14): how-to-choose-an-app-development-agency, app-wireframes-before-you-build, does-your-app-need-an-admin-panel, mobile-app-requirements-checklist,
 native-vs-flutter-vs-kotlin-multiplatform, mvp-vs-full-mobile-app,
 mobile-app-or-mobile-friendly-website, why-mobile-app-quotes-vary,
 mobile-app-maintenance-after-launch, app-store-and-google-play-submission-checklist,
@@ -59,6 +59,7 @@ repeatable-ai-workflows-for-your-business
 - 2026-11-20: measuring-ai-automation-roi — written 2026-11-30 with a back-dated publication date, pushed to main
 - 2026-11-21: ai-for-finance-and-accounting-firms — written 2026-11-30 with a back-dated publication date, pushed to main
 - 2026-11-22: questions-to-ask-an-ai-development-partner — written 2026-11-30 with a back-dated publication date, pushed to main
+- 2026-11-23: how-to-choose-an-app-development-agency — written 2026-11-30 with a back-dated publication date, pushed to main
 
 ## Drafted, not yet published
 
@@ -95,7 +96,7 @@ repeatable-ai-workflows-for-your-business
 26. ~~Is AI Automation Worth It? A 90-Day Plan to Measure the Return (AI Automation; ai-automation)~~ — added 2026-11-30 by the owner after a competitor content review; published 2026-11-20
 27. ~~AI for Finance and Accounting Firms: Five Practical Uses and How to Judge Their Value (AI Automation; ai-automation)~~ — added 2026-11-30 by the owner after a competitor content review; published 2026-11-21
 28. ~~How to Evaluate an AI Development Partner: 12 Questions to Ask Before You Sign (AI Automation; ai-automation)~~ — added 2026-11-30 by the owner after a competitor content review; published 2026-11-22
-29. How to Choose an App Development Agency: A Buyer's Checklist (Mobile App Development; mobile-apps) — added 2026-11-30 by the owner after a competitor content review
+29. ~~How to Choose an App Development Agency: A Buyer's Checklist (Mobile App Development; mobile-apps)~~ — added 2026-11-30 by the owner after a competitor content review; published 2026-11-23
 
 ## Conventions reminder
 
