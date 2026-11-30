@@ -85,6 +85,13 @@ repeatable-ai-workflows-for-your-business
 
 23. ~~App Wireframes Explained: How to Sketch Your App Before It Is Built (Mobile App Development; mobile-apps)~~ added 2026-11-24 as queue was exhausted (all categories tied at 12; mobile longest since last post; wireframes not yet covered); published 2026-11-24
 
+24. How Much Does an AI Agent Cost? What to Budget For Before You Build (AI Automation; ai-automation) — added 2026-11-30 by the owner after a competitor content review
+25. Build or Buy an AI Workflow? Built-In Tools, Automation Platforms and Custom Work Compared (AI Automation; ai-automation) — added 2026-11-30 by the owner after a competitor content review
+26. Is AI Automation Worth It? A 90-Day Plan to Measure the Return (AI Automation; ai-automation) — added 2026-11-30 by the owner after a competitor content review
+27. AI for Finance and Accounting Firms: Five Practical Uses and How to Judge Their Value (AI Automation; ai-automation) — added 2026-11-30 by the owner after a competitor content review
+28. How to Evaluate an AI Development Partner: 12 Questions to Ask Before You Sign (AI Automation; ai-automation) — added 2026-11-30 by the owner after a competitor content review
+29. How to Choose an App Development Agency: A Buyer's Checklist (Mobile App Development; mobile-apps) — added 2026-11-30 by the owner after a competitor content review
+
 ## Conventions reminder
 
 - Categories and CTA values: Mobile App Development → mobile-apps; Website Design and
