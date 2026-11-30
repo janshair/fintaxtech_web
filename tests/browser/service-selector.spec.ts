@@ -5,16 +5,16 @@ import { selectorCopy, ui } from '../../src/content/site';
 import { quizCopy } from '../../src/content/questionnaire';
 
 async function selectorMetrics(page: Page) {
-  return page.locator('.service-selector').evaluate((section) => {
+  return page.locator('#choose').evaluate((section) => {
     const selectors = [
       '.container',
-      '.selector-heading',
+      '.services-intro',
       '.service-grid',
       '.service-card',
-      '.number',
-      '.service-card-heading',
+      '.service-icon',
+      '.service-card h3',
       '.service-card p',
-      '.arrow',
+      '.service-link',
       '.unsure',
       '.unsure a',
       '.unsure .muted',
@@ -68,9 +68,9 @@ async function selectorMetrics(page: Page) {
 
 for (const width of [1024, 1280, 1440, 320, 390]) {
   for (const theme of ['light', 'dark']) {
-    test(`shared selector matches at ${width}px in ${theme} mode`, async ({ page }, testInfo) => {
-      // Compare final artwork: location pages opt into the entrance animation.
-      // Playback, pause/resume and no-JS behaviour are covered by home-motion.spec.ts.
+    test(`shared homepage services match at ${width}px in ${theme} mode`, async ({
+      page,
+    }, testInfo) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.setViewportSize({ width, height: 1000 });
       await page.addInitScript((theme) => {
@@ -81,27 +81,18 @@ for (const width of [1024, 1280, 1440, 320, 390]) {
       const results: Awaited<ReturnType<typeof selectorMetrics>>[] = [];
       for (const [name, route] of [
         ['location', '/locations/dundee/'],
-        ['start', '/start/'],
+        ['home', '/'],
       ]) {
         await page.goto(route);
         await page.evaluate(() => document.fonts.ready);
         await page.mouse.move(0, 0);
-        const selector = page.locator('.service-selector');
-        await expect(selector.getByRole('heading', { level: name === 'start' ? 1 : 2 })).toHaveText(
-          selectorCopy.title,
-        );
-        await expect(selector.locator('.service-card')).toHaveCount(4);
+        const selector = page.locator('#choose');
+        await expect(selector.getByRole('heading', { level: 2 })).toBeVisible();
+        await expect(selector.locator('.service-card')).toHaveCount(6);
         await expect(selector.getByRole('link', { name: ui.notSure, exact: true })).toBeVisible();
         await expect(selector.getByRole('button')).toHaveCount(0);
         results.push(await selectorMetrics(page));
         expect(results.at(-1)!.overflow).toBe(false);
-        if (name === 'start') {
-          const notice = await page.locator('#start-selection .notice').first().boundingBox();
-          const grid = await selector.locator('.service-grid').boundingBox();
-          expect(notice!.x).toBeCloseTo(grid!.x);
-          expect(notice!.width).toBeCloseTo(grid!.width);
-          expect(notice!.y + notice!.height).toBeLessThan(grid!.y);
-        }
         if (testInfo.project.name === 'chromium') {
           // Geometry above is checked in each real page. Capture the selector alone
           // at the same document origin so page offsets cannot change rasterisation.
@@ -114,22 +105,22 @@ for (const width of [1024, 1280, 1440, 320, 390]) {
         }
       }
       expect(results[1]).toEqual(results[0]);
-      expect(new Set(results[0].cards.map((card) => card.y)).size).toBe(width >= 1024 ? 1 : 4);
+      expect(new Set(results[0].cards.map((card) => card.y)).size).toBe(width >= 1024 ? 2 : 6);
       expect(results[0].metrics['.service-card'].textAlign).toBe('left');
       if (captures.length) {
         const location = await sharp(captures[0])
           .ensureAlpha()
           .raw()
           .toBuffer({ resolveWithObject: true });
-        const start = await sharp(captures[1])
+        const home = await sharp(captures[1])
           .ensureAlpha()
           .raw()
           .toBuffer({ resolveWithObject: true });
-        expect(start.info.width).toBe(location.info.width);
-        expect(Math.abs(start.info.height - location.info.height)).toBeLessThanOrEqual(1);
+        expect(home.info.width).toBe(location.info.width);
+        expect(Math.abs(home.info.height - location.info.height)).toBeLessThanOrEqual(1);
         // A fractional document Y-coordinate can add a crop row or shift rasterisation by one pixel.
         // Geometry and computed styles above must still match exactly to 0.01px.
-        const height = Math.min(start.info.height, location.info.height) - 1;
+        const height = Math.min(home.info.height, location.info.height) - 1;
         const width = location.info.width;
         const ratios = [-1, 0, 1].map((offset) => {
           let different = 0;
@@ -139,7 +130,7 @@ for (const width of [1024, 1280, 1440, 320, 390]) {
               const b = ((y + Math.max(0, offset)) * width + x) * 4;
               if (
                 Math.max(
-                  ...[0, 1, 2].map((c) => Math.abs(location.data[a + c] - start.data[b + c])),
+                  ...[0, 1, 2].map((c) => Math.abs(location.data[a + c] - home.data[b + c])),
                 ) > 40
               )
                 different++;
@@ -157,6 +148,11 @@ test('shared card links preserve keyboard activation and questionnaire back navi
 }, testInfo) => {
   await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
   await page.goto('/start/');
+  const notice = await page.locator('#start-selection .notice').first().boundingBox();
+  const grid = await page.locator('.service-selector .service-grid').boundingBox();
+  expect(notice!.x).toBeCloseTo(grid!.x);
+  expect(notice!.width).toBeCloseTo(grid!.width);
+  expect(notice!.y + notice!.height).toBeLessThan(grid!.y);
   for (const [index, service] of services.entries()) {
     const card = page.locator(`.service-card[data-start-service="${service.id}"]`);
     await page.locator('#start-title').focus();
@@ -183,6 +179,6 @@ test('shared card links preserve keyboard activation and questionnaire back navi
   await page.getByRole('button', { name: quizCopy.back, exact: true }).click();
   await expect(page.locator('.service-selector h2')).toHaveText(selectorCopy.title);
   await page.goto('/locations/dundee/');
-  await page.locator('.service-card').first().press('Enter');
+  await page.locator('#choose a[href="/services/branding/"]').press('Enter');
   await expect(page).toHaveURL(/\/services\/branding\/$/);
 });

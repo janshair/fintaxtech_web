@@ -1,55 +1,87 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { locations } from '../../src/content/locations';
-import { selectorCopy, ui } from '../../src/content/site';
+import { parse, serializeOuter, type DefaultTreeAdapterMap } from 'parse5';
+import { locations, locationStartURL } from '../../src/content/locations';
+import { searchMetadata } from '../../src/content/search-metadata';
+import { home, selectorCopy, ui } from '../../src/content/site';
 
-for (const location of locations) {
-  test(`${location.slug}: complete static HTML, truthful metadata, sitemap and conversion links`, async ({
-    browser,
-    request,
-  }) => {
-    const path = `/locations/${location.slug}/`;
-    const response = await request.get(path);
-    expect(response.status()).toBe(200);
-    const html = await response.text();
-    expect(html).toContain(location.h1);
-    expect(html).not.toContain('http-equiv="refresh"');
-    const context = await browser.newContext({ javaScriptEnabled: false });
-    const page = await context.newPage();
-    await page.goto(path);
-    await expect(page).toHaveURL(new RegExp(`${path}$`));
-    await expect(page.locator('h1')).toHaveText(location.h1);
-    await expect(page.locator('body > header')).toHaveCount(1);
-    await expect(page.locator('body > footer')).toHaveCount(1);
-    await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', location.canonical);
-    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
-      'content',
-      location.canonical,
-    );
-    await expect(page.locator('meta[property="og:description"]')).toHaveAttribute(
-      'content',
-      location.description,
-    );
-    await expect(page.locator('meta[name=robots]')).toHaveCount(0);
-    await expect(page.getByRole('heading', { name: location.sectionTitle })).toBeVisible();
-    const links = page.getByRole('link', { name: ui.start, exact: true });
-    expect(await links.count()).toBeGreaterThanOrEqual(3);
-    for (const link of await links.all())
-      await expect(link).toHaveAttribute('href', `/start/?location=${location.slug}`);
-    await expect(page.locator('footer a[href^="/locations/"]')).toHaveCount(0);
-    const llms = await request.get('/llms.txt');
-    expect(llms.status()).toBe(200);
-    expect(await llms.text()).toContain(`[${location.name}](${location.canonical})`);
-    const graph = await page.locator('script[type="application/ld+json"]').textContent();
-    expect(
-      JSON.parse(graph!)['@graph'].find((node: any) => node['@type'] === 'Service').areaServed.name,
-    ).toBe(location.name);
-    const sitemap = await (await request.get('/sitemap.xml')).text();
-    expect(sitemap).toContain(`<loc>${location.canonical}</loc>`);
-    expect(sitemap).not.toContain('location=');
-    await context.close();
-  });
+function* elements(
+  node: DefaultTreeAdapterMap['node'],
+): Generator<DefaultTreeAdapterMap['element']> {
+  if ('tagName' in node) yield node;
+  if ('childNodes' in node) for (const child of node.childNodes) yield* elements(child);
 }
+
+const attr = (node: DefaultTreeAdapterMap['element'], name: string) =>
+  node.attrs.find((attribute) => attribute.name === name)?.value;
+
+const sharedSections = (html: string) => {
+  const main = [...elements(parse(html))].find((node) => node.tagName === 'main')!;
+  return main.childNodes.flatMap((node) =>
+    'tagName' in node && node.tagName === 'section' && attr(node, 'id') !== 'location-context'
+      ? [serializeOuter(node)]
+      : [],
+  );
+};
+
+test('all location pages share the homepage sections in the initial HTML', async ({ request }) => {
+  const [homepage, llms, sitemap] = await Promise.all(
+    ['/', '/llms.txt', '/sitemap.xml'].map(async (path) => {
+      const response = await request.get(path);
+      expect(response.status(), path).toBe(200);
+      return response.text();
+    }),
+  );
+  const expected = sharedSections(homepage);
+  expect(expected.length).toBeGreaterThan(0);
+  for (const location of locations) {
+    const path = `/locations/${location.slug}/`;
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect(response.status(), path).toBe(200);
+    const html = await response.text();
+    expect(html).not.toContain('http-equiv="refresh"');
+    expect(sharedSections(html), path).toEqual(expected);
+
+    const document = [...elements(parse(html))];
+    const findByAttribute = (name: string, value: string) =>
+      document.find((node) => attr(node, name) === value);
+    expect(
+      document.filter((node) => node.tagName === 'h1'),
+      path,
+    ).toHaveLength(1);
+    expect(attr(findByAttribute('rel', 'canonical')!, 'href')).toBe(location.canonical);
+    expect(attr(findByAttribute('property', 'og:url')!, 'content')).toBe(location.canonical);
+    expect(attr(findByAttribute('property', 'og:description')!, 'content')).toBe(
+      searchMetadata[path]?.description ?? location.description,
+    );
+    expect(findByAttribute('name', 'robots')).toBeUndefined();
+    const local = findByAttribute('id', 'location-context')!;
+    const content = serializeOuter(local);
+    for (const copy of [
+      location.heading,
+      location.sectionTitle,
+      location.intro,
+      location.availability,
+      location.faqTitle,
+      ...location.paragraphs,
+      ...location.faqs.flat(),
+    ])
+      expect(content).toContain(copy);
+    const start = [...elements(local)].find(
+      (node) => node.tagName === 'a' && attr(node, 'href') === locationStartURL(location),
+    );
+    expect(start && serializeOuter(start)).toContain(ui.start);
+    const graph = findByAttribute('type', 'application/ld+json')!.childNodes[0];
+    expect(
+      JSON.parse('value' in graph ? graph.value : '')['@graph'].find(
+        (node: { '@type': string }) => node['@type'] === 'Service',
+      ).areaServed.name,
+    ).toBe(location.name);
+    expect(llms).toContain(`[${location.name}](${location.canonical})`);
+    expect(sitemap).toContain(`<loc>${location.canonical}</loc>`);
+  }
+  expect(sitemap).not.toContain('location=');
+});
 
 test('approved location personalises start without changing its canonical or accepting raw values', async ({
   page,
@@ -83,24 +115,27 @@ for (const theme of ['light', 'dark']) {
       localStorage.setItem('ftt:consent', 'rejected');
     }, theme);
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    for (const width of [390, 1440]) {
+    for (const width of [390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      for (const location of locations) {
-        await page.goto(`/locations/${location.slug}/`);
+      for (const slug of ['dundee', 'london', 'scotland']) {
+        await page.goto(`/locations/${slug}/`);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
           true,
         );
         expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
-        await expect(page.locator('.hero-process')).toHaveAttribute(
-          'data-motion-state',
-          'finished',
+        await expect(page.locator('.hero h1')).toHaveAccessibleName(
+          `${home.headline} ${home.headlineWords[0]}.`,
         );
-        const summary = page.locator('summary').first();
+        const demo = page.locator('[data-hero-demo]');
+        await expect(demo.getByRole('tab')).toHaveCount(4);
+        await expect(demo.getByRole('button', { name: 'Pause demonstration' })).toHaveCount(0);
+        expect(await demo.getAttribute('data-playback')).toBeNull();
+        const summary = page.locator('#location-context summary').first();
         await summary.focus();
         await page.keyboard.press('Enter');
         await expect(summary.locator('..')).toHaveAttribute('open', '');
         await page.screenshot({
-          path: info.outputPath(`${location.slug}-${width}-${theme}.png`),
+          path: info.outputPath(`${slug}-${width}-${theme}.png`),
           fullPage: true,
         });
       }

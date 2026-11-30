@@ -6,7 +6,7 @@ export interface LocationPage {
   slug: string;
   seoTitle: string;
   description: string;
-  h1: string;
+  heading: string;
   intro: string;
   availability: string;
   sectionTitle: string;
@@ -90,7 +90,7 @@ export const locations: LocationPage[] = [
       ? `Software Company in ${city.name} | Websites, Apps & Automation`
       : `Software Services for ${city.name} Businesses | Remote Delivery`,
     description: `Websites, mobile apps, branding and AI automation for ${city.name} businesses, delivered remotely by Dundee-based FinTaxTech.`,
-    h1: city.isBase
+    heading: city.isBase
       ? `A software company in ${city.name} for websites, apps and automation.`
       : `Software and digital services for ${city.name} businesses.`,
     intro: `Plan a website, mobile app or automation workflow for your ${city.name} business. FinTaxTech helps define the tasks, content and integrations before agreeing the project scope.`,

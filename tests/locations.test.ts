@@ -54,7 +54,7 @@ describe('static location pages', () => {
     expect(locations.length).toBeGreaterThan(0);
     for (const key of [
       'slug',
-      'h1',
+      'heading',
       'intro',
       'description',
       'seoTitle',

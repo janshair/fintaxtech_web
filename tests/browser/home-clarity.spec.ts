@@ -83,11 +83,7 @@ test('closing the appointment booking page returns home', async ({ page }) => {
   await openHome(page);
   await expect(page.locator(`iframe[src="${company.bookingURL}"]`)).toHaveCount(0);
   await page.goto('/locations/dundee/');
-  for (const title of [home.whyTitle, home.processTitle, home.priceTitle]) {
-    await expect(page.getByRole('heading', { name: title, exact: true })).toBeVisible();
-  }
-  await expect(page.locator('summary').filter({ hasText: 'How do payments work?' })).toBeVisible();
-  await page.locator('.hero').getByRole('link', { name: ui.bookAppointment }).click();
+  await page.locator('.hero').getByRole('link', { name: home.contactLabel }).click();
   await expect(page).toHaveURL(booking.route);
   await expect(page.getByRole('heading', { name: ui.bookAppointment })).toBeVisible();
   await expect(page.locator('.booking-page')).toContainText(booking.intro);

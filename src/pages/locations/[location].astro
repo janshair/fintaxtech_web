@@ -1,7 +1,8 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import HomePresentation from '../../components/HomePresentation.astro';
-import { locations, type LocationPage } from '../../content/locations';
+import { locations, locationStartURL, type LocationPage } from '../../content/locations';
+import { ui } from '../../content/site';
 export function getStaticPaths() {
   return locations.map((location) => ({
     params: { location: location.slug },
@@ -15,5 +16,59 @@ const { location } = Astro.props;
 ---
 
 <SiteLayout title={location.seoTitle} description={location.description}>
-  <HomePresentation location={location} />
+  <HomePresentation>
+    <section
+      slot="after-hero"
+      id="location-context"
+      class="section"
+      aria-labelledby="location-title"
+    >
+      <div class="container split">
+        <div>
+          <h2 id="location-title">{location.heading}</h2>
+          <p class="lead">{location.intro}</p>
+          <p>{location.availability}</p>
+          <h3>{location.sectionTitle}</h3>
+          {location.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <div>
+          <h3>{location.faqTitle}</h3>
+          {
+            location.faqs.map(([question, answer]) => (
+              <details>
+                <summary>{question}</summary>
+                <p>{answer}</p>
+              </details>
+            ))
+          }
+          {
+            location.office && (
+              <>
+                <h3>{location.office.label}</h3>
+                <p>{location.office.address}</p>
+                <a href={location.office.profileURL} target="_blank" rel="noopener noreferrer">
+                  {location.office.profileLabel}
+                </a>
+              </>
+            )
+          }
+          <p class="location-start">
+            <a class="text-link" href={locationStartURL(location)}>{ui.start}</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </HomePresentation>
 </SiteLayout>
+
+<style>
+  #location-context {
+    border-top: 1px solid var(--border);
+  }
+  #location-context .split {
+    align-items: start;
+  }
+  .location-start {
+    margin-block-start: var(--space-4);
+  }
+</style>

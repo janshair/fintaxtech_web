@@ -236,7 +236,7 @@ export function structuredData(
             {
               '@type': 'Service',
               '@id': url + '#service',
-              name: location.h1,
+              name: location.heading,
               description: location.description,
               url,
               provider: { '@id': organization },
