@@ -12,8 +12,8 @@ for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     const examples = [
       ['branding', 'How are concepts and revisions agreed?', 'consolidated feedback list'],
-      ['websites', 'Is website copy included?', 'approved Website Content File'],
-      ['mobile-apps', 'Can my app work without an internet connection?', 'synchronisation'],
+      ['websites', 'Is website copy included?', 'approved copy and images'],
+      ['mobile-apps', 'Can my app work offline?', 'synchronise'],
       ['ai-automation', 'Will a person still need to review the results?', 'exception handling'],
     ];
     for (const [service, question, answer] of examples) {

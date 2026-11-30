@@ -236,10 +236,13 @@ button {
   flex-wrap: wrap;
   padding-block: var(--space-4);
 }
-.main-nav[data-open='true'] {
+.main-nav[data-open] {
   display: flex;
 }
 .main-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
   color: var(--text);
   text-decoration: none;
 }

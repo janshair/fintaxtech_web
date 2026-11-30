@@ -12,7 +12,9 @@ import {
 import { ui, home } from '../../content/site';
 import { serviceExamples } from '../../data/showcase';
 export function getStaticPaths() {
-  return services.map((service) => ({ params: { service: service.id }, props: { service } }));
+  return services
+    .filter((service) => service.id !== 'mobile-apps' && service.id !== 'websites')
+    .map((service) => ({ params: { service: service.id }, props: { service } }));
 }
 const { service: s } = Astro.props;
 const examples = serviceExamples[s.id] ?? [];
@@ -81,7 +83,6 @@ const examples = serviceExamples[s.id] ?? [];
         >
       </div>
     </section>
-    {s.id === 'websites' && <p><a href="/templates/website/motion/">Browse animated website templates</a></p>}
     <p><a href="/start/">{ui.choose}</a></p>
   </div></SiteLayout
 >

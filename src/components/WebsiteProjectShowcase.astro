@@ -1,0 +1,194 @@
+---
+import { Image } from 'astro:assets';
+import desktop from '../assets/work/ask-appliance-repairs-desktop.webp';
+import mobile from '../assets/work/ask-appliance-repairs-mobile.webp';
+import { featuredWork as work } from '../content/work';
+
+const { audit } = work.caseStudy;
+const scores = audit.scores.filter(({ label }) =>
+  ['Performance', 'Accessibility', 'Best Practices', 'SEO'].includes(label),
+);
+---
+
+<section class="section website-projects" aria-labelledby="website-projects-title">
+  <div class="container">
+    <h2 id="website-projects-title">Our Website Projects</h2>
+    <article class="website-project" aria-labelledby="website-project-title">
+      <div class="project-overview">
+        <div class="project-copy">
+          <p class="project-kind">Client project</p>
+          <h3 id="website-project-title">{work.name}</h3>
+          <p>
+            We created a brand identity and responsive repair website for a business serving
+            {work.caseStudy.serviceArea}. We organised service pages for search (SEO), answered
+            common repair questions (AEO) and added structured business information for AI-assisted
+            tools (GEO). Repair articles and TikTok videos show how the engineer works.
+          </p>
+          <p>
+            The enquiry form collects the appliance type, fault and postcode before opening
+            WhatsApp, so the engineer has those details for the first phone conversation.
+          </p>
+          <div class="client-report">
+            <h4>What the client reported</h4>
+            <p>
+              Some callers had seen the TikTok videos. The client also said the repair articles
+              helped people find the website and feel more confident getting in touch.
+            </p>
+          </div>
+          <a class="text-link evidence-link" href={work.route}>
+            Read the Ask Appliance Repairs case study <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="project-screens">
+          <Image
+            src={desktop}
+            alt={work.desktopAlt}
+            widths={[320, 480, 720, 960]}
+            sizes="(min-width: 74rem) 350px, (min-width: 64rem) 31vw, 62vw"
+            format="webp"
+            loading="lazy"
+            decoding="async"
+          />
+          <Image
+            src={mobile}
+            alt={work.mobileAlt}
+            widths={[120, 180, 260, 390]}
+            sizes="(min-width: 74rem) 132px, (min-width: 64rem) 12vw, 23vw"
+            format="webp"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+      <section class="project-audit" aria-labelledby="website-audit-title">
+        <h4 id="website-audit-title">Desktop Lighthouse results</h4>
+        <p>
+          One desktop lab test of the client’s homepage on
+          <time datetime={audit.date}>{audit.dateLabel}</time>. Scores can vary between runs.
+        </p>
+        <dl class="project-scores">
+          {
+            scores.map(({ label, value }) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <a class="text-link evidence-link" href={audit.url}>
+          View the original PageSpeed Insights report <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+    </article>
+  </div>
+</section>
+
+<style>
+  .website-projects {
+    padding-block: clamp(var(--space-7), 6vw, var(--space-9));
+    background: color-mix(in srgb, var(--soft) 45%, var(--bg));
+  }
+  .website-project {
+    padding: clamp(var(--space-4), 3vw, var(--space-6));
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--surface);
+  }
+  .project-overview {
+    display: grid;
+    align-items: center;
+    gap: clamp(var(--space-4), 3vw, var(--space-6));
+  }
+  .project-copy h3 {
+    margin-block: var(--space-3) var(--space-2);
+    font-size: clamp(1.4rem, 3vw, 1.875rem);
+  }
+  .project-copy p,
+  .project-audit p {
+    margin-block-end: var(--space-3);
+    color: var(--muted);
+  }
+  .project-copy .project-kind {
+    display: inline-block;
+    margin: 0;
+    padding: var(--space-1) var(--space-3);
+    border-radius: 2rem;
+    background: var(--soft);
+    color: var(--accent);
+    font-size: var(--small);
+    font-weight: var(--weight-strong);
+  }
+  .client-report {
+    margin-block: var(--space-4) var(--space-2);
+    padding-inline-start: var(--space-3);
+    border-inline-start: 2px solid var(--accent);
+  }
+  .client-report h4,
+  .project-audit h4 {
+    margin-block: 0 var(--space-1);
+    font-size: var(--body);
+  }
+  .client-report p {
+    margin: 0;
+  }
+  .evidence-link {
+    display: inline-block;
+    min-block-size: 44px;
+    padding-block: var(--space-2);
+  }
+  .project-screens {
+    display: grid;
+    grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-2);
+    padding: clamp(var(--space-2), 2vw, var(--space-5));
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: linear-gradient(145deg, var(--soft), var(--bg));
+  }
+  .project-screens img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--text) 12%, transparent);
+  }
+  .project-audit {
+    margin-block-start: var(--space-5);
+    padding-block-start: var(--space-4);
+    border-block-start: 1px solid var(--border);
+  }
+  .project-scores {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+    margin: 0 0 var(--space-2);
+  }
+  .project-scores div {
+    padding: clamp(var(--space-2), 2vw, var(--space-3));
+    border: 1px solid var(--border);
+    border-radius: 0.625rem;
+    background: var(--bg);
+  }
+  .project-scores dt {
+    font-size: var(--small);
+  }
+  .project-scores dd {
+    margin: 0;
+    color: var(--accent);
+    font-size: var(--h3);
+    font-weight: var(--weight-strong);
+  }
+  @media (--tablet) {
+    .project-scores {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (--selector-desktop) {
+    .project-overview {
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    }
+  }
+</style>

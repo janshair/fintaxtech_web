@@ -30,7 +30,7 @@ import { templateBriefCopy, templateBriefRedirect, templateChoices } from './tem
 import { pages } from './pages';
 import { pricingCopy } from './pricing';
 import { blogCopy } from './blog';
-import { services } from './services';
+import { mobileAppService, services, websiteService } from './services';
 import { booking, company, contactRedirect, ui } from './site';
 import { showcase, showcaseIndex, workRedirects } from '../data/showcase';
 import { featuredWork } from './work';
@@ -243,15 +243,13 @@ export const seoPages: Record<string, PageSEO> = {
     description:
       'Branding and graphic design from Dundee, Scotland: logo and identity design, brand guidelines, colour, typography and marketing assets for businesses across the UK and worldwide.',
   },
-  '/services/websites/': {
-    title: 'Website Design & Development Dundee, Scotland',
-    description:
-      'Website design and development based in Dundee, Scotland, for UK and worldwide clients. New business websites, redesigns and performance rebuilds.',
+  [websiteService.route]: {
+    title: websiteService.name,
+    description: websiteService.description,
   },
-  '/services/mobile-apps/': {
-    title: 'App Development Scotland | iOS & Android | Dundee',
-    description:
-      'Mobile app development company in Dundee, Scotland, serving businesses across Scotland and the UK, including Glasgow and Edinburgh. New iOS and Android apps and rebuilds using native tools, Flutter or Kotlin Multiplatform.',
+  [mobileAppService.route]: {
+    title: mobileAppService.name,
+    description: mobileAppService.description,
   },
   '/about/': {
     title: 'About FinTaxTech | Web & App Agency, Dundee',

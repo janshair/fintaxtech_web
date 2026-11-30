@@ -29,6 +29,7 @@ import { assistantCopy } from '../content/project-assistant';
     <button
       class="button menu-toggle"
       id="menu-toggle"
+      type="button"
       aria-expanded="false"
       aria-controls="main-navigation">{ui.menu}</button
     >
@@ -40,8 +41,8 @@ import { assistantCopy } from '../content/project-assistant';
       aria-controls="project-assistant"
       hidden>{assistantCopy.launcher}</button
     >
-    <noscript
-      ><a class="button primary header-cta" href={startHref}>{assistantCopy.launcher}</a></noscript
-    >
+    <a class="button primary header-cta" href={startHref} data-assistant-fallback>
+      {assistantCopy.launcher}
+    </a>
   </div>
 </header>

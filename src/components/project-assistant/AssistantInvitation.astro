@@ -40,6 +40,12 @@ import { assistantCopy as c } from '../../content/project-assistant';
     border-radius: var(--radius);
     box-shadow: var(--shadow);
   }
+  :global(.site-notices:has(#consent-banner:not([hidden]))) .assistant-invitation {
+    position: absolute;
+    inset-block-end: 100%;
+    inset-inline-end: var(--space-4);
+    max-inline-size: min(25rem, calc(100% - 2 * var(--space-4)));
+  }
   .invitation-open {
     padding: var(--space-3);
     min-block-size: 46px;

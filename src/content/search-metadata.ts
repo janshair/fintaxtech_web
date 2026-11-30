@@ -1,18 +1,18 @@
+import { mobileAppService, websiteService } from './services';
+
 export const searchMetadata: Record<string, { title: string; description: string }> = {
   '/': {
     title: 'Websites, Branding & AI for Small Businesses | FinTaxTech',
     description:
       'Animated websites, logos, apps and AI automation for UK small businesses. See a template with your business name, then talk to Jan.',
   },
-  '/services/websites/': {
-    title: 'Small Business Website Design, UK & Dundee | FinTaxTech',
-    description:
-      'Phone-first websites that take bookings and answer customer questions. Pick a template, see it with your name, and we build the rest.',
+  [websiteService.route]: {
+    title: websiteService.seoTitle,
+    description: websiteService.description,
   },
-  '/services/mobile-apps/': {
-    title: 'App Development Scotland: iOS & Android | FinTaxTech',
-    description:
-      'Dundee-based app developers for Scottish and UK businesses. New apps, rebuilds and ongoing support, with you owning the code.',
+  [mobileAppService.route]: {
+    title: mobileAppService.seoTitle,
+    description: mobileAppService.description,
   },
   '/services/ai-automation/': {
     title: 'AI Automation for Small Businesses UK | FinTaxTech',

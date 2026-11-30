@@ -1,5 +1,22 @@
 import { automationCopy } from './ai-automation';
 import type { ServiceId } from '../lib/types';
+
+export const websiteService = {
+  route: '/services/websites/',
+  name: 'Website Design and Development',
+  seoTitle: 'Website Design & Development Dundee, Scotland | FinTaxTech',
+  description:
+    'Website design and development from Dundee, Scotland. Responsive websites, booking experiences and web apps for UK businesses that want clearer enquiries.',
+};
+
+export const mobileAppService = {
+  route: '/services/mobile-apps/',
+  name: 'Mobile App Development',
+  seoTitle: 'Mobile App Development Scotland | iOS & Android | FinTaxTech',
+  description:
+    'Native iOS and Android apps, Flutter and Kotlin Multiplatform development from Dundee, Scotland. New apps and rebuilds for businesses across the UK.',
+};
+
 export const services = [
   {
     id: 'branding',
@@ -25,7 +42,7 @@ export const services = [
   },
   {
     id: 'websites',
-    name: 'Website Design and Development',
+    name: websiteService.name,
     short: 'Website',
     description:
       'A clear, mobile-friendly website that explains your business and helps customers enquire, book or buy.',
@@ -50,7 +67,7 @@ export const services = [
   },
   {
     id: 'mobile-apps',
-    name: 'Mobile App Development',
+    name: mobileAppService.name,
     short: 'Mobile app',
     description:
       'An iPhone and Android app that helps your customers or team complete useful tasks.',

@@ -19,11 +19,12 @@ import Consent from '../components/Consent.astro';
 import GoogleTag from '../components/GoogleTag.astro';
 import AssistantInvitation from '../components/project-assistant/AssistantInvitation.astro';
 import AssistantPanel from '../components/project-assistant/AssistantPanel.astro';
-import { company } from '../content/site';
+import { booking, company } from '../content/site';
 import { logoGallery } from '../content/branding-gallery';
 import { templateCategories, templateDirectory, websiteCategories } from '../content/templates';
 import { searchTitle } from '../lib/blog-posts';
 import '@fontsource/archivo/latin-600.css';
+import headingFont from '@fontsource/archivo/files/archivo-latin-600-normal.woff2?url';
 import '@fontsource/ibm-plex-sans/latin-400.css';
 import '@fontsource/ibm-plex-sans/latin-600.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
@@ -88,11 +89,13 @@ const appInformation = appKnowledge.find((app) => pathname.startsWith(app.route)
 <html lang="en" data-site-theme={useBrandTheme ? 'brand' : 'legacy'}>
   <head
     ><meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />{
-      !pathname.startsWith('/client/') && <GoogleTag />
-    }<title>{pageTitle}</title><meta name="description" content={description} /><meta
-      name="color-scheme"
-      content="light dark"
-    /><link rel="canonical" href={canonical} />{
+      (pathname === '/' || pathname === booking.route || locationPage) && (
+        <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
+      )
+    }{!pathname.startsWith('/client/') && <GoogleTag />}<title>{pageTitle}</title><meta
+      name="description"
+      content={description}
+    /><meta name="color-scheme" content="light dark" /><link rel="canonical" href={canonical} />{
       appInformation && (
         <link rel="describedby" type="text/plain" href={absoluteURL(appInformation.llmsRoute)} />
       )

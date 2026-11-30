@@ -127,6 +127,11 @@ function initAssistant(dialog: HTMLDialogElement, launcher: HTMLButtonElement) {
   });
 
   launcher.hidden = false;
+  const fallback = document.querySelector<HTMLAnchorElement>('[data-assistant-fallback]');
+  if (fallback) {
+    if (document.activeElement === fallback) launcher.focus({ preventScroll: true });
+    fallback.hidden = true;
+  }
   scheduleInvitation(launcher);
 }
 

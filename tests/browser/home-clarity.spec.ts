@@ -43,6 +43,15 @@ test('consultation and alternative enquiry routes are connected in the initial H
     }),
   );
   const [homepage, consultation, contact, start] = documents;
+  for (const page of [homepage, consultation]) {
+    const headingFont = page.find((node) => attribute(node, 'as') === 'font')!;
+    expect(attribute(headingFont, 'rel')).toBe('preload');
+    expect(attribute(headingFont, 'href')).toMatch(/archivo-latin-600-normal.*\.woff2$/);
+    expect(attribute(headingFont, 'crossorigin')).toBe('');
+    const fallback = page.find((node) => attribute(node, 'data-assistant-fallback') === '')!;
+    expect(attribute(fallback, 'href')).toBe('/start/');
+    expect(attribute(fallback, 'hidden')).toBeUndefined();
+  }
   const ctas = homepage.filter(
     (node) =>
       node.tagName === 'a' &&
@@ -97,13 +106,15 @@ test('closing the appointment booking page returns home', async ({ page }) => {
   await expect(page.getByRole('link', { name: ui.backHome, exact: true })).toHaveCount(0);
   const close = page.getByRole('link', { name: booking.closeLabel });
   const contact = page.getByRole('link', { name: booking.contactLabel });
-  for (const width of [320, 390, 768, 1440]) {
+  for (const width of [320, 375, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       width,
     );
     await expect(close).toBeVisible();
     await expect(contact).toBeVisible();
+    const frameWidth = (await page.locator('iframe').boundingBox())!.width;
+    expect(frameWidth).toBeGreaterThanOrEqual(320);
   }
   await contact.press('Enter');
   await expect(page).toHaveURL('/contact/');
@@ -116,6 +127,26 @@ test('closing the appointment booking page returns home', async ({ page }) => {
   await page.goto(booking.route);
   await close.press('Enter');
   await expect(page).toHaveURL('/');
+});
+
+test('mobile menu brings keyboard focus into the navigation and restores it on Escape', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 900 });
+  await openHome(page);
+  const menu = page.getByRole('button', { name: 'Menu', exact: true });
+  const navigation = page.getByRole('navigation', { name: ui.nav });
+  await expect(navigation).toBeHidden();
+  await menu.press('Enter');
+  await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  const homeLink = navigation.getByRole('link', { name: ui.home, exact: true });
+  await expect(homeLink).toBeFocused();
+  await expect(homeLink).toHaveCSS('outline-style', 'solid');
+  expect((await homeLink.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await homeLink.press('Escape');
+  await expect(menu).toBeFocused();
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await expect(navigation).toBeHidden();
 });
 
 test('homepage explains all services, links to booking and presents genuine work', async ({
@@ -247,7 +278,7 @@ test('all three case studies have readable content and links in the initial HTML
   }
 });
 
-for (const width of [320, 390, 768, 1440]) {
+for (const width of [320, 375, 768, 1024, 1440]) {
   test(`homepage clarity, images and accessibility at ${width}px in both themes`, async ({
     page,
   }, testInfo) => {
@@ -262,6 +293,7 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(grid.locator('.service-card').first()).toHaveCSS('transition-duration', '0s');
     const faq = page.locator('.home-questions');
     const summaries = faq.locator('summary');
+    expect((await summaries.first().boundingBox())!.height).toBeGreaterThanOrEqual(44);
     await expect(summaries).toHaveCount(5);
     await expect(summaries).toHaveText(homepageFaqs.map(([question]) => question));
     await expect(faq).not.toContainText('How do payments work?');

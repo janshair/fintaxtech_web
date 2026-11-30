@@ -48,14 +48,14 @@ if (demo && toggle && tablist && fallback) {
       delete demo.dataset.playback;
       return;
     }
-    const { scene, steps } = panels[active];
+    const { panel, scene, steps } = panels[active];
     // Keep the current screen in place while a visitor is using its controls.
     if (
       !inView ||
       paused ||
       document.hidden ||
       scene?.dataset.view === 'before' ||
-      scene?.contains(document.activeElement)
+      panel.contains(document.activeElement)
     ) {
       if (demo.dataset.playback) demo.dataset.playback = 'paused';
       return;

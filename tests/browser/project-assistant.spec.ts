@@ -198,12 +198,15 @@ test('fits a compact mobile viewport and passes light and dark accessibility sca
   await freezeClock(page);
   await page.goto('/work/');
   await expect(launcher(page)).toBeVisible();
+  const consent = page.locator('#consent-banner');
+  await expect(consent).toBeVisible();
+  const initialConsentBox = (await consent.boundingBox())!;
   await page.clock.fastForward(10_000);
   const invite = page.locator('[data-assistant-invitation]');
-  const consent = page.locator('#consent-banner');
   await expect(invite).toBeInViewport();
   const inviteBox = (await invite.boundingBox())!;
   const consentBox = (await consent.boundingBox())!;
+  expect(consentBox.y).toBeCloseTo(initialConsentBox.y);
   expect(inviteBox.y + inviteBox.height).toBeLessThan(consentBox.y);
   expect(inviteBox.x + inviteBox.width).toBeLessThanOrEqual(320);
   await page.getByRole('button', { name: 'Reject analytics' }).click();

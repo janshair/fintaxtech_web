@@ -85,6 +85,7 @@ export function structuredData(
   const jobPosting = jobStructuredData(path, job);
   const location = locationFromPath(path);
   const service = services.find((s) => path === `/services/${s.id}/`);
+  const hasLocalServiceMetadata = service?.id === 'mobile-apps' || service?.id === 'websites';
   const kit = showcase.find((entry) => entry.url === path);
   const clientProject = path === featuredWork.route ? featuredWork : undefined;
   const isShowcaseIndex = path === showcaseIndex.route;
@@ -399,9 +400,17 @@ export function structuredData(
               '@type': 'Service',
               '@id': url + '#service',
               name: service.name,
-              description: service.description,
+              description: hasLocalServiceMetadata ? description : service.description,
               url,
               provider: { '@id': organization },
+              ...(hasLocalServiceMetadata
+                ? {
+                    areaServed: [
+                      { '@type': 'AdministrativeArea', name: 'Scotland' },
+                      { '@type': 'Country', name: 'United Kingdom' },
+                    ],
+                  }
+                : {}),
             },
           ]
         : []),

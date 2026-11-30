@@ -23,22 +23,27 @@ matchMedia('(prefers-color-scheme:dark)').addEventListener('change', (event) => 
 });
 const menu = document.querySelector<HTMLButtonElement>('#menu-toggle');
 const nav = document.querySelector<HTMLElement>('#main-navigation');
-menu?.addEventListener('click', () => {
-  const open = menu.getAttribute('aria-expanded') !== 'true';
-  menu.setAttribute('aria-expanded', String(open));
-  nav?.setAttribute('data-open', String(open));
-});
-document.addEventListener('keydown', (event) => {
-  if (
-    event.key === 'Escape' &&
-    !document.querySelector('dialog[open]') &&
-    menu?.getAttribute('aria-expanded') === 'true'
-  ) {
-    menu.setAttribute('aria-expanded', 'false');
-    nav?.setAttribute('data-open', 'false');
+if (menu && nav) {
+  const setMenuOpen = (open: boolean) => {
+    menu.setAttribute('aria-expanded', String(open));
+    nav.toggleAttribute('data-open', open);
+  };
+  menu.addEventListener('click', (event) => {
+    const open = menu.getAttribute('aria-expanded') !== 'true';
+    setMenuOpen(open);
+    if (open && event.detail === 0) nav.querySelector('a')?.focus();
+  });
+  menu.closest('header')?.addEventListener('keydown', (event) => {
+    if (
+      event.key !== 'Escape' ||
+      menu.getAttribute('aria-expanded') !== 'true' ||
+      menu.getClientRects().length === 0
+    )
+      return;
+    setMenuOpen(false);
     menu.focus();
-  }
-});
+  });
+}
 const banner = document.querySelector<HTMLElement>('#consent-banner');
 const dialog = document.querySelector<HTMLDialogElement>('#consent-dialog');
 const choice = document.querySelector<HTMLInputElement>('#analytics-choice');

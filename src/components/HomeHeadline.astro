@@ -27,6 +27,7 @@ import { home } from '../content/site';
     const transition = { duration: 117, easing: 'ease-in-out' };
     let current = 0;
     let paused = false;
+    let inView = !('IntersectionObserver' in window);
     let timer: number | undefined;
 
     const rotate = () => {
@@ -65,7 +66,7 @@ import { home } from '../content/site';
         words[current].removeAttribute('data-current');
         current = 0;
         words[current].setAttribute('data-current', '');
-      } else if (!paused && !document.hidden) {
+      } else if (!paused && inView && !document.hidden) {
         timer = window.setInterval(rotate, 1167);
       }
     };
@@ -76,11 +77,28 @@ import { home } from '../content/site';
     });
     reducedMotion.addEventListener('change', syncMotion);
     document.addEventListener('visibilitychange', syncMotion);
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        syncMotion();
+      });
+      observer.observe(track);
+    }
     syncMotion();
   }
 </script>
 
 <style>
+  @media (--compact) {
+    h1 {
+      font-size: clamp(2rem, 10.5vw, 2.5rem);
+    }
+  }
+  @media (--selector-desktop) {
+    h1 {
+      font-size: clamp(3rem, 5.25vw, 4.125rem);
+    }
+  }
   .headline-words {
     display: inline-grid;
     overflow: clip;

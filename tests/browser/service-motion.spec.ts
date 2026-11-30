@@ -3,11 +3,13 @@ import AxeBuilder from '@axe-core/playwright';
 import { services, serviceCopy } from '../../src/content/services';
 import { serviceMotion } from '../../src/content/service-motion';
 
+const sharedServicePages = services.filter(({ id }) => id !== 'mobile-apps' && id !== 'websites');
+
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
 });
 
-for (const service of services) {
+for (const service of sharedServicePages) {
   test(`${service.id}: approved copy, SEO, once-only motion, pause and keyboard CTA`, async ({
     page,
   }) => {
@@ -125,7 +127,7 @@ for (const service of services) {
   }
 }
 
-test('all service diagrams remain complete without JavaScript', async ({ browser }) => {
+test('all service hero diagrams remain complete without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   for (const service of services) {
@@ -134,10 +136,12 @@ test('all service diagrams remain complete without JavaScript', async ({ browser
       serviceMotion[service.id].heroLabel,
     );
     await expect(page.locator('[data-service-hero] [data-motion-end]')).toHaveCSS('opacity', '1');
-    await expect(page.locator('[data-service-outcome] li')).toHaveText(
-      serviceMotion[service.id].steps,
-    );
-    await expect(page.locator('.outcome-link').first()).toHaveCSS('transform', 'none');
+    if (sharedServicePages.includes(service)) {
+      await expect(page.locator('[data-service-outcome] li')).toHaveText(
+        serviceMotion[service.id].steps,
+      );
+      await expect(page.locator('.outcome-link').first()).toHaveCSS('transform', 'none');
+    }
   }
   await context.close();
 });
