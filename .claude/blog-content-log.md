@@ -25,7 +25,7 @@ designing-for-print-without-owning-a-press,
 rebrand-or-refresh-your-business-brand,
 giving-useful-design-feedback, organising-your-brand-files-and-assets
 
-AI Automation (13): how-much-does-an-ai-agent-cost, ai-summaries-of-long-documents, prepare-documents-for-ai-assisted-work, ai-business-documents-to-website-content, ai-content-services-six-examples,
+AI Automation (14): build-or-buy-an-ai-workflow, how-much-does-an-ai-agent-cost, ai-summaries-of-long-documents, prepare-documents-for-ai-assisted-work, ai-business-documents-to-website-content, ai-content-services-six-examples,
 ai-confidential-business-documents, how-to-review-ai-assisted-content,
 brand-voice-with-ai-assisted-content, who-owns-ai-assisted-content,
 which-business-tasks-to-hand-to-ai-first,
@@ -55,6 +55,7 @@ repeatable-ai-workflows-for-your-business
 - 2026-11-17: brand-templates-your-team-can-reuse — pushed to main, awaiting owner review
 - 2026-11-24: app-wireframes-before-you-build — pushed to main, awaiting owner review
 - 2026-11-18: how-much-does-an-ai-agent-cost — written 2026-11-30 with a back-dated publication date, pushed to main
+- 2026-11-19: build-or-buy-an-ai-workflow — written 2026-11-30 with a back-dated publication date, pushed to main
 
 ## Drafted, not yet published
 
@@ -87,7 +88,7 @@ repeatable-ai-workflows-for-your-business
 23. ~~App Wireframes Explained: How to Sketch Your App Before It Is Built (Mobile App Development; mobile-apps)~~ added 2026-11-24 as queue was exhausted (all categories tied at 12; mobile longest since last post; wireframes not yet covered); published 2026-11-24
 
 24. ~~How Much Does an AI Agent Cost? What to Budget For Before You Build (AI Automation; ai-automation)~~ — added 2026-11-30 by the owner after a competitor content review; published 2026-11-18
-25. Build or Buy an AI Workflow? Built-In Tools, Automation Platforms and Custom Work Compared (AI Automation; ai-automation) — added 2026-11-30 by the owner after a competitor content review
+25. ~~Build or Buy an AI Workflow? Built-In Tools, Automation Platforms and Custom Work Compared (AI Automation; ai-automation)~~ — added 2026-11-30 by the owner after a competitor content review; published 2026-11-19
 26. Is AI Automation Worth It? A 90-Day Plan to Measure the Return (AI Automation; ai-automation) — added 2026-11-30 by the owner after a competitor content review
 27. AI for Finance and Accounting Firms: Five Practical Uses and How to Judge Their Value (AI Automation; ai-automation) — added 2026-11-30 by the owner after a competitor content review
 28. How to Evaluate an AI Development Partner: 12 Questions to Ask Before You Sign (AI Automation; ai-automation) — added 2026-11-30 by the owner after a competitor content review
