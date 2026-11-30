@@ -30,7 +30,7 @@ import { templateBriefCopy, templateBriefRedirect, templateChoices } from './tem
 import { pages } from './pages';
 import { pricingCopy } from './pricing';
 import { blogCopy } from './blog';
-import { mobileAppService, services, websiteService } from './services';
+import { automationService, mobileAppService, services, websiteService } from './services';
 import { booking, company, contactRedirect, ui } from './site';
 import { showcase, showcaseIndex, workRedirects } from '../data/showcase';
 import { featuredWork } from './work';
@@ -234,9 +234,9 @@ export const seoPages: Record<string, PageSEO> = {
     description:
       "Explore FinTaxTech's branding, website development, mobile app development and AI Automation services. Based in Dundee, Scotland, working with businesses worldwide.",
   },
-  '/services/ai-automation/': {
-    title: `${automationCopy.name} | Scotland`,
-    description: automationCopy.description,
+  [automationService.route]: {
+    title: automationService.name,
+    description: automationService.description,
   },
   '/services/branding/': {
     title: 'Branding, Logo & Brand Guidelines Design | Scotland',

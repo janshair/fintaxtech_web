@@ -85,7 +85,8 @@ export function structuredData(
   const jobPosting = jobStructuredData(path, job);
   const location = locationFromPath(path);
   const service = services.find((s) => path === `/services/${s.id}/`);
-  const hasLocalServiceMetadata = service?.id === 'mobile-apps' || service?.id === 'websites';
+  const hasLocalServiceMetadata =
+    service?.id === 'mobile-apps' || service?.id === 'websites' || service?.id === 'ai-automation';
   const kit = showcase.find((entry) => entry.url === path);
   const clientProject = path === featuredWork.route ? featuredWork : undefined;
   const isShowcaseIndex = path === showcaseIndex.route;

@@ -1,4 +1,4 @@
-import { mobileAppService, websiteService } from './services';
+import { automationService, mobileAppService, websiteService } from './services';
 
 export const searchMetadata: Record<string, { title: string; description: string }> = {
   '/': {
@@ -14,10 +14,9 @@ export const searchMetadata: Record<string, { title: string; description: string
     title: mobileAppService.seoTitle,
     description: mobileAppService.description,
   },
-  '/services/ai-automation/': {
-    title: 'AI Automation for Small Businesses UK | FinTaxTech',
-    description:
-      'Hand repetitive admin to AI: enquiries, reminders, quotes and summaries. Many owners win back 10 hours or more a week.',
+  [automationService.route]: {
+    title: automationService.seoTitle,
+    description: automationService.description,
   },
   '/services/branding/': {
     title: 'Logo & Brand Design for Small Businesses | FinTaxTech',

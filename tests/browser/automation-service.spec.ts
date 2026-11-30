@@ -1,0 +1,182 @@
+import AxeBuilder from '@axe-core/playwright';
+import { test, expect } from '@playwright/test';
+import { parse, type DefaultTreeAdapterMap } from 'parse5';
+import { automationService } from '../../src/content/services';
+import { booking, company, home } from '../../src/content/site';
+import { featuredWork } from '../../src/content/work';
+
+const headline = 'Less Repetitive Work. More Time for Your Business.';
+const examples = [
+  'AI-Assisted Blogging & Content Publishing',
+  'Personalised Sales Letters & Documents',
+  'Lead Research & Sales Preparation',
+  'AI-Assisted Software Development',
+];
+
+function* elements(
+  node: DefaultTreeAdapterMap['node'],
+): Generator<DefaultTreeAdapterMap['element']> {
+  if ('tagName' in node) yield node;
+  if ('childNodes' in node) for (const child of node.childNodes) yield* elements(child);
+}
+
+function text(node: DefaultTreeAdapterMap['node']): string {
+  if ('value' in node) return node.value;
+  return 'childNodes' in node ? node.childNodes.map(text).join('') : '';
+}
+
+const attr = (node: DefaultTreeAdapterMap['element'], name: string) =>
+  node.attrs.find((attribute) => attribute.name === name)?.value;
+
+test('AI automation examples, evidence and SEO are in the initial HTML', async ({ request }) => {
+  const response = await request.get(automationService.route, { maxRedirects: 0 });
+  expect(response.status()).toBe(200);
+  const document = [...elements(parse(await response.text()))];
+  const byTag = (tag: string) => document.find((node) => node.tagName === tag)!;
+  const description = document.find((node) => attr(node, 'name') === 'description')!;
+  const canonical = document.find((node) => attr(node, 'rel') === 'canonical')!;
+  const url = company.url + automationService.route;
+  expect(text(byTag('title'))).toBe(automationService.seoTitle);
+  expect(attr(description, 'content')).toBe(automationService.description);
+  expect(attr(canonical, 'href')).toBe(url);
+  expect(document.some((node) => attr(node, 'name') === 'robots')).toBe(false);
+
+  const main = byTag('main');
+  const content = [...elements(main)];
+  expect(content.filter((node) => node.tagName === 'h1').map(text)).toEqual([headline]);
+  expect(content.filter((node) => node.tagName === 'h3').map(text)).toEqual([
+    ...examples,
+    'Enquiry Management',
+    'Document Processing',
+    'Business Integrations',
+    'Reporting and Administration',
+  ]);
+  const body = text(main).replace(/\s+/g, ' ');
+  expect(body).toContain('AI-generated outputs can contain errors.');
+  expect(body).toContain(
+    'We build AI-assisted systems and workflows that help businesses produce content, organise information, research opportunities and automate repetitive tasks — with human oversight where it matters.',
+  );
+  expect(body).not.toMatch(
+    /\b(?:pricing|deposits?|budgets?|payment schedules?|full payment|detailed brief)\b|£/i,
+  );
+
+  const tablist = content.find((node) => attr(node, 'role') === 'tablist')!;
+  expect(attr(tablist, 'hidden')).toBe('');
+  const panels = content.filter((node) => node.tagName === 'article');
+  expect(panels).toHaveLength(examples.length);
+  for (const [index, panel] of panels.entries()) {
+    expect(attr(panel, 'hidden')).toBeUndefined();
+    expect(text(panel)).toContain(examples[index]);
+    const parts = [...elements(panel)];
+    const workflow = [...elements(parts.find((node) => node.tagName === 'ol')!)];
+    expect(workflow.filter((node) => node.tagName === 'strong').map(text)).toEqual([
+      'Input',
+      'Processing',
+      'Human review',
+      'Output',
+    ]);
+  }
+  expect(text(panels[0])).toContain('Internal workflow and delivered client project');
+  expect(text(panels[1])).toContain('Anonymised sample letter');
+  expect(text(panels[2])).toContain('Anonymised sample research note');
+  expect(text(panels[3])).toContain('pnpm verify');
+  const image = [...elements(panels[0])].find((node) => node.tagName === 'img')!;
+  expect(attr(image, 'alt')).toBe(featuredWork.automation.outputAlt);
+  expect((await request.get(attr(image, 'src')!)).ok()).toBe(true);
+
+  const links = content.filter((node) => node.tagName === 'a');
+  expect(
+    links
+      .filter((node) => text(node).trim() === home.contactLabel)
+      .map((node) => attr(node, 'href')),
+  ).toEqual([booking.route, booking.route]);
+  const hrefs = links.map((node) => attr(node, 'href'));
+  const caseStudy = `${featuredWork.route}#ask-appliance-automation`;
+  for (const route of [
+    booking.route,
+    '/contact/',
+    '/ai-content-policy/',
+    caseStudy,
+    '/blog/how-to-review-ai-assisted-content/',
+  ]) {
+    expect(hrefs).toContain(route);
+    expect((await request.get(route)).ok()).toBe(true);
+  }
+  expect(hrefs).toContain(featuredWork.automation.articleURL);
+  expect(await (await request.get(featuredWork.route)).text()).toContain(
+    'id="ask-appliance-automation"',
+  );
+
+  const schema = document.find((node) => attr(node, 'type') === 'application/ld+json')!;
+  const graph: { '@type': string | string[]; '@id': string }[] = JSON.parse(text(schema))['@graph'];
+  expect(graph.some((node) => [node['@type']].flat().includes('FAQPage'))).toBe(false);
+  expect(graph.find((node) => node['@type'] === 'Service')).toMatchObject({
+    '@id': url + '#service',
+    name: automationService.name,
+    description: automationService.description,
+    url,
+  });
+});
+
+test('practice tabs support keyboard selection and stay still with reduced motion', async ({
+  page,
+}) => {
+  await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(automationService.route);
+  const tabs = page.getByRole('tablist', { name: 'AI in Practice examples' }).getByRole('tab');
+  await expect(tabs).toHaveCount(4);
+  await tabs.first().press('ArrowRight');
+  await expect(tabs.nth(1)).toBeFocused();
+  await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+  await tabs.nth(1).press('End');
+  await expect(tabs.last()).toBeFocused();
+  await tabs.last().press('Home');
+  await expect(tabs.first()).toBeFocused();
+  await tabs.first().press('ArrowLeft');
+  await expect(tabs.last()).toBeFocused();
+  const panel = page.getByRole('tabpanel', { name: 'Software development' });
+  await expect(page.getByRole('tabpanel')).toHaveCount(1);
+  await expect(panel.getByRole('heading', { name: examples[3] })).toBeVisible();
+  expect(await panel.evaluate((node) => node.getAnimations({ subtree: true }).length)).toBe(0);
+  await tabs.last().press('Tab');
+  await expect(panel).toBeFocused();
+});
+
+for (const width of [320, 375, 768, 1024, 1440]) {
+  test(`automation service layout and keyboard links at ${width}px`, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.route(company.bookingURL, (route) => route.fulfill({ body: '' }));
+    await page.goto(automationService.route);
+    const tabs = page.getByRole('tablist', { name: 'AI in Practice examples' }).getByRole('tab');
+    await expect(tabs).toHaveCount(4);
+    for (const colorScheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme });
+      await expect(page.locator('html')).toHaveAttribute('data-theme', colorScheme);
+      for (const [index, tab] of (await tabs.all()).entries()) {
+        await tab.click();
+        await expect(
+          page.getByRole('tabpanel').getByRole('heading', { name: examples[index] }),
+        ).toBeVisible();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+          width,
+        );
+        expect(
+          (await new AxeBuilder({ page }).include('[data-ai-practice]').analyze()).violations,
+        ).toEqual([]);
+      }
+    }
+    const faq = page
+      .locator('summary')
+      .filter({ hasText: 'Can you connect the tools we already use?' });
+    await faq.press('Enter');
+    await expect(faq).toBeFocused();
+    await expect(faq.locator('..')).toHaveAttribute('open', '');
+    const cta = page.getByRole('link', { name: home.contactLabel }).first();
+    await cta.press('Enter');
+    await expect(page).toHaveURL(booking.route);
+  });
+}

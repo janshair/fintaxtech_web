@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import desktop from '../assets/work/ask-appliance-repairs-desktop.webp';
-import mobile from '../assets/work/ask-appliance-repairs-mobile.webp';
+import blogIndex from '../assets/work/ask-appliance-repairs-blog-index.webp';
+import blogArticle from '../assets/work/ask-appliance-repairs-blog-article.webp';
 import { featuredWork as work } from '../content/work';
 
 const { audit } = work.caseStudy;
@@ -41,19 +41,19 @@ const scores = audit.scores.filter(({ label }) =>
         </div>
         <div class="project-screens">
           <Image
-            src={desktop}
-            alt={work.desktopAlt}
-            widths={[320, 480, 720, 960]}
-            sizes="(min-width: 74rem) 350px, (min-width: 64rem) 31vw, 62vw"
+            src={blogIndex}
+            alt="Ask Appliance Repairs blog index with appliance advice and links to repair guides."
+            widths={[240, 360, 520, 720]}
+            sizes="(min-width: 74rem) 260px, (min-width: 64rem) 24vw, 44vw"
             format="webp"
             loading="lazy"
             decoding="async"
           />
           <Image
-            src={mobile}
-            alt={work.mobileAlt}
-            widths={[120, 180, 260, 390]}
-            sizes="(min-width: 74rem) 132px, (min-width: 64rem) 12vw, 23vw"
+            src={blogArticle}
+            alt={work.automation.outputAlt}
+            widths={[240, 360, 520, 720]}
+            sizes="(min-width: 74rem) 225px, (min-width: 64rem) 21vw, 39vw"
             format="webp"
             loading="lazy"
             decoding="async"
@@ -139,7 +139,7 @@ const scores = audit.scores.filter(({ label }) =>
   }
   .project-screens {
     display: grid;
-    grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     align-items: center;
     gap: var(--space-2);
     padding: clamp(var(--space-2), 2vw, var(--space-5));

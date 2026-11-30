@@ -1,4 +1,9 @@
 ---
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
 const envelope = 'M3 5h18v14H3z M3 6l9 7 9-7';
 const enquiries = [
   { subject: 'Website enquiry', category: 'Website' },
@@ -7,11 +12,14 @@ const enquiries = [
   { subject: 'Booking request', category: 'Bookings' },
   { subject: 'Invoice question', category: 'Accounts' },
   { subject: 'Customer feedback', category: 'Feedback' },
-];
+].filter(({ category }) => !compact || ['Website', 'Bookings', 'Accounts'].includes(category));
 const workflow = [
-  { label: 'Capture Enquiries', icon: 'M3 4h18v16H3z M3 5l9 8 9-8' },
-  { label: 'Categorise Automatically', icon: 'M3 5h18l-7 8v5l-4 2v-7z' },
-  { label: 'Ready for Human Review', icon: 'M16 8l-5 5-3-3 M21 11a9 9 0 1 1-18 0 9 9 0 0 1 18 0z' },
+  { label: compact ? 'Capture' : 'Capture Enquiries', icon: 'M3 4h18v16H3z M3 5l9 8 9-8' },
+  { label: compact ? 'Categorise' : 'Categorise Automatically', icon: 'M3 5h18l-7 8v5l-4 2v-7z' },
+  {
+    label: compact ? 'Human Review' : 'Ready for Human Review',
+    icon: 'M16 8l-5 5-3-3 M21 11a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',
+  },
 ];
 ---
 
@@ -20,7 +28,9 @@ const workflow = [
     <section class="demo-panel manual" aria-labelledby="hero-demo-before">
       <div class="panel-heading">
         <p>Before</p>
-        <h2 id="hero-demo-before">Manually processing enquiries</h2>
+        <h2 id="hero-demo-before">
+          {compact ? 'Sorting enquiries by hand' : 'Manually processing enquiries'}
+        </h2>
       </div>
       <ul class="enquiries" role="list">
         {
@@ -65,7 +75,9 @@ const workflow = [
     <section class="demo-panel organised" aria-labelledby="hero-demo-after">
       <div class="panel-heading">
         <p>With FinTaxTech</p>
-        <h2 id="hero-demo-after">Enquiries organised automatically</h2>
+        <h2 id="hero-demo-after">
+          {compact ? 'Enquiries sorted for review' : 'Enquiries organised automatically'}
+        </h2>
       </div>
       <ul class="enquiries" role="list">
         {

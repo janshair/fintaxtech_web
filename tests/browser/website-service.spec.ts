@@ -70,8 +70,8 @@ test('website service evidence, discoverability and SEO are in the initial HTML'
   const evidence = [...elements(project)];
   const screenshots = evidence.filter((node) => node.tagName === 'img');
   expect(screenshots.map((node) => attr(node, 'alt'))).toEqual([
-    featuredWork.desktopAlt,
-    featuredWork.mobileAlt,
+    'Ask Appliance Repairs blog index with appliance advice and links to repair guides.',
+    featuredWork.automation.outputAlt,
   ]);
   for (const image of screenshots) {
     expect((await request.get(attr(image, 'src')!)).ok()).toBe(true);

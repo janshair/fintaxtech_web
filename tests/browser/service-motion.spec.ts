@@ -3,7 +3,10 @@ import AxeBuilder from '@axe-core/playwright';
 import { services, serviceCopy } from '../../src/content/services';
 import { serviceMotion } from '../../src/content/service-motion';
 
-const sharedServicePages = services.filter(({ id }) => id !== 'mobile-apps' && id !== 'websites');
+const diagramServices = services.filter(({ id }) => id !== 'ai-automation');
+const sharedServicePages = diagramServices.filter(
+  ({ id }) => id !== 'mobile-apps' && id !== 'websites',
+);
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
@@ -130,7 +133,7 @@ for (const service of sharedServicePages) {
 test('all service hero diagrams remain complete without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  for (const service of services) {
+  for (const service of diagramServices) {
     await page.goto(`http://localhost:4323/services/${service.id}/`);
     await expect(page.locator('[data-service-hero]')).toHaveAccessibleName(
       serviceMotion[service.id].heroLabel,

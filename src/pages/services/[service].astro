@@ -13,7 +13,10 @@ import { ui, home } from '../../content/site';
 import { serviceExamples } from '../../data/showcase';
 export function getStaticPaths() {
   return services
-    .filter((service) => service.id !== 'mobile-apps' && service.id !== 'websites')
+    .filter(
+      (service) =>
+        service.id !== 'mobile-apps' && service.id !== 'websites' && service.id !== 'ai-automation',
+    )
     .map((service) => ({ params: { service: service.id }, props: { service } }));
 }
 const { service: s } = Astro.props;

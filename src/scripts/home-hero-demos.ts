@@ -3,8 +3,8 @@ const toggle = demo?.querySelector<HTMLButtonElement>('[data-hero-playback="demo
 const tablist = demo?.querySelector<HTMLElement>('[role="tablist"]');
 const fallback = demo?.querySelector<HTMLElement>('[data-tab-fallback]');
 
-if (demo && toggle && tablist && fallback) {
-  const tabs = [...tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+if (demo && toggle) {
+  const tabs = [...(tablist?.querySelectorAll<HTMLButtonElement>('[role="tab"]') ?? [])];
   const panels = [...demo.querySelectorAll<HTMLElement>('[data-demo-panel]')].map((panel) => ({
     panel,
     scene: panel.querySelector<HTMLElement>('[data-demo-scene]'),
@@ -88,7 +88,7 @@ if (demo && toggle && tablist && fallback) {
   for (const [index, tab] of tabs.entries()) {
     tab.addEventListener('click', () => selectTab(index));
   }
-  tablist.addEventListener('keydown', (event) => {
+  tablist?.addEventListener('keydown', (event) => {
     const length = tabs.length;
     const previous = (active - 1 + length) % length;
     const next = (active + 1) % length;
@@ -147,7 +147,7 @@ if (demo && toggle && tablist && fallback) {
     observer.observe(demo);
   }
 
-  fallback.hidden = true;
-  tablist.hidden = false;
+  if (fallback) fallback.hidden = true;
+  if (tablist) tablist.hidden = false;
   syncPlayback();
 }

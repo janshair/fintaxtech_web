@@ -14,7 +14,7 @@ for (const width of [390, 1440]) {
       ['branding', 'How are concepts and revisions agreed?', 'consolidated feedback list'],
       ['websites', 'Is website copy included?', 'approved copy and images'],
       ['mobile-apps', 'Can my app work offline?', 'synchronise'],
-      ['ai-automation', 'Will a person still need to review the results?', 'exception handling'],
+      ['ai-automation', 'Will a person still need to review the results?', 'missing or wrong'],
     ];
     for (const [service, question, answer] of examples) {
       await page.goto(`/services/${service}/`);
@@ -30,11 +30,11 @@ for (const width of [390, 1440]) {
       );
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     }
-    await page.getByRole('link', { name: 'How project scope and pricing are agreed' }).click();
+    await page.getByRole('link', { name: 'Read our AI use and content policy' }).click();
+    await expect(page).toHaveURL('/ai-content-policy/');
     await expect(
-      page.getByRole('heading', { name: 'What determines the price of AI automation?' }),
+      page.getByRole('heading', { name: 'AI use and content policy', level: 1 }),
     ).toBeVisible();
-    await expect(page.locator('main')).toContainText('do not commission work');
   });
 }
 

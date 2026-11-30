@@ -17,6 +17,14 @@ export const mobileAppService = {
     'Native iOS and Android apps, Flutter and Kotlin Multiplatform development from Dundee, Scotland. New apps and rebuilds for businesses across the UK.',
 };
 
+export const automationService = {
+  route: automationCopy.redirect.destination,
+  name: automationCopy.name,
+  seoTitle: 'AI Automation for Small Businesses in the UK | FinTaxTech',
+  description:
+    'AI automation from Dundee, Scotland. See how we use AI for content publishing, sales preparation and software development, with human review.',
+};
+
 export const services = [
   {
     id: 'branding',
