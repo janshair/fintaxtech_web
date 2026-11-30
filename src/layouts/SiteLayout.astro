@@ -42,7 +42,9 @@ interface Props {
   socialDescription?: string;
 }
 const pathname = Astro.url.pathname.replace(/(\.html)\/$/, '$1').replace(/^\/404\/$/, '/404.html');
-const allowAssistantInvitation = !/^\/(?:start|enquiry|client|estimate)(?:\/|$)/.test(pathname);
+const allowAssistantInvitation = !/^\/(?:book|start|enquiry|client|estimate)(?:\/|$)/.test(
+  pathname,
+);
 const locationPage = locationFromPath(pathname);
 const startHref = locationPage ? locationStartURL(locationPage) : '/start/';
 const configured = seoPages[pathname];

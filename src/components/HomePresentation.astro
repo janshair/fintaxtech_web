@@ -173,9 +173,9 @@ const startHref = location ? locationStartURL(location) : '/start/';
   ) : (
     <FinalCTA
       inline
-      href="/contact/"
+      href={booking.route}
       label={c.contactLabel}
-      description="Share the problem you want to solve and what your team uses today."
+      description="Book a consultation to talk through the problem you want to solve and what your team uses today."
     />
   )
 }

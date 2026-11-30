@@ -4,9 +4,15 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 
 <SiteLayout title={ui.bookAppointment} description={booking.description}>
-  <section class="container section booking-page">
-    <h1>{ui.bookAppointment}</h1>
-    <p class="lead">{booking.description}</p>
+  <section class="container section booking-page" aria-labelledby="booking-title">
+    <header class="booking-intro">
+      <h1 id="booking-title">{ui.bookAppointment}</h1>
+      <p class="lead">{booking.intro}</p>
+      <p class="muted">{booking.confirmation}</p>
+    </header>
+    <p class="booking-alternative">
+      Prefer to send a message? <a class="text-link" href="/contact/">{booking.contactLabel}</a>.
+    </p>
     <a
       href="/"
       class="button booking-close"
@@ -22,13 +28,31 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 </SiteLayout>
 
 <style>
+  .booking-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--space-3);
+  }
+  .booking-intro,
+  .booking-page iframe {
+    grid-column: 1 / -1;
+  }
+  .booking-intro p {
+    max-width: var(--reading);
+    margin-block: var(--space-3);
+  }
+  .booking-alternative {
+    align-self: center;
+    margin: 0;
+    font-size: var(--small);
+  }
   .booking-close {
+    align-self: start;
     position: sticky;
     inset-block-start: var(--space-3);
     z-index: 1;
     display: flex;
     width: 46px;
-    margin-inline-start: auto;
     padding: 0;
     background: var(--surface);
   }

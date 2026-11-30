@@ -22,6 +22,60 @@ async function openHome(page: Page) {
   await page.goto('/');
 }
 
+function* elements(
+  node: DefaultTreeAdapterMap['node'],
+): Generator<DefaultTreeAdapterMap['element']> {
+  if ('tagName' in node) yield node;
+  if ('childNodes' in node) for (const child of node.childNodes) yield* elements(child);
+}
+
+const attribute = (node: DefaultTreeAdapterMap['element'], name: string) =>
+  node.attrs.find((attr) => attr.name === name)?.value;
+
+test('consultation and alternative enquiry routes are connected in the initial HTML', async ({
+  request,
+}) => {
+  const documents = await Promise.all(
+    ['/', booking.route, '/contact/', '/start/'].map(async (path) => {
+      const response = await request.get(path);
+      expect(response.ok(), path).toBe(true);
+      return [...elements(parse(await response.text()))];
+    }),
+  );
+  const [homepage, consultation, contact, start] = documents;
+  const ctas = homepage.filter(
+    (node) =>
+      node.tagName === 'a' &&
+      node.childNodes.some((child) => 'value' in child && child.value.trim() === home.contactLabel),
+  );
+  expect(ctas.map((link) => attribute(link, 'href'))).toEqual([booking.route, booking.route]);
+  const book = consultation.find((node) => attribute(node, 'aria-labelledby') === 'booking-title')!;
+  const bookingContent = [...elements(book)];
+  expect(bookingContent.filter((node) => node.tagName === 'form')).toHaveLength(0);
+  const calendar = bookingContent.find((node) => node.tagName === 'iframe')!;
+  expect(attribute(calendar, 'src')).toBe(company.bookingURL);
+  expect(attribute(calendar, 'title')).toBe(ui.bookAppointment);
+  expect(
+    bookingContent.some((node) => node.tagName === 'a' && attribute(node, 'href') === '/contact/'),
+  ).toBe(true);
+  const canonical = consultation.find((node) => attribute(node, 'rel') === 'canonical')!;
+  expect(attribute(canonical, 'href')).toBe(company.url + booking.route);
+  expect(
+    consultation.some((node) => attribute(node, 'data-assistant-invitation') !== undefined),
+  ).toBe(false);
+  expect(
+    contact.some((node) => node.tagName === 'form' && attribute(node, 'id') === 'contact-form'),
+  ).toBe(true);
+  expect(
+    contact.some((node) => node.tagName === 'a' && attribute(node, 'href') === '/start/'),
+  ).toBe(true);
+  expect(
+    start.some(
+      (node) => node.tagName === 'a' && attribute(node, 'href') === '/enquiry/?service=branding',
+    ),
+  ).toBe(true);
+});
+
 test('closing the appointment booking page returns home', async ({ page }) => {
   await page.route(company.bookingURL, (route) =>
     route.fulfill({ contentType: 'text/html', body: '<h1>Google Calendar booking</h1>' }),
@@ -36,6 +90,8 @@ test('closing the appointment booking page returns home', async ({ page }) => {
   await page.locator('.hero').getByRole('link', { name: ui.bookAppointment }).click();
   await expect(page).toHaveURL(booking.route);
   await expect(page.getByRole('heading', { name: ui.bookAppointment })).toBeVisible();
+  await expect(page.locator('.booking-page')).toContainText(booking.intro);
+  await expect(page.locator('.booking-page')).toContainText(booking.confirmation);
   await expect(page.frameLocator('iframe').getByRole('heading')).toHaveText(
     'Google Calendar booking',
   );
@@ -44,13 +100,24 @@ test('closing the appointment booking page returns home', async ({ page }) => {
   );
   await expect(page.getByRole('link', { name: ui.backHome, exact: true })).toHaveCount(0);
   const close = page.getByRole('link', { name: booking.closeLabel });
-  for (const width of [390, 1440]) {
+  const contact = page.getByRole('link', { name: booking.contactLabel });
+  for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       width,
     );
     await expect(close).toBeVisible();
+    await expect(contact).toBeVisible();
   }
+  await contact.press('Enter');
+  await expect(page).toHaveURL('/contact/');
+  const submit = page.getByRole('button', { name: 'Send message' });
+  await submit.press('Enter');
+  await expect(page.locator('#cf-error')).toContainText('Please fill in all required fields');
+  await page.locator('.final-cta').getByRole('link', { name: ui.start }).press('Enter');
+  await expect(page).toHaveURL('/start/');
+  await expect(page.locator('#start-choose a[href^="/enquiry/"]')).not.toHaveCount(0);
+  await page.goto(booking.route);
   await close.press('Enter');
   await expect(page).toHaveURL('/');
 });
@@ -101,7 +168,7 @@ test('homepage explains all services, links to booking and presents genuine work
   );
   await expect(
     page.locator('.final-cta').getByRole('link', { name: home.contactLabel }),
-  ).toHaveAttribute('href', '/contact/');
+  ).toHaveAttribute('href', booking.route);
   const work = page.locator('#choose + #case-studies');
   await expect(work.getByRole('heading', { name: 'Case Studies', level: 2 })).toBeVisible();
   await expect(work.getByRole('tab')).toHaveCount(caseStudies.length);
@@ -161,14 +228,6 @@ test('all three case studies have readable content and links in the initial HTML
   const response = await request.get('/');
   expect(response.ok()).toBe(true);
   const document = parse(await response.text());
-  function* elements(
-    node: DefaultTreeAdapterMap['node'],
-  ): Generator<DefaultTreeAdapterMap['element']> {
-    if ('tagName' in node) yield node;
-    if ('childNodes' in node) for (const child of node.childNodes) yield* elements(child);
-  }
-  const attribute = (node: DefaultTreeAdapterMap['element'], name: string) =>
-    node.attrs.find((attr) => attr.name === name)?.value;
   const work = [...elements(document)].find((node) => attribute(node, 'id') === 'case-studies')!;
   const projects = [...elements(work)];
   const tablist = projects.find((node) => attribute(node, 'role') === 'tablist')!;

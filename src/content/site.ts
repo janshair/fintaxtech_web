@@ -60,6 +60,10 @@ export const ui = {
 export const booking = {
   route: '/book/',
   description: 'Choose an available time to discuss your project with FinTaxTech on Google Meet.',
+  intro: 'Use this 30-minute Google Meet consultation to discuss your goals, what you need and the next step for your project.',
+  confirmation:
+    'Choose an available time in the calendar below. After booking, check your email for Google Calendar’s confirmation and the Google Meet details.',
+  contactLabel: 'Use the contact form',
   closeLabel: 'Close booking and return to home',
 };
 export const contactRedirect = {
