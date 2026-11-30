@@ -48,4 +48,10 @@ const items = breadcrumbs(
     content: '/';
     margin-right: var(--space-2);
   }
+  @media (width <= 25rem) {
+    .breadcrumbs li:last-child {
+      flex-basis: 100%;
+      overflow-wrap: anywhere;
+    }
+  }
 </style>

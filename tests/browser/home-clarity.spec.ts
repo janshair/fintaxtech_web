@@ -120,7 +120,9 @@ test('closing the appointment booking page returns home', async ({ page }) => {
   await expect(page).toHaveURL('/contact/');
   const submit = page.getByRole('button', { name: 'Send message' });
   await submit.press('Enter');
-  await expect(page.locator('#cf-error')).toContainText('Please fill in all required fields');
+  const name = page.getByRole('textbox', { name: 'Your name' });
+  await expect(name).toBeFocused();
+  await expect(name).toHaveAccessibleDescription('Enter your name.');
   await page.locator('.final-cta').getByRole('link', { name: ui.start }).press('Enter');
   await expect(page).toHaveURL('/start/');
   await expect(page.locator('#start-choose a[href^="/enquiry/"]')).not.toHaveCount(0);

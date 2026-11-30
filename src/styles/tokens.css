@@ -5,6 +5,7 @@
   --text: #0b0d10;
   --muted: #596170;
   --border: #d8dce3;
+  --control-border: color-mix(in srgb, var(--muted) 68%, var(--border));
   --accent: #2563eb;
   --on-accent: #fff;
   --success: #16865b;

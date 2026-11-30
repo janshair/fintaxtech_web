@@ -1,6 +1,7 @@
 import { appIndexText } from '../lib/app-llms';
 import { absoluteURL } from '../lib/seo';
 import { company } from '../content/site';
+import { publicProfiles } from '../content/social';
 import summary from '../content/llms.txt?raw';
 import { locations } from '../content/locations';
 import { serviceLocationPages } from '../content/service-locations';
@@ -52,6 +53,10 @@ export async function GET() {
     `${summary
       .replace('{{COMPANY_DESCRIPTION}}', company.description)
       .replace('{{COMPANY_TAGLINE}}', company.tagline)
+      .replace(
+        '{{OFFICIAL_PROFILES}}',
+        publicProfiles.map(({ label, url }) => `- [${label}](${url})`).join('\n'),
+      )
       .replace('{{PUBLISHED_APPS}}', appIndexText())
       .replace('{{PRICING}}', pricingSummaryText())
       .trimEnd()}\n\n${work}\n\n${areas}\n\n${articles}\n`,

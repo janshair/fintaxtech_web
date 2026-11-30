@@ -34,11 +34,20 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
       required
       placeholder="Tell us a little about your project or question…"></textarea>
   </div>
-  <div id="cf-error" class="error" role="alert" aria-live="polite"></div>
-  <button type="submit" class="button primary" id="cf-submit">Send message</button>
+  <div id="cf-error" class="error" role="alert"></div>
+  <button type="submit" class="button primary" id="cf-submit" disabled>Send message</button>
 </form>
+<noscript>
+  <p>
+    To send a message without JavaScript, email <a href="mailto:ask@fintaxtech.co.uk"
+      >ask@fintaxtech.co.uk</a
+    >.
+  </p>
+</noscript>
 <div id="cf-success" class="cf-success" role="status" tabindex="-1" hidden>
-  <p><strong>Your message has been delivered.</strong> We aim to reply within two UK business days.</p>
+  <p>
+    <strong>Your message has been delivered.</strong> We aim to reply within two UK business days.
+  </p>
 </div>
 
 <script>
@@ -48,14 +57,54 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
   const submitBtn = document.querySelector<HTMLButtonElement>('#cf-submit')!;
   const errorBox = document.querySelector<HTMLElement>('#cf-error')!;
   const successBox = document.querySelector<HTMLElement>('#cf-success')!;
+  const requiredFields = form.querySelectorAll<
+    HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+  >('[required]');
+  const requiredMessages: Record<string, string> = {
+    name: 'Enter your name.',
+    email: 'Enter your email address.',
+    service: 'Choose a service.',
+    message: 'Enter your message.',
+  };
+  const fieldError = document.createElement('p');
+  fieldError.id = 'cf-field-error';
+  fieldError.className = 'contact-field-error';
+  let invalidField: (typeof requiredFields)[number] | undefined;
+
+  function validationMessage(field: (typeof requiredFields)[number]) {
+    if (!field.value.trim()) return requiredMessages[field.name];
+    if (field.validity.typeMismatch)
+      return 'Enter an email address in the format name@example.com.';
+  }
+
+  function clearFieldError() {
+    invalidField?.removeAttribute('aria-invalid');
+    invalidField?.removeAttribute('aria-describedby');
+    invalidField = undefined;
+    fieldError.remove();
+  }
+
+  form.addEventListener('input', (event) => {
+    if (invalidField && event.target === invalidField && !validationMessage(invalidField)) {
+      clearFieldError();
+    }
+  });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (submitBtn.disabled) return;
     errorBox.textContent = '';
 
-    const data = Object.fromEntries(new FormData(form));
-    if (!data.name || !data.email || !data.service || !data.message) {
-      errorBox.textContent = 'Please fill in all required fields before sending.';
+    clearFieldError();
+    for (const field of requiredFields) {
+      const message = validationMessage(field);
+      if (!message) continue;
+      invalidField = field;
+      fieldError.textContent = message;
+      field.after(fieldError);
+      field.setAttribute('aria-describedby', fieldError.id);
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
       return;
     }
     if (!web3formsKey) {
@@ -64,6 +113,9 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
       return;
     }
 
+    const data = Object.fromEntries(
+      Array.from(new FormData(form), ([name, value]) => [name, String(value).trim()]),
+    );
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending…';
 
@@ -79,10 +131,12 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Send message';
+      if (document.activeElement === document.body && !form.hidden) submitBtn.focus();
     }
   });
+  submitBtn.disabled = false;
 
-  async function sendWeb3Forms(data: Record<string, FormDataEntryValue>, key: string) {
+  async function sendWeb3Forms(data: Record<string, string>, key: string) {
     const res = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -119,12 +173,20 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
   select {
     width: 100%;
     padding: var(--space-4);
-    border: 1px solid var(--border);
+    border: 1px solid var(--control-border);
     border-radius: var(--radius);
     background: var(--surface);
     color: var(--text);
     font: inherit;
     cursor: pointer;
+  }
+  #contact-form [aria-invalid='true'] {
+    border-color: var(--error);
+  }
+  #contact-form :global(.contact-field-error) {
+    margin: 0;
+    color: var(--error);
+    font-size: var(--small);
   }
   .cf-success {
     max-width: var(--reading);
@@ -132,6 +194,5 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
     padding: var(--space-5);
     border: 1px solid var(--success);
     border-radius: var(--radius);
-    color: var(--success);
   }
 </style>

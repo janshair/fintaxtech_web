@@ -148,14 +148,7 @@ for (const file of (await files('dist')).filter((f) => f.endsWith('.html'))) {
       details.map((n) => text(elements(n, 'p')[0])),
     );
   }
-  assert(
-    org.sameAs.some(
-      (url) =>
-        url ===
-        'https://www.google.com/maps/place/Fintaxtech+Ltd/data=!4m2!3m1!1s0x0:0x1ad7a271b0b7a76d',
-    ),
-    path,
-  );
+  assert(org.sameAs.includes('https://share.google/3Ogzng7jH5l6DhgV4'), path);
   assert(
     graph.some((n) => n['@type'] === 'WebSite'),
     path,
