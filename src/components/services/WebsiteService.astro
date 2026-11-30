@@ -1,0 +1,293 @@
+---
+import FinalCTA from '../FinalCTA.astro';
+import ServiceHeroVisual from '../ServiceHeroVisual.astro';
+import WebsiteProjectShowcase from '../WebsiteProjectShowcase.astro';
+import { booking, home } from '../../content/site';
+import '../../styles/home-motion.css';
+
+import type { ServiceLocationPage } from '../../content/service-locations';
+
+interface Props {
+  location?: ServiceLocationPage;
+}
+const { location } = Astro.props;
+
+const capabilities = [
+  {
+    title: 'Responsive business websites',
+    description:
+      'Launch a new website or rebuild an existing one. Make services, locations and contact details easy to find on a phone, tablet or desktop.',
+  },
+  {
+    title: 'Booking and ecommerce',
+    description:
+      'Help customers book a service or buy online. Collect the details your team needs before the appointment or order reaches you.',
+  },
+  {
+    title: 'Web applications and dashboards',
+    description:
+      'Build tools for customer accounts, order tracking or internal reporting, with one place to see and manage the information you use.',
+  },
+  {
+    title: 'Integrations',
+    description:
+      'Connect your website to booking tools, customer records or other systems so your team spends less time re-entering information.',
+  },
+];
+
+const discoverability = [
+  {
+    title: 'SEO',
+    name: 'Search engine optimisation',
+    description:
+      'Help search engines find and understand your pages. We organise services with clear headings, page titles, internal links and a sitemap. We describe the local areas or wider markets you actually serve.',
+  },
+  {
+    title: 'AEO',
+    name: 'Answer engine optimisation',
+    description:
+      'Give people direct, useful answers to the questions they ask before getting in touch. A service page can explain what you cover, where you work and what customers should have ready.',
+  },
+  {
+    title: 'GEO',
+    name: 'Generative engine optimisation',
+    description:
+      'Make your business information easier for AI-assisted search tools to interpret. We keep the facts consistent across your pages and use structured data where it adds useful context.',
+  },
+];
+
+const questions = [
+  {
+    question: 'Can you redesign my existing website?',
+    answer:
+      'Yes. We build new websites and complete rebuilds. We agree which content and URLs to keep and plan redirects for pages that move.',
+  },
+  {
+    question: 'Is website copy included?',
+    answer:
+      'We can write website copy as part of the agreed scope, or work with approved copy and images you supply.',
+  },
+  {
+    question: 'Who owns the website and accounts?',
+    answer:
+      'Your domain, repository, email, analytics and service accounts stay in your name. We agree what is handed over and identify any third-party licences upfront.',
+  },
+  {
+    question: 'How do you handle accessibility and support?',
+    answer:
+      'We check keyboard access, labels, contrast and mobile layouts. We agree which fixes and ongoing support are covered after launch.',
+  },
+];
+---
+
+<header class="container website-service-hero">
+  <div>
+    <h1>{location?.heading ?? 'Website design and development in Scotland'}</h1>
+    <p class="lead">
+      Help customers find your services, understand why they can trust your business and send an
+      enquiry with the right details. Answer common questions upfront so your team spends less time
+      repeating the basics.
+    </p>
+    <p class="muted service-region">
+      {
+        location?.intro ??
+          'Based in Dundee, Scotland. We work remotely with businesses across the UK and worldwide.'
+      }
+    </p>
+    <div class="actions">
+      <a class="button primary" href={booking.route}>{home.contactLabel}</a>
+      <a class="text-link service-contact" href="/contact/">Contact us</a>
+    </div>
+  </div>
+  <ServiceHeroVisual service="websites" />
+</header>
+<slot name="after-hero" />
+
+<WebsiteProjectShowcase />
+
+<section class="section website-section" aria-labelledby="website-capabilities-title">
+  <div class="container">
+    <h2 id="website-capabilities-title">What we can build</h2>
+    <ul class="website-cards capability-grid" role="list">
+      {
+        capabilities.map(({ title, description }) => (
+          <li>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="actions">
+      <a class="text-link" href="/templates/website/motion/">
+        Browse animated website templates <span aria-hidden="true">→</span>
+      </a>
+    </p>
+  </div>
+</section>
+
+<section
+  class="section website-section website-discovery"
+  aria-labelledby="website-discovery-title"
+>
+  <div class="container">
+    <h2 id="website-discovery-title">Help customers find your website</h2>
+    <p class="muted">
+      We use a clear page structure and check loading speed and mobile usability, so people can find
+      and use the right information on any screen.
+    </p>
+    <ul class="website-cards discovery-grid" role="list">
+      {
+        discoverability.map(({ title, name, description }) => (
+          <li>
+            <h3>
+              {title} <span>{name}</span>
+            </h3>
+            <p>{description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section website-section website-faq" aria-labelledby="website-faq-title">
+  <div class="container">
+    <h2 id="website-faq-title">Questions before we begin</h2>
+    <div class="website-faq-list">
+      {
+        questions.map(({ question, answer }) => (
+          <details>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<FinalCTA
+  inline
+  title="Tell us what your website needs to do"
+  description="Talk through what customers need to find, what they should be able to do and which tools your website needs to connect to."
+  href={booking.route}
+  label={home.contactLabel}
+/>
+
+<script>
+  import '../../scripts/home-motion';
+</script>
+
+<style>
+  .website-service-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(var(--space-4), 4vw, var(--space-8));
+    padding-block: clamp(var(--space-6), 5vw, var(--space-9));
+  }
+  .website-service-hero h1 {
+    max-width: 19ch;
+    font-size: clamp(2.25rem, 5.5vw, 4.125rem);
+  }
+  .website-service-hero .lead {
+    margin-block: var(--space-4);
+  }
+  .service-region {
+    margin-block-end: 0;
+    font-size: var(--small);
+  }
+  .service-contact {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+  .website-service-hero :global([data-service-hero]) {
+    width: min(100%, 24rem);
+    justify-self: center;
+  }
+  .website-section {
+    padding-block: clamp(var(--space-7), 6vw, var(--space-9));
+  }
+  .website-section .actions {
+    margin-block-end: 0;
+  }
+  .website-discovery {
+    background: color-mix(in srgb, var(--soft) 45%, var(--bg));
+  }
+  .website-discovery h2 {
+    margin-block-end: var(--space-3);
+  }
+  .website-discovery .muted {
+    max-width: 62ch;
+  }
+  .website-cards {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .website-cards li {
+    min-width: 0;
+    margin: 0;
+    padding: clamp(var(--space-4), 2vw, var(--space-5));
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--surface);
+  }
+  .website-cards h3 {
+    margin-block-end: var(--space-2);
+  }
+  .website-cards p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .discovery-grid h3 {
+    color: var(--accent);
+  }
+  .discovery-grid h3 span {
+    display: block;
+    margin-block-start: var(--space-1);
+    color: var(--text);
+    font-size: var(--body);
+  }
+  .website-faq-list {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--reading);
+  }
+  .website-faq details {
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: 0.625rem;
+    background: var(--surface);
+  }
+  .website-faq details[open] {
+    border-color: var(--accent);
+  }
+  .website-faq summary {
+    min-block-size: 44px;
+    padding-block: var(--space-2);
+  }
+  .website-faq summary::marker {
+    color: var(--accent);
+  }
+  .website-faq details p {
+    margin-block-start: var(--space-2);
+  }
+  @media (--tablet) {
+    .website-service-hero {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    }
+    .capability-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (--selector-desktop) {
+    .discovery-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

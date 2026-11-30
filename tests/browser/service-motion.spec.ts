@@ -1,133 +1,195 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { services, serviceCopy } from '../../src/content/services';
+import { parse, type DefaultTreeAdapterMap } from 'parse5';
+import { brandingService, services } from '../../src/content/services';
+import { booking, company, home } from '../../src/content/site';
 import { serviceMotion } from '../../src/content/service-motion';
+import { featuredWork as work } from '../../src/content/work';
 
+const headline = 'Make Your Business Recognisable. Build a Brand Customers Remember.';
+const description =
+  'We create distinctive brand identities and professional digital designs that help businesses communicate clearly, establish trust and maintain a consistent visual presence.';
+const brandAnchor = work.route + '#ask-appliance-brand';
 const diagramServices = services.filter(({ id }) => id !== 'ai-automation');
-const sharedServicePages = diagramServices.filter(
-  ({ id }) => id !== 'mobile-apps' && id !== 'websites',
-);
+const assetNames = ['primary logo', 'brand guide cover', 'colour palette', 'typography'];
 
-test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
+test('branding copy, project evidence and metadata are in the initial HTML', async ({
+  request,
+}) => {
+  const response = await request.get(brandingService.route);
+  expect(response.ok()).toBe(true);
+  const document = parse(await response.text());
+  function* elements(
+    node: DefaultTreeAdapterMap['node'],
+  ): Generator<DefaultTreeAdapterMap['element']> {
+    if ('tagName' in node) yield node;
+    if ('childNodes' in node) for (const child of node.childNodes) yield* elements(child);
+  }
+  const attr = (node: DefaultTreeAdapterMap['element'], name: string) =>
+    node.attrs.find((attribute) => attribute.name === name)?.value;
+  function text(node: DefaultTreeAdapterMap['node']): string {
+    if ('value' in node) return node.value;
+    return 'childNodes' in node ? node.childNodes.map(text).join('') : '';
+  }
+  const all = [...elements(document)];
+  const main = [...elements(all.find(({ tagName }) => tagName === 'main')!)];
+  const mainText = text(main[0]).replace(/\s+/g, ' ');
+  expect(main.filter(({ tagName }) => tagName === 'h1').map(text)).toEqual([headline]);
+  for (const phrase of [
+    description,
+    'Selected Branding Work',
+    work.name,
+    'provides design services only',
+    'Logo design and visual identity',
+    'Brand colours and typography',
+    'Brand guidelines',
+    'Business card and stationery design',
+    'Social media graphics',
+    'Digital marketing assets',
+    'Brand refreshes and redesigns',
+  ]) {
+    expect(mainText).toContain(phrase);
+  }
+  expect(mainText).not.toMatch(/\b(?:price|pricing|payments?|deposits?|budgets?)\b/i);
+  expect(text(all.find(({ tagName }) => tagName === 'title')!)).toBe(brandingService.seoTitle);
+  const canonical = company.url + brandingService.route;
+  expect(
+    attr(
+      all.find((node) => attr(node, 'rel') === 'canonical')!,
+      'href',
+    ),
+  ).toBe(canonical);
+  expect(
+    attr(
+      all.find((node) => attr(node, 'name') === 'description')!,
+      'content',
+    ),
+  ).toBe(brandingService.description);
+  expect(all.some((node) => attr(node, 'name') === 'robots')).toBe(false);
+  const graph = all
+    .filter((node) => attr(node, 'type') === 'application/ld+json')
+    .flatMap((node) => JSON.parse(text(node))['@graph']);
+  expect(graph.filter((node) => node['@type'] === 'Service')).toEqual([
+    expect.objectContaining({
+      '@id': canonical + '#service',
+      name: brandingService.name,
+      description: brandingService.description,
+    }),
+  ]);
+  expect(graph.some((node) => [node['@type']].flat().includes('FAQPage'))).toBe(false);
+
+  const links = main.filter(({ tagName }) => tagName === 'a');
+  expect(
+    links.filter((a) => text(a).trim() === home.contactLabel).map((a) => attr(a, 'href')),
+  ).toEqual([booking.route, booking.route]);
+  const project = main.find((node) => attr(node, 'aria-labelledby') === 'branding-project-title')!;
+  const assets = [...elements(project)].filter(({ tagName }) => tagName === 'figure');
+  expect(assets).toHaveLength(4);
+  expect(
+    assets.map((asset) =>
+      attr(
+        [...elements(asset)].find(({ tagName }) => tagName === 'img')!,
+        'alt',
+      ),
+    ),
+  ).toEqual([work.brand.logoAlt, ...work.brand.guide.map(([, alt]) => alt)]);
+  for (const asset of assets) {
+    const original = [...elements(asset)].find(({ tagName }) => tagName === 'a')!;
+    const image = await request.get(attr(original, 'href')!);
+    expect(image.ok()).toBe(true);
+    expect(image.headers()['content-type']).toMatch(/^image\/webp/);
+  }
+  expect(links.some((a) => attr(a, 'href') === brandAnchor)).toBe(true);
+  const caseStudy = await request.get(work.route);
+  expect(await caseStudy.text()).toContain('id="ask-appliance-brand"');
 });
 
-for (const service of sharedServicePages) {
-  test(`${service.id}: approved copy, SEO, once-only motion, pause and keyboard CTA`, async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 1440, height: 1000 });
-    const errors: string[] = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    await page.goto(`/services/${service.id}/`);
-    await expect(page.locator('h1')).toHaveText(service.title);
-    await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('.service-heading-copy .lead')).toHaveText(
-      service.intro ?? service.description,
-    );
-    for (const copy of [
-      ...service.capabilities,
-      service.suits,
-      service.boundary,
-      service.ownership,
-    ]) {
-      await expect(page.locator('main')).toContainText(copy);
-    }
-    await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
-      'href',
-      `https://fintaxtech.co.uk/services/${service.id}/`,
-    );
-    await expect(page.locator('meta[name=robots]')).toHaveCount(0);
-    await expect(page.locator('[data-home-motion]')).toHaveCount(2);
-    const hero = page.locator('[data-service-hero]');
-    const flow = page.locator('[data-service-outcome]');
-    await expect(hero).toHaveAccessibleName(serviceMotion[service.id].heroLabel);
-    await expect(flow).toHaveAccessibleName(serviceMotion[service.id].outcomeLabel);
-    await expect(flow.locator('li')).toHaveText(serviceMotion[service.id].steps);
-    await hero.scrollIntoViewIfNeeded();
-    await expect(hero).toHaveAttribute('data-motion-state', 'running');
-    await page.evaluate(() =>
-      window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }),
-    );
-    await expect(hero).toHaveAttribute('data-motion-state', 'paused');
-    const times = await hero.evaluate(async (node) => {
-      const animations = node.getAnimations({ subtree: true });
-      // CSS pause takes effect on the next animation frame; await that transition
-      // before measuring elapsed time instead of sampling a pending pause.
-      await Promise.all(animations.map((animation) => animation.ready));
-      return animations.map((animation) => animation.currentTime);
-    });
-    await page.waitForTimeout(100);
-    expect(
-      await hero.evaluate((node) =>
-        node.getAnimations({ subtree: true }).map((a) => a.currentTime),
-      ),
-    ).toEqual(times);
-    for (const scene of [hero, flow]) {
-      await scene.scrollIntoViewIfNeeded();
-      const initial = await scene.boundingBox();
-      await expect(scene).toHaveAttribute('data-motion-state', 'finished');
-      const final = await scene.boundingBox();
-      expect(final?.width).toBe(initial?.width);
-      expect(final?.height).toBe(initial?.height);
-      expect(await scene.evaluate((node) => node.getAnimations({ subtree: true }).length)).toBe(0);
-    }
-    await hero.scrollIntoViewIfNeeded();
-    await expect(hero).toHaveAttribute('data-motion-state', 'finished');
-    const cta = page
-      .locator('.service-heading-copy')
-      .getByRole('link', { name: serviceCopy.lead, exact: true });
-    await cta.focus();
-    await expect(cta).toBeFocused();
-    await cta.press('Enter');
-    await expect(page).toHaveURL(new RegExp(`/enquiry/\\?service=${service.id}`));
-    expect(errors).toEqual([]);
+test('the branding hero diagram pauses off screen and finishes once', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto(brandingService.route);
+  const hero = page.locator('[data-service-hero]');
+  await expect(hero).toHaveAccessibleName(serviceMotion.branding.heroLabel);
+  await hero.scrollIntoViewIfNeeded();
+  await expect(hero).toHaveAttribute('data-motion-state', 'running');
+  await page.evaluate(() =>
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }),
+  );
+  await expect(hero).toHaveAttribute('data-motion-state', 'paused');
+  const times = await hero.evaluate(async (node) => {
+    const animations = node.getAnimations({ subtree: true });
+    // Wait for the CSS pause before collecting elapsed times.
+    await Promise.all(animations.map((animation) => animation.ready));
+    return animations.map((animation) => animation.currentTime);
   });
+  expect(times.length).toBeGreaterThan(0);
+  await page.waitForTimeout(100);
+  expect(
+    await hero.evaluate((node) =>
+      node.getAnimations({ subtree: true }).map((animation) => animation.currentTime),
+    ),
+  ).toEqual(times);
+  await hero.scrollIntoViewIfNeeded();
+  const initial = await hero.boundingBox();
+  await expect(hero).toHaveAttribute('data-motion-state', 'finished');
+  const final = await hero.boundingBox();
+  expect(final?.width).toBe(initial?.width);
+  expect(final?.height).toBe(initial?.height);
+  expect(await hero.evaluate((node) => node.getAnimations({ subtree: true }).length)).toBe(0);
+});
 
-  for (const width of [320, 390, 768, 1440]) {
-    test(`${service.id}: accessible responsive visuals at ${width}px in both themes`, async ({
-      page,
-    }, testInfo) => {
-      await page.setViewportSize({ width, height: 900 });
-      await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.goto(`/services/${service.id}/`);
-      await page.evaluate(() => document.fonts.ready);
-      for (const theme of ['light', 'dark']) {
-        await page.evaluate((theme) => (document.documentElement.dataset.theme = theme), theme);
-        const hero = page.locator('[data-service-hero]');
-        for (const scene of [hero, page.locator('[data-service-outcome]')]) {
-          await expect(scene).toHaveAttribute('data-motion-state', 'finished');
-          expect(await scene.evaluate((node) => node.getAnimations({ subtree: true }).length)).toBe(
-            0,
-          );
-          await scene.scrollIntoViewIfNeeded();
-          const box = await scene.boundingBox();
-          expect(box!.x).toBeGreaterThanOrEqual(0);
-          expect(box!.x + box!.width).toBeLessThanOrEqual(width);
-        }
-        if (width < 1024) {
-          const copy = await page.locator('.service-heading-copy').boundingBox();
-          const art = await hero.boundingBox();
-          expect(art!.y).toBeGreaterThan(copy!.y + copy!.height);
-        }
-        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
-          true,
-        );
-        const audit = await new AxeBuilder({ page })
-          .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
-          .analyze();
-        expect(audit.violations).toEqual([]);
-        if (testInfo.project.name === 'chromium') {
-          await page
-            .locator('.service-page-hero')
-            .screenshot({ path: testInfo.outputPath(`hero-${service.id}-${width}-${theme}.png`) });
-          await page.locator('[data-service-outcome]').screenshot({
-            path: testInfo.outputPath(`outcome-${service.id}-${width}-${theme}.png`),
-          });
-        }
-      }
-    });
-  }
+for (const width of [320, 390, 768, 1024, 1440]) {
+  test(`branding images, keyboard links and accessibility at ${width}px`, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.route(company.bookingURL, (route) => route.fulfill({ body: '' }));
+    await page.goto(brandingService.route);
+    const hero = page.locator('[data-service-hero]');
+    await expect(hero).toHaveAttribute('data-motion-state', 'finished');
+    expect(await hero.evaluate((node) => node.getAnimations({ subtree: true }).length)).toBe(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+
+    for (const colorScheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme });
+      await expect(page.locator('html')).toHaveAttribute('data-theme', colorScheme);
+      expect((await new AxeBuilder({ page }).include('main').analyze()).violations).toEqual([]);
+    }
+
+    for (const name of assetNames) {
+      const link = page.getByRole('link', { name: `View ${name}` });
+      await link.focus();
+      await expect(link).toBeFocused();
+      await expect(page.locator('figure').filter({ has: link }).locator('img')).toBeVisible();
+    }
+    const logo = page.getByRole('link', { name: 'View primary logo' });
+    const imagePath = await logo.getAttribute('href');
+    await logo.press('Enter');
+    await expect(page).toHaveURL(imagePath!);
+    await page.goBack();
+    await page
+      .getByRole('link', { name: 'Read the Ask Appliance Repairs branding case study' })
+      .press('Enter');
+    await expect(page).toHaveURL(brandAnchor);
+    await expect(page.locator('#ask-appliance-brand')).toBeVisible();
+
+    await page.goto(brandingService.route);
+    const question = page
+      .locator('summary')
+      .filter({ hasText: 'Which file formats will I receive?' });
+    await question.press('Enter');
+    await expect(question).toBeFocused();
+    await expect(question.locator('..')).toHaveAttribute('open', '');
+    await page.getByRole('link', { name: 'Read our guide to logo file formats' }).press('Enter');
+    await expect(page).toHaveURL('/blog/logo-file-formats-explained/');
+
+    await page.goto(brandingService.route);
+    await page.getByRole('link', { name: home.contactLabel }).first().press('Enter');
+    await expect(page).toHaveURL(booking.route);
+  });
 }
 
 test('all service hero diagrams remain complete without JavaScript', async ({ browser }) => {
@@ -139,12 +201,6 @@ test('all service hero diagrams remain complete without JavaScript', async ({ br
       serviceMotion[service.id].heroLabel,
     );
     await expect(page.locator('[data-service-hero] [data-motion-end]')).toHaveCSS('opacity', '1');
-    if (sharedServicePages.includes(service)) {
-      await expect(page.locator('[data-service-outcome] li')).toHaveText(
-        serviceMotion[service.id].steps,
-      );
-      await expect(page.locator('.outcome-link').first()).toHaveCSS('transform', 'none');
-    }
   }
   await context.close();
 });

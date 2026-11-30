@@ -1,0 +1,178 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/work/ask-appliance-repairs-logo.webp';
+import guideCover from '../assets/work/ask-appliance-repairs-guidelines-cover.webp';
+import guideColour from '../assets/work/ask-appliance-repairs-guidelines-colour.webp';
+import guideType from '../assets/work/ask-appliance-repairs-guidelines-type.webp';
+import { featuredWork as work } from '../content/work';
+
+const guidePages = { cover: guideCover, colour: guideColour, type: guideType };
+const images = [
+  { image: logo, alt: work.brand.logoAlt, caption: work.brand.logoCaption },
+  ...work.brand.guide.map(([id, alt, caption]) => ({
+    image: guidePages[id],
+    alt,
+    caption: id === 'cover' ? 'Brand guide cover' : caption,
+  })),
+];
+---
+
+<section class="section branding-work" aria-labelledby="branding-work-title">
+  <div class="container">
+    <h2 id="branding-work-title">Selected Branding Work</h2>
+    <article class="branding-project" aria-labelledby="branding-project-title">
+      <div class="project-intro">
+        <div>
+          <p class="project-kind">Client project</p>
+          <h3 id="branding-project-title">{work.name}</h3>
+          <p class="muted">
+            We designed a logo and a 12-page brand guide for a London appliance repair business. The
+            guide shows how to use the logo, colours and typography consistently. We carried those
+            choices through to the website, business card design and a promotional graphic.
+          </p>
+        </div>
+        <a class="text-link case-link" href={`${work.route}#ask-appliance-brand`}>
+          Read the Ask Appliance Repairs branding case study
+        </a>
+      </div>
+      <div class="project-gallery">
+        {
+          images.map(({ image, alt, caption }) => (
+            <figure class="project-asset">
+              <div class="asset-image">
+                <Image
+                  src={image}
+                  alt={alt}
+                  widths={[240, 360, 560, 800]}
+                  sizes="(min-width: 74rem) 250px, (min-width: 64rem) 21vw, (min-width: 48rem) 42vw, 85vw"
+                  format="webp"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>
+                <a href={image.src}>View {caption.toLowerCase()}</a>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .branding-work {
+    padding-block: clamp(var(--space-7), 6vw, var(--space-9));
+    background: color-mix(in srgb, var(--soft) 45%, var(--bg));
+  }
+  .branding-project {
+    padding: clamp(var(--space-4), 3vw, var(--space-6));
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--surface);
+  }
+  .project-intro {
+    display: grid;
+    gap: var(--space-2) var(--space-5);
+    align-items: end;
+    margin-block-end: var(--space-4);
+  }
+  .project-kind {
+    display: inline-block;
+    margin: 0 0 var(--space-2);
+    padding: var(--space-1) var(--space-3);
+    border-radius: 1rem;
+    background: var(--soft);
+    color: var(--accent);
+    font-size: var(--small);
+    font-weight: var(--weight-strong);
+  }
+  .project-intro h3 {
+    margin-block-end: var(--space-2);
+    font-size: clamp(1.4rem, 3vw, 1.875rem);
+  }
+  .project-intro .muted {
+    max-width: 64ch;
+    margin: 0;
+  }
+  .case-link {
+    display: flex;
+    align-items: center;
+    min-block-size: 44px;
+    justify-self: start;
+  }
+  .project-gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+  .project-asset {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--bg);
+  }
+  .project-asset:hover {
+    border-color: var(--accent);
+  }
+  .asset-image {
+    position: relative;
+    display: block;
+    aspect-ratio: 7 / 5;
+    border-radius: 0.7rem 0.7rem 0 0;
+    background: #f5f7f8;
+  }
+  .asset-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: var(--space-2);
+    object-fit: contain;
+  }
+  .project-asset a {
+    display: flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding-inline: var(--space-3);
+    color: var(--accent);
+    font-weight: var(--weight-strong);
+    text-decoration: underline;
+    text-underline-offset: 0.14em;
+  }
+  .project-asset a::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    border-radius: 0.75rem;
+  }
+  .project-asset a:is(:hover, :focus-visible) {
+    text-decoration-thickness: 2px;
+  }
+  .project-asset a:focus-visible {
+    outline: none;
+  }
+  .project-asset a:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+  @media (--tablet) {
+    .project-gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (--selector-desktop) {
+    .project-intro {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+    .case-link {
+      justify-self: end;
+    }
+    .project-gallery {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

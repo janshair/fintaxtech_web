@@ -4,6 +4,7 @@ import { googleBusinessProfile } from './social';
 export interface LocationPage {
   name: string;
   slug: string;
+  areaType: 'City' | 'AdministrativeArea';
   seoTitle: string;
   description: string;
   heading: string;
@@ -20,60 +21,56 @@ export interface LocationPage {
 
 export const locationCopy = { areasTitle: 'Areas We Serve' };
 
-export const northernIrelandRedirect = {
-  route: '/locations/northernireland/',
-  destination: '/locations/northern-ireland/',
-  title: 'Northern Ireland',
-  message: 'Continue to the Northern Ireland service page.',
-};
-
 // Edit shared wording here once. Add a city to the array to generate its page.
-export const locations: LocationPage[] = [
-  'London',
-  'Birmingham',
-  'Manchester',
-  'Leeds',
-  'Liverpool',
-  'Newcastle upon Tyne',
-  'Sheffield',
-  'Bristol',
-  'Leicester',
-  'Coventry',
-  'Nottingham',
-  'Kingston upon Hull',
-  'Bradford',
-  'Stoke-on-Trent',
-  'Wolverhampton',
-  'Plymouth',
-  'Southampton',
-  'Reading',
-  'Derby',
-  'Glasgow',
-  'Edinburgh',
-  'Aberdeen',
-  'Dundee',
-  'Dunfermline',
-  'Inverness',
-  'Perth',
-  'Stirling',
-  'Cardiff',
-  'Swansea',
-  'Newport',
-  'Bangor',
-  'St Asaph',
-  'St Davids',
-  'Wrexham',
-  'Belfast',
-  'Derry',
-  'Lisburn',
-  'Newry',
-  'Armagh',
-  'England',
-  'Scotland',
-  'Wales',
-  'Northern Ireland',
-  'NI',
-].map((name): LocationPage => {
+export const locations: LocationPage[] = (
+  [
+    'London',
+    'Birmingham',
+    'Manchester',
+    'Leeds',
+    'Liverpool',
+    'Newcastle upon Tyne',
+    'Sheffield',
+    'Bristol',
+    'Leicester',
+    'Coventry',
+    'Nottingham',
+    'Kingston upon Hull',
+    'Bradford',
+    'Stoke-on-Trent',
+    'Wolverhampton',
+    'Plymouth',
+    'Southampton',
+    'Reading',
+    'Derby',
+    'Glasgow',
+    'Edinburgh',
+    'Aberdeen',
+    'Dundee',
+    'Dunfermline',
+    'Inverness',
+    'Perth',
+    'Stirling',
+    'Cardiff',
+    'Swansea',
+    'Newport',
+    'Bangor',
+    'St Asaph',
+    'St Davids',
+    'Wrexham',
+    'Belfast',
+    'Derry',
+    'Lisburn',
+    'Newry',
+    'Armagh',
+    { name: 'England', areaType: 'AdministrativeArea' },
+    { name: 'Scotland', areaType: 'AdministrativeArea' },
+    { name: 'Wales', areaType: 'AdministrativeArea' },
+    { name: 'Northern Ireland', areaType: 'AdministrativeArea' },
+  ] as const
+).map((entry): LocationPage => {
+  const name = typeof entry === 'string' ? entry : entry.name;
+  const areaType = typeof entry === 'string' ? 'City' : entry.areaType;
   const city = {
     name,
     slug: name
@@ -86,6 +83,7 @@ export const locations: LocationPage[] = [
   return {
     name: city.name,
     slug: city.slug,
+    areaType,
     seoTitle: city.isBase
       ? `Software Company in ${city.name} | Websites, Apps & Automation`
       : `Software Services for ${city.name} Businesses | Remote Delivery`,
@@ -130,9 +128,16 @@ export const locations: LocationPage[] = [
   };
 });
 
-// Exact allowlist matching: raw query text is never used in page copy or links.
+const northernIreland = locations.find((location) => location.slug === 'northern-ireland')!;
+export const locationAliases = ['ni', 'northernireland'].map((slug) => ({
+  slug,
+  location: northernIreland,
+}));
+
+// Match registered slugs and aliases only; never use raw query text as page copy or links.
 export const locationFromSlug = (slug: string | null | undefined) =>
-  locations.find((location) => location.slug === slug);
+  locations.find((location) => location.slug === slug) ??
+  locationAliases.find((alias) => alias.slug === slug)?.location;
 export const locationFromPath = (path: string) =>
   locations.find((location) => path === `/locations/${location.slug}/`);
 export const locationStartURL = (location: LocationPage) => `/start/?location=${location.slug}`;

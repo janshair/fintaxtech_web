@@ -1,0 +1,281 @@
+---
+import BrandingProjectShowcase from '../BrandingProjectShowcase.astro';
+import FinalCTA from '../FinalCTA.astro';
+import ServiceHeroVisual from '../ServiceHeroVisual.astro';
+import { booking, home } from '../../content/site';
+import '../../styles/home-motion.css';
+
+import type { ServiceLocationPage } from '../../content/service-locations';
+
+interface Props {
+  location?: ServiceLocationPage;
+}
+const { location } = Astro.props;
+
+const capabilities = [
+  {
+    title: 'Visual identity',
+    items: ['Logo design and visual identity', 'Brand colours and typography', 'Brand guidelines'],
+  },
+  {
+    title: 'Marketing and stationery',
+    items: [
+      'Business card and stationery design',
+      'Social media graphics',
+      'Digital marketing assets',
+    ],
+  },
+  {
+    title: 'Brand refreshes and redesigns',
+    description:
+      'Update the identity you already have or create a new direction for a business that has changed.',
+  },
+];
+
+const benefits = [
+  'Present your business professionally wherever customers first encounter it.',
+  'Build recognition by using the same visual identity on your website, social channels and marketing materials.',
+  'Make your services easier to understand with a clear hierarchy for headings, images and key messages.',
+  'Give customers a consistent experience from the first profile they see to the documents they receive.',
+];
+
+const questions = [
+  {
+    question: 'What can a branding project include?',
+    answer:
+      'We agree the deliverables for your project. They can include a logo and its variants, a colour palette, typography, guidelines and artwork for the channels you use.',
+  },
+  {
+    question: 'How are concepts and revisions agreed?',
+    answer:
+      'We agree the concepts and revision rounds in advance. You approve the visual direction and use one consolidated feedback list for each round.',
+  },
+  {
+    question: 'Will I own the logo and receive editable files?',
+    answer:
+      'We confirm which final assets you will own, which editable source files are included and any third-party licence terms in the written agreement.',
+  },
+  {
+    question: 'Which file formats will I receive?',
+    answer:
+      'We agree formats based on where the design will be used. For example, SVG suits websites, PNG suits social profiles or documents, and your printer may ask for a print-ready PDF.',
+    link: '/blog/logo-file-formats-explained/',
+  },
+];
+---
+
+<header class="container branding-service-hero">
+  <div class="service-heading-copy">
+    <p class="eyebrow">Branding and graphic design</p>
+    <h1>
+      {location?.heading ?? 'Make Your Business Recognisable. Build a Brand Customers Remember.'}
+    </h1>
+    <p class="lead">
+      We create distinctive brand identities and professional digital designs that help businesses
+      communicate clearly, establish trust and maintain a consistent visual presence.
+    </p>
+    <p class="muted service-region">
+      {
+        location?.intro ??
+          'Based in Dundee, Scotland. We work remotely with businesses across the UK.'
+      }
+    </p>
+    <div class="actions">
+      <a class="button primary" href={booking.route}>{home.contactLabel}</a>
+      {
+        location && (
+          <a class="text-link service-contact" href="/contact/">
+            Contact us
+          </a>
+        )
+      }
+    </div>
+  </div>
+  <ServiceHeroVisual service="branding" />
+</header>
+<slot name="after-hero" />
+
+<BrandingProjectShowcase />
+
+<section class="section branding-section" aria-labelledby="branding-capabilities-title">
+  <div class="container">
+    <h2 id="branding-capabilities-title">What we can design</h2>
+    <p class="muted">
+      FinTaxTech provides design services only. Your chosen printer produces any physical items.
+    </p>
+    <div class="capability-grid">
+      {
+        capabilities.map(({ title, items, description }) => (
+          <div>
+            <h3>{title}</h3>
+            {items && (
+              <ul>
+                {items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            )}
+            {description && <p>{description}</p>}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section
+  class="section branding-section branding-benefits"
+  aria-labelledby="branding-benefits-title"
+>
+  <div class="container benefits-layout">
+    <h2 id="branding-benefits-title">Why a consistent brand matters</h2>
+    <ul>
+      {benefits.map((benefit) => <li>{benefit}</li>)}
+    </ul>
+  </div>
+</section>
+
+<section class="section branding-section" aria-labelledby="branding-faq-title">
+  <div class="container">
+    <h2 id="branding-faq-title">Questions before we begin</h2>
+    <div class="branding-faq">
+      {
+        questions.map(({ question, answer, link }) => (
+          <details>
+            <summary>{question}</summary>
+            <p>{answer}</p>
+            {link && (
+              <a class="text-link format-link" href={link}>
+                Read our guide to logo file formats
+              </a>
+            )}
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<FinalCTA
+  inline
+  title="Tell us what you want your brand to communicate"
+  description="Talk through what customers need to recognise and where your identity will appear."
+  href={booking.route}
+  label={home.contactLabel}
+/>
+
+<script>
+  import '../../scripts/home-motion';
+</script>
+
+<style>
+  .branding-service-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(var(--space-4), 4vw, var(--space-8));
+    padding-block: clamp(var(--space-6), 5vw, var(--space-9));
+  }
+  .branding-service-hero h1 {
+    max-width: 22ch;
+    font-size: clamp(2.25rem, 5.2vw, 4.125rem);
+  }
+  .branding-service-hero .lead {
+    margin-block: var(--space-4);
+  }
+  .service-contact {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+  .service-region {
+    margin-block-end: 0;
+    font-size: var(--small);
+  }
+  .branding-service-hero :global([data-service-hero]) {
+    width: min(100%, 23rem);
+    justify-self: center;
+  }
+  .branding-section {
+    padding-block: clamp(var(--space-7), 6vw, var(--space-9));
+  }
+  .capability-grid {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .capability-grid > div {
+    min-width: 0;
+    padding: clamp(var(--space-4), 2vw, var(--space-5));
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--surface);
+  }
+  .capability-grid h3 {
+    margin-block-end: var(--space-2);
+  }
+  .capability-grid :is(p, ul),
+  .benefits-layout ul {
+    margin: 0;
+    color: var(--muted);
+  }
+  .branding-benefits {
+    background: color-mix(in srgb, var(--soft) 45%, var(--bg));
+  }
+  .benefits-layout {
+    display: grid;
+    gap: var(--space-3) var(--space-7);
+  }
+  .benefits-layout h2 {
+    margin: 0;
+  }
+  .benefits-layout li + li,
+  .capability-grid li + li {
+    margin-block-start: var(--space-2);
+  }
+  .benefits-layout li::marker,
+  .capability-grid li::marker {
+    color: var(--accent);
+  }
+  .branding-faq {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--reading);
+  }
+  .branding-faq details {
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: 0.625rem;
+    background: var(--surface);
+  }
+  .branding-faq details[open] {
+    border-color: var(--accent);
+  }
+  .branding-faq summary {
+    min-block-size: 44px;
+    padding-block: var(--space-2);
+  }
+  .branding-faq summary::marker {
+    color: var(--accent);
+  }
+  .branding-faq details p {
+    margin-block-start: var(--space-2);
+  }
+  .format-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+  @media (--tablet) {
+    .capability-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .benefits-layout {
+      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    }
+  }
+  @media (--selector-desktop) {
+    .branding-service-hero {
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    }
+  }
+</style>

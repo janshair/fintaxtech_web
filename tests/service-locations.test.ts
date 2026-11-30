@@ -1,0 +1,92 @@
+import { describe, expect, it } from 'vitest';
+import { locationAliases, locations } from '../src/content/locations';
+import {
+  serviceLocationAliases,
+  serviceLocationFromPath,
+  serviceLocationPages,
+  serviceLocationPath,
+  servicePages,
+} from '../src/content/service-locations';
+import { indexablePaths, seoPages } from '../src/content/seo';
+import { company } from '../src/content/site';
+import { canonicalURL, structuredData } from '../src/lib/seo';
+import type { ServiceId } from '../src/lib/types';
+
+const serviceIds = Object.keys(servicePages) as ServiceId[];
+
+describe('service location pages', () => {
+  it('uses the four existing canonical service routes and a variant for each canonical location', () => {
+    expect(serviceIds.map((id) => servicePages[id].route)).toEqual([
+      '/services/websites/',
+      '/services/mobile-apps/',
+      '/services/ai-automation/',
+      '/services/branding/',
+    ]);
+    expect(serviceLocationPages).toHaveLength(serviceIds.length * locations.length);
+    for (const service of serviceIds) {
+      expect(indexablePaths).toContain(servicePages[service].route);
+      for (const location of locations) {
+        const path = serviceLocationPath(service, location);
+        const page = serviceLocationFromPath(path)!;
+        expect(page.location).toBe(location);
+        expect(page.service).toBe(service);
+        expect(page.heading).toContain(` in ${location.name}`);
+        expect(page.intro).toMatch(/deliver projects remotely/);
+        expect(page.description).toContain(location.name);
+        expect(seoPages[path].title).toBe(page.heading);
+        expect(canonicalURL(`${path}?utm_source=test`)).toBe(company.url + path);
+      }
+    }
+    for (const key of ['path', 'heading', 'description'] as const)
+      expect(new Set(serviceLocationPages.map((page) => page[key])).size).toBe(
+        serviceLocationPages.length,
+      );
+    for (const path of [
+      '/services/unknown/dundee/',
+      '/services/websites/unknown/',
+      '/services/branding/Dundee/',
+      '/services/prompt-services/dundee/',
+      '/services/ai-automation/__proto__/',
+    ]) {
+      expect(serviceLocationFromPath(path)).toBeUndefined();
+      expect(seoPages[path]).toBeUndefined();
+    }
+  });
+
+  it('indexes only the service variant backed by substantial local evidence', () => {
+    const indexed = serviceLocationPages.filter(({ path }) => indexablePaths.includes(path));
+    expect(indexed.map(({ path }) => path)).toEqual(['/services/websites/london/']);
+    expect(indexed[0].evidence?.paragraphs.join(' ')).toContain('postcode coverage checker');
+    expect(indexed[0].evidence?.indexingReason).toBeTruthy();
+    for (const page of serviceLocationPages) {
+      expect(seoPages[page.path].noindex).toBe(page !== indexed[0]);
+    }
+  });
+
+  it('consolidates aliases into the canonical variant for the same service', () => {
+    expect(serviceLocationAliases).toHaveLength(locationAliases.length * serviceIds.length);
+    for (const { path, destination, service, location } of serviceLocationAliases) {
+      expect(serviceLocationFromPath(path)).toBeUndefined();
+      expect(serviceLocationFromPath(destination)).toMatchObject({ service, location });
+      expect(seoPages[path]).toMatchObject({ canonical: destination, noindex: true });
+      expect(indexablePaths).not.toContain(path);
+    }
+  });
+
+  it('identifies the service and its area without creating a second organisation', () => {
+    for (const { path, service, location, heading, description } of serviceLocationPages) {
+      const graph = structuredData(path, heading, description)['@graph'];
+      const provider = graph.filter((entry) => entry['@type'] === 'Organization');
+      expect(provider).toHaveLength(1);
+      expect(provider[0].address?.addressLocality).toBe('Dundee');
+      expect(graph.filter((entry) => entry['@type'] === 'Service')).toEqual([
+        expect.objectContaining({
+          '@id': company.url + path + '#service',
+          name: servicePages[service].name,
+          areaServed: { '@type': location.areaType, name: location.name },
+          provider: { '@id': provider[0]['@id'] },
+        }),
+      ]);
+    }
+  });
+});

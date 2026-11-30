@@ -1,4 +1,4 @@
-import { automationService, mobileAppService, websiteService } from './services';
+import { automationService, brandingService, mobileAppService, websiteService } from './services';
 
 export const searchMetadata: Record<string, { title: string; description: string }> = {
   '/': {
@@ -18,10 +18,9 @@ export const searchMetadata: Record<string, { title: string; description: string
     title: automationService.seoTitle,
     description: automationService.description,
   },
-  '/services/branding/': {
-    title: 'Logo & Brand Design for Small Businesses | FinTaxTech',
-    description:
-      'Logo, colours, fonts and brand guidelines for new UK businesses, plus every file you need for your website and social media.',
+  [brandingService.route]: {
+    title: brandingService.seoTitle,
+    description: brandingService.description,
   },
   '/templates/website/motion/': {
     title: 'Animated Website Templates for Small Businesses',

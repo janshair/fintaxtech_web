@@ -64,6 +64,37 @@ On Linux CI use `pnpm exec playwright install --with-deps chromium firefox webki
 
 `dist/` is generated output. Do not edit it to change website content; the next build overwrites it.
 
+## Service location pages
+
+The four main service URLs remain the starting points for browsing or searching for a service.
+
+- `/services/websites/`
+- `/services/mobile-apps/`
+- `/services/ai-automation/`
+- `/services/branding/`
+
+Astro builds `/services/<service>/<location>/` for each canonical location in `src/content/locations.ts`. Existing location pages link to their four service variants. Each variant links back to its main service and location page.
+
+### Shared content
+
+Edit the service's component under `src/components/services/` to update the main page and every location variant together. The shared component renders the hero benefits, demonstrations, project examples, imagery, capabilities, FAQs and booking CTAs. The location model supplies the local heading, delivery introduction and any supported local evidence.
+
+Add supported areas and aliases only in `src/content/locations.ts`. Use `src/content/service-locations.ts` for evidence tied to an existing service and canonical location. An entry can add a practical local explanation, a supporting link and a tailored description. Indexing eligibility requires an explicit reason backed by the visible local evidence.
+
+### Indexing policy
+
+| URLs | Treatment | Reason |
+| --- | --- | --- |
+| The four main service URLs | Self-canonical and in the sitemap | Each gives the complete service description and its supporting material. |
+| `/services/websites/london/` | Self-canonical and in the sitemap | Ask Appliance Repairs serves London and Surrey. Its website contains a postcode coverage checker and guided enquiry. The local page uses that work to explain decisions businesses should make when they cover selected London postcodes. |
+| All other service location variants | Self-canonical, `noindex,follow` and outside the sitemap | Shared service content and delivery information help visitors using the location pages. The evidence available does not justify a separate search result. The London automation and branding variants provide local context from the same client project, which is also covered on their main service pages. |
+| `ni` and `northernireland` under `/locations/` and each service | Static redirect with a no-JavaScript link, canonical set to the matching `northern-ireland` URL, and outside the sitemap | Both spellings lead to the same area. |
+| Unknown service or location combinations | HTTP 404 on static hosting | Astro generates only routes supported by the existing service and location data. |
+
+Regional service pages describe a service area. The provider remains the Dundee company, with remote delivery across the UK. The sitemap uses query-free HTTPS URLs. The existing location landing pages retain their canonical URLs, apart from the Northern Ireland aliases that now consolidate to the existing canonical location.
+
+Google Search Central describes [doorway abuse](https://developers.google.com/search/docs/essentials/spam-policies#doorway-abuse) and [how to exclude a crawlable page with noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing).
+
 ## Motion website templates
 
 The gallery is at `/templates/website/motion/` and uses the shared FinTaxTech layout, themes and footer. Add an implemented template to the typed registry in `src/content/templates.ts`; its card is generated automatically. Each entry needs a unique ID, name, industry, description, route, preview image with alt text and dimensions, and demo SEO title/description. The gallery and the nine motion demos are indexable and appear in the sitemap.

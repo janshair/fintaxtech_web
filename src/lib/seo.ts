@@ -4,6 +4,7 @@ import { mobileAppGallery } from '../content/mobile-app-templates';
 import { industryDirectory } from '../content/automation-industries';
 import { brandingGallery, logoGallery } from '../content/branding-gallery';
 import { locationFromPath } from '../content/locations';
+import { serviceLocationFromPath, servicePages } from '../content/service-locations';
 import { company, homepageFaqs, ui } from '../content/site';
 import { seoPages } from '../content/seo';
 import { publicProfiles } from '../content/social';
@@ -58,6 +59,11 @@ export function breadcrumbs(path: string, title?: string) {
     items.push({ name: metoni.name, url: absoluteURL(metoni.route) });
   if (path.startsWith('/services/') && path !== '/services/')
     items.push({ name: ui.services, url: absoluteURL('/services/') });
+  const serviceLocation = serviceLocationFromPath(path);
+  if (serviceLocation) {
+    const service = servicePages[serviceLocation.service];
+    items.push({ name: service.name, url: absoluteURL(service.route) });
+  }
   if (path.startsWith(showcaseIndex.route) && path !== showcaseIndex.route)
     items.push({ name: showcaseIndex.navLabel, url: absoluteURL(showcaseIndex.route) });
   if (path.startsWith('/blog/') && path !== '/blog/')
@@ -84,9 +90,10 @@ export function structuredData(
   const crumbs = breadcrumbs(path, article?.title ?? job?.title);
   const jobPosting = jobStructuredData(path, job);
   const location = locationFromPath(path);
-  const service = services.find((s) => path === `/services/${s.id}/`);
-  const hasLocalServiceMetadata =
-    service?.id === 'mobile-apps' || service?.id === 'websites' || service?.id === 'ai-automation';
+  const serviceLocation = serviceLocationFromPath(path);
+  const service = serviceLocation
+    ? servicePages[serviceLocation.service]
+    : services.find((s) => path === `/services/${s.id}/`);
   const kit = showcase.find((entry) => entry.url === path);
   const clientProject = path === featuredWork.route ? featuredWork : undefined;
   const isShowcaseIndex = path === showcaseIndex.route;
@@ -242,7 +249,7 @@ export function structuredData(
               description: location.description,
               url,
               provider: { '@id': organization },
-              areaServed: { '@type': 'City', name: location.name },
+              areaServed: { '@type': location.areaType, name: location.name },
               serviceType: services.map((service) => service.name),
             },
           ]
@@ -401,17 +408,15 @@ export function structuredData(
               '@type': 'Service',
               '@id': url + '#service',
               name: service.name,
-              description: hasLocalServiceMetadata ? description : service.description,
+              description,
               url,
               provider: { '@id': organization },
-              ...(hasLocalServiceMetadata
-                ? {
-                    areaServed: [
-                      { '@type': 'AdministrativeArea', name: 'Scotland' },
-                      { '@type': 'Country', name: 'United Kingdom' },
-                    ],
-                  }
-                : {}),
+              areaServed: serviceLocation
+                ? { '@type': serviceLocation.location.areaType, name: serviceLocation.location.name }
+                : [
+                    { '@type': 'AdministrativeArea', name: 'Scotland' },
+                    { '@type': 'Country', name: 'United Kingdom' },
+                  ],
             },
           ]
         : []),

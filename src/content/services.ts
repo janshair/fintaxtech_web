@@ -1,6 +1,14 @@
 import { automationCopy } from './ai-automation';
 import type { ServiceId } from '../lib/types';
 
+export const brandingService = {
+  route: '/services/branding/',
+  name: 'Branding and Graphic Design',
+  seoTitle: 'Branding, Logo & Graphic Design Scotland | FinTaxTech',
+  description:
+    'Branding and graphic design from Dundee, Scotland. Logo design, visual identity, brand guidelines and marketing assets for businesses across the UK.',
+};
+
 export const websiteService = {
   route: '/services/websites/',
   name: 'Website Design and Development',
@@ -28,7 +36,7 @@ export const automationService = {
 export const services = [
   {
     id: 'branding',
-    name: 'Branding and Graphic Design',
+    name: brandingService.name,
     short: 'Brand or graphic design',
     description:
       'A professional identity—including your logo, colours and business materials—that makes your business recognisable.',

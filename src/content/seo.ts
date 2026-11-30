@@ -3,7 +3,8 @@ import { mobileConcepts, mobileConceptRoute } from './mobile-concepts';
 import { mobileAppGallery, bookingConcept } from './mobile-app-templates';
 import { industryDirectory, retailGuide, industryGuides } from './automation-industries';
 import { brandingGallery, logoGallery, minimalismGuide, designGuides } from './branding-gallery';
-import { locations, northernIrelandRedirect } from './locations';
+import { locationAliases, locations } from './locations';
+import { serviceLocationAliases, serviceLocationPages, servicePages } from './service-locations';
 import {
   templateDirectory,
   websiteGallery,
@@ -30,7 +31,7 @@ import { templateBriefCopy, templateBriefRedirect, templateChoices } from './tem
 import { pages } from './pages';
 import { pricingCopy } from './pricing';
 import { blogCopy } from './blog';
-import { automationService, mobileAppService, services, websiteService } from './services';
+import { automationService, brandingService, mobileAppService, services, websiteService } from './services';
 import { booking, company, contactRedirect, ui } from './site';
 import { showcase, showcaseIndex, workRedirects } from '../data/showcase';
 import { featuredWork } from './work';
@@ -49,12 +50,17 @@ export interface PageSEO {
 }
 export const seoPages: Record<string, PageSEO> = {
   [booking.route]: { title: ui.bookAppointment, description: booking.description },
-  [northernIrelandRedirect.route]: {
-    title: northernIrelandRedirect.title,
-    description: northernIrelandRedirect.message,
-    canonical: northernIrelandRedirect.destination,
-    noindex: true,
-  },
+  ...Object.fromEntries(
+    locationAliases.map(({ slug, location }) => [
+      `/locations/${slug}/`,
+      {
+        title: location.name,
+        description: `Continue to the canonical services page for ${location.name}.`,
+        canonical: location.canonical,
+        noindex: true,
+      },
+    ]),
+  ),
   ...Object.fromEntries(
     locations.map((location) => [
       `/locations/${location.slug}/`,
@@ -225,23 +231,39 @@ export const seoPages: Record<string, PageSEO> = {
       },
     ]),
   ),
+  ...Object.fromEntries(
+    serviceLocationPages.map(({ path, heading, description, evidence }) => [
+      path,
+      { title: heading, description, noindex: !evidence?.indexingReason },
+    ]),
+  ),
+  ...Object.fromEntries(
+    serviceLocationAliases.map(({ path, destination, service, location }) => [
+      path,
+      {
+        title: `${servicePages[service].name} in ${location.name}`,
+        description: `Continue to the canonical ${servicePages[service].name.toLowerCase()} page for ${location.name}.`,
+        canonical: destination,
+        noindex: true,
+      },
+    ]),
+  ),
   '/': {
     title: 'Branding, Web & Mobile App Development and AI Automation in Dundee',
     description: `Dundee digital agency for branding, websites, mobile apps and AI automation. Human-reviewed work for UK and international clients. ${company.tagline}`,
   },
   '/services/': {
-    title: 'Branding, Websites, Mobile Apps & AI Automation | Dundee',
+    title: 'Technology & Design Services in Dundee',
     description:
-      "Explore FinTaxTech's branding, website development, mobile app development and AI Automation services. Based in Dundee, Scotland, working with businesses worldwide.",
+      'Explore mobile app development, websites, AI automation, custom software, integrations and branding from FinTaxTech in Dundee, Scotland.',
   },
   [automationService.route]: {
     title: automationService.name,
     description: automationService.description,
   },
-  '/services/branding/': {
-    title: 'Branding, Logo & Brand Guidelines Design | Scotland',
-    description:
-      'Branding and graphic design from Dundee, Scotland: logo and identity design, brand guidelines, colour, typography and marketing assets for businesses across the UK and worldwide.',
+  [brandingService.route]: {
+    title: brandingService.name,
+    description: brandingService.description,
   },
   [websiteService.route]: {
     title: websiteService.name,

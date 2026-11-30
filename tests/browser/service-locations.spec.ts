@@ -1,0 +1,196 @@
+import { expect, test } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { parse, serializeOuter, type DefaultTreeAdapterMap } from 'parse5';
+import { locationAliases, locationFromSlug } from '../../src/content/locations';
+import {
+  serviceLocationAliases,
+  serviceLocationFromPath,
+  serviceLocationPages,
+  servicePages,
+} from '../../src/content/service-locations';
+import { company } from '../../src/content/site';
+
+const representatives = [
+  '/services/websites/dundee/',
+  '/services/websites/london/',
+  '/services/mobile-apps/scotland/',
+  '/services/ai-automation/northern-ireland/',
+  '/services/branding/edinburgh/',
+] as const;
+
+function* elements(
+  node: DefaultTreeAdapterMap['node'],
+): Generator<DefaultTreeAdapterMap['element']> {
+  if ('tagName' in node) yield node;
+  if ('childNodes' in node) for (const child of node.childNodes) yield* elements(child);
+}
+const attr = (node: DefaultTreeAdapterMap['element'], name: string) =>
+  node.attrs.find((attribute) => attribute.name === name)?.value;
+const hasClass = (node: DefaultTreeAdapterMap['element'], name: string) =>
+  attr(node, 'class')?.split(' ').includes(name);
+function text(node: DefaultTreeAdapterMap['node']): string {
+  if ('value' in node) return node.value;
+  return 'childNodes' in node ? node.childNodes.map(text).join('') : '';
+}
+
+function serviceContent(nodes: DefaultTreeAdapterMap['element'][]) {
+  const main = nodes.find(({ tagName }) => tagName === 'main')!;
+  return main.childNodes.flatMap((node) =>
+    'tagName' in node &&
+    !['header', 'script'].includes(node.tagName) &&
+    !hasClass(node, 'breadcrumbs') &&
+    !hasClass(node, 'service-area-links') &&
+    !hasClass(node, 'service-local-evidence')
+      ? [serializeOuter(node)]
+      : [],
+  );
+}
+
+test('canonical service variants share the parent content in the initial HTML', async ({
+  request,
+}) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect(
+    Array.from(
+      sitemap.matchAll(/<loc>(https:\/\/fintaxtech\.co\.uk\/services\/[^/]+\/[^/]+\/)\<\/loc>/g),
+      (match) => match[1],
+    ),
+  ).toEqual([company.url + '/services/websites/london/']);
+
+  for (const path of representatives) {
+    const local = serviceLocationFromPath(path)!;
+    const service = servicePages[local.service];
+    const parent = await request.get(service.route);
+    const response = await request.get(`${path}?utm_source=test`);
+    expect(parent.status()).toBe(200);
+    expect(response.status()).toBe(200);
+    const page = [...elements(parse(await response.text()))];
+    const general = [...elements(parse(await parent.text()))];
+    const find = (name: string, value: string) => page.find((node) => attr(node, name) === value);
+    const canonical = company.url + path;
+    expect(page.filter(({ tagName }) => tagName === 'h1').map(text)).toEqual([local.heading]);
+    expect(text(page.find(({ tagName }) => tagName === 'title')!)).toBe(
+      `${local.heading} | FinTaxTech`,
+    );
+    expect(attr(find('name', 'description')!, 'content')).toBe(local.description);
+    expect(attr(find('rel', 'canonical')!, 'href')).toBe(canonical);
+    expect(attr(find('property', 'og:url')!, 'content')).toBe(canonical);
+    const robots = find('name', 'robots');
+    if (local.evidence?.indexingReason) {
+      expect(robots).toBeUndefined();
+      expect(text(find('id', 'service-local-evidence')!)).toBe(local.evidence.title);
+      expect(sitemap).toContain(`<loc>${canonical}</loc>`);
+    } else {
+      expect(attr(robots!, 'content')).toBe('noindex,follow');
+      expect(sitemap).not.toContain(`<loc>${canonical}</loc>`);
+    }
+    expect(text(page.find((node) => hasClass(node, 'lead'))!)).toBe(
+      text(general.find((node) => hasClass(node, 'lead'))!),
+    );
+    expect(text(page.find((node) => hasClass(node, 'service-region'))!).trim()).toBe(local.intro);
+    const shared = serviceContent(general);
+    expect(shared.length).toBeGreaterThan(2);
+    expect(serviceContent(page), path).toEqual(shared);
+
+    const main = page.find(({ tagName }) => tagName === 'main')!;
+    const links = [...elements(main)].filter(({ tagName }) => tagName === 'a');
+    expect(
+      links
+        .filter((node) => hasClass(node, 'primary'))
+        .map((node) => [text(node), attr(node, 'href')]),
+    ).toEqual([
+      ['Discuss Your Requirements', '/book/'],
+      ['Discuss Your Requirements', '/book/'],
+    ]);
+    expect(links.some((node) => attr(node, 'href') === service.route)).toBe(true);
+    expect(links.some((node) => attr(node, 'href') === '/contact/')).toBe(true);
+    expect(links.some((node) => attr(node, 'href') === `/locations/${local.location.slug}/`)).toBe(
+      true,
+    );
+    const graph = JSON.parse(text(find('type', 'application/ld+json')!))['@graph'];
+    expect(graph[0].address.addressLocality).toBe('Dundee');
+    expect(graph.filter((node) => node['@type'] === 'Service')).toEqual([
+      expect.objectContaining({
+        name: service.name,
+        provider: { '@id': graph[0]['@id'] },
+        url: canonical,
+        areaServed: { '@type': local.location.areaType, name: local.location.name },
+      }),
+    ]);
+  }
+});
+
+test('location links and aliases use canonical paths in the initial HTML', async ({ request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  for (const slug of ['dundee', 'london', 'scotland', 'northern-ireland']) {
+    const location = locationFromSlug(slug)!;
+    const response = await request.get(`/locations/${slug}/`);
+    expect(response.status()).toBe(200);
+    const page = [...elements(parse(await response.text()))];
+    const list = page.find((node) => hasClass(node, 'location-services'))!;
+    expect(
+      [...elements(list)]
+        .filter(({ tagName }) => tagName === 'a')
+        .map((node) => attr(node, 'href')),
+    ).toEqual(
+      serviceLocationPages.filter((page) => page.location === location).map(({ path }) => path),
+    );
+  }
+
+  const aliases = [
+    ...serviceLocationAliases,
+    ...locationAliases.map(({ slug, location }) => ({
+      path: `/locations/${slug}/`,
+      destination: `/locations/${location.slug}/`,
+    })),
+  ];
+  for (const { path, destination } of aliases) {
+    const response = await request.get(path);
+    expect(response.status()).toBe(200);
+    const page = [...elements(parse(await response.text()))];
+    const find = (name: string, value: string) => page.find((node) => attr(node, name) === value)!;
+    expect(attr(find('name', 'robots'), 'content')).toBe('noindex,follow');
+    expect(attr(find('rel', 'canonical'), 'href')).toBe(company.url + destination);
+    expect(attr(find('http-equiv', 'refresh'), 'content')).toBe(`0; url=${destination}`);
+    expect(attr(find('id', 'location-alias-redirect'), 'href')).toBe(destination);
+    expect(sitemap).not.toContain(`<loc>${company.url}${path}</loc>`);
+  }
+
+  for (const path of [
+    '/services/custom-software/dundee/',
+    '/services/websites/unknown/',
+    '/services/prompt-services/dundee/',
+  ]) {
+    expect((await request.get(path)).status(), path).toBe(404);
+  }
+});
+
+for (const width of [320, 768, 1440]) {
+  test(`service location layout, keyboard and interactions at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 950 });
+    await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.route(company.bookingURL, (route) => route.fulfill({ body: '' }));
+
+    for (const path of representatives) {
+      const local = serviceLocationFromPath(path)!;
+      await page.goto(path);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(local.heading);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      );
+      expect((await new AxeBuilder({ page }).include('main').analyze()).violations).toEqual([]);
+      const summary = page.locator('main summary').first();
+      await summary.press('Enter');
+      await expect(summary.locator('..')).toHaveAttribute('open', '');
+      if (local.service === 'ai-automation') {
+        const tabs = page.getByRole('tablist').getByRole('tab');
+        await tabs.first().press('ArrowRight');
+        await expect(tabs.nth(1)).toBeFocused();
+        await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+      }
+      await page.getByRole('link', { name: 'Discuss Your Requirements' }).first().press('Enter');
+      await expect(page).toHaveURL('/book/');
+    }
+  });
+}

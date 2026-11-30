@@ -1,0 +1,51 @@
+---
+import { servicePages, type ServiceLocationPage } from '../../content/service-locations';
+
+interface Props {
+  page: ServiceLocationPage;
+}
+const { page } = Astro.props;
+const { evidence, location, service } = page;
+const main = servicePages[service];
+---
+
+{
+  evidence && (
+    <section class="section service-local-evidence" aria-labelledby="service-local-evidence">
+      <div class="container">
+        <h2 id="service-local-evidence">{evidence.title}</h2>
+        {evidence.paragraphs.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+        <a class="text-link" href={evidence.link.href}>
+          {evidence.link.label}
+        </a>
+      </div>
+    </section>
+  )
+}
+<nav class="container service-area-links" aria-label="Service and area links">
+  <a class="text-link" href={main.route}>{main.name} overview</a>
+  <a class="text-link" href={`/locations/${location.slug}/`}>All services for {location.name}</a>
+</nav>
+
+<style>
+  .service-local-evidence {
+    padding-block: clamp(var(--space-5), 4vw, var(--space-7));
+  }
+  .service-local-evidence p {
+    max-width: 68ch;
+  }
+  .service-local-evidence a,
+  .service-area-links a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+  .service-area-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-5);
+    padding-block-end: var(--space-4);
+  }
+</style>

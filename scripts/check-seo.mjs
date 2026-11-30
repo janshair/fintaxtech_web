@@ -4,7 +4,6 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 const origin = 'https://fintaxtech.co.uk';
 const redirectDestinations = {
-  '/locations/northernireland/': '/locations/northern-ireland/',
   '/website/motion/templates/barber-01/': '/templates/website/motion/barber-01/',
   '/templates/website/placeholder/placeholder-10/':
     '/templates/website/placeholder/placeholder-11/',
@@ -55,15 +54,33 @@ for (const file of (await files('dist')).filter((f) => f.endsWith('.html'))) {
     .map((n) => attr(n, 'href'));
   const titles = elements(doc, 'title').map(text);
   const noindex = meta('robots').some((x) => x.includes('noindex'));
+  const locationAlias = elements(doc, 'a').find((n) => attr(n, 'id') === 'location-alias-redirect');
+  const aliasDestination = locationAlias && attr(locationAlias, 'href');
   assert.equal(titles.length, 1, path);
   assert(titles[0].length > 10, path);
   assert.equal(meta('description').length, 1, path);
   assert(meta('description')[0].length > 20, path);
   assert.equal(elements(doc, 'h1').length, 1, path);
   assert.equal(attr(elements(doc, 'html')[0], 'lang'), 'en', path);
-  assert.deepEqual(canonical, [origin + (redirectDestinations[path] ?? path)], path);
+  assert.deepEqual(
+    canonical,
+    [origin + (aliasDestination ?? redirectDestinations[path] ?? path)],
+    path,
+  );
   if (path.startsWith('/client/')) assert.deepEqual(meta('robots'), ['noindex,nofollow'], path);
   if (redirectDestinations[path]) assert(noindex, `${path}: Redirect must remain noindex`);
+  if (locationAlias) {
+    assert.deepEqual(meta('robots'), ['noindex,follow'], path);
+    assert.match(aliasDestination, /^\/(?:locations|services\/[^/]+)\/[^/]+\/$/, path);
+    assert.equal(
+      path.split('/').slice(0, -2).join('/'),
+      aliasDestination.split('/').slice(0, -2).join('/'),
+      path,
+    );
+    assert.notEqual(path, aliasDestination);
+    const refresh = elements(doc, 'meta').find((node) => attr(node, 'http-equiv') === 'refresh');
+    assert.equal(attr(refresh, 'content'), `0; url=${aliasDestination}`, path);
+  }
   for (const name of [
     'og:title',
     'og:description',
@@ -203,7 +220,7 @@ for (const file of (await files('dist')).filter((f) => f.endsWith('.html'))) {
     assert(crumbs, path);
     assert.equal(crumbs.itemListElement.at(-1).item, canonical[0]);
   }
-  if (/^\/services\/[^/]+\/$/.test(path) && !noindex)
+  if (/^\/services\/[^/]+(?:\/[^/]+)?\/$/.test(path) && !noindex)
     assert(
       graph.some((n) => n['@type'] === 'Service'),
       path,
@@ -253,7 +270,6 @@ for (const value of urls) {
   assert.equal(url.origin, origin);
   assert.equal(url.search, '');
   assert.equal(url.hash, '');
-  assert.notEqual(url.pathname, '/locations/northernireland/');
 }
 const jobURLs = rows
   .filter((row) => /^\/careers\/[^/]+\/$/.test(row.path))

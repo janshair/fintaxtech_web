@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   locations,
+  locationAliases,
   locationFromSlug,
   locationFromPath,
   locationStartURL,
@@ -84,7 +85,7 @@ describe('static location pages', () => {
       expect(graph.some((node) => String(node['@type']) === 'LocalBusiness')).toBe(false);
       const service = graph.find((node) => node['@type'] === 'Service')!;
       expect(service).toMatchObject({
-        areaServed: { '@type': 'City', name: location.name },
+        areaServed: { '@type': location.areaType, name: location.name },
         provider: { '@id': org['@id'] },
       });
       const breadcrumb = graph.find((node) => node['@type'] === 'BreadcrumbList')!;
@@ -96,6 +97,21 @@ describe('static location pages', () => {
           expect(location.availability).toContain(`do not have an office in ${location.name}`);
         }
       }
+    }
+  });
+  it('consolidates Northern Ireland aliases and retains the canonical location', () => {
+    const canonical = locationFromSlug('northern-ireland');
+    expect(canonical?.name).toBe('Northern Ireland');
+    expect(canonical?.areaType).toBe('AdministrativeArea');
+    expect(locationAliases.map(({ slug }) => slug)).toEqual(['ni', 'northernireland']);
+    for (const { slug } of locationAliases) {
+      expect(locationFromSlug(slug)).toBe(canonical);
+      expect(locationFromPath(`/locations/${slug}/`)).toBeUndefined();
+      expect(seoPages[`/locations/${slug}/`]).toMatchObject({
+        canonical: canonical?.canonical,
+        noindex: true,
+      });
+      expect(indexablePaths).not.toContain(`/locations/${slug}/`);
     }
   });
   it('uses the Dundee registered-office wording on the Scotland page', () => {

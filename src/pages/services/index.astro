@@ -1,50 +1,391 @@
 ---
+import { Image } from 'astro:assets';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { services, serviceCopy as c } from '../../content/services';
-import { ui } from '../../content/site';
-import FinalCTA from '../../components/FinalCTA.astro';
-import ServiceHelp from '../../components/ServiceHelp.astro';
+import websitePreview from '../../assets/work/ask-appliance-repairs-desktop.webp';
+import metoniIcon from '../../assets/metoni/icon.webp';
+import safosIcon from '../../assets/safos/icon.webp';
+import { metoni } from '../../content/metoni';
+import { safos } from '../../content/safos';
+import {
+  automationService,
+  brandingService,
+  mobileAppService,
+  websiteService,
+} from '../../content/services';
+import { booking, home, ui } from '../../content/site';
+import { featuredWork as work } from '../../content/work';
+
+interface Link {
+  href: string;
+  label: string;
+}
+
+interface Offering {
+  id: string;
+  name: string;
+  description: string;
+  capabilities: string[];
+  details: Link[];
+  examples?: { kind: string; links: Link[]; description?: string }[];
+}
+
+const offerings: Offering[] = [
+  {
+    id: 'mobile-apps',
+    name: mobileAppService.name,
+    description:
+      'Give customers a way to make requests and check updates on their phones, or build an app for staff working on the move.',
+    capabilities: [
+      'Native iOS and Android',
+      'Flutter and Kotlin Multiplatform',
+      'Backend integrations, testing and app store releases',
+    ],
+    details: [{ href: mobileAppService.route, label: 'Explore mobile app development' }],
+    examples: [
+      {
+        kind: 'FinTaxTech products',
+        links: [
+          { href: metoni.route, label: metoni.name },
+          { href: safos.route, label: safos.name },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'websites',
+    name: 'Website Development',
+    description:
+      'Make it easy for customers to discover your services, see why they can trust your business and take the next step.',
+    capabilities: [
+      'Responsive business websites',
+      'Booking and ecommerce experiences',
+      'Search-friendly structure and content',
+    ],
+    details: [{ href: websiteService.route, label: 'Explore website development' }],
+    examples: [{ kind: 'Client project', links: [{ href: work.route, label: work.name }] }],
+  },
+  {
+    id: 'ai-automation',
+    name: automationService.name,
+    description:
+      'Spend less time handling routine enquiries, documents and updates, with a person reviewing important decisions.',
+    capabilities: [
+      'Enquiry and document processing',
+      'Reporting and administration',
+      'Human review',
+    ],
+    details: [{ href: automationService.route, label: 'Explore AI automation' }],
+    examples: [
+      {
+        kind: 'Client project',
+        links: [
+          {
+            href: `${work.route}#ask-appliance-automation`,
+            label: 'Ask Appliance Repairs publishing workflow',
+          },
+        ],
+      },
+      {
+        kind: 'Internal workflows',
+        description:
+          'AI-assisted blogging, personalised letters, lead research and software development.',
+        links: [
+          {
+            href: `${automationService.route}#ai-practice-heading`,
+            label: 'See FinTaxTech’s workflows in practice',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'custom-software',
+    name: 'Custom Software & Integrations',
+    description:
+      'Replace manual handovers between tools and give your team one place to manage records, approvals and reporting.',
+    capabilities: [
+      'Dashboards and internal tools',
+      'Backend services and APIs',
+      'Connections for booking and CRM tools',
+    ],
+    details: [
+      {
+        href: `${websiteService.route}#website-capabilities-title`,
+        label: 'Explore custom web applications',
+      },
+      {
+        href: `${automationService.route}#automation-capabilities`,
+        label: 'Explore business integrations',
+      },
+    ],
+  },
+  {
+    id: 'branding',
+    name: 'Branding & Graphic Design',
+    description:
+      'Give customers a recognisable identity and a consistent experience across your website, social channels and business materials.',
+    capabilities: [
+      'Logo design and visual identity',
+      'Brand guidelines and refreshes',
+      'Stationery and digital graphics',
+    ],
+    details: [{ href: brandingService.route, label: 'Explore branding and graphic design' }],
+    examples: [
+      {
+        kind: 'Client project',
+        links: [
+          {
+            href: `${work.route}#ask-appliance-brand`,
+            label: 'Ask Appliance Repairs brand identity',
+          },
+        ],
+      },
+    ],
+  },
+];
 ---
 
-<SiteLayout title={ui.services} description={c.intro}
-  ><div class="container">
-    <header class="page-head">
-      <p class="eyebrow">{ui.services}</p><h1>{c.title}</h1><p class="lead">{c.intro}</p>
-    </header>{
-      services.map((s) => (
-        <article class="service-row">
-          <>
-            <div>
-              <>
-                <p class="eyebrow">{s.number}</p>
-                <h2>{s.name}</h2>
-              </>
-            </div>
-            <div>
-              <>
-                <p>{s.description}</p>
-                <p>{s.suits}</p>
-                <ul>
-                  {s.capabilities.map((x) => (
-                    <li>{x}</li>
-                  ))}
-                </ul>
-                <p>{s.boundary}</p>
-                <div class="actions">
-                  <>
-                    <a class="button" href={`/services/${s.id}/`}>
-                      {s.name}
-                    </a>
-                    <a class="button primary" href={`/enquiry/?service=${s.id}`}>
-                      {ui.requirements}
-                    </a>
-                  </>
+<SiteLayout title={ui.services}>
+  <header class="container services-hero">
+    <h1>Technology and Design Solutions for Your Business.</h1>
+    <p class="lead">
+      From mobile applications and custom software to websites, automation and branding, FinTaxTech
+      helps businesses develop practical digital solutions tailored to their requirements.
+    </p>
+    <div class="actions">
+      <a class="button primary" href={booking.route}>{home.contactLabel}</a>
+      <a class="text-link contact-link" href="/contact/">Contact us</a>
+    </div>
+  </header>
+
+  <div class="section services-list">
+    <div class="container offerings">
+      {
+        offerings.map(({ id, name, description, capabilities, details, examples }) => (
+          <article aria-labelledby={`offering-${id}`} class="offering">
+            <div
+              class:list={[
+                'offering-intro',
+                { 'with-image': id === 'mobile-apps' || id === 'websites' },
+              ]}
+            >
+              <div>
+                <h2 id={`offering-${id}`}>{name}</h2>
+                <p>{description}</p>
+              </div>
+              {id === 'mobile-apps' && (
+                <div class="product-icons">
+                  <Image
+                    src={metoniIcon}
+                    alt="Metoni app icon"
+                    width={112}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <Image
+                    src={safosIcon}
+                    alt="Safos app icon"
+                    width={112}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
-              </>
+              )}
+              {id === 'websites' && (
+                <Image
+                  class="website-preview"
+                  src={websitePreview}
+                  alt={work.desktopAlt}
+                  widths={[240, 400]}
+                  sizes="(min-width: 64rem) 9rem, 12rem"
+                  format="webp"
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
             </div>
-          </>
-        </article>
-      ))
-    }<div class="section"><ServiceHelp layout="stacked" /></div>
-  </div><FinalCTA /></SiteLayout
->
+            <ul class="capabilities">
+              {capabilities.map((capability) => (
+                <li>{capability}</li>
+              ))}
+            </ul>
+            <div class="offering-links">
+              {details.map(({ href, label }) => (
+                <a class="text-link detail-link" href={href}>
+                  {label}
+                </a>
+              ))}
+            </div>
+            {examples && (
+              <div class="offering-examples">
+                {examples.map(({ kind, links, description: context }) => (
+                  <div>
+                    <p class="example-kind">{kind}</p>
+                    {context && <p class="example-context">{context}</p>}
+                    <ul class="example-links" role="list">
+                      {links.map(({ href, label }) => (
+                        <li>
+                          <a href={href}>{label}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</SiteLayout>
+
+<style>
+  .services-hero {
+    padding-block: clamp(var(--space-6), 5vw, var(--space-9));
+  }
+  .services-hero h1 {
+    max-width: 22ch;
+    font-size: clamp(2.25rem, 5.5vw, 4.125rem);
+    text-wrap: balance;
+  }
+  .services-hero .lead {
+    max-width: 64ch;
+    margin-block: var(--space-4);
+  }
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+  .services-list {
+    padding-block: clamp(var(--space-6), 5vw, var(--space-9));
+    background: color-mix(in srgb, var(--soft) 45%, var(--bg));
+  }
+  .offerings {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .offering {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(var(--space-4), 2.4vw, var(--space-6));
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--surface);
+  }
+  .offering-intro {
+    display: grid;
+    align-items: start;
+    gap: var(--space-3);
+  }
+  .offering h2 {
+    margin: 0 0 var(--space-2);
+    font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  }
+  .offering-intro p,
+  .capabilities,
+  .example-context {
+    margin: 0;
+    color: var(--muted);
+  }
+  .product-icons {
+    display: flex;
+    gap: var(--space-2);
+  }
+  .product-icons img {
+    width: 3.125rem;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+  }
+  .website-preview {
+    display: block;
+    width: 12rem;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+  }
+  .capabilities {
+    margin-block: var(--space-4) var(--space-3);
+  }
+  .capabilities li::marker {
+    color: var(--accent);
+  }
+  .offering-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+  }
+  .detail-link,
+  .example-links a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding-block: var(--space-1);
+  }
+  .offering-examples {
+    display: grid;
+    gap: var(--space-2);
+    margin-block-start: var(--space-3);
+    padding-block-start: var(--space-3);
+    border-block-start: 1px solid var(--border);
+  }
+  .example-kind {
+    margin: 0;
+    color: var(--accent-secondary);
+    font-size: var(--small);
+    font-weight: var(--weight-strong);
+  }
+  .example-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .example-links li {
+    margin: 0;
+  }
+  .example-links a {
+    color: var(--text);
+  }
+  .example-links a:hover {
+    color: var(--accent);
+  }
+  @media (--tablet) {
+    .offerings {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .offering:last-child {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (--selector-desktop) {
+    .offerings {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .offering,
+    .offering:last-child {
+      grid-column: span 2;
+    }
+    .offering:nth-child(-n + 2) {
+      grid-column: span 3;
+    }
+    .offering-intro.with-image {
+      grid-template-columns: minmax(0, 1fr) 9rem;
+    }
+    .product-icons {
+      justify-content: end;
+    }
+    .offering:nth-child(-n + 2) .offering-examples {
+      margin-block-start: auto;
+    }
+    .offering:nth-child(-n + 2) .offering-links {
+      margin-block-end: var(--space-3);
+    }
+  }
+</style>

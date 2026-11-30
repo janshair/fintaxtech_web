@@ -1,0 +1,20 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import type { ServiceId } from '../../lib/types';
+import { servicePages, type ServiceLocationPage } from '../../content/service-locations';
+
+interface Props {
+  service: ServiceId;
+  location?: ServiceLocationPage;
+}
+
+const { service, location } = Astro.props;
+const definition = servicePages[service];
+---
+
+<SiteLayout
+  title={location?.heading ?? definition.name}
+  description={location?.description ?? definition.description}
+>
+  <slot />
+</SiteLayout>

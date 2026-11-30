@@ -1,0 +1,57 @@
+---
+import LocationAliasRedirect from '../../../components/LocationAliasRedirect.astro';
+import ServicePage from '../../../components/services/ServicePage.astro';
+import ServiceLocationContext from '../../../components/services/ServiceLocationContext.astro';
+import AutomationService from '../../../components/services/AutomationService.astro';
+import BrandingService from '../../../components/services/BrandingService.astro';
+import MobileAppService from '../../../components/services/MobileAppService.astro';
+import WebsiteService from '../../../components/services/WebsiteService.astro';
+import {
+  serviceLocationAliases,
+  serviceLocationPages,
+  servicePages,
+  type ServiceLocationPage,
+} from '../../../content/service-locations';
+
+export function getStaticPaths() {
+  return [
+    ...serviceLocationPages.map((page) => ({
+      params: { service: page.service, location: page.location.slug },
+      props: { page },
+    })),
+    ...serviceLocationAliases.map((alias) => ({
+      params: { service: alias.service, location: alias.slug },
+      props: { alias },
+    })),
+  ];
+}
+
+type Props = { page: ServiceLocationPage } | { alias: (typeof serviceLocationAliases)[number] };
+const page = 'page' in Astro.props ? Astro.props.page : undefined;
+const alias = 'alias' in Astro.props ? Astro.props.alias : undefined;
+const templates = {
+  websites: WebsiteService,
+  'mobile-apps': MobileAppService,
+  'ai-automation': AutomationService,
+  branding: BrandingService,
+};
+const Content = page && templates[page.service];
+---
+
+{
+  page && Content && (
+    <ServicePage service={page.service} location={page}>
+      <Content location={page}>
+        <ServiceLocationContext slot="after-hero" page={page} />
+      </Content>
+    </ServicePage>
+  )
+}
+{
+  alias && (
+    <LocationAliasRedirect
+      title={`${servicePages[alias.service].name} in ${alias.location.name}`}
+      destination={alias.destination}
+    />
+  )
+}
