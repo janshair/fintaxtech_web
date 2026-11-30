@@ -5,6 +5,7 @@ export interface LocationPage {
   name: string;
   slug: string;
   areaType: 'City' | 'AdministrativeArea';
+  indexable: boolean;
   seoTitle: string;
   description: string;
   heading: string;
@@ -21,56 +22,66 @@ export interface LocationPage {
 
 export const locationCopy = { areasTitle: 'Areas We Serve' };
 
-// Edit shared wording here once. Add a city to the array to generate its page.
-export const locations: LocationPage[] = (
-  [
-    'London',
-    'Birmingham',
-    'Manchester',
-    'Leeds',
-    'Liverpool',
-    'Newcastle upon Tyne',
-    'Sheffield',
-    'Bristol',
-    'Leicester',
-    'Coventry',
-    'Nottingham',
-    'Kingston upon Hull',
-    'Bradford',
-    'Stoke-on-Trent',
-    'Wolverhampton',
-    'Plymouth',
-    'Southampton',
-    'Reading',
-    'Derby',
-    'Glasgow',
-    'Edinburgh',
-    'Aberdeen',
-    'Dundee',
-    'Dunfermline',
-    'Inverness',
-    'Perth',
-    'Stirling',
-    'Cardiff',
-    'Swansea',
-    'Newport',
-    'Bangor',
-    'St Asaph',
-    'St Davids',
-    'Wrexham',
-    'Belfast',
-    'Derry',
-    'Lisburn',
-    'Newry',
-    'Armagh',
-    { name: 'England', areaType: 'AdministrativeArea' },
-    { name: 'Scotland', areaType: 'AdministrativeArea' },
-    { name: 'Wales', areaType: 'AdministrativeArea' },
-    { name: 'Northern Ireland', areaType: 'AdministrativeArea' },
-  ] as const
-).map((entry): LocationPage => {
-  const name = typeof entry === 'string' ? entry : entry.name;
-  const areaType = typeof entry === 'string' ? 'City' : entry.areaType;
+interface LocationSeed {
+  name: string;
+  areaType?: LocationPage['areaType'];
+  indexable?: true;
+}
+
+// Preserve standalone pages with measured Search impressions. New locations
+// default to visitor-only pages until there is a case for indexing.
+const locationSeeds: (string | LocationSeed)[] = [
+  'London',
+  { name: 'Birmingham', indexable: true },
+  { name: 'Manchester', indexable: true },
+  'Leeds',
+  'Liverpool',
+  { name: 'Newcastle upon Tyne', indexable: true },
+  { name: 'Sheffield', indexable: true },
+  { name: 'Bristol', indexable: true },
+  'Leicester',
+  'Coventry',
+  'Nottingham',
+  { name: 'Kingston upon Hull', indexable: true },
+  { name: 'Bradford', indexable: true },
+  'Stoke-on-Trent',
+  'Wolverhampton',
+  'Plymouth',
+  'Southampton',
+  'Reading',
+  { name: 'Derby', indexable: true },
+  { name: 'Glasgow', indexable: true },
+  { name: 'Edinburgh', indexable: true },
+  { name: 'Aberdeen', indexable: true },
+  { name: 'Dundee', indexable: true },
+  { name: 'Dunfermline', indexable: true },
+  { name: 'Inverness', indexable: true },
+  'Perth',
+  { name: 'Stirling', indexable: true },
+  { name: 'Cardiff', indexable: true },
+  { name: 'Swansea', indexable: true },
+  { name: 'Newport', indexable: true },
+  { name: 'Bangor', indexable: true },
+  { name: 'St Asaph', indexable: true },
+  { name: 'St Davids', indexable: true },
+  'Wrexham',
+  'Belfast',
+  { name: 'Derry', indexable: true },
+  'Lisburn',
+  'Newry',
+  { name: 'Armagh', indexable: true },
+  { name: 'England', areaType: 'AdministrativeArea', indexable: true },
+  { name: 'Scotland', areaType: 'AdministrativeArea', indexable: true },
+  { name: 'Wales', areaType: 'AdministrativeArea' },
+  { name: 'Northern Ireland', areaType: 'AdministrativeArea', indexable: true },
+];
+
+export const locations: LocationPage[] = locationSeeds.map((entry): LocationPage => {
+  const {
+    name,
+    areaType = 'City',
+    indexable = false,
+  } = typeof entry === 'string' ? { name: entry } : entry;
   const city = {
     name,
     slug: name
@@ -80,22 +91,25 @@ export const locations: LocationPage[] = (
     isBase: name === 'Dundee',
   };
   const includesRegisteredOffice = city.isBase || city.name === 'Scotland';
+  const area = `${areaType === 'City' ? 'in' : 'across'} ${city.name}`;
+  const businesses = areaType === 'City' ? `${city.name} businesses` : `businesses ${area}`;
   return {
     name: city.name,
     slug: city.slug,
     areaType,
+    indexable,
     seoTitle: city.isBase
       ? `Software Company in ${city.name} | Websites, Apps & Automation`
-      : `Software Services for ${city.name} Businesses | Remote Delivery`,
-    description: `Websites, mobile apps, branding and AI automation for ${city.name} businesses, delivered remotely by Dundee-based FinTaxTech.`,
+      : `Software Services ${areaType === 'City' ? `for ${city.name} Businesses` : `Across ${city.name}`} | Remote Delivery`,
+    description: `Websites, mobile apps, branding and AI automation for ${businesses}, delivered remotely by Dundee-based FinTaxTech.`,
     heading: city.isBase
       ? `A software company in ${city.name} for websites, apps and automation.`
-      : `Software and digital services for ${city.name} businesses.`,
-    intro: `Plan a website, mobile app or automation workflow for your ${city.name} business. FinTaxTech helps define the tasks, content and integrations before agreeing the project scope.`,
+      : `Software and digital services for businesses ${area}.`,
+    intro: `FinTaxTech helps ${businesses} plan websites, mobile apps and automation workflows. We define the tasks, content and integrations together before agreeing the project scope.`,
     availability: includesRegisteredOffice
       ? 'Based in Dundee, Scotland. We deliver projects remotely and discuss requirements by email, WhatsApp or a scheduled Google Meet call.'
       : `FinTaxTech is based in Dundee and works remotely with businesses in ${city.name}. We do not have an office in ${city.name}.`,
-    sectionTitle: `Planning a remote project for your ${city.name} business`,
+    sectionTitle: `Planning a remote project ${area}`,
     paragraphs: [
       `Start with what customers or staff in ${city.name} need to do. Describe the current process, the tools involved and the result you want, so we can distinguish a public website from a mobile app or integration project.`,
       'Agree the deliverables, content responsibilities, revision rounds and business accounts in a written proposal. We stay in touch by email and WhatsApp and use Google Meet for scheduled calls. Your location does not change ownership of your business accounts.',
@@ -106,11 +120,11 @@ export const locations: LocationPage[] = (
         `Do you have an office in ${city.name}?`,
         includesRegisteredOffice
           ? `Yes. Our registered office is ${company.address}. Projects are delivered remotely; the registered office is not advertised as a walk-in customer location.`
-          : `No. FinTaxTech is based in Dundee and serves ${city.name} businesses remotely. This page describes our service area, not a local branch or walk-in office.`,
+          : `FinTaxTech works remotely with ${businesses} from our base in Dundee.`,
       ],
       [
-        `How can my ${city.name} business start a project?`,
-        'Choose a service and prepare your requirements through Start Your Project. Deliverables, timing and charges are confirmed in a written proposal before work begins.',
+        `How can a business ${area} start a project?`,
+        'Book a Google Meet consultation to discuss what you need. You can also send a message or use Start Your Project to prepare a brief.',
       ],
     ],
     ...(city.isBase

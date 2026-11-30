@@ -9,11 +9,16 @@ import PricingPackages from '../components/PricingPackages.astro';
 import PricingHeroVisual from '../components/PricingHeroVisual.astro';
 import { pricingCopy } from '../content/pricing';
 import { company, ui } from '../content/site';
+import { locations } from '../content/locations';
 export function getStaticPaths() {
   return Object.entries(pages).map(([slug, page]) => ({ params: { slug }, props: { page } }));
 }
 const { page } = Astro.props;
 const isPricing = Astro.params.slug === 'pricing';
+const serviceAreas =
+  Astro.params.slug === 'about'
+    ? locations.toSorted((a, b) => a.name.localeCompare(b.name, 'en-GB'))
+    : [];
 ---
 
 <SiteLayout title={page.title} description={page.intro}
@@ -76,13 +81,36 @@ const isPricing = Astro.params.slug === 'pricing';
         </p>
       )
     }
+    {
+      Astro.params.slug === 'about' && (
+        <>
+          <p>
+            <a href="/how-it-works/">How we plan and deliver projects</a>
+          </p>
+          <details class="service-areas" id="service-areas">
+            <summary>Browse the cities and regions we serve remotely</summary>
+            <ul>
+              {serviceAreas.map(({ slug, name }) => (
+                <li>
+                  <a href={`/locations/${slug}/`}>{name}</a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </>
+      )
+    }
   </div>{
     isPricing ? (
       <section class="final-cta" id="get-estimate">
         <div class="container">
           <h2>{pricingCopy.estimateTitle}</h2>
           <p>{pricingCopy.estimateText}</p>
-          <div class="actions"><a class="button primary" href="/start/">{ui.start}</a></div>
+          <div class="actions">
+            <a class="button primary" href="/start/">
+              {ui.start}
+            </a>
+          </div>
         </div>
       </section>
     ) : (
@@ -92,6 +120,20 @@ const isPricing = Astro.params.slug === 'pricing';
 >
 
 <style>
+  .service-areas {
+    max-width: var(--reading);
+  }
+  .service-areas :is(summary, a) {
+    min-block-size: 44px;
+  }
+  .service-areas a {
+    display: inline-flex;
+    align-items: center;
+  }
+  .service-areas ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  }
   .pricing-hero {
     display: grid;
     gap: var(--space-7);

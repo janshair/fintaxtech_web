@@ -76,51 +76,33 @@ test('GitHub Pages directory redirects also preserve query, fragment and history
   }
 });
 
-for (const path of ['/contact.html'])
-  for (const theme of ['light', 'dark'] as const) {
-    test(`Contact has an accessible static fallback at ${path} in ${theme} mode`, async ({
-      browser,
-      request,
-    }) => {
-      const context = await browser.newContext({
-        javaScriptEnabled: false,
-        colorScheme: theme,
-        viewport: { width: 390, height: 900 },
-      });
-      const page = await context.newPage();
-      expect(
-        (await page.goto(`http://localhost:4323${path}?utm_source=card#details`))?.status(),
-      ).toBe(200);
-      await expect(page.locator('h1')).toHaveText(contactRedirect.title);
-      await expect(page.locator('main')).toContainText(contactRedirect.message);
-      await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex,follow');
-      await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
-        'href',
-        'https://fintaxtech.co.uk/start/',
-      );
-      const link = page.locator('#contact-redirect-link');
-      await expect(link).toHaveText(ui.start);
-      await expect(link).toHaveAttribute('href', '/start/');
-      await expect(link).toBeVisible();
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
-        true,
-      );
-      await expect(link).toHaveAccessibleName(ui.start);
-      await link.focus();
-      await expect(link).toBeFocused();
-      await page.keyboard.press('Enter');
-      await expect(page).toHaveURL(/\/start\/$/);
-      await expect(page.locator('h1')).toHaveText(
-        'What would you like FinTaxTech to help you create?',
-      );
-      await context.close();
-      const sitemap = await request.get('/sitemap.xml');
-      expect(sitemap.status()).toBe(200);
-      const xml = await sitemap.text();
-      expect(xml).not.toContain('/contact.html');
-      expect(xml).toContain('<loc>https://fintaxtech.co.uk/contact/</loc>');
-    });
-  }
+test('Legacy Contact has a crawlable fallback and is excluded from the sitemap', async ({
+  request,
+}) => {
+  const response = await request.get(contactRedirect.legacyRoute);
+  expect(response.status()).toBe(200);
+  const html = await response.text();
+  expect(html).toContain(contactRedirect.message);
+  expect(html).toContain('name="robots" content="noindex,follow"');
+  expect(html).toContain('rel="canonical" href="https://fintaxtech.co.uk/start/"');
+  expect(html).toContain('http-equiv="refresh" content="0; url=/start/"');
+  expect(html).toContain('href="/start/" data-static-redirect');
+  const xml = await (await request.get('/sitemap.xml')).text();
+  expect(xml).not.toContain('/contact.html');
+  expect(xml).toContain('<loc>https://fintaxtech.co.uk/contact/</loc>');
+});
+
+test('Legacy Contact reaches Start even when JavaScript is disabled', async ({ browser }) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 390, height: 900 },
+  });
+  const page = await context.newPage();
+  await page.goto('http://localhost:4323/contact.html');
+  await expect(page).toHaveURL('http://localhost:4323/start/');
+  await expect(page.locator('h1')).toHaveText('What would you like FinTaxTech to help you create?');
+  await context.close();
+});
 
 for (const path of ['/contact/', '/contact/?utm_source=card&tag=a&tag=b#details']) {
   for (const theme of ['light', 'dark'] as const) {

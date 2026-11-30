@@ -40,7 +40,8 @@ export const canonicalURL = (path: string) =>
 const normalizeAuthor = (name: string) => name.trim().replace(/\.$/, '').toLowerCase();
 const organizationNames = [company.name, company.legal].map(normalizeAuthor);
 export function breadcrumbs(path: string, title?: string) {
-  if (path === '/' || seoPages[path]?.noindex) return [];
+  const location = locationFromPath(path);
+  if (path === '/' || (seoPages[path]?.noindex && !location)) return [];
   const items = [{ name: ui.home, url: absoluteURL('/') }];
   if (path.startsWith(templateDirectory.route) && path !== templateDirectory.route)
     items.push({
@@ -71,7 +72,7 @@ export function breadcrumbs(path: string, title?: string) {
   if (path.startsWith(careersCopy.route) && path !== careersCopy.route)
     items.push({ name: careersCopy.label, url: absoluteURL(careersCopy.route) });
   items.push({
-    name: locationFromPath(path)?.name ?? seoPages[path]?.title ?? title ?? company.name,
+    name: location?.name ?? seoPages[path]?.title ?? title ?? company.name,
     url: absoluteURL(path),
   });
   return items;

@@ -35,8 +35,19 @@ describe('company identity and discovery', () => {
 
   it('keeps the optional agent summary aligned with identity and canonical public routes', async () => {
     const summary = await (await getLLMS()).text();
-    for (const location of locations)
-      expect(summary).toContain(`[${location.name}](${location.canonical})`);
+    for (const location of locations) {
+      const link = `[${location.name}](${location.canonical})`;
+      if (location.indexable) expect(summary).toContain(link);
+      else expect(summary).not.toContain(link);
+    }
+    for (const path of [
+      '/book/',
+      '/services/',
+      '/services/websites/london/',
+      '/work/client-01/',
+      '/ai-content-policy/',
+    ])
+      expect(summary).toContain(`](${company.url}${path})`);
     for (const value of [
       company.description,
       company.tagline,

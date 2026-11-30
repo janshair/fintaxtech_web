@@ -55,6 +55,8 @@ const description =
   search?.description ?? configured?.description ?? Astro.props.description ?? company.description;
 const noindex = Astro.props.noindex || configured?.noindex || false;
 const canonical = canonicalURL(configured?.canonical ?? pathname);
+const redirectTarget =
+  noindex && canonical !== canonicalURL(pathname) ? new URL(canonical).pathname : undefined;
 const { article, job, standalone = false } = Astro.props;
 const catalogueRoutes = new Set([
   templateDirectory.route,
@@ -96,6 +98,8 @@ const appInformation = appKnowledge.find((app) => pathname.startsWith(app.route)
       name="description"
       content={description}
     /><meta name="color-scheme" content="light dark" /><link rel="canonical" href={canonical} />{
+      redirectTarget && <meta http-equiv="refresh" content={`0; url=${redirectTarget}`} />
+    }{
       appInformation && (
         <link rel="describedby" type="text/plain" href={absoluteURL(appInformation.llmsRoute)} />
       )

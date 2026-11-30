@@ -3,6 +3,7 @@ import { absoluteURL } from '../lib/seo';
 import { company } from '../content/site';
 import summary from '../content/llms.txt?raw';
 import { locations } from '../content/locations';
+import { serviceLocationPages } from '../content/service-locations';
 import { pricingSummaryText } from '../content/pricing';
 import { listedShowcase, showcaseIndex } from '../data/showcase';
 import { getPublishedPosts } from '../lib/blog';
@@ -12,17 +13,22 @@ export async function GET() {
   const areas = [
     '## Areas we serve',
     '',
-    'FinTaxTech is based in Dundee and serves these cities remotely. These pages describe service areas, not additional offices.',
+    'FinTaxTech is based in Dundee. These pages describe cities and regions the company serves remotely.',
     '',
-    ...locations.map(
-      (location) => `- [${location.name}](${location.canonical}): ${location.description}`,
-    ),
+    ...locations
+      .filter(({ indexable }) => indexable)
+      .map(({ name, canonical, description }) => `- [${name}](${canonical}): ${description}`),
+    ...serviceLocationPages
+      .filter(({ evidence }) => evidence?.indexingReason)
+      .map(
+        ({ heading, path, description }) => `- [${heading}](${absoluteURL(path)}): ${description}`,
+      ),
   ].join('\n');
 
   const work = [
     showcaseIndex.llmsHeading,
     '',
-    `[${showcaseIndex.concepts.title}](${absoluteURL(showcaseIndex.route)}): ${showcaseIndex.concepts.intro} Finished client projects are listed first on the same page.`,
+    `[${showcaseIndex.concepts.title}](${absoluteURL(showcaseIndex.route)}): ${showcaseIndex.concepts.intro}`,
     '',
     ...listedShowcase.flatMap(
       (kit) =>

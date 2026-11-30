@@ -31,12 +31,17 @@ import { careersCopy } from '../content/careers';
         ><a href={startHref}>{ui.start}</a><a href="/work/">{ui.work}</a>
       </nav>
       <div class="footer-links">
-        <h3>{ui.legal}</h3><a href={careersCopy.route}>{careersCopy.label}</a>{
-          legalLinks.map(([href, label]) => <a href={href}>{label}</a>)
-        }<button class="button" data-consent-manage>{consentCopy.manage}</button>
+        <h3>{ui.legal}</h3><a href="/about/">About FinTaxTech</a><a href={careersCopy.route}
+          >{careersCopy.label}</a
+        >{legalLinks.map(([href, label]) => <a href={href}>{label}</a>)}<button
+          class="button"
+          data-consent-manage>{consentCopy.manage}</button
+        >
       </div>
     </div><SocialLinks location="footer" brandIcons={brandIcons} /><div class="footer-bottom">
-      <p>{company.scope}</p><p><a href={company.registryURL}>{ui.registration}</a></p><p>{company.address}</p><p>
+      <p>{company.scope}</p><p><a href={company.registryURL}>{ui.registration}</a></p><p>
+        {company.address}
+      </p><p>
         {ui.copyright}
       </p>
     </div>

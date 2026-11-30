@@ -68,6 +68,7 @@ export const seoPages: Record<string, PageSEO> = {
         title: location.seoTitle,
         description: location.description,
         canonical: location.canonical,
+        noindex: !location.indexable,
       },
     ]),
   ),
@@ -200,7 +201,10 @@ export const seoPages: Record<string, PageSEO> = {
   [showcaseIndex.route]: { title: showcaseIndex.title, description: showcaseIndex.description },
   [featuredWork.route]: { title: featuredWork.title, description: featuredWork.description },
   ...Object.fromEntries(
-    showcase.map(({ url, title, description }) => [url, { title, description }]),
+    showcase.map(({ url, title, description, hidden }) => [
+      url,
+      { title, description, noindex: hidden },
+    ]),
   ),
   // /showcase/ and /selected-work/ moved to /work/; the old addresses are redirect pages.
   ...Object.fromEntries(

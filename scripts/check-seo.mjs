@@ -69,6 +69,14 @@ for (const file of (await files('dist')).filter((f) => f.endsWith('.html'))) {
   );
   if (path.startsWith('/client/')) assert.deepEqual(meta('robots'), ['noindex,nofollow'], path);
   if (redirectDestinations[path]) assert(noindex, `${path}: Redirect must remain noindex`);
+  if (aliasDestination || redirectDestinations[path]) {
+    const refresh = elements(doc, 'meta').filter((node) => attr(node, 'http-equiv') === 'refresh');
+    assert.deepEqual(
+      refresh.map((node) => attr(node, 'content')),
+      [`0; url=${aliasDestination ?? redirectDestinations[path]}`],
+      path,
+    );
+  }
   if (locationAlias) {
     assert.deepEqual(meta('robots'), ['noindex,follow'], path);
     assert.match(aliasDestination, /^\/(?:locations|services\/[^/]+)\/[^/]+\/$/, path);
@@ -78,8 +86,6 @@ for (const file of (await files('dist')).filter((f) => f.endsWith('.html'))) {
       path,
     );
     assert.notEqual(path, aliasDestination);
-    const refresh = elements(doc, 'meta').find((node) => attr(node, 'http-equiv') === 'refresh');
-    assert.equal(attr(refresh, 'content'), `0; url=${aliasDestination}`, path);
   }
   for (const name of [
     'og:title',
@@ -359,6 +365,20 @@ for (const [path, doc] of docs)
       }
     }
 assert.deepEqual(broken, [], 'Broken internal links, fragments or assets');
+const indexable = new Set(rows.filter((row) => !row.noindex).map((row) => row.path));
+const linked = new Set();
+for (const path of indexable)
+  for (const link of elements(docs.get(path), 'a')) {
+    const href = attr(link, 'href');
+    if (!href) continue;
+    const url = new URL(href, origin + path);
+    if (url.origin === origin && url.pathname !== path) linked.add(url.pathname);
+  }
+assert.deepEqual(
+  [...indexable].filter((path) => path !== '/' && !linked.has(path)),
+  [],
+  'Indexable pages without a link from another indexable page',
+);
 await mkdir('docs/seo-audit', { recursive: true });
 await writeFile('docs/seo-audit/generated-after.json', JSON.stringify(rows, null, 2));
 console.log(

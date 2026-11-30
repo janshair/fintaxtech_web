@@ -44,25 +44,23 @@ export interface ShowcaseEntry {
 }
 
 /**
- * /work/ shows two kinds of work, kept apart so nobody mistakes one for the other:
- * live client projects (finished, built for real businesses and live today) first,
- * then concept growth kits (skill demonstrations made for invented businesses).
+ * /work/ groups published client work and FinTaxTech products before concept kits.
  */
 export const showcaseIndex = {
   route: '/work/',
   title: 'Our work: client projects and concept kits',
   description:
-    'Live websites and apps FinTaxTech has built for real clients, plus concept growth kits that show what we can design for a small business.',
+    'See the Ask Appliance Repairs client project, FinTaxTech’s Metoni and Safos apps, and concept kits that show what we can design for small businesses.',
   intro:
-    'Two kinds of work, kept separate. Client projects are finished and live for real businesses. Concept kits are not client work: they use invented businesses to show what we can design.',
+    'Explore our client work and the apps we build and publish as FinTaxTech products. Concept kits use invented businesses to show what we can design.',
   navLabel: 'Our work',
   jumpLabel: 'On this page',
   live: {
     id: 'client-projects',
     eyebrow: 'Finished and live',
-    title: 'Client projects',
+    title: 'Client work and FinTaxTech products',
     intro:
-      'Websites and apps we have built for real businesses. Each one is finished, launched and in use today.',
+      'Ask Appliance Repairs is a client project. Metoni and Safos are FinTaxTech’s own mobile apps.',
     badge: 'Live',
   },
   concepts: {

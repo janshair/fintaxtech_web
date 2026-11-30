@@ -35,7 +35,7 @@ const localServices = serviceLocationPages.filter((page) => page.location === lo
     <LocationAliasRedirect title={location.name} destination={`/locations/${location.slug}/`} />
   ) : (
     <SiteLayout title={location.seoTitle} description={location.description}>
-      <HomePresentation>
+      <HomePresentation headline={location.heading}>
         <section
           slot="after-hero"
           id="location-context"
@@ -44,9 +44,16 @@ const localServices = serviceLocationPages.filter((page) => page.location === lo
         >
           <div class="container split">
             <div>
-              <h2 id="location-title">{location.heading}</h2>
+              <h2 id="location-title">Remote project delivery</h2>
               <p class="lead">{location.intro}</p>
               <p>{location.availability}</p>
+              {location.slug === 'scotland' && (
+                <p>
+                  <a class="text-link" href={servicePages['mobile-apps'].route}>
+                    Explore iOS and Android app development in Scotland
+                  </a>
+                </p>
+              )}
               <h3>{location.sectionTitle}</h3>
               {location.paragraphs.map((paragraph) => (
                 <p>{paragraph}</p>

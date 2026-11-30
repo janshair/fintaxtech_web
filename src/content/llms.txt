@@ -2,7 +2,7 @@
 
 > FinTaxTech is the trading name of Fintaxtech Ltd (SC807896), based in Dundee, Scotland. Official website: https://fintaxtech.co.uk/.
 
-{{COMPANY_DESCRIPTION}} Work is delivered remotely and directly, with no outsourcing.
+{{COMPANY_DESCRIPTION}} Projects are delivered remotely from Dundee.
 
 {{COMPANY_TAGLINE}}
 
@@ -10,9 +10,13 @@
 
 - [About FinTaxTech](https://fintaxtech.co.uk/about/): company background and current services. Finance, accountancy and tax services are not currently available.
 - [Fintaxtech Ltd at Companies House](https://find-and-update.company-information.service.gov.uk/company/SC807896): Scottish registered company SC807896, incorporated 22 April 2024.
-- [Our work](https://fintaxtech.co.uk/work/): finished, live client projects with attributed client feedback, followed by concept growth kits made for invented businesses.
+- [Our work](https://fintaxtech.co.uk/work/): published client work, FinTaxTech’s own apps and concept kits for invented businesses.
+- [Ask Appliance Repairs](https://fintaxtech.co.uk/work/client-01/): a client website and branding project with a documented AI-assisted publishing workflow. Business outcomes attributed to the client are separate from lab measurements.
+- [Responsible use of AI](https://fintaxtech.co.uk/ai-content-policy/): how FinTaxTech plans, checks and approves AI-assisted work.
 
 ## Services
+
+- [Services overview](https://fintaxtech.co.uk/services/): mobile apps, websites, AI automation, custom software, integrations and branding.
 
 - [Website Design and Development](https://fintaxtech.co.uk/services/websites/): new websites and complete redesigns, built to explain what you do and bring in enquiries.
 - [Mobile App Development](https://fintaxtech.co.uk/services/mobile-apps/): iOS and Android apps for customers or internal teams.
@@ -25,8 +29,9 @@
 
 ## Start a project
 
-- [Prepare project requirements](https://fintaxtech.co.uk/start/): choose a service and complete a local questionnaire to generate a PDF you can download and share manually. No account required.
-- [Contact FinTaxTech](https://fintaxtech.co.uk/contact/): email and WhatsApp contact options.
+- [Discuss Your Requirements](https://fintaxtech.co.uk/book/): book a Google Meet consultation to discuss what you need.
+- [Prepare project requirements](https://fintaxtech.co.uk/start/): complete a questionnaire and generate a PDF to download. Generating the PDF can also send your contact details and answers to FinTaxTech for review.
+- [Contact FinTaxTech](https://fintaxtech.co.uk/contact/): use the contact form, email or WhatsApp.
 
 ## Contact
 

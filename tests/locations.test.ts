@@ -66,11 +66,22 @@ describe('static location pages', () => {
     for (const location of locations) {
       const path = `/locations/${location.slug}/`;
       expect(seoPages[path].canonical).toBe(`https://fintaxtech.co.uk${path}`);
-      expect(indexablePaths).toContain(path);
+      expect(indexablePaths.includes(path)).toBe(location.indexable);
+      expect(seoPages[path].noindex).toBe(!location.indexable);
       expect(location.faqs.length).toBeGreaterThanOrEqual(2);
       expect(location.faqs.length).toBeLessThanOrEqual(3);
     }
     expect(indexablePaths.some((path) => path.includes('?'))).toBe(false);
+  });
+  it('keeps the location pages with search visibility and excludes generic variants without it', () => {
+    for (const slug of ['aberdeen', 'dundee', 'scotland', 'stirling', 'northern-ireland'])
+      expect(indexablePaths).toContain(`/locations/${slug}/`);
+    for (const slug of ['belfast', 'london', 'wales', 'wrexham']) {
+      expect(indexablePaths).not.toContain(`/locations/${slug}/`);
+      expect(seoPages[`/locations/${slug}/`].canonical).toBe(
+        `https://fintaxtech.co.uk/locations/${slug}/`,
+      );
+    }
   });
   it('identifies one Dundee organisation and the city served, not invented branches', () => {
     for (const location of locations) {

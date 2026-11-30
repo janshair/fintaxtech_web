@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { parse, serializeOuter, type DefaultTreeAdapterMap } from 'parse5';
 import { locations, locationStartURL } from '../../src/content/locations';
 import { searchMetadata } from '../../src/content/search-metadata';
-import { home, selectorCopy, ui } from '../../src/content/site';
+import { selectorCopy, ui } from '../../src/content/site';
 
 function* elements(
   node: DefaultTreeAdapterMap['node'],
@@ -18,7 +18,10 @@ const attr = (node: DefaultTreeAdapterMap['element'], name: string) =>
 const sharedSections = (html: string) => {
   const main = [...elements(parse(html))].find((node) => node.tagName === 'main')!;
   return main.childNodes.flatMap((node) =>
-    'tagName' in node && node.tagName === 'section' && attr(node, 'id') !== 'location-context'
+    'tagName' in node &&
+    node.tagName === 'section' &&
+    attr(node, 'id') !== 'location-context' &&
+    !attr(node, 'class')?.split(' ').includes('hero-with-demo')
       ? [serializeOuter(node)]
       : [],
   );
@@ -34,6 +37,7 @@ test('all location pages share the homepage sections in the initial HTML', async
   );
   const expected = sharedSections(homepage);
   expect(expected.length).toBeGreaterThan(0);
+  const about = await (await request.get('/about/')).text();
   for (const location of locations) {
     const path = `/locations/${location.slug}/`;
     const response = await request.get(path, { maxRedirects: 0 });
@@ -45,20 +49,21 @@ test('all location pages share the homepage sections in the initial HTML', async
     const document = [...elements(parse(html))];
     const findByAttribute = (name: string, value: string) =>
       document.find((node) => attr(node, name) === value);
-    expect(
-      document.filter((node) => node.tagName === 'h1'),
-      path,
-    ).toHaveLength(1);
+    const headings = document.filter((node) => node.tagName === 'h1');
+    expect(headings, path).toHaveLength(1);
+    expect(serializeOuter(headings[0])).toContain(location.heading);
+    expect(findByAttribute('data-hero-demo', '')).toBeDefined();
     expect(attr(findByAttribute('rel', 'canonical')!, 'href')).toBe(location.canonical);
     expect(attr(findByAttribute('property', 'og:url')!, 'content')).toBe(location.canonical);
     expect(attr(findByAttribute('property', 'og:description')!, 'content')).toBe(
       searchMetadata[path]?.description ?? location.description,
     );
-    expect(findByAttribute('name', 'robots')).toBeUndefined();
+    const robots = findByAttribute('name', 'robots');
+    if (location.indexable) expect(robots).toBeUndefined();
+    else expect(attr(robots!, 'content')).toBe('noindex,follow');
     const local = findByAttribute('id', 'location-context')!;
     const content = serializeOuter(local);
     for (const copy of [
-      location.heading,
       location.sectionTitle,
       location.intro,
       location.availability,
@@ -77,8 +82,9 @@ test('all location pages share the homepage sections in the initial HTML', async
         (node: { '@type': string }) => node['@type'] === 'Service',
       ).areaServed.name,
     ).toBe(location.name);
-    expect(llms).toContain(`[${location.name}](${location.canonical})`);
-    expect(sitemap).toContain(`<loc>${location.canonical}</loc>`);
+    expect(about).toContain(`href="${path}"`);
+    expect(llms.includes(`[${location.name}](${location.canonical})`)).toBe(location.indexable);
+    expect(sitemap.includes(`<loc>${location.canonical}</loc>`)).toBe(location.indexable);
   }
   expect(sitemap).not.toContain('location=');
 });
@@ -124,7 +130,7 @@ for (const theme of ['light', 'dark']) {
         );
         expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
         await expect(page.locator('.hero h1')).toHaveAccessibleName(
-          `${home.headline} ${home.headlineWords[0]}.`,
+          locations.find((location) => location.slug === slug)!.heading,
         );
         const demo = page.locator('[data-hero-demo]');
         await expect(demo.getByRole('tab')).toHaveCount(4);

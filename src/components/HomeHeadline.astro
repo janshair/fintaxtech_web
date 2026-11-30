@@ -1,20 +1,28 @@
 ---
 import { home } from '../content/site';
+
+interface Props {
+  headline?: string;
+}
+const { headline } = Astro.props;
 ---
 
 <h1>
-  {home.headline}{' '}
-  <span class="sr-only">{home.headlineWords[0]}.</span>
-  <span class="headline-words" aria-hidden="true" data-headline-words>
-    {
-      home.headlineWords.map((word, index) => (
-        <span class="headline-word" data-current={index === 0 ? '' : undefined}>
-          {word}
-          <span class="headline-stop">.</span>
+  {
+    headline ?? (
+      <>
+        {home.headline} <span class="sr-only">{home.headlineWords[0]}.</span>
+        <span class="headline-words" aria-hidden="true" data-headline-words>
+          {home.headlineWords.map((word, index) => (
+            <span class="headline-word" data-current={index === 0 ? '' : undefined}>
+              {word}
+              <span class="headline-stop">.</span>
+            </span>
+          ))}
         </span>
-      ))
-    }
-  </span>
+      </>
+    )
+  }
 </h1>
 
 <script>

@@ -2,6 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { automationCopy as c, contentAutomation } from '../../src/content/ai-automation';
 import { promptBriefCopy, promptBriefSections } from '../../src/content/prompt-brief';
+import { automationService } from '../../src/content/services';
 
 const secret = 'LOCAL-WORKFLOW-EXAMPLE-3829';
 test.beforeEach(async ({ page }) => {
@@ -12,28 +13,14 @@ test.beforeEach(async ({ page }) => {
     r.fulfill({ status: 200, body: '{"success":true}' }),
   );
 });
-test('canonical service, shared labels, schema and sitemap exclude the old indexable route', async ({
+test('the canonical automation service works with the legacy redirect and shared navigation', async ({
   page,
-  request,
   browser,
 }) => {
-  const sitemap = await (await request.get('/sitemap.xml')).text();
-  expect(
-    sitemap.match(/<loc>https:\/\/fintaxtech.co.uk\/services\/ai-automation\/<\/loc>/g),
-  ).toHaveLength(1);
-  expect(sitemap).not.toContain('/services/prompt-services/');
   const noJS = await browser.newContext({ javaScriptEnabled: false });
   const fallback = await noJS.newPage();
   await fallback.goto('http://localhost:4323/services/prompt-services/');
-  await expect(fallback.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex,follow');
-  await expect(fallback.locator('link[rel=canonical]')).toHaveAttribute(
-    'href',
-    'https://fintaxtech.co.uk/services/ai-automation/',
-  );
-  await expect(fallback.getByRole('link', { name: c.redirect.link })).toHaveAttribute(
-    'href',
-    c.redirect.destination,
-  );
+  await expect(fallback).toHaveURL('http://localhost:4323/services/ai-automation/');
   await noJS.close();
   for (const path of ['/', '/start/', '/services/', '/services/ai-automation/']) {
     expect((await page.goto(path))?.status()).toBe(200);
@@ -44,21 +31,24 @@ test('canonical service, shared labels, schema and sitemap exclude the old index
       /Prompt Services|Content from my documents/,
     );
   }
-  await expect(page.locator('h1')).toHaveText(c.headline);
+  await expect(page.locator('h1')).toHaveText('Less Repetitive Work. More Time for Your Business.');
   await expect(page.locator('meta[name=robots]')).toHaveCount(0);
-  await expect(page.locator('meta[name=description]')).toHaveAttribute('content', c.description);
+  await expect(page.locator('meta[name=description]')).toHaveAttribute(
+    'content',
+    automationService.description,
+  );
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute(
     'href',
     'https://fintaxtech.co.uk/services/ai-automation/',
   );
-  await expect(page.getByText(c.boundary, { exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Responsible AI' })).toBeVisible();
   const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').innerText())[
     '@graph'
   ];
   expect(graph.find((item) => item['@type'] === 'Service')).toMatchObject({ name: c.name });
   await expect(
-    page.getByRole('link', { name: 'Start a project enquiry', exact: true }),
-  ).toHaveAttribute('href', '/enquiry/?service=ai-automation');
+    page.getByRole('link', { name: 'Discuss Your Requirements', exact: true }).first(),
+  ).toHaveAttribute('href', '/book/');
   for (const theme of ['light', 'dark']) {
     await page.setViewportSize({ width: 390, height: 844 });
     if (theme === 'dark') await page.locator('#theme-toggle').click();

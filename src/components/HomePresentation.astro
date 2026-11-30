@@ -9,15 +9,20 @@ import HomeAnswersVisual from './HomeAnswersVisual.astro';
 import HomeHeadline from './HomeHeadline.astro';
 import HomeHeroDemo from './HomeHeroDemo.astro';
 import HeroPlaybackButton from './HeroPlaybackButton.astro';
+
+interface Props {
+  headline?: string;
+}
+const { headline } = Astro.props;
 ---
 
 <section class="container hero hero-with-demo">
   <div>
     <div class="hero-heading-controls">
       <p class="eyebrow">{company.tagline}</p>
-      <HeroPlaybackButton target="headline" />
+      {!headline && <HeroPlaybackButton target="headline" />}
     </div>
-    <HomeHeadline />
+    <HomeHeadline headline={headline} />
     <p class="lead">{c.intro}</p>
     <p class="muted hero-supporting">{c.supportingIntro}</p>
     <p class="muted hero-location">{c.serviceArea}</p>

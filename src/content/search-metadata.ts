@@ -2,9 +2,9 @@ import { automationService, brandingService, mobileAppService, websiteService } 
 
 export const searchMetadata: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'Websites, Branding & AI for Small Businesses | FinTaxTech',
+    title: 'Websites, Apps & AI for Small Businesses | FinTaxTech',
     description:
-      'Animated websites, logos, apps and AI automation for UK small businesses. See a template with your business name, then talk to Jan.',
+      'FinTaxTech builds mobile apps, websites and custom software, with AI automation and branding for UK businesses. Based in Dundee, Scotland.',
   },
   [websiteService.route]: {
     title: websiteService.seoTitle,
@@ -45,6 +45,6 @@ export const searchMetadata: Record<string, { title: string; description: string
   '/locations/dundee/': {
     title: 'Web Developer & Designer in Dundee | FinTaxTech',
     description:
-      'Dundee web developer for local businesses: websites, branding, apps and AI automation. Meet in person or talk on WhatsApp.',
+      'Dundee web developer for local businesses: websites, branding, mobile apps and AI automation. Talk to FinTaxTech on Google Meet or WhatsApp.',
   },
 };
