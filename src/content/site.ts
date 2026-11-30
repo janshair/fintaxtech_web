@@ -59,7 +59,7 @@ export const ui = {
 };
 export const booking = {
   route: '/book/',
-  description: 'Choose an available time to speak with FinTaxTech about your project.',
+  description: 'Choose an available time to discuss your project with FinTaxTech on Google Meet.',
   closeLabel: 'Close booking and return to home',
 };
 export const contactRedirect = {
@@ -126,7 +126,7 @@ export const home = {
   faqs: [
     [
       'Do you work with customers outside the UK?',
-      'Yes. We work remotely worldwide through email, WhatsApp, and Zoom. Quotes are in GBP and projects are subject to practical and legal feasibility.',
+      'Yes. We work with customers worldwide by email and WhatsApp, and hold scheduled meetings on Google Meet. Quotes are in GBP and projects are subject to practical and legal feasibility.',
     ],
     [
       'Who owns the finished work?',

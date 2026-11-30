@@ -95,12 +95,12 @@ export const locations: LocationPage[] = [
       : `Software and digital services for ${city.name} businesses.`,
     intro: `Plan a website, mobile app or automation workflow for your ${city.name} business. FinTaxTech helps define the tasks, content and integrations before agreeing the project scope.`,
     availability: includesRegisteredOffice
-      ? 'Based in Dundee, Scotland. Projects are delivered remotely, with email, WhatsApp and Zoom available to discuss your requirements.'
+      ? 'Based in Dundee, Scotland. We deliver projects remotely and discuss requirements by email, WhatsApp or a scheduled Google Meet call.'
       : `FinTaxTech is based in Dundee and works remotely with businesses in ${city.name}. We do not have an office in ${city.name}.`,
     sectionTitle: `Planning a remote project for your ${city.name} business`,
     paragraphs: [
       `Start with what customers or staff in ${city.name} need to do. Describe the current process, the tools involved and the result you want, so we can distinguish a public website from a mobile app or integration project.`,
-      'Agree the deliverables, content responsibilities, revision rounds and business accounts in a written proposal. Projects are delivered remotely through email, WhatsApp and Zoom; your location does not change ownership of your business accounts.',
+      'Agree the deliverables, content responsibilities, revision rounds and business accounts in a written proposal. We stay in touch by email and WhatsApp and use Google Meet for scheduled calls. Your location does not change ownership of your business accounts.',
     ],
     faqTitle: `Working with FinTaxTech in ${city.name}`,
     faqs: [

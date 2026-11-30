@@ -128,7 +128,7 @@ export const pages: Record<string, InfoPage> = {
     sections: [
       [
         'Talk to FinTaxTech',
-        'Email and WhatsApp are the simplest ways to begin. Zoom meetings are available by arrangement.',
+        'Email and WhatsApp are the simplest ways to begin. We use Google Meet for scheduled meetings.',
       ],
       ['Working hours', `${company.hours}. ${company.response}`],
       [
