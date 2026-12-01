@@ -18,7 +18,7 @@ on:
         type: string
         required: false
       test_music:
-        description: Dry run only - render a Reel with this track id even if the post has no music (optional)
+        description: Dry run only - render the Facebook/Instagram Reel with this track id (optional; the music-free video kit is always made)
         type: string
         required: false
 
@@ -71,11 +71,13 @@ jobs:
           SOURCE_SHA: ${{ github.sha }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
           SLUG: ${{ inputs.slug }}
-      # Music-free copy of each Reel, to post by hand on TikTok and YouTube with their own licensed audio.
+      # Video kit for every article, whether it was posted as a Reel or a carousel: the video without
+      # music, a thumbnail and the social copy, to post by hand on TikTok, YouTube Shorts and LinkedIn
+      # with each app's own licensed audio.
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: reel-without-music
-          path: ${{ runner.temp }}/reel-export/*.mp4
+          name: short-video-kit
+          path: ${{ runner.temp }}/reel-export/
           if-no-files-found: ignore
           retention-days: 30

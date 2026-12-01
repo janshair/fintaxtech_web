@@ -42,20 +42,20 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const total = cards.length + 2;
 const css = `${fonts}
 *{box-sizing:border-box;margin:0}
-body{width:1080px;height:1350px;background:#F7F7F3;padding:64px;display:flex;flex-direction:column;color:#0B0D10}
+body{width:1080px;height:1350px;background:#F6F4EF;padding:64px;display:flex;flex-direction:column;color:#0B0D10}
 .top{display:flex;justify-content:space-between;font:500 24px PlexMono;letter-spacing:.12em;text-transform:uppercase}
-.lab{color:#2563EB}.count{color:#596170}
+.lab{color:#176B72}.count{color:#596170}
 .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:2px solid #D8DCE3;padding-top:28px;font:500 28px Plex;color:#596170}
-.swipe{color:#2563EB}
-.dot{width:18px;height:18px;border-radius:50%;background:#2563EB}
+.swipe{color:#176B72}
+.dot{width:18px;height:18px;border-radius:50%;background:#176B72}
 .hero{width:952px;height:660px;flex:none;border:2px solid #D8DCE3;border-radius:20px;background:#fff url(data:image/png;base64,${hero}) center/cover}
 .fit{font-family:Archivo;font-weight:600;line-height:1.1;letter-spacing:-.01em}
 .mid{margin:auto 0}
-.num{font:600 150px/1 Archivo;color:#2563EB;letter-spacing:-.02em}
+.num{font:600 150px/1 Archivo;color:#176B72;letter-spacing:-.02em}
 .body{margin-top:36px;font:400 44px/1.45 Plex;color:#596170}
 .box{margin-top:56px;background:#fff;border:2px solid #D8DCE3;border-radius:20px;padding:40px 44px}
 .box .k{font:500 24px PlexMono;letter-spacing:.12em;text-transform:uppercase;color:#596170}
-.box .v{margin-top:14px;font:600 54px/1.1 Archivo;color:#2563EB}`;
+.box .v{margin-top:14px;font:600 54px/1.1 Archivo;color:#176B72}`;
 
 const top = (n) =>
   `<div class="top"><span class="lab">${esc(post.category)}</span><span class="count">${n} / ${total}</span></div>`;

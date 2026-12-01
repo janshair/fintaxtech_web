@@ -13,12 +13,15 @@
 // Env: META_SYSTEM_TOKEN, META_PAGE_ID, MUSIC_KEY (GitHub secrets), DRY_RUN, SLUG, SOURCE_SHA,
 //      MAX_AGE_DAYS (default 2), GRAPH_VERSION (default v23.0), and TEST_MUSIC, which renders a
 //      Reel with that track during a dry run even if the post file names no music. When
-//      REEL_EXPORT_DIR is set, a copy of each Reel without its music is saved there, for posting
-//      by hand on platforms the Meta-licensed music does not cover (TikTok, YouTube).
-import { readdir, readFile, appendFile, stat, mkdtemp, mkdir } from 'node:fs/promises';
+//      REEL_EXPORT_DIR is set, every article also gets a video kit there, whether it was posted as a
+//      Reel or a carousel: the video without music, a thumbnail and the social copy, for posting
+//      by hand on TikTok, YouTube Shorts and LinkedIn, which the Meta-licensed music does not cover.
+import { readdir, readFile, writeFile, appendFile, stat, mkdtemp, mkdir } from 'node:fs/promises';
 import { execSync, execFileSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+
+import { articleTags, videoCopy } from './social-video-copy.mjs';
 
 const env = process.env;
 const VERSION = env.GRAPH_VERSION || 'v23.0';
@@ -116,21 +119,68 @@ async function rupload(url, token, file) {
   }
 }
 
+// Where the video kit for one article is saved, or null when REEL_EXPORT_DIR is not set.
+async function kitPaths(post) {
+  if (!env.REEL_EXPORT_DIR) return null;
+  await mkdir(env.REEL_EXPORT_DIR, { recursive: true });
+  const base = join(env.REEL_EXPORT_DIR, post.slug);
+  return {
+    video: `${base}-video-no-music.mp4`,
+    thumbnail: `${base}-thumbnail.jpg`,
+    copy: `${base}-social-copy.txt`,
+    info: join(await mkdtemp(join(tmpdir(), 'reel-info-')), 'info.json'),
+  };
+}
+
+function renderReel(post, out, music, kit) {
+  const args = ['scripts/social-reel.mjs', post.slug, out];
+  if (kit) args.push('--thumbnail', kit.thumbnail, '--info', kit.info);
+  execFileSync('node', args, { env: { ...env, REEL_MUSIC: music }, stdio: ['ignore', 'inherit', 'inherit'] });
+}
+
+async function writeKitCopy(post, kit) {
+  const tags = articleTags(await readFile(`src/content/blog/${post.slug}.md`, 'utf8').catch(() => ''));
+  const video = JSON.parse(await readFile(kit.info, 'utf8'));
+  const { company } = await import('../src/content/site.ts');
+  await writeFile(kit.copy, videoCopy(post, { tags, email: company.email, video }));
+  log(`Video kit: saved \`${post.slug}-video-no-music.mp4\` (${video.seconds}s), a thumbnail and the TikTok, YouTube and LinkedIn copy (download **short-video-kit** from this run's Artifacts)`);
+}
+
+// For articles posted as a carousel: renders the silent video, thumbnail and copy.
+async function saveSilentKit(post) {
+  const kit = await kitPaths(post);
+  if (!kit) return;
+  if (!post.cards?.length) {
+    log('Video kit: skipped, because the post file has no "cards" to show');
+    return;
+  }
+  try {
+    renderReel(post, kit.video, 'none', kit);
+    await writeKitCopy(post, kit);
+  } catch (err) {
+    log(`Video kit: ❌ could not render (${err.message.split('\n')[0]})`);
+    failed = true;
+  }
+}
+
 async function postReel(post, musicId, { pageToken, ig }) {
   const track = TRACKS.find((t) => t.id === musicId);
   let video;
   try {
     video = join(await mkdtemp(join(tmpdir(), 'reel-')), `${post.slug}.mp4`);
-    execFileSync('node', ['scripts/social-reel.mjs', post.slug, video], {
-      env: { ...env, REEL_MUSIC: musicId },
-      stdio: ['ignore', 'inherit', 'inherit'],
-    });
+    const kit = await kitPaths(post);
+    renderReel(post, video, musicId, kit);
     log(`Reel: rendered ${((await stat(video)).size / 1e6).toFixed(1)} MB with "${track.title}" by ${track.artist}`);
-    if (env.REEL_EXPORT_DIR) {
-      await mkdir(env.REEL_EXPORT_DIR, { recursive: true });
-      const silent = join(env.REEL_EXPORT_DIR, `${post.slug}-reel-no-music.mp4`);
-      execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', video, '-map', '0:v', '-c', 'copy', '-movflags', '+faststart', silent]);
-      log(`Reel: saved a copy without music as \`${post.slug}-reel-no-music.mp4\` (download it from this run's Artifacts)`);
+    if (kit) {
+      // The kit's video is this Reel with the music stripped, so it is not rendered twice. A problem
+      // here is reported but never stops the Reel from being posted.
+      try {
+        execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', video, '-map', '0:v', '-c', 'copy', '-movflags', '+faststart', kit.video]);
+        await writeKitCopy(post, kit);
+      } catch (err) {
+        log(`Video kit: ❌ could not save (${err.message.split('\n')[0]})`);
+        failed = true;
+      }
     }
   } catch (err) {
     log(`Reel: ❌ could not render the video (${err.message.split('\n')[0]})`);
@@ -304,6 +354,9 @@ async function main() {
       }
       continue;
     }
+
+    // Posted as a carousel: the video kit for TikTok, YouTube and LinkedIn is still made (under a minute).
+    await saveSilentKit(post);
 
     const imageUrls = post.images.map((f) => `https://raw.githubusercontent.com/${REPO}/${SHA}/${f}`);
     const reachable = await Promise.all(
