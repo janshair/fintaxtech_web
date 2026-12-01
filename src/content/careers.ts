@@ -1,4 +1,4 @@
-export const jobCategories = ['ai-automation', 'branding', 'mobile', 'web'] as const;
+export const jobCategories = ['ai-automation', 'branding', 'mobile', 'web', 'sales'] as const;
 
 export const careersCopy = {
   route: '/careers/',
@@ -18,6 +18,7 @@ export const careersCopy = {
     branding: 'Branding',
     mobile: 'Mobile',
     web: 'Web',
+    sales: 'Sales',
   },
   back: 'View all vacancies',
   location: 'Location',

@@ -72,6 +72,7 @@ test('careers category filters show only matching vacancies and can be reset', a
     'Branding',
     'Mobile',
     'Web',
+    'Sales',
   ]);
   const all = filters.getByRole('button', { name: 'All jobs' });
   const web = filters.getByRole('button', { name: 'Web' });

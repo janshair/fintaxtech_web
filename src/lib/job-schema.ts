@@ -12,6 +12,8 @@ export const jobFields = z
     publishedDate: date,
     category: z.enum(jobCategories).optional(),
     department: requiredText.optional(),
+    jobLocationType: z.literal('TELECOMMUTE').optional(),
+    applicantCountries: z.array(requiredText).min(1).optional(),
     employmentType: z
       .enum([
         'FULL_TIME',

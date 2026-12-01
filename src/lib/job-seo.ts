@@ -25,6 +25,15 @@ export function jobStructuredData(path: string, job?: JobSEO) {
     datePosted: job.publishedDate.toISOString().slice(0, 10),
     hiringOrganization: { '@id': `${company.url}/#organization` },
     mainEntityOfPage: { '@id': `${url}#webpage` },
+    ...(job.jobLocationType ? { jobLocationType: job.jobLocationType } : {}),
+    ...(job.applicantCountries
+      ? {
+          applicantLocationRequirements: job.applicantCountries.map((name) => ({
+            '@type': 'Country',
+            name,
+          })),
+        }
+      : {}),
     ...(job.jobLocation
       ? {
           jobLocation: {

@@ -73,6 +73,24 @@ describe('careers publishing', () => {
       `mailto:ask@fintaxtech.co.uk?subject=${encodeURIComponent(subject)}`,
     );
     expect(schema.description).toContain(`<strong>${subject}</strong>`);
+    const remoteJob = jobFields.parse({
+      ...fields,
+      jobLocationType: 'TELECOMMUTE',
+      applicantCountries: ['United States', 'United Kingdom', 'United Arab Emirates'],
+    });
+    expect(
+      jobStructuredData('/careers/remote-sales/', {
+        ...remoteJob,
+        descriptionHTML: job.descriptionHTML,
+      }),
+    ).toMatchObject({
+      jobLocationType: 'TELECOMMUTE',
+      applicantLocationRequirements: [
+        { '@type': 'Country', name: 'United States' },
+        { '@type': 'Country', name: 'United Kingdom' },
+        { '@type': 'Country', name: 'United Arab Emirates' },
+      ],
+    });
     for (const key of [
       'baseSalary',
       'employmentType',
