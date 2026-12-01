@@ -8,7 +8,7 @@ const sessionKey = 'ftt:project-assistant-invitation';
 const localKey = 'ftt:project-assistant-dismissed-until';
 const week = 7 * 24 * 60 * 60 * 1000;
 const start = new Date('2026-01-01T12:00:00Z').getTime();
-const launcher = (page: Page) => page.getByRole('button', { name: 'Get Started', exact: true });
+const homeLink = (page: Page) => page.locator('.site-header .brand');
 const invitation = (page: Page) => page.getByRole('button', { name: invitationTitle, exact: true });
 const panel = (page: Page) => page.getByRole('dialog', { name: title });
 
@@ -23,17 +23,21 @@ test('invites once after ten seconds across navigation and returns keyboard focu
 }) => {
   await freezeClock(page);
   await page.goto('/');
-  await expect(launcher(page)).toBeVisible();
+  await expect(
+    page.locator('.site-header').getByRole('button', { name: 'Get Started' }),
+  ).toHaveCount(0);
   await page.clock.fastForward(5000);
   await page.goto('/work/');
-  await expect(launcher(page)).toBeVisible();
+  await expect(
+    page.locator('.site-header').getByRole('button', { name: 'Get Started' }),
+  ).toHaveCount(0);
   await page.clock.fastForward(4999);
   await expect(invitation(page)).toBeHidden();
-  await launcher(page).focus();
+  await homeLink(page).focus();
   await page.clock.fastForward(1);
   await expect(invitation(page)).toBeVisible();
   await expect(panel(page)).toBeHidden();
-  await expect(launcher(page)).toBeFocused();
+  await expect(homeLink(page)).toBeFocused();
   await expect(page.locator('[data-assistant-announcement]')).toHaveText(
     `${invitationTitle} I can point you in the right direction.`,
   );
@@ -62,18 +66,19 @@ test('invites once after ten seconds across navigation and returns keyboard focu
   );
   await expect(page.evaluate((key) => localStorage.getItem(key), localKey)).resolves.toBeNull();
   await page.reload();
-  await expect(launcher(page)).toBeVisible();
+  await expect(
+    page.locator('.site-header').getByRole('button', { name: 'Get Started' }),
+  ).toHaveCount(0);
   await page.clock.fastForward(11_000);
   await expect(invitation(page)).toBeHidden();
 });
 
-test('dismissal suppresses new tabs for seven days while manual opening stays available', async ({
-  page,
-  context,
-}) => {
+test('dismissal suppresses new tabs for seven days', async ({ page, context }) => {
   await freezeClock(page);
   await page.goto('/work/');
-  await expect(launcher(page)).toBeVisible();
+  await expect(
+    page.locator('.site-header').getByRole('button', { name: 'Get Started' }),
+  ).toHaveCount(0);
   await page.clock.fastForward(10_000);
   await page.getByRole('button', { name: 'Dismiss Project Assistant invitation' }).click();
   await expect(invitation(page)).toBeHidden();
@@ -86,19 +91,13 @@ test('dismissal suppresses new tabs for seven days while manual opening stays av
   const before = await context.newPage();
   await freezeClock(before, expires - 10_001);
   await before.goto('/work/');
-  await expect(launcher(before)).toBeVisible();
   await before.clock.fastForward(10_000);
   await expect(invitation(before)).toBeHidden();
-  await launcher(before).click();
-  await expect(panel(before)).toBeVisible();
-  await panel(before).getByRole('button', { name: 'Close' }).click();
-  await expect(launcher(before)).toBeFocused();
   await before.close();
 
   const after = await context.newPage();
   await freezeClock(after, expires - 10_000);
   await after.goto('/work/');
-  await expect(launcher(after)).toBeVisible();
   await after.clock.fastForward(10_000);
   await expect(invitation(after)).toBeVisible();
   await after.close();
@@ -120,13 +119,17 @@ test('suppresses the automatic invitation throughout questionnaire and estimate 
     '/estimate/mobile/usd/',
   ]) {
     await page.goto(path);
-    await expect(launcher(page)).toBeVisible();
+    await expect(
+      page.locator('.site-header').getByRole('button', { name: 'Get Started' }),
+    ).toHaveCount(0);
     await page.clock.fastForward(11_000);
     await expect(invitation(page)).toHaveCount(0);
     expect(await page.evaluate((key) => sessionStorage.getItem(key), sessionKey)).toBeNull();
   }
   await page.goto('/work/');
-  await expect(launcher(page)).toBeVisible();
+  await expect(
+    page.locator('.site-header').getByRole('button', { name: 'Get Started' }),
+  ).toHaveCount(0);
   await page.clock.fastForward(10_000);
   await expect(invitation(page)).toBeVisible();
 });
@@ -149,8 +152,10 @@ test('routes each service and published project to an existing destination', asy
     await expect(dialog.getByRole('link', { name })).toHaveAttribute('href', href);
     if (href.startsWith('/')) expect((await request.get(href)).ok()).toBe(true);
   };
+  await freezeClock(page);
   await page.goto('/');
-  await launcher(page).click();
+  await page.clock.fastForward(10_000);
+  await invitation(page).click();
   await open('Request a proposal');
   for (const [label, route] of services) {
     if (route) await destination(label, `/estimate/${route}/`);
@@ -197,7 +202,9 @@ test('fits a compact mobile viewport and passes light and dark accessibility sca
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
   await freezeClock(page);
   await page.goto('/work/');
-  await expect(launcher(page)).toBeVisible();
+  await expect(
+    page.locator('.site-header').getByRole('button', { name: 'Get Started' }),
+  ).toHaveCount(0);
   const consent = page.locator('#consent-banner');
   await expect(consent).toBeVisible();
   const initialConsentBox = (await consent.boundingBox())!;
@@ -215,7 +222,7 @@ test('fits a compact mobile viewport and passes light and dark accessibility sca
   for (const theme of ['light', 'dark']) {
     if (theme === 'dark') await page.getByRole('button', { name: 'Switch colour theme' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
-    await launcher(page).click();
+    await invitation(page).click();
     const dialog = panel(page);
     const box = (await dialog.boundingBox())!;
     expect(box.x).toBe(0);
@@ -236,6 +243,6 @@ test('fits a compact mobile viewport and passes light and dark accessibility sca
       (await new AxeBuilder({ page }).include('#project-assistant').analyze()).violations,
     ).toEqual([]);
     await page.keyboard.press('Escape');
-    await expect(launcher(page)).toBeFocused();
+    await expect(invitation(page)).toBeFocused();
   }
 });

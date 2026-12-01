@@ -194,7 +194,7 @@ const appInformation = appKnowledge.find((app) => pathname.startsWith(app.route)
       </style></noscript
     ></head
   ><body
-    ><slot name="header">{!standalone && <Header startHref={startHref} />}</slot><main id="main">
+    ><slot name="header">{!standalone && <Header />}</slot><main id="main">
       {!standalone && <Breadcrumbs title={article?.title ?? title} />}<slot />
     </main><slot name="footer"
       >{!standalone && <Footer startHref={startHref} brandIcons={useBrandTheme} />}</slot

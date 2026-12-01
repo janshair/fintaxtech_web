@@ -1,11 +1,6 @@
 ---
-interface Props {
-  startHref?: string;
-}
-const { startHref = '/start/' } = Astro.props;
 import Mark from './Mark.astro';
 import { company, ui, navigation } from '../content/site';
-import { assistantCopy } from '../content/project-assistant';
 ---
 
 <a class="skip" href="#main">{ui.skip}</a>
@@ -33,16 +28,5 @@ import { assistantCopy } from '../content/project-assistant';
       aria-expanded="false"
       aria-controls="main-navigation">{ui.menu}</button
     >
-    <button
-      class="button primary header-cta"
-      type="button"
-      data-assistant-open
-      aria-haspopup="dialog"
-      aria-controls="project-assistant"
-      hidden>{assistantCopy.launcher}</button
-    >
-    <a class="button primary header-cta" href={startHref} data-assistant-fallback>
-      {assistantCopy.launcher}
-    </a>
   </div>
 </header>

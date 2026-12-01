@@ -14,7 +14,7 @@ function markInvitationHandled() {
   }
 }
 
-function scheduleInvitation(launcher: HTMLButtonElement) {
+function scheduleInvitation(focusFallback: HTMLElement) {
   const invitation = document.querySelector<HTMLElement>('[data-assistant-invitation]');
   const status = document.querySelector<HTMLElement>('[data-assistant-announcement]');
   if (!invitation || !status) return;
@@ -55,7 +55,7 @@ function scheduleInvitation(launcher: HTMLButtonElement) {
   window.setTimeout(showWhenReady, Math.max(0, invitationDelay - (Date.now() - Number(started))));
   invitation.querySelector('[data-assistant-dismiss]')?.addEventListener('click', () => {
     writePreference(dismissalPreference, String(Date.now() + dismissalDuration));
-    if (invitation.contains(document.activeElement)) launcher.focus({ preventScroll: true });
+    if (invitation.contains(document.activeElement)) focusFallback.focus({ preventScroll: true });
     invitation.hidden = true;
     status.textContent = '';
     track('project_assistant_dismissed');
@@ -67,7 +67,7 @@ function scheduleInvitation(launcher: HTMLButtonElement) {
   });
 }
 
-function initAssistant(dialog: HTMLDialogElement, launcher: HTMLButtonElement) {
+function initAssistant(dialog: HTMLDialogElement, focusFallback: HTMLElement) {
   const screens = new Map(
     Array.from(dialog.querySelectorAll<HTMLElement>('[data-assistant-screen]'), (section) => [
       section.dataset.assistantScreen,
@@ -77,7 +77,7 @@ function initAssistant(dialog: HTMLDialogElement, launcher: HTMLButtonElement) {
   const controls = dialog.querySelector<HTMLElement>('[data-assistant-controls]')!;
   const home = screens.get('home')!;
   let current = home;
-  let opener = launcher;
+  let opener: HTMLElement = focusFallback;
 
   function selectScreen(id: string | undefined) {
     const next = screens.get(id);
@@ -104,7 +104,7 @@ function initAssistant(dialog: HTMLDialogElement, launcher: HTMLButtonElement) {
   });
   dialog.querySelector('[data-assistant-close]')?.addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => {
-    (opener.closest('[hidden]') ? launcher : opener).focus();
+    (opener.closest('[hidden]') ? focusFallback : opener).focus();
     track('project_assistant_dismissed');
   });
   dialog.querySelector('[data-assistant-back]')?.addEventListener('click', () => {
@@ -126,15 +126,9 @@ function initAssistant(dialog: HTMLDialogElement, launcher: HTMLButtonElement) {
     }
   });
 
-  launcher.hidden = false;
-  const fallback = document.querySelector<HTMLAnchorElement>('[data-assistant-fallback]');
-  if (fallback) {
-    if (document.activeElement === fallback) launcher.focus({ preventScroll: true });
-    fallback.hidden = true;
-  }
-  scheduleInvitation(launcher);
+  scheduleInvitation(focusFallback);
 }
 
 const panel = document.querySelector<HTMLDialogElement>('#project-assistant');
-const launcher = document.querySelector<HTMLButtonElement>('.header-cta[data-assistant-open]');
-if (panel && launcher) initAssistant(panel, launcher);
+const focusFallback = document.querySelector<HTMLElement>('.site-header .brand');
+if (panel && focusFallback) initAssistant(panel, focusFallback);

@@ -227,10 +227,6 @@ button {
   padding: var(--space-3);
   min-width: 44px;
 }
-.header-cta {
-  font-size: var(--small);
-  padding-inline: var(--space-3);
-}
 .menu-toggle {
   font-size: var(--small);
 }
@@ -833,10 +829,6 @@ textarea {
   .brand {
     margin-right: var(--space-5);
   }
-  .header-cta {
-    font-size: var(--body);
-    padding-inline: var(--space-5);
-  }
 }
 /* Eight nav links need a slightly tighter gap just above the desktop breakpoint. */
 @media (--desktop) and (max-width: 72rem) {
@@ -856,10 +848,6 @@ textarea {
   }
   .header-inner {
     gap: var(--space-2);
-  }
-  .header-cta {
-    order: 4;
-    width: 100%;
   }
   .hero-art .hero-mark {
     padding: var(--hero-mark-padding-compact);

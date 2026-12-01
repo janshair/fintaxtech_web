@@ -11,13 +11,13 @@ for (const theme of ['light', 'dark'] as const) {
   }) => {
     await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
     await page.emulateMedia({ colorScheme: theme });
-    const launcher = page.getByRole('button', { name: 'Get Started', exact: true });
+    const footerEmail = page.locator('.site-footer a[href^="mailto:"]');
 
     await page.goto('/');
-    await expect(launcher).toHaveCSS('background-color', palettes[theme].brand);
+    await expect(footerEmail).toHaveCSS('color', palettes[theme].brand);
 
     await page.goto('/templates/');
-    await expect(launcher).toHaveCSS('background-color', palettes[theme].brand);
+    await expect(footerEmail).toHaveCSS('color', palettes[theme].brand);
     await expect(page.locator('.service-card h2 span').first()).toHaveCSS(
       'color',
       palettes[theme].brand,
@@ -35,7 +35,7 @@ for (const theme of ['light', 'dark'] as const) {
       '/templates/mobile-apps/',
     ]) {
       await page.goto(route);
-      await expect(launcher).toHaveCSS('background-color', palettes[theme].brand);
+      await expect(footerEmail).toHaveCSS('color', palettes[theme].brand);
     }
 
     await page.goto('/templates/website/motion/barber-01/');
@@ -47,21 +47,21 @@ for (const theme of ['light', 'dark'] as const) {
       '/templates/mobile-apps/booking-appointments/',
     ]) {
       await page.goto(route);
-      await expect(launcher).toHaveCSS('background-color', palettes[theme].templates);
+      await expect(footerEmail).toHaveCSS('color', palettes[theme].templates);
       const email = page.locator('.site-footer a[href^="mailto:"]');
       await expect(email).toHaveCSS('color', palettes[theme].templates);
     }
 
     const switched = theme === 'light' ? 'dark' : 'light';
     await page.getByRole('button', { name: 'Switch colour theme' }).click();
-    await expect(launcher).toHaveCSS('background-color', palettes[switched].templates);
+    await expect(footerEmail).toHaveCSS('color', palettes[switched].templates);
 
     await page.goto('/templates/website/');
-    await expect(launcher).toHaveCSS('background-color', palettes[switched].brand);
+    await expect(footerEmail).toHaveCSS('color', palettes[switched].brand);
     await expect(page.locator('.explore').first()).toHaveCSS('color', palettes[switched].brand);
 
     await page.goto('/pricing/');
-    await expect(launcher).toHaveCSS('background-color', palettes[switched].brand);
+    await expect(footerEmail).toHaveCSS('color', palettes[switched].brand);
     await expect(page.getByRole('link', { name: 'Pricing', exact: true }).first()).toHaveCSS(
       'color',
       palettes[switched].brand,
