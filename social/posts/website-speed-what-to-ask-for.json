@@ -1,0 +1,45 @@
+{
+  "slug": "website-speed-what-to-ask-for",
+  "url": "https://fintaxtech.co.uk/blog/website-speed-what-to-ask-for/",
+  "date": "2026-12-01",
+  "title": "Is Your Website Fast Enough? What to Ask For Before It Is Built",
+  "category": "Website Design and Development",
+  "cards": [
+    {
+      "heading": "Speed is felt, not just measured",
+      "text": "Visitors notice how quickly content appears, how fast taps respond and whether the page jumps."
+    },
+    {
+      "heading": "Agree targets before the build",
+      "text": "Ask for written goals, such as Google's published Core Web Vitals thresholds, tested on key pages."
+    },
+    {
+      "heading": "Resize images before uploading",
+      "text": "Oversized photos are a common cause of slow pages and are easy to prevent."
+    },
+    {
+      "heading": "Question every third-party script",
+      "text": "Chat, tracking and embeds each load code from other companies. Keep only what earns its place."
+    },
+    {
+      "heading": "Test on a real phone",
+      "text": "Try the site on mobile data, not just office wifi, and keep the results."
+    }
+  ],
+  "facebook": {
+    "message": "Does your website feel slow to the people who matter most, your customers?\nSpeed is mostly decided by choices made before a site is built: image sizes, third-party scripts, fonts and hosting. Our latest guide explains what a fast site feels like, which targets to agree with your developer, and how to check it on a real phone. Swipe through for the key points.\n\nTo read the full article, visit the FinTaxTech website and find \"Is Your Website Fast Enough? What to Ask For Before It Is Built\" in our Blog section.\n#WebsiteSpeed #SmallBusiness"
+  },
+  "instagram": {
+    "caption": "A website that looks great can still feel slow, and speed is mostly decided before the build starts.\nSwipe through for what to ask your developer:\n→ Agree speed targets in writing\n→ Resize images before they are uploaded\n→ Question every third-party script\n→ Test on a real phone using mobile data\n→ Keep the results to compare after changes\nFull guide: link in bio, or visit fintaxtech.co.uk/blog\n#WebsiteSpeed #WebsiteDesign #SmallBusiness #WebDevelopment #PageSpeed #DundeeBusiness #ComplexityMadeClear"
+  },
+  "image": "src/assets/blog/website-speed-what-to-ask-for/website-speed-what-to-ask-for-social.jpg",
+  "images": [
+    "src/assets/blog/website-speed-what-to-ask-for/website-speed-what-to-ask-for-social.jpg",
+    "src/assets/blog/website-speed-what-to-ask-for/website-speed-what-to-ask-for-social-2.jpg",
+    "src/assets/blog/website-speed-what-to-ask-for/website-speed-what-to-ask-for-social-3.jpg",
+    "src/assets/blog/website-speed-what-to-ask-for/website-speed-what-to-ask-for-social-4.jpg",
+    "src/assets/blog/website-speed-what-to-ask-for/website-speed-what-to-ask-for-social-5.jpg",
+    "src/assets/blog/website-speed-what-to-ask-for/website-speed-what-to-ask-for-social-6.jpg",
+    "src/assets/blog/website-speed-what-to-ask-for/website-speed-what-to-ask-for-social-7.jpg"
+  ]
+}

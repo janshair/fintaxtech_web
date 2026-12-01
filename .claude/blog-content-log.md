@@ -12,7 +12,7 @@ mobile-app-maintenance-after-launch, app-store-and-google-play-submission-checkl
 mobile-app-ux-basics, push-notifications-without-annoying-people,
 do-you-need-user-accounts-in-your-app, does-your-app-need-to-work-offline
 
-Website Design and Development (12): website-analytics-what-to-measure, plan-your-website-pages-and-navigation, website-accessibility-basics-for-business-owners, website-vs-web-application, does-your-website-need-a-cms,
+Website Design and Development (13): website-speed-what-to-ask-for, website-analytics-what-to-measure, plan-your-website-pages-and-navigation, website-accessibility-basics-for-business-owners, website-vs-web-application, does-your-website-need-a-cms,
 new-business-website-launch-checklist, who-owns-your-business-website,
 small-business-website-quotes-vary, redesign-or-rebuild-business-website,
 what-slows-a-website-build-down, website-copy-that-answers-customer-questions,
@@ -60,6 +60,7 @@ repeatable-ai-workflows-for-your-business
 - 2026-11-21: ai-for-finance-and-accounting-firms — written 2026-11-30 with a back-dated publication date, pushed to main
 - 2026-11-22: questions-to-ask-an-ai-development-partner — written 2026-11-30 with a back-dated publication date, pushed to main
 - 2026-11-23: how-to-choose-an-app-development-agency — written 2026-11-30 with a back-dated publication date, pushed to main
+- 2026-12-01: website-speed-what-to-ask-for — pushed to main, awaiting owner review
 
 ## Drafted, not yet published
 
@@ -97,6 +98,8 @@ repeatable-ai-workflows-for-your-business
 27. ~~AI for Finance and Accounting Firms: Five Practical Uses and How to Judge Their Value (AI Automation; ai-automation)~~ — added 2026-11-30 by the owner after a competitor content review; published 2026-11-21
 28. ~~How to Evaluate an AI Development Partner: 12 Questions to Ask Before You Sign (AI Automation; ai-automation)~~ — added 2026-11-30 by the owner after a competitor content review; published 2026-11-22
 29. ~~How to Choose an App Development Agency: A Buyer's Checklist (Mobile App Development; mobile-apps)~~ — added 2026-11-30 by the owner after a competitor content review; published 2026-11-23
+
+30. ~~Is Your Website Fast Enough? What to Ask For Before It Is Built (Website Design and Development; websites)~~ added 2026-12-01 as queue was exhausted (websites tied fewest at 12 and longest since last post; page speed not yet covered); published 2026-12-01
 
 ## Conventions reminder
 
