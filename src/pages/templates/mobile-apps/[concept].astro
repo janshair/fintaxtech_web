@@ -4,7 +4,7 @@ import PhoneFrame from '../../../components/templates/mobile/PhoneFrame.astro';
 import FieldPanels from '../../../components/templates/mobile/FieldPanels.astro';
 import LoyaltyPanels from '../../../components/templates/mobile/LoyaltyPanels.astro';
 import LearningPanels from '../../../components/templates/mobile/LearningPanels.astro';
-import { conceptPhotos } from '../../../components/templates/mobile/photos';
+import { conceptPhotos, conceptPhotoAlts } from '../../../components/templates/mobile/photos';
 import { mobileConcepts } from '../../../content/mobile-concepts';
 import '../../../styles/booking-concept.css';
 import '../../../styles/mobile-concepts.css';
@@ -56,7 +56,12 @@ const Panels = { field: FieldPanels, loyalty: LoyaltyPanels, learning: LearningP
         </div>
         {
           (['android', 'ios'] as const).map((platform) => (
-            <PhoneFrame platform={platform} photo={conceptPhotos[concept.id]} name={concept.app}>
+            <PhoneFrame
+              platform={platform}
+              photo={conceptPhotos[concept.id]}
+              photoAlt={conceptPhotoAlts[concept.id]}
+              name={concept.app}
+            >
               <>
                 <Panels />
                 <div data-panel="4" hidden>

@@ -231,8 +231,8 @@ for (const file of (await files('dist')).filter((f) => f.endsWith('.html'))) {
     const alt = attr(img, 'alt');
     const source = attr(img, 'src') ?? attr(img, 'srcset') ?? '<img>';
     assert(alt !== undefined, `${path}: missing alt on ${source}`);
-    // Decorative images use an explicit empty string.
-    assert(alt === '' || alt.trim() !== '', `${path}: whitespace-only alt on ${source}`);
+    // Bing Webmaster Tools reports empty alt text as missing, so every image needs a description.
+    assert(alt.trim() !== '', `${path}: empty alt on ${source}`);
   }
   // Walk document order to catch skipped levels, allowing independent footer/dialog outlines.
   let level = 0;

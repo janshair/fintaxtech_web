@@ -36,6 +36,7 @@ export interface MetoniScreenshot {
 export interface MetoniVideo {
   youtubeId: string;
   poster: ImageMetadata;
+  posterAlt: string;
 }
 export const metoniMedia: {
   icon?: ImageMetadata;
@@ -43,7 +44,11 @@ export const metoniMedia: {
   screenshots: MetoniScreenshot[];
   video?: MetoniVideo;
 } = {
-  video: { youtubeId: 'x-koq6t8YC4', poster: videoPoster },
+  video: {
+    youtubeId: 'x-koq6t8YC4',
+    poster: videoPoster,
+    posterAlt: 'Metoni video title card with the orange app icon and the words Gym planner & workout log',
+  },
   icon,
   iconAlt: 'Metoni app icon',
   screenshots: [

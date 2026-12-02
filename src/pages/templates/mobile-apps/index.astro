@@ -3,7 +3,11 @@ import { Image } from 'astro:assets';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import { mobileAppGallery, bookingConcept } from '../../../content/mobile-app-templates';
 import { mobileConcepts, mobileConceptRoute } from '../../../content/mobile-concepts';
-import { conceptPhotos } from '../../../components/templates/mobile/photos';
+import {
+  conceptPhotos,
+  conceptPhotoAlts,
+  salonPhotoAlt,
+} from '../../../components/templates/mobile/photos';
 import salon from '../../../assets/booking/fern-studio.webp';
 import safosIcon from '../../../assets/safos/icon.webp';
 import metoniIcon from '../../../assets/metoni/icon.webp';
@@ -12,11 +16,12 @@ import metoniPreview from '../../../assets/metoni/store/01-log-in-two-taps.png';
 import { safos } from '../../../content/safos';
 import { metoni } from '../../../content/metoni';
 const concepts = [
-  { ...bookingConcept, photo: salon, link: 'Try the booking walkthrough' },
+  { ...bookingConcept, photo: salon, photoAlt: salonPhotoAlt, link: 'Try the booking walkthrough' },
   ...mobileConcepts.map((c) => ({
     ...c,
     route: mobileConceptRoute(c),
     photo: conceptPhotos[c.id],
+    photoAlt: conceptPhotoAlts[c.id],
     link: 'Try the walkthrough',
   })),
 ];
@@ -51,7 +56,7 @@ const apps = [
               <>
                 <div>
                   <>
-                    <Image src={app.icon} alt="" width={48} height={48} />
+                    <Image src={app.icon} alt={`${app.name} app icon`} width={48} height={48} />
                     <h3>{app.name}</h3>
                     <p>{app.description}</p>
                     <strong>Explore {app.name} →</strong>
@@ -70,7 +75,7 @@ const apps = [
           concepts.map((c) => (
             <a class="booking-card" href={c.route}>
               <>
-                <Image class="cover" src={c.photo} alt="" width={640} />
+                <Image class="cover" src={c.photo} alt={c.photoAlt} width={640} />
                 <div>
                   <>
                     <h3>{c.title}</h3>

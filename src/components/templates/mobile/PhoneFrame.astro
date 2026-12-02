@@ -4,10 +4,11 @@ import type { ImageMetadata } from 'astro';
 interface Props {
   platform: 'android' | 'ios';
   photo: ImageMetadata;
+  photoAlt: string;
   name: string;
   backLabel?: string;
 }
-const { platform, photo, name, backLabel = 'Previous step' } = Astro.props;
+const { platform, photo, photoAlt, name, backLabel = 'Previous step' } = Astro.props;
 const label = platform === 'android' ? 'Android · Material Design' : 'iOS · Liquid Glass';
 ---
 
@@ -20,7 +21,7 @@ const label = platform === 'android' ? 'Android · Material Design' : 'iOS · Li
         src={photo}
         widths={[420, 680]}
         sizes="(max-width: 750px) 80vw, 380px"
-        alt=""
+        alt={photoAlt}
         loading="eager"
       />
       <div class="status-bar" aria-hidden="true">

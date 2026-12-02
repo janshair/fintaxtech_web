@@ -1,6 +1,7 @@
 ---
 import PhoneFrame from '../mobile/PhoneFrame.astro';
 import salon from '../../../assets/booking/fern-studio.webp';
+import { salonPhotoAlt } from '../mobile/photos';
 import { bookingDate, bookingTimes, treatments } from '../../../content/mobile-app-templates';
 interface Props {
   platform: 'android' | 'ios';
@@ -8,7 +9,13 @@ interface Props {
 const { platform } = Astro.props;
 ---
 
-<PhoneFrame platform={platform} name="Fern Studio" photo={salon} backLabel="Previous booking step">
+<PhoneFrame
+  platform={platform}
+  name="Fern Studio"
+  photo={salon}
+  photoAlt={salonPhotoAlt}
+  backLabel="Previous booking step"
+>
   <div data-panel="0" hidden>
     <h3 tabindex="-1">Treatments</h3><p>Choose your service</p>
     <div class="treatments">
