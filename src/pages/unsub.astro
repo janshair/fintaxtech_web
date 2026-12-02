@@ -1,0 +1,124 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { company } from '../content/site';
+import { seoPages } from '../content/seo';
+import {
+  unsubscribePage,
+  unsubscribeResponseOrigin,
+  unsubscribeScriptURL,
+} from '../lib/unsubscribe';
+
+const { title, description } = seoPages[unsubscribePage];
+---
+
+<SiteLayout
+  title={title}
+  description={description}
+  privateUtility
+  privateFormTargets={[unsubscribeScriptURL, unsubscribeResponseOrigin]}
+  noindex
+>
+  <section class="container unsubscribe-page" aria-labelledby="unsubscribe-title">
+    <div class="unsubscribe-card">
+      <h1 id="unsubscribe-title">{title}</h1>
+      <p class="lead">{description}</p>
+      <form id="unsubscribe-form" method="post" action={unsubscribeScriptURL}>
+        <input type="hidden" name="action" value="website-form" />
+        <div hidden>
+          <label for="unsubscribe-website">Website</label>
+          <input
+            id="unsubscribe-website"
+            name="website"
+            type="text"
+            autocomplete="off"
+            tabindex="-1"
+          />
+        </div>
+        <p id="unsubscribe-link-note" class="muted" role="status" hidden>
+          We couldn’t prefill your email address. You can enter it below.
+        </p>
+        <label for="unsubscribe-email">Email address</label>
+        <input
+          id="unsubscribe-email"
+          type="email"
+          name="email"
+          autocomplete="email"
+          autocapitalize="none"
+          spellcheck="false"
+          maxlength="254"
+          aria-describedby="unsubscribe-field-error"
+          required
+        />
+        <p id="unsubscribe-field-error" class="field-error" hidden></p>
+        <button class="button primary" type="submit">Unsubscribe</button>
+        <p id="unsubscribe-progress" class="sr-only" role="status"></p>
+      </form>
+      <div id="unsubscribe-success" role="status" tabindex="-1" hidden>
+        <p><strong>You have been unsubscribed.</strong></p>
+        <p>You will no longer receive marketing emails from FinTaxTech at this email address.</p>
+      </div>
+      <div id="unsubscribe-error" role="alert" tabindex="-1" hidden>
+        <p><strong>We couldn’t process your request.</strong></p>
+        <p>
+          Please try again or contact <a href={`mailto:${company.email}`}>{company.email}</a> to unsubscribe.
+        </p>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .unsubscribe-page {
+    display: grid;
+    align-content: center;
+    min-block-size: 100svh;
+    padding-block: var(--space-7);
+  }
+  .unsubscribe-card {
+    width: min(100%, 36rem);
+    margin: auto;
+    padding: clamp(var(--space-5), 5vw, var(--space-8));
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: var(--surface);
+  }
+  h1 {
+    font-size: clamp(1.9rem, 5vw, 3rem);
+  }
+  .lead {
+    margin-block: var(--space-4) var(--space-6);
+  }
+  form {
+    display: grid;
+    gap: var(--space-2);
+  }
+  label {
+    font-weight: var(--weight-strong);
+  }
+  button {
+    justify-self: start;
+    margin-block-start: var(--space-3);
+  }
+  .field-error {
+    color: var(--error);
+    margin: 0;
+  }
+  #unsubscribe-error,
+  #unsubscribe-success {
+    margin-block-start: var(--space-5);
+    border-inline-start: 3px solid var(--accent);
+    padding-inline-start: var(--space-4);
+  }
+  #unsubscribe-error {
+    border-color: var(--error);
+  }
+  #unsubscribe-error p:last-child,
+  #unsubscribe-success p:last-child,
+  #unsubscribe-link-note {
+    margin-block-end: 0;
+  }
+</style>
+
+<script>
+  import '../scripts/unsubscribe';
+</script>

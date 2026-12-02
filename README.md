@@ -598,3 +598,45 @@ source for internal reference and unit testing. Public proposal links share thei
 route and enquiry configuration in `src/content/estimate-currency.ts`. Run
 `pnpm verify` and `pnpm exec playwright test tests/browser/proposal-routes.spec.ts`
 to check the current public journey.
+
+## Marketing email opt-outs
+
+The existing private FinTaxTech Sales CRM workbook has an `Unsubscribed` tab. Its columns are `Email`, `Channel`, `Source`, `Unsubscribed At (UTC)` and `Status`. Keep the header row and order. The sole active record type is `Email / Website / Unsubscribed`, with an ISO 8601 UTC timestamp from the server. Email matching trims whitespace and lowercases the complete address. It preserves dots and plus aliases. No lead or campaign history is consulted.
+
+### Deploy the Apps Script web app
+
+1. Open the existing FinTaxTech Unsubscribe Connector project in Apps Script. Keep the workbook ID and the matching 32-byte hex shared key in Script Properties as `UNSUBSCRIBE_SPREADSHEET_ID` and `UNSUBSCRIBE_SCRIPT_SECRET`. Keep the workbook and project private.
+2. Copy [Code.gs](scripts/google-apps-script/unsubscribe/Code.gs) and [appsscript.json](scripts/google-apps-script/unsubscribe/appsscript.json) when updating the project from this repository. The manifest enables the advanced Google Sheets v4 service. Deploy a new version of the **existing** web app as the authorised owner, with access set to **Anyone** so recipients can submit without signing into Google. Retain the deployed HTTPS `/exec` URL.
+3. If the URL changes, update `unsubscribeScriptURL` in [unsubscribe.ts](src/lib/unsubscribe.ts) before publishing the static site. It is public configuration. GitHub Pages needs no secret and no separate server for this form.
+
+The browser posts only the email or opaque prefill token to the Google web app. The page allows connections to the deployed endpoint and Google's response origin, uses `no-referrer`, and runs no analytics or advertising tags. A conventional form POST can still display a confirmation on the Google-hosted result page if JavaScript is disabled. An HTTP GET never changes preferences. For the website, successful repeated submissions return the same confirmation.
+
+The public write accepts only an unsubscribe request. Reading suppression state or issuing links requires a trusted caller with the shared key. Public form submissions are validated and have a honeypot plus a best-effort script-wide rate limit. Google Apps Script quotas still apply. A script-wide lock covers the duplicate check and write. All writers should use this script project. The Sheets API uses `RAW` so values are stored as strings. Escape formula-like cells separately when exporting to CSV.
+
+### Generate a personalised link
+
+Keep the shared key in the trusted tool's environment. If working locally, keep it in the ignored `.env` file. The CLI uses the deployed production URL by default and accepts an explicit `UNSUBSCRIBE_SCRIPT_URL` override.
+
+```sh
+node --env-file=.env --experimental-strip-types scripts/create-unsubscribe-link.mjs
+```
+
+Enter the recipient address at the prompt. Treat the returned link as recipient-specific. The equivalent API is `createSheetsSuppressionStore(url, secret).createLink(email)`. It registers an unpredictable token with the authenticated Apps Script endpoint before returning the link. Apps Script stores a hash of the token, the address and the expiry privately. Links expire after one year. Expired registrations are removed as new links are created. This store supports up to 1,000 active links. Plan a larger token store before issuing campaigns beyond that size.
+
+The default `#token=…` fragment keeps the token out of the initial HTTP request. The CLI's `--query` option is available where required, with the trade-off that query tokens may appear in initial hosting logs. Disable click tracking and link rewriting for unsubscribe URLs. The page removes the token from the address before making a read-only prefill POST. Invalid, expired and unavailable links leave manual entry available. A separate successful submission is required to unsubscribe.
+
+### Check suppression before any future campaign
+
+Use `createSheetsSuppressionStore(url, secret).isSuppressed(email)` from [sheets.ts](src/server/unsubscribe/sheets.ts) in a trusted server process. Check every normalised address immediately before sending, including retries. Skip a suppressed address. If the store throws, returns unexpected data or cannot be reached, hold the send and retry the check when the register is healthy. Never rely on an earlier export, eligibility result or absence from a mailing list as permission to send. For example
+
+```ts
+async function passesSuppressionCheck(email: string): Promise<boolean> {
+  try {
+    return !(await store.isSuppressed(email));
+  } catch {
+    return false;
+  }
+}
+```
+
+The register check is independent of any other campaign consent or eligibility checks. Only server-side workflows with the shared secret can check the register. Keep the sheet private, retain the records needed to honour opt-outs, and use the same writer for any future intake. The ICO explains [how suppression supports direct marketing preferences](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/direct-marketing-guidance/respect-peoples-preferences/).

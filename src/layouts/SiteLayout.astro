@@ -17,6 +17,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Consent from '../components/Consent.astro';
 import GoogleTag from '../components/GoogleTag.astro';
+import SiteScripts from '../components/SiteScripts.astro';
 import AssistantInvitation from '../components/project-assistant/AssistantInvitation.astro';
 import AssistantPanel from '../components/project-assistant/AssistantPanel.astro';
 import { booking, company } from '../content/site';
@@ -36,6 +37,8 @@ interface Props {
   description?: string;
   noindex?: boolean;
   standalone?: boolean;
+  privateUtility?: boolean;
+  privateFormTargets?: readonly string[];
   article?: ArticleSEO;
   job?: JobSEO;
   socialImage?: SocialImage;
@@ -57,7 +60,9 @@ const noindex = Astro.props.noindex || configured?.noindex || false;
 const canonical = canonicalURL(configured?.canonical ?? pathname);
 const redirectTarget =
   noindex && canonical !== canonicalURL(pathname) ? new URL(canonical).pathname : undefined;
-const { article, job, standalone = false } = Astro.props;
+const { article, job, standalone = false, privateUtility = false } = Astro.props;
+const privateFormSources = ["'self'", ...(Astro.props.privateFormTargets ?? [])].join(' ');
+const hasShell = !standalone && !privateUtility;
 const catalogueRoutes = new Set([
   templateDirectory.route,
   logoGallery.route,
@@ -90,14 +95,26 @@ const appInformation = appKnowledge.find((app) => pathname.startsWith(app.route)
 <!doctype html>
 <html lang="en" data-site-theme={useBrandTheme ? 'brand' : 'legacy'}>
   <head
-    ><meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />{
+    ><meta charset="UTF-8" />{
+      privateUtility && (
+        <>
+          <meta name="referrer" content="no-referrer" />
+          <meta
+            http-equiv="Content-Security-Policy"
+            content={`default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src ${privateFormSources}; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action ${privateFormSources}`}
+          />
+        </>
+      )
+    }<meta name="viewport" content="width=device-width,initial-scale=1" />{
       (pathname === '/' || pathname === booking.route || locationPage) && (
         <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
       )
-    }{!pathname.startsWith('/client/') && <GoogleTag />}<title>{pageTitle}</title><meta
-      name="description"
-      content={description}
-    /><meta name="color-scheme" content="light dark" /><link rel="canonical" href={canonical} />{
+    }{!privateUtility && !pathname.startsWith('/client/') && <GoogleTag />}<title
+      set:text={pageTitle}
+    /><meta name="description" content={description} /><meta
+      name="color-scheme"
+      content="light dark"
+    /><link rel="canonical" href={canonical} />{
       redirectTarget && <meta http-equiv="refresh" content={`0; url=${redirectTarget}`} />
     }{
       appInformation && (
@@ -194,13 +211,13 @@ const appInformation = appKnowledge.find((app) => pathname.startsWith(app.route)
       </style></noscript
     ></head
   ><body
-    ><slot name="header">{!standalone && <Header />}</slot><main id="main">
-      {!standalone && <Breadcrumbs title={article?.title ?? title} />}<slot />
+    ><slot name="header">{hasShell && <Header />}</slot><main id="main">
+      {hasShell && <Breadcrumbs title={article?.title ?? title} />}<slot />
     </main><slot name="footer"
-      >{!standalone && <Footer startHref={startHref} brandIcons={useBrandTheme} />}</slot
+      >{hasShell && <Footer startHref={startHref} brandIcons={useBrandTheme} />}</slot
     >
     {
-      !standalone && (
+      hasShell && (
         <>
           <div class="site-notices">
             {allowAssistantInvitation && <AssistantInvitation />}
@@ -209,9 +226,6 @@ const appInformation = appKnowledge.find((app) => pathname.startsWith(app.route)
           <AssistantPanel />
         </>
       )
-    }<script>
-      import '../scripts/site';
-      import '../scripts/project-assistant';
-    </script></body
+    }{!privateUtility && <SiteScripts />}</body
   >
 </html>

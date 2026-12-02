@@ -170,6 +170,10 @@ export const pages: Record<string, InfoPage> = {
         'Company outreach',
         'Promotional postal outreach is directed to eligible companies. Contact us to opt out. We keep the minimum suppression information needed to respect that request; campaign procedures require review before use.',
       ],
+      [
+        'Marketing email opt-outs',
+        'You can stop marketing emails at any time using our unsubscribe page or by emailing ask@fintaxtech.co.uk. We keep your email address, the channel, the source, the time of the request and its status in a private Google Sheets suppression register. We use this record to honour your preference and keep it for as long as needed to prevent future marketing emails to that address. Analytics and advertising tags do not run on the unsubscribe page.',
+      ],
     ],
   },
   cookies: {

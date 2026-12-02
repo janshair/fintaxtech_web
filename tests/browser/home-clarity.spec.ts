@@ -48,9 +48,9 @@ test('consultation and alternative enquiry routes are connected in the initial H
     expect(attribute(headingFont, 'rel')).toBe('preload');
     expect(attribute(headingFont, 'href')).toMatch(/archivo-latin-600-normal.*\.woff2$/);
     expect(attribute(headingFont, 'crossorigin')).toBe('');
-    const fallback = page.find((node) => attribute(node, 'data-assistant-fallback') === '')!;
-    expect(attribute(fallback, 'href')).toBe('/start/');
-    expect(attribute(fallback, 'hidden')).toBeUndefined();
+    expect(page.some((node) => attribute(node, 'data-assistant-fallback') !== undefined)).toBe(
+      false,
+    );
   }
   const ctas = homepage.filter(
     (node) =>

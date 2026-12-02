@@ -168,11 +168,14 @@ it('refreshes the local API schema when a questionnaire changes during developme
   const child = spawn(
     process.execPath,
     [
-      join(root, 'node_modules/astro/bin/astro.mjs'),
-      'dev',
-      '--host',
-      '127.0.0.1',
-      '--port',
+      '--input-type=module',
+      '--eval',
+      `import { dev } from 'astro';
+      await dev({
+        server: { host: '127.0.0.1', port: Number(process.argv[1]) },
+        // File polling works in temporary directories where macOS events may be unavailable.
+        vite: { server: { watch: { usePolling: true, useFsEvents: false } } },
+      });`,
       String(port),
     ],
     {
@@ -221,14 +224,14 @@ it('refreshes the local API schema when a questionnaire changes during developme
       ).code,
     ).toBe('invalid');
     const file = join(sandbox, 'src/content/website-brief.ts');
-    await writeFile(
-      file,
-      (await readFile(file, 'utf8')).replace(
-        "{ id: 'sector', label: 'Business sector', type: 'text', optional: true },",
-        "{ id: 'sector', label: 'Business sector', type: 'text', optional: true }, { id: 'reloadProbe', label: 'New question', type: 'text', optional: true },",
-      ),
+    const original = await readFile(file, 'utf8');
+    const updated = original.replace(
+      "{ id: 'sector', label: 'Business sector', type: 'text', optional: true },",
+      "{ id: 'sector', label: 'Business sector', type: 'text', optional: true }, { id: 'reloadProbe', label: 'New question', type: 'text', optional: true },",
     );
-    // Wait for the previous ticket to expire: an Astro restart rebuilt the API.
+    expect(updated).not.toBe(original);
+    await writeFile(file, updated);
+    // The restarted API no longer recognises tickets issued by the old instance.
     await expect
       .poll(
         async () => {

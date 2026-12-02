@@ -22,6 +22,7 @@ export default function websiteBriefAPI(): AstroIntegration {
             if (name.endsWith('.ts')) addWatchFile(new URL(name, base));
         }
         addWatchFile(new URL('src/lib/validation.ts', config.root));
+        addWatchFile(new URL('src/lib/email.ts', config.root));
         addWatchFile(new URL('src/integrations/website-brief-api.ts', config.root));
       },
       'astro:config:done': ({ config }) => {

@@ -35,6 +35,7 @@ import { automationService, brandingService, mobileAppService, services, website
 import { booking, company, contactRedirect, ui } from './site';
 import { showcase, showcaseIndex, workRedirects } from '../data/showcase';
 import { featuredWork } from './work';
+import { unsubscribePage } from '../lib/unsubscribe';
 export const seoCopy = {
   imageAlt: `${company.name} — ${company.tagline}`,
   breadcrumbs: 'Breadcrumb',
@@ -49,6 +50,13 @@ export interface PageSEO {
   canonical?: string;
 }
 export const seoPages: Record<string, PageSEO> = {
+  [unsubscribePage]: {
+    title: 'Unsubscribe from marketing emails',
+    description:
+      'We respect your preferences. Enter your email address below to stop receiving marketing emails from FinTaxTech.',
+    noindex: true,
+    nofollow: true,
+  },
   [booking.route]: { title: ui.bookAppointment, description: booking.description },
   ...Object.fromEntries(
     locationAliases.map(({ slug, location }) => [

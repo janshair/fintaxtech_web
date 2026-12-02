@@ -10,6 +10,7 @@ import PricingHeroVisual from '../components/PricingHeroVisual.astro';
 import { pricingCopy } from '../content/pricing';
 import { company, ui } from '../content/site';
 import { locations } from '../content/locations';
+import { unsubscribePage } from '../lib/unsubscribe';
 export function getStaticPaths() {
   return Object.entries(pages).map(([slug, page]) => ({ params: { slug }, props: { page } }));
 }
@@ -61,6 +62,7 @@ const serviceAreas =
     {
       Astro.params.slug === 'privacy' && (
         <section>
+          <p><a href={unsubscribePage}>{seoPages[unsubscribePage].title}</a></p>
           <>
             <h2>{seoCopy.appPolicies}</h2>
             <ul>
