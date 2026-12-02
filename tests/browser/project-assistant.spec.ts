@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { company } from '../../src/content/site';
+import { company, consentCopy } from '../../src/content/site';
 
 const title = 'FinTaxTech Project Assistant';
 const invitationTitle = 'Need help finding the right service?';
@@ -216,7 +216,7 @@ test('fits a compact mobile viewport and passes light and dark accessibility sca
   expect(consentBox.y).toBeCloseTo(initialConsentBox.y);
   expect(inviteBox.y + inviteBox.height).toBeLessThan(consentBox.y);
   expect(inviteBox.x + inviteBox.width).toBeLessThanOrEqual(320);
-  await page.getByRole('button', { name: 'Reject analytics' }).click();
+  await consent.getByRole('button', { name: consentCopy.reject }).click();
   await page.clock.resume();
 
   for (const theme of ['light', 'dark']) {
@@ -230,15 +230,19 @@ test('fits a compact mobile viewport and passes light and dark accessibility sca
     expect(box.y + box.height).toBe(600);
     await dialog.getByRole('button', { name: 'View previous work' }).click();
     await expect(dialog.getByRole('link', { name: /^Metoni/ })).toBeVisible();
-    await expect
-      .poll(() =>
-        dialog
-          .locator('img')
-          .evaluateAll((images) =>
-            images.every((image) => (image as HTMLImageElement).naturalWidth > 0),
-          ),
-      )
-      .toBe(true);
+    await expect(dialog.locator('img')).toHaveCount(0);
+    const thumbnails = dialog.locator('.assistant-thumbnail[aria-hidden="true"]');
+    await expect(thumbnails).toHaveCount(3);
+    for (const thumbnail of await thumbnails.all()) {
+      await expect(thumbnail).toBeVisible();
+      await thumbnail.evaluate(async (element) => {
+        const url = getComputedStyle(element).backgroundImage.match(/^url\("(.*)"\)$/)?.[1];
+        if (!url) throw new Error('Thumbnail background image is missing');
+        const image = new Image();
+        image.src = url;
+        await image.decode();
+      });
+    }
     expect(
       (await new AxeBuilder({ page }).include('#project-assistant').analyze()).violations,
     ).toEqual([]);

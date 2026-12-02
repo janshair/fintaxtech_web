@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import { assistantCopy as c } from '../../content/project-assistant';
 import { assistantScreens } from '../../lib/project-assistant-flow';
 ---
@@ -17,27 +17,34 @@ import { assistantScreens } from '../../lib/project-assistant-flow';
         </h3>
         {description && <p>{description}</p>}
         <div class="assistant-choices">
-          {choices.map((choice) =>
-            'next' in choice ? (
-              <button
-                class="button assistant-choice"
-                type="button"
-                data-assistant-next={choice.next}
-              >
-                {choice.label}
-                <span aria-hidden="true">→</span>
-              </button>
-            ) : (
+          {choices.map(async (choice) => {
+            if ('next' in choice)
+              return (
+                <button
+                  class="button assistant-choice"
+                  type="button"
+                  data-assistant-next={choice.next}
+                >
+                  {choice.label}
+                  <span aria-hidden="true">→</span>
+                </button>
+              );
+            const thumbnail = choice.image
+              ? await getImage({
+                  src: choice.image,
+                  width: 96,
+                  height: 96,
+                  fit: 'cover',
+                  position: 'top',
+                })
+              : undefined;
+            return (
               <a class="button assistant-choice" href={choice.href}>
-                {choice.image && (
-                  <Image
-                    src={choice.image}
-                    alt=""
-                    width={96}
-                    height={96}
-                    fit="cover"
-                    position="top"
-                    loading="lazy"
+                {thumbnail && (
+                  <span
+                    class="assistant-thumbnail"
+                    style={`background-image: url("${thumbnail.src}")`}
+                    aria-hidden="true"
                   />
                 )}
                 <span>
@@ -46,8 +53,8 @@ import { assistantScreens } from '../../lib/project-assistant-flow';
                 </span>
                 <span aria-hidden="true">→</span>
               </a>
-            ),
-          )}
+            );
+          })}
         </div>
       </div>
     ))
@@ -112,11 +119,14 @@ import { assistantScreens } from '../../lib/project-assistant-flow';
     font-size: var(--small);
     font-weight: 400;
   }
-  .assistant-choice img {
+  .assistant-thumbnail {
     inline-size: 48px;
     block-size: 48px;
     flex: none;
     border-radius: var(--radius);
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: cover;
   }
   .assistant-choice span:has(small) {
     flex: 1;
