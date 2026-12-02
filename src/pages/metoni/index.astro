@@ -10,16 +10,15 @@ import MetoniMedia from '../../components/metoni/MetoniMedia.astro';
 import GooglePlayBadge from '../../components/GooglePlayBadge.astro';
 import AppStoreBadge from '../../components/AppStoreBadge.astro';
 import { metoni } from '../../content/metoni';
-import { metoniSocial } from '../../content/metoni-media';
+import { metoniHeroScreens, metoniSocial } from '../../content/metoni-media';
 import { absoluteURL, structuredData } from '../../lib/seo';
 import icon from '../../assets/metoni/icon.webp';
-import dashboard from '../../assets/metoni/home_dark.webp';
-import workout from '../../assets/metoni/active_dark.webp';
 import appleBadge from '../../assets/metoni/store/app-store.svg?url';
 import '../../styles/metoni.css';
 
 const imageURL = absoluteURL(metoniSocial.url);
 const canonical = absoluteURL(metoni.route);
+const { dashboard, workout } = metoniHeroScreens;
 ---
 
 <!doctype html>
@@ -128,17 +127,19 @@ const canonical = absoluteURL(metoni.route);
               <i aria-hidden="true"></i> Works offline <span aria-hidden="true">/</span> No account required
             </p>
           </div>
-          <div
-            class="hero-art"
-            role="img"
-            aria-label="Metoni’s workout dashboard and live set log in dark mode"
-          >
+          <div class="hero-art">
             <div class="stripe"></div>
             <div class="phone rear">
-              <Image src={dashboard} alt="" width={400} loading="eager" />
+              <Image src={dashboard.image} alt={dashboard.alt} width={400} loading="eager" />
             </div>
             <div class="phone front">
-              <Image src={workout} alt="" width={500} loading="eager" fetchpriority="high" />
+              <Image
+                src={workout.image}
+                alt={workout.alt}
+                width={500}
+                loading="eager"
+                fetchpriority="high"
+              />
             </div>
           </div>
         </div>

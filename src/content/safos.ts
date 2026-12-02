@@ -10,6 +10,10 @@ export const safos = {
   description:
     'Create invoices and receipts, organise clients and share branded PDFs with Safos by FinTaxTech. Available on Google Play and the App Store.',
   headline: 'Create an invoice. Send a PDF. Keep track of who has paid.',
+  heroImageAlt: {
+    invoice: 'Sample Safos PDF invoice with a branded header, a line item and a total.',
+    dashboard: 'Safos iPhone dashboard showing outstanding and paid totals and recent invoices.',
+  },
   intro:
     'A straightforward invoice and receipt maker for freelancers, sole traders and small businesses. Keep your clients organised, give documents your own branding and share a PDF your client can open anywhere.',
   playLabel: 'Get Safos on Google Play',

@@ -16,6 +16,17 @@ export const metoniSocial = {
   alt: 'Metoni: Workout Tracker, showing light and dark app screens.',
 };
 
+export const metoniHeroScreens = {
+  dashboard: {
+    image: home,
+    alt: 'Metoni’s dark-mode dashboard showing weekly activity, workout plans and recent sessions.',
+  },
+  workout: {
+    image: rest,
+    alt: 'Metoni’s active workout screen with a rest countdown above the exercise sets.',
+  },
+};
+
 // Android captures supplied from rr-design/playstore. Screenshots retain their full aspect ratio.
 export interface MetoniScreenshot {
   image: ImageMetadata;
@@ -47,8 +58,7 @@ export const metoniMedia: {
       caption: 'Keep your workout plans ready.',
     },
     {
-      image: rest,
-      alt: 'Metoni Android active workout in dark mode with a rest countdown above exercise sets.',
+      ...metoniHeroScreens.workout,
       caption: 'Follow your rest timer between sets.',
     },
     {
@@ -57,8 +67,7 @@ export const metoniMedia: {
       caption: 'Review the details of a completed session.',
     },
     {
-      image: home,
-      alt: 'Metoni Android home screen in dark mode with weekly activity, plans and recent sessions.',
+      ...metoniHeroScreens.dashboard,
       caption: 'See recent activity in dark mode.',
     },
     {

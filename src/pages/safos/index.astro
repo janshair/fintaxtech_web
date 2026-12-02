@@ -93,14 +93,22 @@ const screenshots = [
           ><span aria-hidden="true">▶</span> Watch the walkthrough <small>0:38</small></a
         >
       </div>
-      <div
-        class="hero-art"
-        role="img"
-        aria-label="A branded PDF invoice beside the Safos iPhone dashboard with totals and recent clients."
-      >
-        <Image class="invoice-sheet" src={invoiceSheet} alt="" width={480} loading="eager" />
+      <div class="hero-art">
+        <Image
+          class="invoice-sheet"
+          src={invoiceSheet}
+          alt={safos.heroImageAlt.invoice}
+          width={480}
+          loading="eager"
+        />
         <div class="handset">
-          <Image src={heroScreen} alt="" width={500} loading="eager" fetchpriority="high" />
+          <Image
+            src={heroScreen}
+            alt={safos.heroImageAlt.dashboard}
+            width={500}
+            loading="eager"
+            fetchpriority="high"
+          />
         </div>
       </div>
     </section>

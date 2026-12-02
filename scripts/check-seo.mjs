@@ -26,10 +26,11 @@ async function files(dir) {
     )
   ).flat();
 }
-function elements(node, tag) {
+function elements(node, tag, includeTemplates = false) {
   return [
     ...(node.tagName === tag ? [node] : []),
-    ...(node.childNodes ?? []).flatMap((n) => elements(n, tag)),
+    ...(node.childNodes ?? []).flatMap((n) => elements(n, tag, includeTemplates)),
+    ...(includeTemplates && node.content ? elements(node.content, tag, true) : []),
   ];
 }
 function attr(node, name) {
@@ -40,10 +41,11 @@ function text(node) {
 }
 const rows = [];
 const docs = new Map();
+let imageCount = 0;
 for (const file of (await files('dist')).filter((f) => f.endsWith('.html'))) {
   const path = file.slice(4).replace(/index\.html$/, '');
   const html = await readFile(file, 'utf8');
-  const doc = parse(html);
+  const doc = parse(html, { scriptingEnabled: false });
   docs.set(path, doc);
   const meta = (name) =>
     elements(doc, 'meta')
@@ -224,8 +226,14 @@ for (const file of (await files('dist')).filter((f) => f.endsWith('.html'))) {
       graph.some((n) => n['@type'] === 'Service'),
       path,
     );
-  for (const img of elements(doc, 'img'))
-    assert(attr(img, 'alt') !== undefined, `${path}: missing alt`);
+  for (const img of elements(doc, 'img', true)) {
+    imageCount++;
+    const alt = attr(img, 'alt');
+    const source = attr(img, 'src') ?? attr(img, 'srcset') ?? '<img>';
+    assert(alt !== undefined, `${path}: missing alt on ${source}`);
+    // Decorative images use an explicit empty string.
+    assert(alt === '' || alt.trim() !== '', `${path}: whitespace-only alt on ${source}`);
+  }
   // Walk document order to catch skipped levels, allowing independent footer/dialog outlines.
   let level = 0;
   function walk(n) {
@@ -375,5 +383,5 @@ assert.deepEqual(
 await mkdir('docs/seo-audit', { recursive: true });
 await writeFile('docs/seo-audit/generated-after.json', JSON.stringify(rows, null, 2));
 console.log(
-  `SEO verified: ${rows.length} HTML pages; ${urls.length} unique canonical sitemap URLs; metadata, heading hierarchy, schemas, images, links and crawl rules passed.`,
+  `SEO verified: ${rows.length} HTML pages; ${urls.length} unique canonical sitemap URLs; alt attributes on ${imageCount} images; metadata, heading hierarchy, schemas, links and crawl rules passed.`,
 );
