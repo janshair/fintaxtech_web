@@ -47,7 +47,7 @@ test('mobile app service content, verified destinations and SEO are in the initi
   const main = find('main');
   const content = [...elements(main)];
   expect(content.filter((node) => node.tagName === 'h1').map(text)).toEqual([
-    'iOS and Android app development in Scotland',
+    'Mobile App Development for UK Businesses',
   ]);
   const body = text(main).replace(/\s+/g, ' ');
   expect(body).toContain('Based in Dundee, Scotland');

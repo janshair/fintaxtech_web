@@ -31,7 +31,7 @@ test('the canonical automation service works with the legacy redirect and shared
       /Prompt Services|Content from my documents/,
     );
   }
-  await expect(page.locator('h1')).toHaveText('Less Repetitive Work. More Time for Your Business.');
+  await expect(page.locator('h1')).toHaveText(automationService.heading);
   await expect(page.locator('meta[name=robots]')).toHaveCount(0);
   await expect(page.locator('meta[name=description]')).toHaveAttribute(
     'content',

@@ -2,22 +2,26 @@ import { automationCopy } from './ai-automation';
 import { company } from './site';
 import type { ServiceId } from '../lib/types';
 
+function servicePageHeadings(subject: string) {
+  const headingFor = (audience: string) => `${subject} for ${audience}`;
+  const heading = headingFor('UK Businesses');
+  return { headingFor, heading, seoTitle: `${heading} | ${company.name}` };
+}
+
 export const brandingService = {
   route: '/services/branding/',
   name: 'Branding and Graphic Design',
-  seoTitle: 'Branding, Logo & Graphic Design Scotland | FinTaxTech',
+  ...servicePageHeadings('Branding Agency'),
   description:
-    'Branding and graphic design from Dundee, Scotland. Logo design, visual identity, brand guidelines and marketing assets for businesses across the UK.',
+    'Dundee branding agency for UK businesses. Brand identity design, logos, brand guidelines and graphics for websites, social media and stationery.',
+  intro:
+    'We design logos, visual identities and brand guidelines. We can also create graphics for your website, social channels and stationery so customers recognise your business wherever they find it.',
 };
-
-export const websiteAgencyHeading = (audience: string) => `Web Design Agency for ${audience}`;
-const websiteHeading = websiteAgencyHeading('UK Businesses');
 
 export const websiteService = {
   route: '/services/websites/',
   name: 'Website Design and Development',
-  heading: websiteHeading,
-  seoTitle: `${websiteHeading} | ${company.name}`,
+  ...servicePageHeadings('Web Design Agency'),
   description:
     'Website design and development from Dundee, Scotland. Responsive websites, booking experiences and web apps for UK businesses that want clearer enquiries.',
 };
@@ -25,17 +29,21 @@ export const websiteService = {
 export const mobileAppService = {
   route: '/services/mobile-apps/',
   name: 'Mobile App Development',
-  seoTitle: 'Mobile App Development Scotland | iOS & Android | FinTaxTech',
+  ...servicePageHeadings('Mobile App Development'),
   description:
-    'Native iOS and Android apps, Flutter and Kotlin Multiplatform development from Dundee, Scotland. New apps and rebuilds for businesses across the UK.',
+    'Dundee app developers building custom iOS and Android apps for UK businesses. New apps, complete rebuilds and support with App Store and Google Play releases.',
+  intro:
+    'Our app developers build custom iOS and Android apps for businesses and founders. Give customers a way to book or access your services, or give staff a tool for the work they do on the move.',
 };
 
 export const automationService = {
   route: automationCopy.redirect.destination,
   name: automationCopy.name,
-  seoTitle: 'AI Automation for Small Businesses in the UK | FinTaxTech',
+  ...servicePageHeadings(automationCopy.name),
   description:
-    'AI automation from Dundee, Scotland. See how we use AI for content publishing, sales preparation and software development, with human review.',
+    'AI automation services from Dundee for UK businesses. Automate document processing, enquiry handling and content workflows with human review built in.',
+  intro:
+    'We build AI workflow automation to process documents, organise enquiries and prepare content. We agree which steps to automate, where your team reviews the results and how to handle exceptions.',
 };
 
 export const services = [

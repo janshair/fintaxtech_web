@@ -270,11 +270,11 @@ export const seoPages: Record<string, PageSEO> = {
       'Explore mobile app development, websites, AI automation, custom software, integrations and branding from FinTaxTech in Dundee, Scotland.',
   },
   [automationService.route]: {
-    title: automationService.name,
+    title: automationService.heading,
     description: automationService.description,
   },
   [brandingService.route]: {
-    title: brandingService.name,
+    title: brandingService.heading,
     description: brandingService.description,
   },
   [websiteService.route]: {
@@ -282,7 +282,7 @@ export const seoPages: Record<string, PageSEO> = {
     description: websiteService.description,
   },
   [mobileAppService.route]: {
-    title: mobileAppService.name,
+    title: mobileAppService.heading,
     description: mobileAppService.description,
   },
   '/about/': {

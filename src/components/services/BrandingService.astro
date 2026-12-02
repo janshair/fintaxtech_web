@@ -2,6 +2,7 @@
 import BrandingProjectShowcase from '../BrandingProjectShowcase.astro';
 import FinalCTA from '../FinalCTA.astro';
 import ServiceHeroVisual from '../ServiceHeroVisual.astro';
+import { brandingService } from '../../content/services';
 import { booking, home } from '../../content/site';
 import '../../styles/home-motion.css';
 
@@ -67,13 +68,8 @@ const questions = [
 <header class="container branding-service-hero">
   <div class="service-heading-copy">
     <p class="eyebrow">Branding and graphic design</p>
-    <h1>
-      {location?.heading ?? 'Make Your Business Recognisable. Build a Brand Customers Remember.'}
-    </h1>
-    <p class="lead">
-      We create distinctive brand identities and professional digital designs that help businesses
-      communicate clearly, establish trust and maintain a consistent visual presence.
-    </p>
+    <h1>{location?.heading ?? brandingService.heading}</h1>
+    <p class="lead">{brandingService.intro}</p>
     <p class="muted service-region">
       {
         location?.intro ??

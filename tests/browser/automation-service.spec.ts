@@ -5,7 +5,7 @@ import { automationService } from '../../src/content/services';
 import { booking, company, home } from '../../src/content/site';
 import { featuredWork } from '../../src/content/work';
 
-const headline = 'Less Repetitive Work. More Time for Your Business.';
+const headline = 'AI Automation for UK Businesses';
 const examples = [
   'AI-Assisted Blogging & Content Publishing',
   'Personalised Sales Letters & Documents',
@@ -53,16 +53,14 @@ test('AI automation examples, evidence and SEO are in the initial HTML', async (
   ]);
   const body = text(main).replace(/\s+/g, ' ');
   expect(body).toContain('AI-generated outputs can contain errors.');
-  expect(body).toContain(
-    'We build AI-assisted systems and workflows that help businesses produce content, organise information, research opportunities and automate repetitive tasks — with human oversight where it matters.',
-  );
+  expect(body).toContain(automationService.intro);
   expect(body).not.toMatch(
     /\b(?:pricing|deposits?|budgets?|payment schedules?|full payment|detailed brief)\b|£/i,
   );
 
   const tablist = content.find((node) => attr(node, 'role') === 'tablist')!;
   expect(attr(tablist, 'hidden')).toBe('');
-  const panels = content.filter((node) => node.tagName === 'article');
+  const panels = content.filter((node) => attr(node, 'class') === 'practice-panel');
   expect(panels).toHaveLength(examples.length);
   for (const [index, panel] of panels.entries()) {
     expect(attr(panel, 'hidden')).toBeUndefined();

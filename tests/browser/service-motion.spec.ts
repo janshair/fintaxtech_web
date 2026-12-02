@@ -6,9 +6,6 @@ import { booking, company, home } from '../../src/content/site';
 import { serviceMotion } from '../../src/content/service-motion';
 import { featuredWork as work } from '../../src/content/work';
 
-const headline = 'Make Your Business Recognisable. Build a Brand Customers Remember.';
-const description =
-  'We create distinctive brand identities and professional digital designs that help businesses communicate clearly, establish trust and maintain a consistent visual presence.';
 const brandAnchor = work.route + '#ask-appliance-brand';
 const diagramServices = services.filter(({ id }) => id !== 'ai-automation');
 const assetNames = ['primary logo', 'brand guide cover', 'colour palette', 'typography'];
@@ -34,9 +31,11 @@ test('branding copy, project evidence and metadata are in the initial HTML', asy
   const all = [...elements(document)];
   const main = [...elements(all.find(({ tagName }) => tagName === 'main')!)];
   const mainText = text(main[0]).replace(/\s+/g, ' ');
-  expect(main.filter(({ tagName }) => tagName === 'h1').map(text)).toEqual([headline]);
+  expect(main.filter(({ tagName }) => tagName === 'h1').map(text)).toEqual([
+    'Branding Agency for UK Businesses',
+  ]);
   for (const phrase of [
-    description,
+    brandingService.intro,
     'Selected Branding Work',
     work.name,
     'provides design services only',

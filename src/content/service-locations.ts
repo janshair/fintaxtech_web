@@ -1,12 +1,6 @@
 import type { ServiceId } from '../lib/types';
 import { locationAliases, locations, type LocationPage } from './locations';
-import {
-  automationService,
-  brandingService,
-  mobileAppService,
-  websiteAgencyHeading,
-  websiteService,
-} from './services';
+import { automationService, brandingService, mobileAppService, websiteService } from './services';
 import { featuredWork } from './work';
 
 export const servicePages = {
@@ -100,14 +94,11 @@ function localIntroduction(location: LocationPage) {
 
 export const serviceLocationPages = serviceIds.flatMap((service) =>
   locations.map((location) => {
-    const heading =
-      service === 'websites'
-        ? websiteAgencyHeading(
-            location.areaType === 'City'
-              ? `${location.name} Businesses`
-              : `Businesses Across ${location.name}`,
-          )
-        : `${serviceHeadings[service]} in ${location.name}`;
+    const audience =
+      location.areaType === 'City'
+        ? `${location.name} Businesses`
+        : `Businesses Across ${location.name}`;
+    const heading = servicePages[service].headingFor(audience);
     const evidence = localEvidence[service]?.[location.slug];
     return {
       service,

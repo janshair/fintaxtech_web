@@ -2,6 +2,7 @@
 import FinalCTA from '../FinalCTA.astro';
 import MobileAppShowcase from '../MobileAppShowcase.astro';
 import ServiceHeroVisual from '../ServiceHeroVisual.astro';
+import { mobileAppService } from '../../content/services';
 import { booking, home } from '../../content/site';
 import '../../styles/home-motion.css';
 
@@ -79,11 +80,8 @@ const questions = [
 
 <header class="container mobile-service-hero">
   <div class="service-heading-copy">
-    <h1>{location?.heading ?? 'iOS and Android app development in Scotland'}</h1>
-    <p class="lead">
-      Give customers a way to book, get updates or access your services from their phones. Give your
-      team an app for the tasks they do on the move.
-    </p>
+    <h1>{location?.heading ?? mobileAppService.heading}</h1>
+    <p class="lead">{mobileAppService.intro}</p>
     <p class="muted service-region">
       {
         location?.intro ??

@@ -114,11 +114,7 @@ const examples: Example[] = [
     <div class="practice-panels">
       {
         examples.map(({ id, title, kind, description, steps, links }) => (
-          <article
-            class="practice-panel"
-            id={`practice-panel-${id}`}
-            aria-labelledby={`practice-heading-${id}`}
-          >
+          <div class="practice-panel" id={`practice-panel-${id}`}>
             <div class="practice-overview">
               <div class="practice-copy">
                 <p class="practice-kind">{kind}</p>
@@ -205,7 +201,7 @@ const examples: Example[] = [
                 </li>
               ))}
             </ol>
-          </article>
+          </div>
         ))
       }
     </div>

@@ -13,6 +13,12 @@ import { canonicalURL, structuredData } from '../src/lib/seo';
 import type { ServiceId } from '../src/lib/types';
 
 const serviceIds = Object.keys(servicePages) as ServiceId[];
+const subjects: Record<ServiceId, string> = {
+  websites: 'Web Design Agency',
+  'mobile-apps': 'Mobile App Development',
+  'ai-automation': 'AI Automation',
+  branding: 'Branding Agency',
+};
 
 describe('service location pages', () => {
   it('uses the four existing canonical service routes and a variant for each canonical location', () => {
@@ -25,20 +31,19 @@ describe('service location pages', () => {
     expect(serviceLocationPages).toHaveLength(serviceIds.length * locations.length);
     for (const service of serviceIds) {
       expect(indexablePaths).toContain(servicePages[service].route);
+      expect(servicePages[service].seoTitle).toBe(
+        `${subjects[service]} for UK Businesses | FinTaxTech`,
+      );
       for (const location of locations) {
         const path = serviceLocationPath(service, location);
         const page = serviceLocationFromPath(path)!;
         expect(page.location).toBe(location);
         expect(page.service).toBe(service);
-        if (service === 'websites') {
-          const audience =
-            location.areaType === 'City'
-              ? `${location.name} Businesses`
-              : `Businesses Across ${location.name}`;
-          expect(page.heading).toBe(`Web Design Agency for ${audience}`);
-        } else {
-          expect(page.heading).toContain(` in ${location.name}`);
-        }
+        const audience =
+          location.areaType === 'City'
+            ? `${location.name} Businesses`
+            : `Businesses Across ${location.name}`;
+        expect(page.heading).toBe(`${subjects[service]} for ${audience}`);
         expect(page.intro).toMatch(/deliver projects remotely/);
         expect(page.description).toContain(location.name);
         expect(seoPages[path].title).toBe(page.heading);
