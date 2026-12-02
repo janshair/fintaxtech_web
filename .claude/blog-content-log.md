@@ -5,7 +5,7 @@ working record for the daily article task.
 
 ## Published (as at 2026-10-19)
 
-Mobile App Development (14): how-to-choose-an-app-development-agency, app-wireframes-before-you-build, does-your-app-need-an-admin-panel, mobile-app-requirements-checklist,
+Mobile App Development (15): how-to-test-an-app-or-website-before-launch, how-to-choose-an-app-development-agency, app-wireframes-before-you-build, does-your-app-need-an-admin-panel, mobile-app-requirements-checklist,
 native-vs-flutter-vs-kotlin-multiplatform, mvp-vs-full-mobile-app,
 mobile-app-or-mobile-friendly-website, why-mobile-app-quotes-vary,
 mobile-app-maintenance-after-launch, app-store-and-google-play-submission-checklist,
@@ -61,6 +61,7 @@ repeatable-ai-workflows-for-your-business
 - 2026-11-22: questions-to-ask-an-ai-development-partner — written 2026-11-30 with a back-dated publication date, pushed to main
 - 2026-11-23: how-to-choose-an-app-development-agency — written 2026-11-30 with a back-dated publication date, pushed to main
 - 2026-12-01: website-speed-what-to-ask-for — pushed to main, awaiting owner review
+- 2026-12-02: how-to-test-an-app-or-website-before-launch — written by hand at the owner's request ("software testing strategies" was a breakout search term), pushed to main, awaiting owner review
 
 ## Drafted, not yet published
 
@@ -100,6 +101,7 @@ repeatable-ai-workflows-for-your-business
 29. ~~How to Choose an App Development Agency: A Buyer's Checklist (Mobile App Development; mobile-apps)~~ — added 2026-11-30 by the owner after a competitor content review; published 2026-11-23
 
 30. ~~Is Your Website Fast Enough? What to Ask For Before It Is Built (Website Design and Development; websites)~~ added 2026-12-01 as queue was exhausted (websites tied fewest at 12 and longest since last post; page speed not yet covered); published 2026-12-01
+31. ~~How to Test Your App or Website Before Launch: A Testing Strategy for Business Owners (Mobile App Development; mobile-apps)~~ added 2026-12-02 by the owner after spotting "software testing strategies" as a breakout search term; written from the buyer's side; published 2026-12-02
 
 ## Conventions reminder
 

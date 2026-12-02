@@ -1,0 +1,45 @@
+{
+  "slug": "how-to-test-an-app-or-website-before-launch",
+  "url": "https://fintaxtech.co.uk/blog/how-to-test-an-app-or-website-before-launch/",
+  "date": "2026-12-02",
+  "title": "How to Test Your App or Website Before Launch: A Testing Strategy for Business Owners",
+  "category": "Mobile App Development",
+  "cards": [
+    {
+      "heading": "Agree what ready means",
+      "text": "Decide before testing starts which problems would hold up launch and which can wait."
+    },
+    {
+      "heading": "Test with real content",
+      "text": "Long product names and photos taken on a phone show problems that tidy placeholder text hides."
+    },
+    {
+      "heading": "Work through real tasks",
+      "text": "Book, pay, sign in and change details, just as your customers and staff will."
+    },
+    {
+      "heading": "Report problems clearly",
+      "text": "Note the device, the steps, what you expected and what happened, with a screenshot."
+    },
+    {
+      "heading": "Retest after every change",
+      "text": "A fix in one place can break another, so check the key tasks again each release."
+    }
+  ],
+  "facebook": {
+    "message": "Who checks that your new app or website works before customers find the problems?\nA testing strategy doesn't need to be technical. It is a short plan of what gets checked, on which devices, by whom, and which problems would hold up launch. Our latest guide explains what your developer should test, how to run your own final check and how to report problems so they get fixed. Swipe through for the key points.\n\nTo read the full article, visit the FinTaxTech website and find \"How to Test Your App or Website Before Launch: A Testing Strategy for Business Owners\" in our Blog section.\n#SoftwareTesting #SmallBusiness"
+  },
+  "instagram": {
+    "caption": "Launch-day problems are rarely bad code. They are usually something nobody thought to check.\nSwipe through for a simple testing plan:\n→ Agree which problems would hold up launch\n→ Test with your real content\n→ Work through real customer and staff tasks\n→ Report problems with steps and screenshots\n→ Retest the key tasks after every update\nFull guide: link in bio, or visit fintaxtech.co.uk/blog\n#SoftwareTesting #AppDevelopment #WebsiteDesign #SmallBusiness #AppLaunch #DundeeBusiness #ComplexityMadeClear"
+  },
+  "image": "src/assets/blog/how-to-test-an-app-or-website-before-launch/how-to-test-an-app-or-website-before-launch-social.jpg",
+  "images": [
+    "src/assets/blog/how-to-test-an-app-or-website-before-launch/how-to-test-an-app-or-website-before-launch-social.jpg",
+    "src/assets/blog/how-to-test-an-app-or-website-before-launch/how-to-test-an-app-or-website-before-launch-social-2.jpg",
+    "src/assets/blog/how-to-test-an-app-or-website-before-launch/how-to-test-an-app-or-website-before-launch-social-3.jpg",
+    "src/assets/blog/how-to-test-an-app-or-website-before-launch/how-to-test-an-app-or-website-before-launch-social-4.jpg",
+    "src/assets/blog/how-to-test-an-app-or-website-before-launch/how-to-test-an-app-or-website-before-launch-social-5.jpg",
+    "src/assets/blog/how-to-test-an-app-or-website-before-launch/how-to-test-an-app-or-website-before-launch-social-6.jpg",
+    "src/assets/blog/how-to-test-an-app-or-website-before-launch/how-to-test-an-app-or-website-before-launch-social-7.jpg"
+  ]
+}
