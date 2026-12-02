@@ -17,9 +17,13 @@ const main = servicePages[service];
         {evidence.paragraphs.map((paragraph) => (
           <p>{paragraph}</p>
         ))}
-        <a class="text-link" href={evidence.link.href}>
-          {evidence.link.label}
-        </a>
+        <div class="service-evidence-links">
+          {evidence.links.map(({ href, label }) => (
+            <a class="text-link" href={href}>
+              {label}
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   )
@@ -42,10 +46,13 @@ const main = servicePages[service];
     align-items: center;
     min-block-size: 44px;
   }
+  .service-evidence-links,
   .service-area-links {
     display: flex;
     flex-wrap: wrap;
     gap: 0 var(--space-5);
+  }
+  .service-area-links {
     padding-block-end: var(--space-4);
   }
 </style>

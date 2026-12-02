@@ -1,5 +1,7 @@
 import type { ServiceId } from '../lib/types';
 import { locationAliases, locations, type LocationPage } from './locations';
+import { metoni } from './metoni';
+import { safos } from './safos';
 import { automationService, brandingService, mobileAppService, websiteService } from './services';
 import { featuredWork } from './work';
 
@@ -17,10 +19,15 @@ const serviceHeadings: Record<ServiceId, string> = {
   branding: 'Branding & Graphic Design',
 };
 
+export const scotlandMobileAppLink = {
+  href: `${mobileAppService.route}scotland/`,
+  label: 'Explore mobile app development in Scotland',
+};
+
 interface LocalEvidence {
   title: string;
   paragraphs: string[];
-  link: { href: string; label: string };
+  links: { href: string; label: string }[];
   description: string;
   indexingReason?: string;
 }
@@ -33,14 +40,35 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
         'If your business serves selected areas of London, give customers a way to check their postcode before they book or call. We built a postcode coverage checker for Ask Appliance Repairs, which serves London and Surrey.',
         'That site also collects the appliance type, fault and postcode before opening a WhatsApp enquiry the customer can review. For your own website, decide which postcodes you can serve and what your team needs to know before the first conversation.',
       ],
-      link: {
-        href: `${featuredWork.route}#project-approach`,
-        label: 'See the London repair website case study',
-      },
+      links: [
+        {
+          href: `${featuredWork.route}#project-approach`,
+          label: 'See the London repair website case study',
+        },
+      ],
       description:
         'Website design and development for London businesses. See how we built a postcode checker and guided repair enquiries for Ask Appliance Repairs, working remotely from Dundee.',
       indexingReason:
         'The published London project documents postcode coverage and a guided enquiry. The page explains how a business serving selected London postcodes can apply those decisions.',
+    },
+  },
+  'mobile-apps': {
+    scotland: {
+      title: 'Plan your app with our Dundee studio',
+      paragraphs: [
+        'We work remotely with businesses and founders across Scotland. In a 30-minute Google Meet consultation, we can talk through one task your customers or staff need to do on a phone and what the first release would need to support.',
+        'Metoni and Safos are products FinTaxTech built and published. Metoni lets people log workout sets and review their records on the device, even without a signal. If you need an app for staff who work on the move, bring an example of what they should be able to record offline and who needs to see it later.',
+        'Safos takes users from a saved client and line items to a branded PDF invoice. If your app needs to turn information into a document, bring an example of the finished document. We can discuss where the details come from and what the user needs to check before sharing.',
+        'For the first conversation, bring the task you want to improve, the devices your users already have and the tools the app needs to connect to. We can use those details to discuss which features people need at launch and what they should be able to test before release.',
+      ],
+      links: [
+        { href: metoni.route, label: 'See how Metoni logs workouts offline' },
+        { href: safos.route, label: 'See how Safos creates branded invoices' },
+      ],
+      description:
+        'Custom iOS and Android app development for businesses across Scotland. Explore Metoni and Safos from our Dundee studio and book a 30-minute consultation.',
+      indexingReason:
+        'The Dundee studio’s published products illustrate offline workflows and document generation, with practical scoping advice and a consultation for businesses across Scotland.',
     },
   },
   'ai-automation': {
@@ -50,10 +78,12 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
         'For Ask Appliance Repairs, which serves London and Surrey, we built a workflow that turns customer reviews and job photographs into repair articles. The published examples explain what went wrong and how it was fixed.',
         'If your business wants to document similar work, agree which photos and customer details are approved for publication and who will check the article before it goes live.',
       ],
-      link: {
-        href: `${featuredWork.route}#ask-appliance-automation`,
-        label: 'See the Ask Appliance Repairs publishing workflow',
-      },
+      links: [
+        {
+          href: `${featuredWork.route}#ask-appliance-automation`,
+          label: 'See the Ask Appliance Repairs publishing workflow',
+        },
+      ],
       description:
         'AI automation for London businesses, delivered remotely from Dundee. See the publishing workflow we built for Ask Appliance Repairs.',
     },
@@ -65,10 +95,12 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
         'For Ask Appliance Repairs, a London and Surrey repair business, we carried the same logo, colours and type from the brand guide through to the website, business card design and a Google Maps promotion graphic.',
         'If customers first find you on a map or directory, identify which assets they see there and which ones they see later on your website or in business documents. Use the same visual identity across those points of contact.',
       ],
-      link: {
-        href: `${featuredWork.route}#ask-appliance-brand`,
-        label: 'See the Ask Appliance Repairs brand identity',
-      },
+      links: [
+        {
+          href: `${featuredWork.route}#ask-appliance-brand`,
+          label: 'See the Ask Appliance Repairs brand identity',
+        },
+      ],
       description:
         'Branding and graphic design for London businesses, delivered remotely from Dundee. Explore the identity we designed for Ask Appliance Repairs.',
     },

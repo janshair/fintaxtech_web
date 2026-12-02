@@ -66,13 +66,20 @@ describe('service location pages', () => {
     }
   });
 
-  it('indexes only the service variant backed by substantial local evidence', () => {
+  it('makes only the service variants backed by substantial local evidence indexable', () => {
     const indexed = serviceLocationPages.filter(({ path }) => indexablePaths.includes(path));
-    expect(indexed.map(({ path }) => path)).toEqual(['/services/websites/london/']);
-    expect(indexed[0].evidence?.paragraphs.join(' ')).toContain('postcode coverage checker');
-    expect(indexed[0].evidence?.indexingReason).toBeTruthy();
+    expect(indexed.map(({ path }) => path)).toEqual([
+      '/services/websites/london/',
+      '/services/mobile-apps/scotland/',
+    ]);
+    const [london, scotland] = indexed;
+    expect(london.evidence?.paragraphs.join(' ')).toContain('postcode coverage checker');
+    expect(scotland.evidence?.paragraphs.join(' ')).toContain(
+      'Metoni and Safos are products FinTaxTech built and published.',
+    );
+    expect(scotland.evidence?.links.map(({ href }) => href)).toEqual(['/metoni/', '/safos/']);
     for (const page of serviceLocationPages) {
-      expect(seoPages[page.path].noindex).toBe(page !== indexed[0]);
+      expect(seoPages[page.path].noindex).toBe(!indexed.includes(page));
     }
   });
 

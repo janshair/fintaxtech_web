@@ -8,7 +8,11 @@ import {
   locationStartURL,
   type LocationPage,
 } from '../../content/locations';
-import { serviceLocationPages, servicePages } from '../../content/service-locations';
+import {
+  scotlandMobileAppLink,
+  serviceLocationPages,
+  servicePages,
+} from '../../content/service-locations';
 import { ui } from '../../content/site';
 export function getStaticPaths() {
   return [
@@ -49,8 +53,8 @@ const localServices = serviceLocationPages.filter((page) => page.location === lo
               <p>{location.availability}</p>
               {location.slug === 'scotland' && (
                 <p>
-                  <a class="text-link" href={servicePages['mobile-apps'].route}>
-                    Explore iOS and Android app development in Scotland
+                  <a class="text-link" href={scotlandMobileAppLink.href}>
+                    {scotlandMobileAppLink.label}
                   </a>
                 </p>
               )}

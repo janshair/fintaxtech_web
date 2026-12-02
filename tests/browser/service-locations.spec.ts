@@ -56,7 +56,10 @@ test('canonical service variants share the parent content in the initial HTML', 
       sitemap.matchAll(/<loc>(https:\/\/fintaxtech\.co\.uk\/services\/[^/]+\/[^/]+\/)\<\/loc>/g),
       (match) => match[1],
     ),
-  ).toEqual([company.url + '/services/websites/london/']);
+  ).toEqual([
+    company.url + '/services/websites/london/',
+    company.url + '/services/mobile-apps/scotland/',
+  ]);
 
   for (const path of representatives) {
     const local = serviceLocationFromPath(path)!;
@@ -119,6 +122,30 @@ test('canonical service variants share the parent content in the initial HTML', 
         areaServed: { '@type': local.location.areaType, name: local.location.name },
       }),
     ]);
+  }
+});
+
+test('Scotland app development has product evidence and links from both parent pages', async ({
+  request,
+}) => {
+  const path = '/services/mobile-apps/scotland/';
+  const response = await request.get(path, { maxRedirects: 0 });
+  expect(response.status()).toBe(200);
+  const page = [...elements(parse(await response.text()))];
+  const evidence = page.find((node) => hasClass(node, 'service-local-evidence'))!;
+  expect(text(evidence)).toContain('Metoni and Safos are products FinTaxTech built and published.');
+  expect(
+    [...elements(evidence)]
+      .filter(({ tagName }) => tagName === 'a')
+      .map((node) => attr(node, 'href')),
+  ).toEqual(['/metoni/', '/safos/']);
+  for (const parent of ['/services/mobile-apps/', '/locations/scotland/']) {
+    const html = await (await request.get(parent)).text();
+    const link = [...elements(parse(html))].find(
+      (node) =>
+        node.tagName === 'a' && text(node).trim() === 'Explore mobile app development in Scotland',
+    );
+    expect(attr(link!, 'href')).toBe(path);
   }
 });
 
