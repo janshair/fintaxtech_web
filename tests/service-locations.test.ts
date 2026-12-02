@@ -30,7 +30,15 @@ describe('service location pages', () => {
         const page = serviceLocationFromPath(path)!;
         expect(page.location).toBe(location);
         expect(page.service).toBe(service);
-        expect(page.heading).toContain(` in ${location.name}`);
+        if (service === 'websites') {
+          const audience =
+            location.areaType === 'City'
+              ? `${location.name} Businesses`
+              : `Businesses Across ${location.name}`;
+          expect(page.heading).toBe(`Web Design Agency for ${audience}`);
+        } else {
+          expect(page.heading).toContain(` in ${location.name}`);
+        }
         expect(page.intro).toMatch(/deliver projects remotely/);
         expect(page.description).toContain(location.name);
         expect(seoPages[path].title).toBe(page.heading);

@@ -2,6 +2,7 @@
 import FinalCTA from '../FinalCTA.astro';
 import ServiceHeroVisual from '../ServiceHeroVisual.astro';
 import WebsiteProjectShowcase from '../WebsiteProjectShowcase.astro';
+import { websiteService } from '../../content/services';
 import { booking, home } from '../../content/site';
 import '../../styles/home-motion.css';
 
@@ -82,7 +83,7 @@ const questions = [
 
 <header class="container website-service-hero">
   <div>
-    <h1>{location?.heading ?? 'Website design and development in Scotland'}</h1>
+    <h1>{location?.heading ?? websiteService.heading}</h1>
     <p class="lead">
       Help customers find your services, understand why they can trust your business and send an
       enquiry with the right details. Answer common questions upfront so your team spends less time

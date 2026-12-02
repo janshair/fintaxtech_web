@@ -30,7 +30,7 @@ test('website service evidence, discoverability and SEO are in the initial HTML'
   const description = document.find((node) => attr(node, 'name') === 'description')!;
   const canonical = document.find((node) => attr(node, 'rel') === 'canonical')!;
   const url = company.url + websiteService.route;
-  expect(text(find('title'))).toBe(websiteService.seoTitle);
+  expect(text(find('title'))).toBe('Web Design Agency for UK Businesses | FinTaxTech');
   expect(attr(description, 'content')).toBe(websiteService.description);
   expect(attr(canonical, 'href')).toBe(url);
   expect(document.some((node) => attr(node, 'name') === 'robots')).toBe(false);
@@ -38,7 +38,7 @@ test('website service evidence, discoverability and SEO are in the initial HTML'
   const main = find('main');
   const content = [...elements(main)];
   expect(content.filter((node) => node.tagName === 'h1').map(text)).toEqual([
-    'Website design and development in Scotland',
+    'Web Design Agency for UK Businesses',
   ]);
   const body = text(main).replace(/\s+/g, ' ');
   expect(body).toContain('Based in Dundee, Scotland');

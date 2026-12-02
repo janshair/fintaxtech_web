@@ -1,4 +1,5 @@
 import { automationCopy } from './ai-automation';
+import { company } from './site';
 import type { ServiceId } from '../lib/types';
 
 export const brandingService = {
@@ -9,10 +10,14 @@ export const brandingService = {
     'Branding and graphic design from Dundee, Scotland. Logo design, visual identity, brand guidelines and marketing assets for businesses across the UK.',
 };
 
+export const websiteAgencyHeading = (audience: string) => `Web Design Agency for ${audience}`;
+const websiteHeading = websiteAgencyHeading('UK Businesses');
+
 export const websiteService = {
   route: '/services/websites/',
   name: 'Website Design and Development',
-  seoTitle: 'Website Design & Development Dundee, Scotland | FinTaxTech',
+  heading: websiteHeading,
+  seoTitle: `${websiteHeading} | ${company.name}`,
   description:
     'Website design and development from Dundee, Scotland. Responsive websites, booking experiences and web apps for UK businesses that want clearer enquiries.',
 };

@@ -13,6 +13,7 @@ import { company } from '../../src/content/site';
 const representatives = [
   '/services/websites/dundee/',
   '/services/websites/london/',
+  '/services/websites/perth/',
   '/services/mobile-apps/scotland/',
   '/services/ai-automation/northern-ireland/',
   '/services/branding/edinburgh/',
@@ -69,9 +70,10 @@ test('canonical service variants share the parent content in the initial HTML', 
     const find = (name: string, value: string) => page.find((node) => attr(node, name) === value);
     const canonical = company.url + path;
     expect(page.filter(({ tagName }) => tagName === 'h1').map(text)).toEqual([local.heading]);
-    expect(text(page.find(({ tagName }) => tagName === 'title')!)).toBe(
-      `${local.heading} | FinTaxTech`,
-    );
+    const title = `${local.heading} | FinTaxTech`;
+    expect(text(page.find(({ tagName }) => tagName === 'title')!)).toBe(title);
+    expect(attr(find('property', 'og:title')!, 'content')).toBe(title);
+    expect(attr(find('name', 'twitter:title')!, 'content')).toBe(title);
     expect(attr(find('name', 'description')!, 'content')).toBe(local.description);
     expect(attr(find('rel', 'canonical')!, 'href')).toBe(canonical);
     expect(attr(find('property', 'og:url')!, 'content')).toBe(canonical);

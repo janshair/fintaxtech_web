@@ -278,7 +278,7 @@ export const seoPages: Record<string, PageSEO> = {
     description: brandingService.description,
   },
   [websiteService.route]: {
-    title: websiteService.name,
+    title: websiteService.heading,
     description: websiteService.description,
   },
   [mobileAppService.route]: {
