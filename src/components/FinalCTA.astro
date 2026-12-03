@@ -6,6 +6,7 @@ interface Props {
   href?: string;
   label?: string;
   inline?: boolean;
+  secondary?: { href: string; label: string };
 }
 const {
   title = ui.finalTitle,
@@ -13,12 +14,23 @@ const {
   href = '/start/',
   label = ui.start,
   inline = false,
+  secondary,
 } = Astro.props;
 ---
 
 <section class:list={['final-cta', { 'final-cta-inline': inline }]}>
   <div class="container">
-    <h2>{title}</h2><p>{description}</p><a class="button primary" href={href}>{label}</a>
+    <h2>{title}</h2><p>{description}</p>
+    <div class:list={['final-cta-actions', { 'has-secondary': secondary }]}>
+      <a class="button primary" href={href}>{label}</a>
+      {
+        secondary && (
+          <a class="text-link final-cta-secondary" href={secondary.href}>
+            {secondary.label}
+          </a>
+        )
+      }
+    </div>
   </div>
 </section>
 
@@ -37,8 +49,18 @@ const {
   .final-cta-inline :is(h2, p) {
     margin: 0;
   }
-  .final-cta-inline a {
+  .final-cta-inline .final-cta-actions {
     justify-self: start;
+  }
+  .final-cta-actions.has-secondary {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-2);
+  }
+  .final-cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
   }
   @media (--tablet) {
     .final-cta-inline .container {
@@ -47,7 +69,7 @@ const {
     .final-cta-inline :is(h2, p) {
       grid-column: 1;
     }
-    .final-cta-inline a {
+    .final-cta-inline .final-cta-actions {
       grid-area: 1 / 2 / span 2;
     }
   }

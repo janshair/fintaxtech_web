@@ -1,5 +1,5 @@
 ---
-import FinalCTA from '../FinalCTA.astro';
+import ServiceNextStep from './ServiceNextStep.astro';
 import MobileAppShowcase from '../MobileAppShowcase.astro';
 import ServiceHeroVisual from '../ServiceHeroVisual.astro';
 import { mobileAppService } from '../../content/services';
@@ -148,13 +148,7 @@ const questions = [
   </div>
 </section>
 
-<FinalCTA
-  inline
-  title="Tell us what your app needs to do"
-  description="Talk through what your customers or team need, and which tools the app should connect to."
-  href={booking.route}
-  label={home.contactLabel}
-/>
+<ServiceNextStep service="mobile-apps" />
 
 <script>
   import '../../scripts/home-motion';

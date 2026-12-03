@@ -1,6 +1,6 @@
 ---
 import BrandingProjectShowcase from '../BrandingProjectShowcase.astro';
-import FinalCTA from '../FinalCTA.astro';
+import ServiceNextStep from './ServiceNextStep.astro';
 import ServiceHeroVisual from '../ServiceHeroVisual.astro';
 import { brandingService } from '../../content/services';
 import { booking, home } from '../../content/site';
@@ -152,13 +152,7 @@ const questions = [
   </div>
 </section>
 
-<FinalCTA
-  inline
-  title="Tell us what you want your brand to communicate"
-  description="Talk through what customers need to recognise and where your identity will appear."
-  href={booking.route}
-  label={home.contactLabel}
-/>
+<ServiceNextStep service="branding" />
 
 <script>
   import '../../scripts/home-motion';

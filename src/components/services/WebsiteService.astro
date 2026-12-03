@@ -1,5 +1,5 @@
 ---
-import FinalCTA from '../FinalCTA.astro';
+import ServiceNextStep from './ServiceNextStep.astro';
 import ServiceHeroVisual from '../ServiceHeroVisual.astro';
 import WebsiteProjectShowcase from '../WebsiteProjectShowcase.astro';
 import { websiteService } from '../../content/services';
@@ -168,13 +168,7 @@ const questions = [
   </div>
 </section>
 
-<FinalCTA
-  inline
-  title="Tell us what your website needs to do"
-  description="Talk through what customers need to find, what they should be able to do and which tools your website needs to connect to."
-  href={booking.route}
-  label={home.contactLabel}
-/>
+<ServiceNextStep service="websites" />
 
 <script>
   import '../../scripts/home-motion';

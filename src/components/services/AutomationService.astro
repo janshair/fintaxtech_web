@@ -1,5 +1,5 @@
 ---
-import FinalCTA from '../FinalCTA.astro';
+import ServiceNextStep from './ServiceNextStep.astro';
 import AIPracticeShowcase from '../AIPracticeShowcase.astro';
 import { automationService } from '../../content/services';
 import { booking, home } from '../../content/site';
@@ -115,13 +115,7 @@ const questions = [
   </div>
 </section>
 
-<FinalCTA
-  inline
-  title="Tell us which task keeps coming back"
-  description="Talk through where your team spends time, what information it uses and where a person needs to review the result."
-  href={booking.route}
-  label={home.contactLabel}
-/>
+<ServiceNextStep service="ai-automation" />
 
 <style>
   .automation-service-hero {
