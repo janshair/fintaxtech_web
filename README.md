@@ -588,11 +588,11 @@ Before any letter, QR code or social post uses this template, deploy it and open
 
 ## Project proposals
 
-Branding, website and AI Automation `/estimate/` routes and their currency variants link to the relevant project enquiry. They have self-referencing canonicals and remain outside the sitemap.
+The calculators are available at `/estimate/branding/`, `/estimate/website/`, `/estimate/mobile/` and `/estimate/ai-automation/`. Each base route uses GBP; append `usd/` or `pkr/` for the corresponding currency. These are static pages with self-referencing canonicals and noindex/nofollow, excluded from the sitemap. They open the shared questionnaire/calculator directly rather than forwarding customers to an enquiry entry page.
 
-The mobile calculator is available at `/estimate/mobile/` (GBP), `/estimate/mobile/usd/` and `/estimate/mobile/pkr/`. It reuses the shared estimate shell and existing five-step questionnaire, local pricing model and PDF generator. All three routes stay noindex/nofollow and outside the sitemap. Answers stay in tab memory, with no automatic submission. The required calculation data is published as the static `/estimate/mobile/catalogue.json` resource, excluding source metadata and reviewer-only overrides; this is browser pricing and is publicly inspectable.
+They reuse the existing shared estimate shell, local calculation models and PDF generators. Answers stay in tab memory and nothing is submitted automatically. The mobile calculator fetches the static `/estimate/mobile/catalogue.json` resource after confirmation; it exposes only necessary calculation data, excluding source metadata and reviewer overrides. Browser pricing is publicly inspectable.
 
-Run `pnpm verify` and `pnpm exec playwright test tests/browser/mobile-estimate.spec.ts tests/browser/proposal-routes.spec.ts` to check the calculator, currency routes and remaining enquiry entry pages.
+Run `pnpm verify` and `pnpm exec playwright test tests/browser/proposal-routes.spec.ts tests/browser/mobile-estimate.spec.ts tests/browser/estimate-currency-routes.spec.ts` to verify entry routes, complete journeys, currency totals and PDF downloads.
 
 ## Marketing email opt-outs
 

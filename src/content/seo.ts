@@ -1,10 +1,8 @@
+import { brandingEstimateCopy } from './branding-estimate';
+import { websiteEstimateCopy } from './website-estimate';
+import { aiEstimateCopy } from './ai-automation-estimate';
 import { mobileEstimateCopy } from './mobile-estimate';
-import {
-  estimateKinds,
-  estimateCurrencyPaths,
-  proposalDescription,
-  proposalServices,
-} from './estimate-currency';
+import { estimateKinds, estimateCurrencyPaths } from './estimate-currency';
 import { mobileConcepts, mobileConceptRoute } from './mobile-concepts';
 import { mobileAppGallery, bookingConcept } from './mobile-app-templates';
 import { industryDirectory, retailGuide, industryGuides } from './automation-industries';
@@ -352,11 +350,17 @@ export const seoPages: Record<string, PageSEO> = {
     description: 'Read the terms governing use of Metoni, a workout tracker by Fintaxtech Ltd.',
   },
 };
+const estimateCopy = {
+  branding: brandingEstimateCopy,
+  mobile: mobileEstimateCopy,
+  website: websiteEstimateCopy,
+  'ai-automation': aiEstimateCopy,
+};
 for (const kind of estimateKinds) {
   const base = `/estimate/${kind}/`;
   seoPages[base] = {
-    title: kind === 'mobile' ? mobileEstimateCopy.title : proposalServices[kind].title,
-    description: kind === 'mobile' ? mobileEstimateCopy.description : proposalDescription,
+    title: estimateCopy[kind].title,
+    description: estimateCopy[kind].description,
     noindex: true,
     nofollow: true,
   };

@@ -1,4 +1,4 @@
-import definitions from './ai-automation-estimate/services.json';
+import definitions from './ai-automation-estimate/services.json' with { type: 'json' };
 export const aiEstimateCopy = {
   route: definitions.route,
   title: 'Get Your AI Automation Estimate',

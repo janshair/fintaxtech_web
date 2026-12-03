@@ -1,5 +1,9 @@
 ---
-import EstimateEnquiry from '../../components/EstimateEnquiry.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import BrandingEstimateShell from '../../components/BrandingEstimateShell.astro';
+import { brandingEstimateCopy as c } from '../../content/branding-estimate';
 ---
 
-<EstimateEnquiry kind="branding" />
+<SiteLayout title={c.title} description={c.description} noindex>
+  <BrandingEstimateShell />
+</SiteLayout>
