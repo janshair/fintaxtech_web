@@ -83,15 +83,15 @@ Add supported areas and aliases only in `src/content/locations.ts`. Use `src/con
 
 ### Indexing policy
 
-| URLs | Treatment | Reason |
-| --- | --- | --- |
-| The four main service URLs | Self-canonical and in the sitemap | Each gives the complete service description and its supporting material. |
-| `/services/websites/london/` | Self-canonical and in the sitemap | Ask Appliance Repairs serves London and Surrey. Its website contains a postcode coverage checker and guided enquiry. The local page uses that work to explain decisions businesses should make when they cover selected London postcodes. |
-| All other service location variants | Self-canonical, `noindex,follow` and outside the sitemap | Shared service content and delivery information help visitors using the location pages. The evidence available does not justify a separate search result. The London automation and branding variants provide local context from the same client project, which is also covered on their main service pages. |
-| Existing `/locations/<location>/` pages with recorded Search impressions | Self-canonical and in the sitemap | The 30 November 2026 audit retained 26 existing location URLs with impressions in the three-month Google Search Console report. |
-| Other standalone `/locations/<location>/` pages | Self-canonical, `noindex,follow` and outside the sitemap | Seventeen generic pages had no recorded impressions in the report and no distinct local case for indexing. The London website variant carries the verified London evidence. |
-| `ni` and `northernireland` under `/locations/` and each service | Static instant redirect with a fallback link, canonical set to the matching `northern-ireland` URL, and outside the sitemap | Both spellings lead to the same area. |
-| Unknown service or location combinations | HTTP 404 on static hosting | Astro generates only routes supported by the existing service and location data. |
+| URLs                                                                     | Treatment                                                                                                                   | Reason                                                                                                                                                                                                                                                                                                       |
+| ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The four main service URLs                                               | Self-canonical and in the sitemap                                                                                           | Each gives the complete service description and its supporting material.                                                                                                                                                                                                                                     |
+| `/services/websites/london/`                                             | Self-canonical and in the sitemap                                                                                           | Ask Appliance Repairs serves London and Surrey. Its website contains a postcode coverage checker and guided enquiry. The local page uses that work to explain decisions businesses should make when they cover selected London postcodes.                                                                    |
+| All other service location variants                                      | Self-canonical, `noindex,follow` and outside the sitemap                                                                    | Shared service content and delivery information help visitors using the location pages. The evidence available does not justify a separate search result. The London automation and branding variants provide local context from the same client project, which is also covered on their main service pages. |
+| Existing `/locations/<location>/` pages with recorded Search impressions | Self-canonical and in the sitemap                                                                                           | The 30 November 2026 audit retained 26 existing location URLs with impressions in the three-month Google Search Console report.                                                                                                                                                                              |
+| Other standalone `/locations/<location>/` pages                          | Self-canonical, `noindex,follow` and outside the sitemap                                                                    | Seventeen generic pages had no recorded impressions in the report and no distinct local case for indexing. The London website variant carries the verified London evidence.                                                                                                                                  |
+| `ni` and `northernireland` under `/locations/` and each service          | Static instant redirect with a fallback link, canonical set to the matching `northern-ireland` URL, and outside the sitemap | Both spellings lead to the same area.                                                                                                                                                                                                                                                                        |
+| Unknown service or location combinations                                 | HTTP 404 on static hosting                                                                                                  | Astro generates only routes supported by the existing service and location data.                                                                                                                                                                                                                             |
 
 Regional service pages describe a service area. The provider remains the Dundee company, with remote delivery across the UK. The sitemap uses query-free HTTPS URLs. The About page links to the supported areas for visitors. In `locations.ts`, `indexable: true` records an explicit decision for a standalone location. Review local evidence and search performance before expanding eligibility.
 
@@ -588,16 +588,11 @@ Before any letter, QR code or social post uses this template, deploy it and open
 
 ## Project proposals
 
-The public `/estimate/` service routes and their existing currency variants now link
-to the relevant project enquiry. They have self-referencing canonicals and remain
-outside the sitemap. Prices and the mobile calculator's JSON catalogue are absent
-from the public build.
+Branding, website and AI Automation `/estimate/` routes and their currency variants link to the relevant project enquiry. They have self-referencing canonicals and remain outside the sitemap.
 
-The existing calculation models, service catalogues and PDF generators remain in
-source for internal reference and unit testing. Public proposal links share their
-route and enquiry configuration in `src/content/estimate-currency.ts`. Run
-`pnpm verify` and `pnpm exec playwright test tests/browser/proposal-routes.spec.ts`
-to check the current public journey.
+The mobile calculator is available at `/estimate/mobile/` (GBP), `/estimate/mobile/usd/` and `/estimate/mobile/pkr/`. It reuses the shared estimate shell and existing five-step questionnaire, local pricing model and PDF generator. All three routes stay noindex/nofollow and outside the sitemap. Answers stay in tab memory, with no automatic submission. The required calculation data is published as the static `/estimate/mobile/catalogue.json` resource, excluding source metadata and reviewer-only overrides; this is browser pricing and is publicly inspectable.
+
+Run `pnpm verify` and `pnpm exec playwright test tests/browser/mobile-estimate.spec.ts tests/browser/proposal-routes.spec.ts` to check the calculator, currency routes and remaining enquiry entry pages.
 
 ## Marketing email opt-outs
 

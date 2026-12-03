@@ -6,7 +6,7 @@ import {
   proposalServices,
 } from '../../src/content/estimate-currency';
 
-for (const kind of estimateKinds) {
+for (const kind of estimateKinds.filter((kind) => kind !== 'mobile')) {
   test(`legacy ${kind} estimate links continue to a price-free enquiry`, async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
     const { service, title } = proposalServices[kind];
@@ -43,6 +43,6 @@ test('proposal entry works at mobile width in both themes', async ({ page, reque
     await expect(page.locator('html')).toHaveAttribute('data-theme', colorScheme);
     expect((await new AxeBuilder({ page }).include('main').analyze()).violations).toEqual([]);
   }
-  for (const path of ['/estimate/mobile/catalogue.json', '/estimate/mobile/eur/'])
+  for (const path of ['/estimate/mobile/eur/'])
     expect((await request.get(path)).status()).toBe(404);
 });

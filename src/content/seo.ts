@@ -1,4 +1,10 @@
-import { estimateKinds, estimateCurrencyPaths, proposalDescription, proposalServices } from './estimate-currency';
+import { mobileEstimateCopy } from './mobile-estimate';
+import {
+  estimateKinds,
+  estimateCurrencyPaths,
+  proposalDescription,
+  proposalServices,
+} from './estimate-currency';
 import { mobileConcepts, mobileConceptRoute } from './mobile-concepts';
 import { mobileAppGallery, bookingConcept } from './mobile-app-templates';
 import { industryDirectory, retailGuide, industryGuides } from './automation-industries';
@@ -31,7 +37,13 @@ import { templateBriefCopy, templateBriefRedirect, templateChoices } from './tem
 import { pages } from './pages';
 import { pricingCopy } from './pricing';
 import { blogCopy } from './blog';
-import { automationService, brandingService, mobileAppService, services, websiteService } from './services';
+import {
+  automationService,
+  brandingService,
+  mobileAppService,
+  services,
+  websiteService,
+} from './services';
 import { booking, company, contactRedirect, ui } from './site';
 import { showcase, showcaseIndex, workRedirects } from '../data/showcase';
 import { featuredWork } from './work';
@@ -123,7 +135,9 @@ export const seoPages: Record<string, PageSEO> = {
       {
         title: template.seoTitle,
         description: template.seoDescription,
-        ...(template.route.startsWith(motionGallery.route) ? {} : { noindex: true, nofollow: true }),
+        ...(template.route.startsWith(motionGallery.route)
+          ? {}
+          : { noindex: true, nofollow: true }),
       },
     ]),
   ),
@@ -341,8 +355,8 @@ export const seoPages: Record<string, PageSEO> = {
 for (const kind of estimateKinds) {
   const base = `/estimate/${kind}/`;
   seoPages[base] = {
-    title: proposalServices[kind].title,
-    description: proposalDescription,
+    title: kind === 'mobile' ? mobileEstimateCopy.title : proposalServices[kind].title,
+    description: kind === 'mobile' ? mobileEstimateCopy.description : proposalDescription,
     noindex: true,
     nofollow: true,
   };
