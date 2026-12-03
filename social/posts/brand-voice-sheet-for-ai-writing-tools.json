@@ -1,0 +1,45 @@
+{
+  "slug": "brand-voice-sheet-for-ai-writing-tools",
+  "url": "https://fintaxtech.co.uk/blog/brand-voice-sheet-for-ai-writing-tools/",
+  "date": "2026-12-03",
+  "title": "A Brand Voice Sheet for AI Writing Tools: What to Include",
+  "category": "Branding and Graphic Design",
+  "cards": [
+    {
+      "heading": "Pair each tone word with a limit",
+      "text": "\"Warm, but not casual\" keeps a tool from over-applying a single adjective."
+    },
+    {
+      "heading": "Show do and don't pairs",
+      "text": "Two versions of the same sentence teach more than a description of your tone."
+    },
+    {
+      "heading": "Ban phrases, then replace them",
+      "text": "A banned word with no plainer alternative leaves the tool guessing."
+    },
+    {
+      "heading": "Set hard limits",
+      "text": "No invented figures, prices or client names, however good the sentence sounds."
+    },
+    {
+      "heading": "Check every draft",
+      "text": "Search for banned phrases and compare against your samples before publishing."
+    }
+  ],
+  "facebook": {
+    "message": "Why does AI-written copy never quite sound like your business?\nUsually the tool has been given nothing of yours to match. Our latest guide sets out a one-page brand voice sheet: tone words with limits, do and don't examples, banned phrases and hard rules. Swipe through for the key points.\n\nTo read the full article, visit the FinTaxTech website and find \"A Brand Voice Sheet for AI Writing Tools: What to Include\" in our Blog section.\n#BrandVoice #SmallBusiness"
+  },
+  "instagram": {
+    "caption": "AI drafts sound generic when the tool has nothing of yours to copy. A one-page voice sheet fixes that.\nSwipe through for what to put on it:\n→ Four tone words, each with a \"but not\"\n→ Do and don't pairs from real messages\n→ Banned phrases with plainer replacements\n→ Hard limits, such as never inventing figures\n→ A check of every draft before it goes out\nFull guide: link in bio, or visit fintaxtech.co.uk/blog\n#BrandVoice #BrandGuidelines #AIWriting #SmallBusiness #Branding #ToneOfVoice #DundeeBusiness #ComplexityMadeClear"
+  },
+  "image": "src/assets/blog/brand-voice-sheet-for-ai-writing-tools/brand-voice-sheet-for-ai-writing-tools-social.jpg",
+  "images": [
+    "src/assets/blog/brand-voice-sheet-for-ai-writing-tools/brand-voice-sheet-for-ai-writing-tools-social.jpg",
+    "src/assets/blog/brand-voice-sheet-for-ai-writing-tools/brand-voice-sheet-for-ai-writing-tools-social-2.jpg",
+    "src/assets/blog/brand-voice-sheet-for-ai-writing-tools/brand-voice-sheet-for-ai-writing-tools-social-3.jpg",
+    "src/assets/blog/brand-voice-sheet-for-ai-writing-tools/brand-voice-sheet-for-ai-writing-tools-social-4.jpg",
+    "src/assets/blog/brand-voice-sheet-for-ai-writing-tools/brand-voice-sheet-for-ai-writing-tools-social-5.jpg",
+    "src/assets/blog/brand-voice-sheet-for-ai-writing-tools/brand-voice-sheet-for-ai-writing-tools-social-6.jpg",
+    "src/assets/blog/brand-voice-sheet-for-ai-writing-tools/brand-voice-sheet-for-ai-writing-tools-social-7.jpg"
+  ]
+}
