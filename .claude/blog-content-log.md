@@ -25,7 +25,7 @@ designing-for-print-without-owning-a-press,
 rebrand-or-refresh-your-business-brand,
 giving-useful-design-feedback, organising-your-brand-files-and-assets
 
-AI Automation (17): questions-to-ask-an-ai-development-partner, ai-for-finance-and-accounting-firms, measuring-ai-automation-roi, build-or-buy-an-ai-workflow, how-much-does-an-ai-agent-cost, ai-summaries-of-long-documents, prepare-documents-for-ai-assisted-work, ai-business-documents-to-website-content, ai-content-services-six-examples,
+AI Automation (18): ai-tool-ownership-handover-and-documentation, questions-to-ask-an-ai-development-partner, ai-for-finance-and-accounting-firms, measuring-ai-automation-roi, build-or-buy-an-ai-workflow, how-much-does-an-ai-agent-cost, ai-summaries-of-long-documents, prepare-documents-for-ai-assisted-work, ai-business-documents-to-website-content, ai-content-services-six-examples,
 ai-confidential-business-documents, how-to-review-ai-assisted-content,
 brand-voice-with-ai-assisted-content, who-owns-ai-assisted-content,
 which-business-tasks-to-hand-to-ai-first,
@@ -63,6 +63,7 @@ repeatable-ai-workflows-for-your-business
 - 2026-12-01: website-speed-what-to-ask-for — pushed to main, awaiting owner review
 - 2026-12-02: how-to-test-an-app-or-website-before-launch — written by hand at the owner's request ("software testing strategies" was a breakout search term), pushed to main, awaiting owner review
 - 2026-12-03: brand-voice-sheet-for-ai-writing-tools — pushed to main, awaiting owner review
+- 2026-12-04: ai-tool-ownership-handover-and-documentation — pushed to main, awaiting owner review
 
 ## Drafted, not yet published
 
@@ -107,7 +108,7 @@ repeatable-ai-workflows-for-your-business
 Daily batch 1 — researched 2026-12-02 by the owner with Claude (Search Console, last 28 days to 30 Nov 2026, and Google Trends UK, past 12 months). Dates are the planned order only; always publish with the run's own date. Refresh the queue at least four days before it runs out (next refresh due by 12 Dec 2026).
 
 32. ~~Thu 3 Dec — A Brand Voice Sheet for AI Writing Tools: What to Include (Branding and Graphic Design; branding).~~ published 2026-12-03. Evidence: Search Console "what style guidelines should i set for an ai writing assistant to match my brand voice?" 86 impressions, position 2.7, plus several similar brand-voice questions in the top 10. Angle: the actual sheet to give an AI tool (tone words, do/don't examples, banned phrases, sample rewrites). Must not repeat brand-voice-with-ai-assisted-content.
-33. Fri 4 Dec — Answer: Who Owns an AI Tool After It Is Built? Handover and Documentation Explained (AI Automation; ai-automation). Evidence: Search Console "which studios document and transfer ai product ownership?" 52 impressions, position 4.0. Angle: what a handover pack should contain (prompts, workflow diagrams, accounts, credentials, data, runbook). Not legal advice. Must not repeat who-owns-ai-assisted-content.
+33. ~~Fri 4 Dec — Answer: Who Owns an AI Tool After It Is Built? Handover and Documentation Explained (AI Automation; ai-automation).~~ published 2026-12-04. Evidence: Search Console "which studios document and transfer ai product ownership?" 52 impressions, position 4.0. Angle: what a handover pack should contain (prompts, workflow diagrams, accounts, credentials, data, runbook). Not legal advice. Must not repeat who-owns-ai-assisted-content.
 34. Sat 5 Dec — Comparison: AI Website Builders or a Designed Website? When Each Makes Sense (Website Design and Development; websites). Evidence: Google Trends UK breakouts for "base44", "emergent ai website builder" and "readdy ai website builder" under "ai website builder". Angle: honest fit by business stage, ownership and exit, no knocking named products.
 35. Sun 6 Dec — Trend: Making Tax Digital and Your Paperwork: Getting Receipts and Invoices into Digital Records (AI Automation; ai-automation). Evidence: "making tax digital" had the highest UK search interest of every term tested; breakouts for "hmrc making tax digital 30000 threshold" and "making tax digital threshold landlords". Verify the current thresholds and dates on GOV.UK on the day and link them. Not tax advice; point to HMRC and an accountant. Tie to document extraction.
 36. Mon 7 Dec — AI Agents, Chatbots and Automations: What Is the Difference for a Small Business? (AI Automation; ai-automation). Evidence: "ai agent" was the most searched of the service terms tested in Google Trends UK over 12 months. Must not repeat how-much-does-an-ai-agent-cost or planning-an-ai-assistant-for-your-business.

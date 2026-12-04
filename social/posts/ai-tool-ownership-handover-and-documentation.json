@@ -1,0 +1,40 @@
+{
+  "slug": "ai-tool-ownership-handover-and-documentation",
+  "url": "https://fintaxtech.co.uk/blog/ai-tool-ownership-handover-and-documentation/",
+  "date": "2026-12-04",
+  "title": "Who Owns an AI Tool After It Is Built? Handover and Documentation Explained",
+  "category": "AI Automation",
+  "cards": [
+    {
+      "heading": "Your agreement decides ownership",
+      "text": "Paying for a tool does not automatically transfer every part of it. Get it in writing."
+    },
+    {
+      "heading": "Ask for a named handover pack",
+      "text": "Prompts, workflow diagram, accounts list, data inventory and a runbook."
+    },
+    {
+      "heading": "Hold the accounts yourself",
+      "text": "Accounts in your name mean you can remove the supplier's access later."
+    },
+    {
+      "heading": "Write for a stranger",
+      "text": "Someone who has never met the builder should be able to pick it up."
+    }
+  ],
+  "facebook": {
+    "message": "Could you keep your AI tool running if the studio that built it walked away?\nOwnership is mostly about what you hold at the end, not a certificate. Our short guide covers what a handover pack should contain, who should hold the accounts, and what to agree in writing first. Swipe through for the key points.\n\nTo read the full article, visit the FinTaxTech website and find \"Who Owns an AI Tool After It Is Built? Handover and Documentation Explained\" in our Blog section.\n#AIAutomation #SmallBusiness"
+  },
+  "instagram": {
+    "caption": "Owning an AI tool means holding what you need to keep it running, and that starts with what your agreement says.\nSwipe through for what to ask for:\n→ Deliverables named in the proposal\n→ A handover pack: prompts, workflow diagram, runbook\n→ Accounts held in your own name\n→ A data inventory, with deletion terms\n→ Documentation a stranger could follow\nThis is general information, not legal advice.\nFull guide: link in bio, or visit fintaxtech.co.uk/blog\n#AIAutomation #AIHandover #SmallBusiness #BusinessAutomation #Documentation #DundeeBusiness #ComplexityMadeClear"
+  },
+  "image": "src/assets/blog/ai-tool-ownership-handover-and-documentation/ai-tool-ownership-handover-and-documentation-social.jpg",
+  "images": [
+    "src/assets/blog/ai-tool-ownership-handover-and-documentation/ai-tool-ownership-handover-and-documentation-social.jpg",
+    "src/assets/blog/ai-tool-ownership-handover-and-documentation/ai-tool-ownership-handover-and-documentation-social-2.jpg",
+    "src/assets/blog/ai-tool-ownership-handover-and-documentation/ai-tool-ownership-handover-and-documentation-social-3.jpg",
+    "src/assets/blog/ai-tool-ownership-handover-and-documentation/ai-tool-ownership-handover-and-documentation-social-4.jpg",
+    "src/assets/blog/ai-tool-ownership-handover-and-documentation/ai-tool-ownership-handover-and-documentation-social-5.jpg",
+    "src/assets/blog/ai-tool-ownership-handover-and-documentation/ai-tool-ownership-handover-and-documentation-social-6.jpg"
+  ]
+}
