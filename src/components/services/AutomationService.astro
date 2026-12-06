@@ -47,6 +47,7 @@ const questions = [
 
 <header class="container automation-service-hero">
   <h1>{location?.heading ?? automationService.heading}</h1>
+  <p class="automation-tagline">{automationService.tagline}</p>
   <p class="lead">{automationService.intro}</p>
   <p class="muted service-region">
     {
@@ -124,6 +125,12 @@ const questions = [
   .automation-service-hero h1 {
     max-width: 26ch;
     font-size: clamp(2.25rem, 5.5vw, 4.125rem);
+  }
+  .automation-tagline {
+    margin-block: var(--space-3) 0;
+    color: var(--accent);
+    font-size: clamp(var(--lead), 2.5vw, var(--h3));
+    font-weight: var(--weight-strong);
   }
   .automation-service-hero .lead {
     margin-block: var(--space-4);

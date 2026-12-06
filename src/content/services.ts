@@ -36,12 +36,14 @@ export const mobileAppService = {
     'Our app developers build custom iOS and Android apps for businesses and founders. Give customers a way to book or access your services, or give staff a tool for the work they do on the move.',
 };
 
+const automationTagline = 'Minimum technology. Maximum business value.';
+
 export const automationService = {
   route: automationCopy.redirect.destination,
   name: automationCopy.name,
   ...servicePageHeadings(automationCopy.name),
-  description:
-    'AI automation services from Dundee for UK businesses. Automate document processing, enquiry handling and content workflows with human review built in.',
+  tagline: automationTagline,
+  description: `AI automation for UK businesses. ${automationTagline} Automate enquiries and document workflows with human review.`,
   intro:
     'We build AI workflow automation to process documents, organise enquiries and prepare content. We agree which steps to automate, where your team reviews the results and how to handle exceptions.',
 };

@@ -38,6 +38,7 @@ test('AI automation examples, evidence and SEO are in the initial HTML', async (
   const url = company.url + automationService.route;
   expect(text(byTag('title'))).toBe(automationService.seoTitle);
   expect(attr(description, 'content')).toBe(automationService.description);
+  expect(attr(description, 'content')).toContain(automationService.tagline);
   expect(attr(canonical, 'href')).toBe(url);
   expect(document.some((node) => attr(node, 'name') === 'robots')).toBe(false);
 
@@ -52,6 +53,9 @@ test('AI automation examples, evidence and SEO are in the initial HTML', async (
     'Reporting and Administration',
   ]);
   const body = text(main).replace(/\s+/g, ' ');
+  expect(text(content.find((node) => attr(node, 'class') === 'automation-tagline')!)).toBe(
+    automationService.tagline,
+  );
   expect(body).toContain('AI-generated outputs can contain errors.');
   expect(body).toContain(automationService.intro);
   expect(body).not.toMatch(
