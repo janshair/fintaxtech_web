@@ -1,0 +1,45 @@
+{
+  "slug": "who-owns-an-ai-tool-after-it-is-built",
+  "url": "https://fintaxtech.co.uk/blog/who-owns-an-ai-tool-after-it-is-built/",
+  "date": "2026-12-07",
+  "title": "Who Owns an AI Tool After It Is Built? Handover and Documentation Explained",
+  "category": "AI Automation",
+  "cards": [
+    {
+      "heading": "Ownership is what is written down",
+      "text": "The proposal decides what transfers and when, not who did the building."
+    },
+    {
+      "heading": "Keep the accounts in your name",
+      "text": "AI provider, hosting and repository accounts should be yours, with the supplier given access."
+    },
+    {
+      "heading": "Ask for the instructions as files",
+      "text": "Prompts and rules should arrive readable, so you can see and change how the tool behaves."
+    },
+    {
+      "heading": "Agree what happens to your documents",
+      "text": "Settle where they are kept and how they are returned or deleted."
+    },
+    {
+      "heading": "Get a runbook and a handover list",
+      "text": "Ask to see an example list before you sign."
+    }
+  ],
+  "facebook": {
+    "message": "If we built you an AI tool, who would own it afterwards?\nThe answer sits in the written proposal, not in who did the building. Our new guide covers what a good handover includes: accounts in your name, the instructions the AI follows, your data, third-party terms and a short runbook. Swipe through for the key points.\n\nTo read the full article, visit the FinTaxTech website and find \"Who Owns an AI Tool After It Is Built? Handover and Documentation Explained\" in our Blog section.\n#AIAutomation #SmallBusiness"
+  },
+  "instagram": {
+    "caption": "Who owns an AI tool once it is built? Whatever the written proposal says, so it pays to ask before work starts.\nSwipe through for what a good handover should include:\n→ Accounts held in your business name\n→ The AI's instructions as readable files\n→ A clear agreement on your documents and data\n→ A list of third-party tools and terms\n→ A short runbook your team can follow\nFull guide: link in bio, or visit fintaxtech.co.uk/blog\n#AIAutomation #SmallBusiness #AIHandover #DigitalOwnership #BusinessAutomation #DundeeBusiness #ComplexityMadeClear"
+  },
+  "image": "src/assets/blog/who-owns-an-ai-tool-after-it-is-built/who-owns-an-ai-tool-after-it-is-built-social.jpg",
+  "images": [
+    "src/assets/blog/who-owns-an-ai-tool-after-it-is-built/who-owns-an-ai-tool-after-it-is-built-social.jpg",
+    "src/assets/blog/who-owns-an-ai-tool-after-it-is-built/who-owns-an-ai-tool-after-it-is-built-social-2.jpg",
+    "src/assets/blog/who-owns-an-ai-tool-after-it-is-built/who-owns-an-ai-tool-after-it-is-built-social-3.jpg",
+    "src/assets/blog/who-owns-an-ai-tool-after-it-is-built/who-owns-an-ai-tool-after-it-is-built-social-4.jpg",
+    "src/assets/blog/who-owns-an-ai-tool-after-it-is-built/who-owns-an-ai-tool-after-it-is-built-social-5.jpg",
+    "src/assets/blog/who-owns-an-ai-tool-after-it-is-built/who-owns-an-ai-tool-after-it-is-built-social-6.jpg",
+    "src/assets/blog/who-owns-an-ai-tool-after-it-is-built/who-owns-an-ai-tool-after-it-is-built-social-7.jpg"
+  ]
+}
