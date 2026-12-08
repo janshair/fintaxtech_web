@@ -3,7 +3,7 @@
 The live index at https://fintaxtech.co.uk/blog/ is the source of truth. This file is a
 working record for the daily article task.
 
-## Published (as at 2026-10-19)
+## Published (as at 2026-12-08)
 
 Mobile App Development (15): how-to-test-an-app-or-website-before-launch, how-to-choose-an-app-development-agency, app-wireframes-before-you-build, does-your-app-need-an-admin-panel, mobile-app-requirements-checklist,
 native-vs-flutter-vs-kotlin-multiplatform, mvp-vs-full-mobile-app,
@@ -12,7 +12,7 @@ mobile-app-maintenance-after-launch, app-store-and-google-play-submission-checkl
 mobile-app-ux-basics, push-notifications-without-annoying-people,
 do-you-need-user-accounts-in-your-app, does-your-app-need-to-work-offline
 
-Website Design and Development (13): website-speed-what-to-ask-for, website-analytics-what-to-measure, plan-your-website-pages-and-navigation, website-accessibility-basics-for-business-owners, website-vs-web-application, does-your-website-need-a-cms,
+Website Design and Development (14): website-speed-what-to-ask-for, website-analytics-what-to-measure, plan-your-website-pages-and-navigation, website-accessibility-basics-for-business-owners, ai-website-builder-or-designed-website, website-vs-web-application, does-your-website-need-a-cms,
 new-business-website-launch-checklist, who-owns-your-business-website,
 small-business-website-quotes-vary, redesign-or-rebuild-business-website,
 what-slows-a-website-build-down, website-copy-that-answers-customer-questions,
@@ -64,6 +64,7 @@ repeatable-ai-workflows-for-your-business, who-owns-an-ai-tool-after-it-is-built
 - 2026-12-02: how-to-test-an-app-or-website-before-launch — written by hand at the owner's request ("software testing strategies" was a breakout search term), pushed to main, awaiting owner review
 - 2026-12-03: brand-voice-sheet-for-ai-writing-tools — pushed to main, awaiting owner review
 - 2026-12-07: who-owns-an-ai-tool-after-it-is-built — pushed to main, awaiting owner review
+- 2026-12-08: ai-website-builder-or-designed-website — pushed to main, awaiting owner review
 
 ## Drafted, not yet published
 
@@ -109,7 +110,7 @@ Daily batch 1 — researched 2026-12-02 by the owner with Claude (Search Console
 
 32. ~~Thu 3 Dec — A Brand Voice Sheet for AI Writing Tools: What to Include (Branding and Graphic Design; branding).~~ published 2026-12-03. Evidence: Search Console "what style guidelines should i set for an ai writing assistant to match my brand voice?" 86 impressions, position 2.7, plus several similar brand-voice questions in the top 10. Angle: the actual sheet to give an AI tool (tone words, do/don't examples, banned phrases, sample rewrites). Must not repeat brand-voice-with-ai-assisted-content.
 33. ~~Fri 4 Dec — Answer: Who Owns an AI Tool After It Is Built? Handover and Documentation Explained (AI Automation; ai-automation).~~ published 2026-12-07. Evidence: Search Console "which studios document and transfer ai product ownership?" 52 impressions, position 4.0. Angle: what a handover pack should contain (prompts, workflow diagrams, accounts, credentials, data, runbook). Not legal advice. Must not repeat who-owns-ai-assisted-content.
-34. Sat 5 Dec — Comparison: AI Website Builders or a Designed Website? When Each Makes Sense (Website Design and Development; websites). Evidence: Google Trends UK breakouts for "base44", "emergent ai website builder" and "readdy ai website builder" under "ai website builder". Angle: honest fit by business stage, ownership and exit, no knocking named products.
+34. ~~Sat 5 Dec — Comparison: AI Website Builders or a Designed Website? When Each Makes Sense (Website Design and Development; websites).~~ published 2026-12-08. Evidence: Google Trends UK breakouts for "base44", "emergent ai website builder" and "readdy ai website builder" under "ai website builder". Angle: honest fit by business stage, ownership and exit, no knocking named products.
 35. Sun 6 Dec — Trend: Making Tax Digital and Your Paperwork: Getting Receipts and Invoices into Digital Records (AI Automation; ai-automation). Evidence: "making tax digital" had the highest UK search interest of every term tested; breakouts for "hmrc making tax digital 30000 threshold" and "making tax digital threshold landlords". Verify the current thresholds and dates on GOV.UK on the day and link them. Not tax advice; point to HMRC and an accountant. Tie to document extraction.
 36. Mon 7 Dec — AI Agents, Chatbots and Automations: What Is the Difference for a Small Business? (AI Automation; ai-automation). Evidence: "ai agent" was the most searched of the service terms tested in Google Trends UK over 12 months. Must not repeat how-much-does-an-ai-agent-cost or planning-an-ai-assistant-for-your-business.
 37. Tue 8 Dec — How to Get Your Business Mentioned by ChatGPT and Google's AI Overviews (Website Design and Development; websites). Evidence: Google Trends UK breakouts "what is aeo" and "ai seo agency" under "geo seo"; Search Console shows fintaxtech ranking 1-5 for many long AI-style questions. Angle: plain-English AEO/GEO — clear answers, FAQs, consistent business details, structured data. No ranking guarantees.
