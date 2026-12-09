@@ -1,0 +1,45 @@
+{
+  "slug": "making-tax-digital-paperwork-receipts-invoices",
+  "url": "https://fintaxtech.co.uk/blog/making-tax-digital-paperwork-receipts-invoices/",
+  "date": "2026-12-09",
+  "title": "Making Tax Digital and Your Paperwork: Getting Receipts and Invoices into Digital Records",
+  "category": "AI Automation",
+  "cards": [
+    {
+      "heading": "Check your own start date",
+      "text": "Making Tax Digital is phasing in by income level. Use the official GOV.UK checker for your position."
+    },
+    {
+      "heading": "Tidy inputs make tidy updates",
+      "text": "Software only works with what you put in. Consistent records save time later."
+    },
+    {
+      "heading": "Agree the fields once",
+      "text": "Date, supplier, reference, amounts, category and a link to the original document."
+    },
+    {
+      "heading": "Treat extraction as a draft",
+      "text": "Automated tools can misread documents. A person should check the figures."
+    },
+    {
+      "heading": "Ask where documents go",
+      "text": "Receipts and invoices can hold personal details. Check how any tool handles them."
+    }
+  ],
+  "facebook": {
+    "message": "Is your shoebox of receipts ready for Making Tax Digital?\nThe scheme is being phased in for sole traders and landlords, and it expects digital records. Our new guide covers what a good record of a receipt or invoice includes, where AI-assisted extraction helps and where it does not, and how to prepare. It is general information, not tax advice. Swipe through for the key points.\n\nTo read the full article, visit the FinTaxTech website and find \"Making Tax Digital and Your Paperwork: Getting Receipts and Invoices into Digital Records\" in our Blog section.\n#MakingTaxDigital #SmallBusiness"
+  },
+  "instagram": {
+    "caption": "Making Tax Digital is being phased in, and tidy paperwork makes it far easier to cope with. Swipe through for the practical side (general information, not tax advice):\n→ Check your own start date on GOV.UK\n→ Agree the fields for every record once\n→ Treat automated extraction as a draft and check it\n→ Ask where sensitive documents go before using any tool\nFull guide: link in bio, or visit fintaxtech.co.uk/blog\n#MakingTaxDigital #MTD #SoleTrader #Landlord #SmallBusinessUK #Bookkeeping #DundeeBusiness #ComplexityMadeClear"
+  },
+  "image": "src/assets/blog/making-tax-digital-paperwork-receipts-invoices/making-tax-digital-paperwork-receipts-invoices-social.jpg",
+  "images": [
+    "src/assets/blog/making-tax-digital-paperwork-receipts-invoices/making-tax-digital-paperwork-receipts-invoices-social.jpg",
+    "src/assets/blog/making-tax-digital-paperwork-receipts-invoices/making-tax-digital-paperwork-receipts-invoices-social-2.jpg",
+    "src/assets/blog/making-tax-digital-paperwork-receipts-invoices/making-tax-digital-paperwork-receipts-invoices-social-3.jpg",
+    "src/assets/blog/making-tax-digital-paperwork-receipts-invoices/making-tax-digital-paperwork-receipts-invoices-social-4.jpg",
+    "src/assets/blog/making-tax-digital-paperwork-receipts-invoices/making-tax-digital-paperwork-receipts-invoices-social-5.jpg",
+    "src/assets/blog/making-tax-digital-paperwork-receipts-invoices/making-tax-digital-paperwork-receipts-invoices-social-6.jpg",
+    "src/assets/blog/making-tax-digital-paperwork-receipts-invoices/making-tax-digital-paperwork-receipts-invoices-social-7.jpg"
+  ]
+}
