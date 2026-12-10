@@ -31,7 +31,7 @@ FinTaxTech designs visual identities for small businesses and creators. We are l
 - Vector and layered design tools and the ability to prepare print-ready files and platform-specific exports.
 - Clear presentation of design decisions, careful proofing and organised source files.
 
-Experience designing apparel artwork, reusable social templates or video-call backgrounds would be useful. Familiarity with refining AI-assisted concepts by hand is also welcome.
+Experience designing apparel artwork, reusable social templates or video-call backgrounds would be useful.
 
 ## How we approach the work
 

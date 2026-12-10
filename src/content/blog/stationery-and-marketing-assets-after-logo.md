@@ -124,6 +124,6 @@ As an illustrative example — invented, not a client — a new consultancy migh
 - [ ] Stored the final source and export files somewhere you control
 - [ ] Noted the colour values and typefaces for whoever makes the next item
 
-If you would like a second pair of eyes on what to produce first, we are happy to talk it through — including where you would be better off spending nothing at all for now. FinTaxTech Ltd is a Dundee-based studio working with businesses across the UK on branding and graphic design, websites, mobile apps and AI-assisted content services.
+If you would like a second pair of eyes on what to produce first, we are happy to talk it through — including where you would be better off spending nothing at all for now. FinTaxTech provides branding and graphic design for UK businesses from Dundee.
 
 **[Talk to us about your branding →](/enquiry/?service=branding)**

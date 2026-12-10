@@ -4,7 +4,7 @@ export const company = {
   legal: 'Fintaxtech Ltd',
   tagline: 'Smarter systems. Human standards.',
   scope:
-    "FinTaxTech is a design and software studio. We don't provide accounting, tax or payroll services.",
+    "FinTaxTech provides technology and design services. We don't provide accounting, tax or payroll services.",
   email: 'ask@fintaxtech.co.uk',
   phone: '+44 7442 906018',
   whatsapp: '447442906018',
@@ -16,7 +16,7 @@ export const company = {
   bookingURL:
     'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1bPB3zkV37qZYkX-F8pplsZjHiMOCKoPVz9rT_ZNEqtD2aHW0t-ga3Iaj2ClvE0LZzpZhvpcgA?gv=true',
   description:
-    'FinTaxTech is a digital agency based in Dundee, Scotland. It provides branding and graphic design, website development, mobile app development and AI automation to clients across the UK and internationally. The team plans the work first, turns the plan into prompts for AI-assisted tasks and reviews the results before delivery.',
+    'FinTaxTech is an engineering-led technology company based in Dundee, Scotland. We build websites, mobile apps, custom software and business automation, and design brand identities for clients across the UK and internationally.',
   registryName: 'Companies House',
   registryURL: 'https://find-and-update.company-information.service.gov.uk/company/SC807896',
 };
@@ -95,7 +95,7 @@ export const home = {
   intro:
     'We design and develop mobile apps, websites and custom software that solve real business challenges, simplify everyday operations and support growth.',
   supportingIntro:
-    'From brand identity to AI-powered automation, we bring design and engineering together to create digital solutions built around your needs.',
+    'We design recognisable brand identities and connect existing tools to reduce manual work. Our team takes responsibility for technical decisions, testing and delivery.',
   serviceArea: 'Based in Dundee, Scotland · Supporting businesses across the UK and beyond',
   contactLabel: 'Discuss Your Requirements',
   why: 'Why FinTaxTech',
@@ -106,8 +106,8 @@ export const home = {
       'One question at a time, mostly by choosing, so your requirements are easier to explain.',
     ],
     [
-      'Planning guides how we use AI.',
-      'We agree the brief and plan the work. Where AI can help, the plan becomes a prompt that guides the task. Our team checks the result and takes responsibility for delivery.',
+      'Plan for the work your business needs to do.',
+      'We agree the requirements, choose a design that your team can use and maintain, and check the results against the brief before delivery.',
     ],
     [
       'Your business accounts stay yours.',
@@ -134,7 +134,7 @@ export const home = {
     ],
     [
       'Who owns the finished work?',
-      'After full payment, you own the agreed final deliverables, subject to third-party licences. Internal prompts, workflows, and methods remain ours.',
+      'After full payment, you own the agreed final deliverables, subject to third-party licences. Our internal tools, workflows and methods remain ours.',
     ],
     paymentFaq,
     [
@@ -142,8 +142,8 @@ export const home = {
       'We accept new builds and complete redesigns or rebuilds. Legacy-code repairs and partial rescue projects are outside our scope.',
     ],
     [
-      'How do you use AI?',
-      'We start with your requirements and plan the work. Where we use AI, that plan becomes a prompt that guides the task. Our tools and reusable skills help us write code to our standards more quickly. We review and test the work before delivery.',
+      'How do you check the quality of your work?',
+      'Our team makes the technical decisions and reviews the work against the agreed requirements. For software projects, we review the code and test key user journeys, including relevant accessibility and security checks, before delivery.',
     ],
     [
       'What happens after I create the PDF?',

@@ -131,12 +131,8 @@ for (const file of (await files('dist')).filter((f) => f.endsWith('.html'))) {
   );
   assert(org.sameAs.includes(org.identifier.url), path);
   assert(org.description.includes('Dundee, Scotland'), path);
-  assert(
-    org.description.includes(
-      "FinTaxTech is a design and software studio. We don't provide accounting, tax or payroll services.",
-    ),
-    path,
-  );
+  assert(org.description.includes('engineering-led technology company'), path);
+  assert(org.description.includes("We don't provide accounting, tax or payroll services."), path);
   if (path === '/' || path === '/templates/website/motion/') {
     const faq = graph.find((n) => [n['@type']].flat().includes('FAQPage'));
     const details = elements(doc, 'main').flatMap((n) => elements(n, 'details'));

@@ -2,9 +2,9 @@ import { automationService, brandingService, mobileAppService, websiteService } 
 
 export const searchMetadata: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'Websites, Apps & AI for Small Businesses | FinTaxTech',
+    title: 'Websites, Apps & Business Automation | FinTaxTech',
     description:
-      'FinTaxTech builds mobile apps, websites and custom software, with AI automation and branding for UK businesses. Based in Dundee, Scotland.',
+      'Engineering-led technology company in Dundee. Websites, mobile apps, custom software, business automation and branding for UK and international clients.',
   },
   [websiteService.route]: {
     title: websiteService.seoTitle,

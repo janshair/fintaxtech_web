@@ -7,7 +7,7 @@ export const careersCopy = {
   description:
     'Explore current vacancies at FinTaxTech and help build accessible, thoughtfully engineered digital products.',
   intro:
-    'We build websites, mobile apps, brand identities and AI-assisted workflows. Explore our current opportunities below.',
+    'We are an engineering-led technology company building websites, mobile apps, custom software and business automation. We also design brand identities. Explore our current opportunities below.',
   vacancies: 'Current vacancies',
   empty: 'There are currently no active vacancies',
   emptyCategory: 'There are no active vacancies in this category.',

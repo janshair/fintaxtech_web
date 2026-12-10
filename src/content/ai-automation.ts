@@ -3,8 +3,8 @@ import type { Question } from '../lib/types';
 
 export const automationCopy = {
   name: 'AI Automation',
-  description: 'Automate repetitive work using AI, structured workflows and human review.',
-  headline: 'Turn repetitive business processes into reliable AI-assisted workflows.',
+  description: 'Organise enquiries, process documents and connect systems to reduce manual work.',
+  headline: 'Spend less time on repetitive business tasks.',
   boundary:
     'Every automation is scoped around a defined business process. Suitability depends on source quality, system access, available APIs, privacy and risk. FinTaxTech does not promise fully autonomous or error-free decision-making, and may decline highly sensitive or regulated workflows.',
   projectLabel: 'What would you like to automate?',

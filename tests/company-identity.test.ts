@@ -1,6 +1,6 @@
 import { appKnowledge } from '../src/content/app-knowledge';
 import { describe, expect, it, vi } from 'vitest';
-import { company } from '../src/content/site';
+import { company, homepageFaqs } from '../src/content/site';
 import { pages } from '../src/content/pages';
 import { publicProfiles } from '../src/content/social';
 import { indexablePaths, seoPages } from '../src/content/seo';
@@ -11,6 +11,28 @@ import { locations } from '../src/content/locations';
 vi.mock('../src/lib/blog', () => ({ getPublishedPosts: async () => [] }));
 
 describe('company identity and discovery', () => {
+  it('describes engineering and quality publicly, with internal AI use explained in the policy', () => {
+    expect(company.description).toContain('engineering-led technology company');
+    expect(seoPages['/'].description).toContain('business automation');
+    expect(pages['ai-content-policy'].intro).toContain(
+      'FinTaxTech remains responsible for the final results.',
+    );
+    expect(pages['ai-content-policy'].intro).toContain('internal productivity tool');
+    for (const copy of [
+      company.description,
+      seoPages['/'].description,
+      seoPages['/about/'].description,
+      ...pages.about.sections.flat(),
+      ...pages['how-it-works'].sections.flat(),
+      ...homepageFaqs.flat(),
+    ]) {
+      expect(copy).not.toMatch(/\bAI\b|reusable skills/i);
+    }
+    expect(homepageFaqs.find(([question]) => question.includes('quality'))?.[1]).toContain(
+      'review the code and test key user journeys',
+    );
+  });
+
   it('connects the visible company identity to the registered entity and official profiles', () => {
     const graph = structuredData('/about/', pages.about.title, pages.about.intro)['@graph'];
     const organization = graph.find((node) => node['@type'] === 'Organization');

@@ -13,7 +13,7 @@ jobLocation:
 
 ## About the role
 
-FinTaxTech builds websites, mobile apps, brand identities and AI-assisted workflows. We are looking for a Front-End Developer to help turn clear requirements into reliable, accessible website experiences.
+FinTaxTech is an engineering-led technology company. We are looking for a Front-End Developer to turn business requirements into reliable, accessible websites that are easy to maintain.
 
 Our website uses Astro and TypeScript, with Markdown content collections, shared layouts and components, and centralised text and design constants. It generates static pages for GitHub Pages. Interactive questionnaires keep answers in browser memory and generate enquiry PDFs locally.
 

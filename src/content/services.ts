@@ -43,9 +43,9 @@ export const automationService = {
   name: automationCopy.name,
   ...servicePageHeadings(automationCopy.name),
   tagline: automationTagline,
-  description: `AI automation for UK businesses. ${automationTagline} Automate enquiries and document workflows with human review.`,
+  description: `AI automation for UK businesses. ${automationTagline} Reduce manual work on enquiries, documents and data transfers.`,
   intro:
-    'We build AI workflow automation to process documents, organise enquiries and prepare content. We agree which steps to automate, where your team reviews the results and how to handle exceptions.',
+    'We help your team spend less time sorting enquiries, processing documents and re-entering information. We connect your systems and use rules or AI where they fit, with clear steps for your team to review results and resolve exceptions.',
 };
 
 export const services = [
@@ -128,7 +128,7 @@ export const services = [
     name: automationCopy.name,
     short: automationCopy.name,
     description:
-      'A reviewed workflow that reduces repetitive work such as processing documents, preparing content or moving information.',
+      'Spend less time sorting enquiries, processing documents and copying information between systems.',
     title: automationCopy.headline,
     capabilities: [
       'AI-assisted content and document processing',
@@ -139,7 +139,7 @@ export const services = [
       'Human review, approval and exception handling',
     ],
     suits:
-      'Teams with a defined, repetitive business process who want an AI-assisted workflow with appropriate human oversight.',
+      'Teams with a routine business process they want to simplify while keeping control of approvals and exceptions.',
     boundary: automationCopy.boundary,
     ownership:
       'You must have authority to supply and process the material. After engagement, transfer documents securely. Internal prompts, workflows, and templates remain ours.',

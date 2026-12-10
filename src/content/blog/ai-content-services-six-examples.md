@@ -33,11 +33,11 @@ The knowledge sits in a brochure from three years ago, a folder of PDFs, a speci
 
 ## What the service is
 
-We agree the deliverables and plan the work around source material you've authorised us to use. The plan becomes a prompt that tells the AI tools what to extract, how to structure the draft and which gaps to flag. A person reviews the draft, and you confirm the facts.
+We agree the deliverables and which source materials you authorise us to use. We check the draft against those sources and flag gaps so you can confirm the facts.
 
 Two things worth saying plainly.
 
-**You're buying finished work.** Not prompts, not access to our internal tooling, not a system for producing content yourself. The tools are how we work efficiently; the deliverable is the document.
+**The deliverable is a reviewed document in the agreed format.**
 
 **We agree the fact-checking scope in the proposal.** Our team reviews AI-assisted content against the approved sources and raises questions with you when information is missing or conflicts. Read our [AI use and content policy](https://fintaxtech.co.uk/ai-content-policy/) for details.
 
@@ -126,7 +126,7 @@ A note on suitability: not every document is appropriate. You need permission to
 1. **Enquiry.** Describe what you have and what you want, in general terms. Don't include confidential material at this stage. Our questionnaire creates a PDF on your device, and email or messaging isn't a suitable channel for sensitive documents.
 2. **Scope and quote.** What's being produced, in what format, how many revision rounds, what's excluded and what fact-checking is included. Agreed in writing before work starts.
 3. **Document transfer.** An appropriate transfer method is set up once you've engaged us. If personal data is involved, the handling arrangements are settled here.
-4. **Planning.** We define how to use the approved sources, structure the content and flag gaps. The plan becomes a prompt for the task.
+4. **Planning.** We define how to use the approved sources, structure the content and flag gaps. We also agree who will resolve gaps in the source material.
 5. **Drafting.** AI helps extract, organise and draft the material according to the prompt.
 6. **Human review.** We trace claims to sources, flag conflicts and gaps, and improve clarity and tone.
 7. **Your corrections.** You answer the flagged questions and confirm the facts.

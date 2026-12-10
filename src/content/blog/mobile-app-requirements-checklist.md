@@ -29,7 +29,7 @@ Many app projects that run late or over budget begin with the same problem: nobo
 
 The questions below are written for business owners, not developers. Answering them gives a development partner enough context to challenge assumptions, recommend an approach and prepare a quotation based on scope rather than guesswork.
 
-FinTaxTech is an AI-first agency, but AI does not replace sound product thinking. We use it to accelerate research, planning and delivery while keeping people responsible for architecture, security and quality.
+FinTaxTech starts with the job the app needs to do. Our engineers use the brief to choose how to structure the app, protect customer data and test that people can complete the tasks they came to do.
 
 ---
 

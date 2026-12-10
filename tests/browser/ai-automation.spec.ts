@@ -41,7 +41,7 @@ test('the canonical automation service works with the legacy redirect and shared
     'href',
     'https://fintaxtech.co.uk/services/ai-automation/',
   );
-  await expect(page.getByRole('heading', { name: 'Responsible AI' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'How we design reliable workflows' })).toBeVisible();
   const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').innerText())[
     '@graph'
   ];

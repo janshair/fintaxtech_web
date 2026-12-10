@@ -108,17 +108,13 @@ If the brand is central to a long-term plan — for example, you intend to franc
 
 ---
 
-## How we use AI-assisted concepts
+## How we develop and review brand concepts
 
-We start with the agreed brand brief and plan the visual directions to explore. If we use AI tools, that plan becomes a prompt shaped by the audience, brand goals and design constraints.
+We start with the agreed brief, including who the brand needs to reach, what it should communicate and where the artwork will appear. The project proposal sets out the concepts, revision rounds and deliverables.
 
-**Where they help.** Exploring early visual directions, colour combinations and layout possibilities. They can give us material to discuss before we develop a selected direction. The number of concepts, revisions and deliverables is set in the project proposal, not assumed from the use of AI.
+We review the chosen direction with you before preparing final files. Checks can include legibility at small sizes, colour contrast, and how the mark works in a single colour. Where scalable vector artwork is part of the agreed deliverables, we prepare it in the agreed vector formats.
 
-**Where they don't.** A generated concept is not automatically a finished or usable mark. We review and refine the chosen direction, prepare the agreed final files, and test the artwork in the sizes and settings named in the brief. Where scalable vector artwork is part of the agreed deliverables, it must be prepared as such; a raster export alone is not equivalent.
-
-**What we won't tell you.** That an AI-assisted logo is automatically unique, registrable as a trade mark or free of third-party rights. Similarity checks matter whatever tool produced the concept. Copyright treatment of AI-assisted and computer-generated work varies by jurisdiction; [UK guidance distinguishes the two](https://www.gov.uk/government/publications/report-and-impact-assessment-on-copyright-and-artificial-intelligence/report-on-copyright-and-artificial-intelligence), and no design process can promise protection in every market.
-
-So the checks above still apply, whatever produced the first sketch. Speed in the concept stage doesn't remove the diligence at the end of it.
+Similarity checks still matter. A logo design project does not guarantee trade-mark registration or legal exclusivity.
 
 ---
 

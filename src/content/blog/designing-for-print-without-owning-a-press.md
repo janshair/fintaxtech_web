@@ -144,6 +144,6 @@ Two housekeeping points. Agree in writing who owns the editable files. For our o
 - [ ] Allowed time for one round of corrections
 - [ ] Saved the final PDF, source files and printer specification
 
-If you would like artwork prepared as print-ready files for the printer of your choice, we are happy to talk it through. FinTaxTech Ltd is a Dundee-based studio working with businesses across the UK on branding and graphic design, websites, mobile apps and AI-assisted content services.
+If you would like artwork prepared as print-ready files for the printer of your choice, we are happy to talk it through. FinTaxTech provides branding and graphic design for UK businesses from Dundee.
 
 **[Talk to us about your branding →](/enquiry/?service=branding)**

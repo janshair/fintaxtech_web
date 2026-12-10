@@ -180,13 +180,13 @@ Ask what each moving part does for a user. Parts that can't answer shouldn't be 
 
 ---
 
-## 12. How AI assists delivery while people remain responsible for architecture and security
+## 12. Plan for security, accessibility and maintenance
 
-At FinTaxTech, we start with the agreed requirements and plan the implementation. For tasks where AI can help, the plan becomes a prompt that sets out what to build, which constraints apply and how to check the result. Our internal tools and reusable skills help AI follow the same coding conventions and implementation patterns we use ourselves. This speeds up tasks such as building components, preparing tests and carrying out routine migrations.
+At FinTaxTech, we start with the agreed requirements and choose the simplest architecture that meets them. Before building, we agree how people will access the service, what data it needs and how your team will look after it after launch.
 
-AI should not own the consequential decisions: whether a login is needed, how read-only access should work, where personal data lives, how long it is retained, or what happens to a half-finished submission when the connection drops. Those architecture and security choices require informed human accountability.
+Our engineers make the technical decisions: whether a login is needed, how read-only access should work, where personal data is stored and what happens if the connection drops partway through a submission.
 
-Working code still needs review and testing against the agreed requirements. When an application handles customer records, that includes checking who can access them and whether the application behaves as expected when a request fails. Our team owns those decisions and the checks before delivery.
+Before delivery, we review code and test it against the requirements. That might mean checking whether someone can complete a form with a keyboard, whether staff can only see the records they need or whether a failed request can be retried safely.
 
 ---
 

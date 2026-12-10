@@ -156,13 +156,13 @@ An MVP is a starting point. Starting points bear weight.
 
 ---
 
-## 9. How AI can accelerate delivery without replacing engineering judgement
+## 9. Engineering decisions to make before the first release
 
-AI tooling has changed how quickly many software tasks can be completed. Used well, it can accelerate scaffolding, boilerplate, test preparation, first-pass documentation and routine refactoring. FinTaxTech uses it to make delivery more focused while keeping people responsible for the result.
+Identify the main task users need to complete. Decide what data the app needs, who should have access and which parts of the system may need to grow after launch.
 
-AI can assist with options and analysis, but it does not own the consequences. Someone still needs to decide which journey is core, understand the data and regulatory boundaries, choose an architecture, review the output and remain accountable for whether the software is correct, secure and maintainable.
+At FinTaxTech, our engineers use those decisions to choose an architecture and decide what needs to be tested before the app is released. That includes checking the core task, important error states and any access controls the app depends on.
 
-The practical result is that AI can make a well-planned MVP faster to deliver. It does not make an unplanned product viable. Code still needs review by someone who understands it and is accountable for it.
+Keep a record of why each decision was made. It gives the next person working on the app a starting point when a new requirement changes the scope.
 
 ---
 

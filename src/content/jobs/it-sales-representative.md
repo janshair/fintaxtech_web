@@ -22,7 +22,7 @@ publishedDate: 2026-12-01
 
 ## About the role
 
-FinTaxTech is a design and software studio based in Dundee, Scotland, working with clients across the UK and internationally. We are looking for an IT Sales Representative to work remotely from home and bring in new clients for our website development, mobile app development, branding and graphic design, and AI automation services.
+FinTaxTech is an engineering-led technology company based in Dundee, Scotland, working with clients across the UK and internationally. We are looking for an IT Sales Representative to work remotely from home and bring in new clients for our website development, mobile app development, branding and graphic design, and AI automation services.
 
 This remote role is open to applicants based in the United States, United Kingdom, Australia, Canada and the six Gulf Cooperation Council (GCC) countries of Bahrain, Kuwait, Oman, Qatar, Saudi Arabia and the United Arab Emirates.
 

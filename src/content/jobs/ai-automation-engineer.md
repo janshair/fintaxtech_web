@@ -13,7 +13,7 @@ jobLocation:
 
 ## About the role
 
-FinTaxTech builds AI workflows for repeatable business tasks. We are looking for an AI Automation Engineer who can take a workflow from a written brief through implementation, testing and handover. Our work includes qualifying leads and generating personalised letters, turning articles into branded social posts, and connecting those workflows to the tools people already use.
+FinTaxTech builds AI workflows for repeatable business tasks. We are looking for an AI Automation Engineer who can take a workflow from a written brief through implementation, testing and handover. The role covers workflows such as organising enquiries, extracting information from documents and connecting the tools customers already use.
 
 ## What you will work on
 

@@ -34,7 +34,7 @@ export const pages: Record<string, InfoPage> = {
       ],
       [
         '06 · Production and review',
-        'We turn the brief into a production plan. Where we use AI, the plan becomes a prompt that sets out the task, constraints and checks. You approve the brief, content, visual direction and functional work at the agreed stages. Each revision round uses one consolidated feedback list.',
+        'We turn the brief into a plan for design, implementation and testing. For software projects, we consider architecture, security, accessibility and how the system will be maintained. Our team reviews and tests the work. You approve the brief, content, visual direction and functional work at the agreed stages. Each revision round uses one consolidated feedback list.',
       ],
       [
         '07 · Final approval and balance',
@@ -110,7 +110,7 @@ export const pages: Record<string, InfoPage> = {
       ],
       [
         `What does “${company.tagline}” mean?`,
-        'We agree the requirements and quality standards with you, then plan the work. When we use AI, the plan becomes a prompt that guides the task. Our internal tools and reusable skills help us apply our engineering standards more quickly. Our team reviews the results and checks the final delivery against your brief.',
+        'We start by understanding the business problem. Our team chooses how to structure the software, protect access to data and make it easier to use and maintain. We review the code, test against the agreed requirements and take responsibility for what we deliver.',
       ],
       [
         'Your project, your business accounts',
@@ -247,20 +247,21 @@ export const pages: Record<string, InfoPage> = {
   },
   'ai-content-policy': {
     title: 'AI use and content policy',
-    intro: 'We plan the work first, use AI to speed up parts of delivery, and review the result against your requirements.',
+    intro:
+      'We use AI as an internal productivity tool to work more efficiently, accelerate delivery and support quality. FinTaxTech remains responsible for the final results.',
     legal: true,
     sections: [
       [
         'Planning before production',
-        'We start with your requirements, agree what the work needs to achieve and plan how to deliver it. For tasks we carry out with AI assistance, planning produces a prompt that sets out what to build or write, the constraints to follow and how we will check the result.',
+        'We start with your requirements and agree what the work needs to achieve. When AI can help with a task, we turn the agreed plan into instructions that explain what to produce, which constraints apply and how to check the result.',
       ],
       [
         'Internal systems and reusable skills',
-        'We build internal systems and Model Context Protocol (MCP) integrations that connect AI tools to our development workflow. Our reusable skills give those tools our coding conventions, implementation patterns and checks. This speeds up development and helps AI-assisted code follow the same standards we use when writing it ourselves.',
+        'We build internal systems and Model Context Protocol (MCP) integrations that connect AI tools to our development workflow. Reusable instructions give those tools our coding conventions, implementation patterns and quality checks. They help with tasks such as drafting routine code and preparing tests.',
       ],
       [
         'Review and accountability',
-        'Our team makes the design and engineering decisions, reviews code and tests it against the agreed requirements. We check content for clarity, spelling and suitability, and revise it where needed. AI-assisted work can contain errors, so we agree any fact-checking scope in the proposal. FinTaxTech is responsible for the work it delivers.',
+        'Our team makes decisions about architecture, security, accessibility and maintainability. We review code, test it against the agreed requirements and decide when work is ready to release. We also check content for clarity and suitability. AI output can contain errors, so we agree any fact-checking scope in the proposal and resolve issues identified during review.',
       ],
       [
         'Your authority and privacy',

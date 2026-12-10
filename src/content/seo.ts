@@ -34,6 +34,7 @@ import { logoBriefCopy } from './logo-brief';
 import { templateBriefCopy, templateBriefRedirect, templateChoices } from './template-brief';
 import { pages } from './pages';
 import { pricingCopy } from './pricing';
+import { searchMetadata } from './search-metadata';
 import { blogCopy } from './blog';
 import {
   automationService,
@@ -272,10 +273,7 @@ export const seoPages: Record<string, PageSEO> = {
       },
     ]),
   ),
-  '/': {
-    title: 'Branding, Web & Mobile App Development and AI Automation in Dundee',
-    description: `Dundee digital agency for branding, websites, mobile apps and AI automation. Human-reviewed work for UK and international clients. ${company.tagline}`,
-  },
+  '/': searchMetadata['/'],
   '/services/': {
     title: 'Technology & Design Services in Dundee',
     description:
@@ -298,9 +296,9 @@ export const seoPages: Record<string, PageSEO> = {
     description: mobileAppService.description,
   },
   '/about/': {
-    title: 'About FinTaxTech | Web & App Agency, Dundee',
+    title: 'Engineering-led Technology Company in Dundee',
     description:
-      'FinTaxTech is a web and mobile app agency based in Dundee, Scotland. Learn how we plan projects, use AI during delivery and keep business accounts in your name.',
+      'Meet FinTaxTech, an engineering-led technology company in Dundee, Scotland. See how we design, test and deliver software for businesses.',
   },
   [contactRedirect.legacyRoute]: {
     title: contactRedirect.title,

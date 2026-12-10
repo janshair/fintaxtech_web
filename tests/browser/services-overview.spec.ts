@@ -70,9 +70,9 @@ test('services overview publishes the ordered offerings, evidence and metadata i
   expect(text(cards[0])).toContain('FinTaxTech products');
   expect(text(cards[1])).toContain('Client project');
   expect(text(cards[2])).toContain(
-    'AI-assisted blogging, personalised letters, lead research and software development.',
+    'Enquiry routing, document processing and system integrations.',
   );
-  expect(text(cards[2])).toContain('Internal workflows');
+  expect(text(cards[2])).toContain('Illustrative workflows');
   expect(text(cards[3])).not.toContain('Client project');
   expect(text(cards[4])).toContain('Client project');
 

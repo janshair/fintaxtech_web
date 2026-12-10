@@ -12,7 +12,7 @@
 - [Fintaxtech Ltd at Companies House](https://find-and-update.company-information.service.gov.uk/company/SC807896): Scottish registered company SC807896, incorporated 22 April 2024.
 - [Our work](https://fintaxtech.co.uk/work/): published client work, FinTaxTech’s own apps and concept kits for invented businesses.
 - [Ask Appliance Repairs](https://fintaxtech.co.uk/work/client-01/): a client website and branding project with a documented AI-assisted publishing workflow. Business outcomes attributed to the client are separate from lab measurements.
-- [Responsible use of AI](https://fintaxtech.co.uk/ai-content-policy/): how FinTaxTech plans, checks and approves AI-assisted work.
+- [AI use and content policy](https://fintaxtech.co.uk/ai-content-policy/): FinTaxTech’s approach to oversight, privacy and accountability.
 
 ## Services
 
@@ -21,7 +21,7 @@
 - [Website Design and Development](https://fintaxtech.co.uk/services/websites/): new websites and complete redesigns, built to explain what you do and bring in enquiries.
 - [Mobile App Development](https://fintaxtech.co.uk/services/mobile-apps/): iOS and Android apps for customers or internal teams.
 - [Branding and Graphic Design](https://fintaxtech.co.uk/services/branding/): logos and visual identity you can use across everything you publish.
-- [AI Automation](https://fintaxtech.co.uk/services/ai-automation/): repetitive work supported by AI, structured workflows and human review. Suitability depends on source quality, system access, privacy and risk.
+- [AI Automation](https://fintaxtech.co.uk/services/ai-automation/): reduce manual work by organising enquiries, processing documents and connecting business systems. Suitability depends on source quality, system access, privacy and risk.
 
 {{PUBLISHED_APPS}}
 

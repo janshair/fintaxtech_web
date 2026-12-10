@@ -7,10 +7,10 @@ import { featuredWork } from '../../src/content/work';
 
 const headline = 'AI Automation for UK Businesses';
 const examples = [
-  'AI-Assisted Blogging & Content Publishing',
-  'Personalised Sales Letters & Documents',
-  'Lead Research & Sales Preparation',
-  'AI-Assisted Software Development',
+  'Publishing repair stories from job records',
+  'Get new enquiries to the right team',
+  'Capture key details from documents',
+  'Keep booking and customer records in sync',
 ];
 
 function* elements(
@@ -78,10 +78,10 @@ test('AI automation examples, evidence and SEO are in the initial HTML', async (
       'Output',
     ]);
   }
-  expect(text(panels[0])).toContain('Internal workflow and delivered client project');
-  expect(text(panels[1])).toContain('Anonymised sample letter');
-  expect(text(panels[2])).toContain('Anonymised sample research note');
-  expect(text(panels[3])).toContain('pnpm verify');
+  expect(text(panels[0])).toContain('Delivered client project');
+  expect(text(panels[0])).toContain('AI-assisted workflow');
+  for (const panel of panels.slice(1)) expect(text(panel)).toContain('Illustrative workflow');
+  expect(body).not.toMatch(/Internal workflow|Reusable skills|AI-assisted software development/i);
   const image = [...elements(panels[0])].find((node) => node.tagName === 'img')!;
   expect(attr(image, 'alt')).toBe(featuredWork.automation.outputAlt);
   expect((await request.get(attr(image, 'src')!)).ok()).toBe(true);
@@ -127,7 +127,7 @@ test('practice tabs support keyboard selection and stay still with reduced motio
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(automationService.route);
-  const tabs = page.getByRole('tablist', { name: 'AI in Practice examples' }).getByRole('tab');
+  const tabs = page.getByRole('tablist', { name: 'Business automation examples' }).getByRole('tab');
   await expect(tabs).toHaveCount(4);
   await tabs.first().press('ArrowRight');
   await expect(tabs.nth(1)).toBeFocused();
@@ -138,7 +138,7 @@ test('practice tabs support keyboard selection and stay still with reduced motio
   await expect(tabs.first()).toBeFocused();
   await tabs.first().press('ArrowLeft');
   await expect(tabs.last()).toBeFocused();
-  const panel = page.getByRole('tabpanel', { name: 'Software development' });
+  const panel = page.getByRole('tabpanel', { name: 'System integrations' });
   await expect(page.getByRole('tabpanel')).toHaveCount(1);
   await expect(panel.getByRole('heading', { name: examples[3] })).toBeVisible();
   expect(await panel.evaluate((node) => node.getAnimations({ subtree: true }).length)).toBe(0);
@@ -153,7 +153,7 @@ for (const width of [320, 375, 768, 1024, 1440]) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.route(company.bookingURL, (route) => route.fulfill({ body: '' }));
     await page.goto(automationService.route);
-    const tabs = page.getByRole('tablist', { name: 'AI in Practice examples' }).getByRole('tab');
+    const tabs = page.getByRole('tablist', { name: 'Business automation examples' }).getByRole('tab');
     await expect(tabs).toHaveCount(4);
     for (const colorScheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme });
