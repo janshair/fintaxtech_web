@@ -1,0 +1,67 @@
+---
+// The bowl seen from above, in SVG. It is the builder's picture when WebGL is
+// off or motion is reduced, and page.ts keeps it in step with every choice.
+import { finishes, pastas, proteins, veggies } from '../../../../../../content/pasta-demo';
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+// Seeded scatter, so each ingredient has its own fixed spots in the bowl.
+function spots(seed: number, n: number, radius: number) {
+  let s = seed;
+  const rand = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+  return Array.from({ length: n }, () => {
+    const a = rand() * Math.PI * 2,
+      r = Math.sqrt(rand()) * radius;
+    return { x: 200 + Math.cos(a) * r, y: 200 + Math.sin(a) * r, turn: Math.round(rand() * 360) };
+  });
+}
+const layers = [
+  ...pastas.map((p, i) => ({ group: 'pasta', id: p.id, icon: p.id, n: 16, size: 46, seed: 11 + i })),
+  ...proteins
+    .filter((p) => p.id !== 'none')
+    .map((p, i) => ({ group: 'protein', id: p.id, icon: p.id, n: 5, size: 40, seed: 41 + i })),
+  ...veggies.map((v, i) => ({ group: 'veg', id: v.id, icon: v.id, n: 4, size: 34, seed: 71 + i })),
+  ...finishes.map((f, i) => ({
+    group: 'finish',
+    id: f.id,
+    icon: f.id === 'chilli' ? 'chilliflakes' : f.id,
+    n: f.id === 'basil' ? 3 : 6,
+    size: f.id === 'basil' ? 34 : 22,
+    seed: 101 + i,
+  })),
+];
+---
+
+<svg
+  class="flat-bowl"
+  id={id}
+  data-flat-bowl
+  viewBox="0 0 400 400"
+  role="img"
+  aria-label="Your bowl, seen from above"
+>
+  <circle cx="200" cy="208" r="186" fill="#2b121618"></circle>
+  <circle cx="200" cy="200" r="184" fill="#1e6b3c" stroke="var(--brand)" stroke-width="4"></circle>
+  <circle cx="200" cy="200" r="166" fill="#fbf1dc" stroke="#c8321f" stroke-width="5"></circle>
+  <circle cx="200" cy="200" r="150" fill="#f3e4c4"></circle>
+  <circle data-flat-sauce cx="200" cy="200" r="146" fill="transparent"></circle>
+  <ellipse cx="160" cy="150" rx="50" ry="22" fill="#ffffff" opacity=".18" transform="rotate(-30 160 150)"
+  ></ellipse>
+  {
+    layers.map((layer) => (
+      <g data-flat={layer.group + ':' + layer.id} display="none">
+        {spots(layer.seed, layer.n, layer.group === 'pasta' ? 118 : 110).map((spot) => (
+          <use
+            href={'#i-' + layer.icon}
+            x={spot.x - layer.size / 2}
+            y={spot.y - layer.size / 2}
+            width={layer.size}
+            height={layer.size}
+            transform={`rotate(${spot.turn} ${spot.x} ${spot.y})`}
+          />
+        ))}
+      </g>
+    ))
+  }
+</svg>

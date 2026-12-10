@@ -250,6 +250,23 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     seoDescription:
       'Explore a personalised 3D juice and smoothie bar website demo with a drink builder and order-ahead ticket. Nothing is ordered or paid.',
   },
+  {
+    id: 'pasta-14',
+    name: 'Saucy Shapes',
+    industry: 'Pasta shops and takeaways',
+    description:
+      'Tomato, basil and parmesan cream. Spin a 3D pasta bowl, meet six signature bowls, then build your own in five steps and pick a collection time.',
+    route: '/templates/website/3d/pasta-14/',
+    preview: {
+      src: '/templates/website/3d/pasta-14/preview.webp',
+      alt: 'Saucy Shapes pasta shop demo: “Sauce first. Questions later.” beside a 3D bowl of peri peri chicken penne on a tomato-red splash.',
+      width: 1200,
+      height: 900,
+    },
+    seoTitle: 'Saucy Shapes — Pasta shop website demo by FinTaxTech',
+    seoDescription:
+      'Explore a personalised 3D pasta shop website demo with a build-your-own bowl and an order-ahead ticket. Nothing is ordered or paid.',
+  },
 ];
 export const allTemplates = [...motionTemplates, ...threeDTemplates];
 

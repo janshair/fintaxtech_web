@@ -18,6 +18,7 @@ const files = {
   'wedding-09': 'wedding',
   'placeholder-11': 'placeholder',
   'landing-12': 'landing',
+  'pasta-14': 'pasta',
 };
 const originals = new Map();
 await mkdir(out, { recursive: true });
@@ -62,7 +63,7 @@ try {
       await page.goto(
         origin +
           '/templates/website/' +
-          ({ 'juice-bar-05': '3d', 'placeholder-11': 'placeholder', 'landing-12': 'landing' }[id] ??
+          ({ 'juice-bar-05': '3d', 'pasta-14': '3d', 'placeholder-11': 'placeholder', 'landing-12': 'landing' }[id] ??
             'motion') +
           '/' +
           id +

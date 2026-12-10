@@ -1,0 +1,565 @@
+---
+import GoogleTag from '../../../../../components/GoogleTag.astro';
+import Icons from './_parts/Icons.astro';
+import FlatBowl from './_parts/FlatBowl.astro';
+import { templateTheme } from '../../../../../lib/template-theme';
+import {
+  THEME,
+  finishes,
+  heats,
+  pastaDemo as c,
+  pastas,
+  proteins,
+  sauces,
+  veggies,
+} from '../../../../../content/pasta-demo';
+import { threeDTemplates, threeDGallery } from '../../../../../content/templates';
+import { seoPages } from '../../../../../content/seo';
+import { absoluteURL, structuredData } from '../../../../../lib/seo';
+const template = threeDTemplates.find((item) => item.id === c.id)!;
+const { title, description } = seoPages[c.route];
+const canonical = absoluteURL(c.route);
+const image = absoluteURL(template.preview.src);
+const assets = c.route;
+const theme = templateTheme('pasta-14', THEME);
+const posterName = (name: string) =>
+  'bowl-' + name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+const steps = ['Sauce', 'Protein', 'Veggies', 'Pasta', 'Finish'];
+const icon = (id: string) => (id === 'chilli' ? 'chilliflakes' : id);
+// Shown until page.ts works out real collection times from the opening hours.
+const slotLabels = ['In 20 minutes', 'In 35 minutes', 'In 50 minutes', 'In 65 minutes', 'In 80 minutes', 'In 95 minutes'];
+---
+
+<!doctype html>
+<html lang="en" style={theme.style} data-custom-theme={theme.custom || undefined}>
+  <head>
+    <!-- Charset and referrer policy come first, so no request (analytics
+         included) can carry the personalised preview URL as its referrer. -->
+    <meta charset="utf-8" /><meta name="referrer" content="no-referrer" />
+    <GoogleTag />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content={theme.pageBackground} />
+    <title>{title}</title><meta name="description" content={description} />
+    <link rel="canonical" href={canonical} /><link rel="icon" href="/mark.svg" />
+    <meta property="og:title" content={title} /><meta property="og:description" content={description} />
+    <meta property="og:type" content="website" /><meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} /><meta property="og:image:alt" content={template.preview.alt} />
+    <meta property="og:image:width" content={String(template.preview.width)} /><meta
+      property="og:image:height"
+      content={String(template.preview.height)}
+    />
+    <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} /><meta name="twitter:image" content={image} /><meta
+      name="twitter:image:alt"
+      content={template.preview.alt}
+    />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData(c.route, title, description, undefined, image)).replace(
+        /</g,
+        '\\u003c',
+      )}
+    />
+    <link rel="preload" href={assets + 'fonts/shrikhand-400.woff2'} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={assets + 'fonts/instrument-sans-400.woff2'} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={assets + 'fonts/instrument-sans-600.woff2'} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={assets + 'fonts/instrument-sans-700.woff2'} as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href={assets + 'styles.css'} />
+    <!-- The blocking script observes streamed identity nodes before their first paint.
+         Values are assigned only as text. No query data enters requests or storage. -->
+    <script is:inline src="/templates/website/3d/pasta-14/identity.js"></script>
+  </head>
+  <body>
+    <Icons />
+    <div class="loader" data-loader>
+      <svg class="loader-bowl" viewBox="0 0 300 300" aria-hidden="true">
+        <g class="loader-steam">
+          <path d="M118 96c-8-12 8-16 0-30"></path><path d="M150 90c-8-12 8-16 0-30"></path><path
+            d="M182 96c-8-12 8-16 0-30"></path>
+        </g>
+        <g class="loader-pasta">
+          <use href="#i-penne" x="98" y="40" width="54" height="54"></use>
+          <use href="#i-farfalle" x="150" y="30" width="50" height="50"></use>
+          <use href="#i-macaroni" x="172" y="60" width="44" height="44"></use>
+          <use href="#i-fusilli" x="118" y="70" width="44" height="44"></use>
+          <use href="#i-conchiglie" x="80" y="58" width="44" height="44"></use>
+        </g>
+        <path class="loader-pile" d="M70 176c10-22 40-34 80-34s70 12 80 34z"></path>
+        <path class="loader-dish" d="M38 176h224c0 52-46 92-112 92S38 228 38 176z"></path>
+        <path class="loader-rim" d="M38 176h224"></path>
+        <path class="loader-band" d="M60 204c40 10 140 10 180 0"></path>
+      </svg>
+      <p class="loader-word" aria-hidden="true" data-business>{c.name}</p>
+      <button class="loader-skip" type="button" data-loader-skip>Skip</button>
+    </div>
+    <a class="skip" href="#main">Skip to content</a>
+    <aside class="demo-strip" aria-label="Demonstration controls">
+      <a href="/">FinTaxTech ↗</a><span>3D WEBSITE DEMO · 14</span>
+      <a href={threeDGallery.route}>All 3D templates</a>
+      <a href="/contact/" data-agency-link>Discuss this website ↗</a>
+      <button type="button" data-edit>Change business name</button>
+    </aside>
+    <header class="bar">
+      <a class="brand" href="#menu" data-wipe
+        ><svg aria-hidden="true"><use href="#i-bowl"></use></svg><span data-business>{c.name}</span></a
+      >
+      <nav aria-label="Pasta shop">
+        <a href="#menu" data-wipe>Menu</a><a href="#build" data-wipe>Build</a><a href="#collect" data-wipe
+          >Collect</a
+        ><a href="#find">Find us</a>
+      </nav>
+      <a class="button small" href="#build" data-order><span>Order<span class="long"> for collection</span></span></a>
+    </header>
+    <div class="stage" data-stage aria-hidden="true"></div>
+    <main id="main">
+      <section class="scene" id="menu" data-scene-name="menu" aria-label="Menu">
+        <div class="hero wrap" data-capture="hero">
+          <div class="hero-copy">
+            <h1>
+              <span>{c.hero.title[0]}</span>
+              <span class="pop">{c.hero.title[1]}</span>
+            </h1>
+            <p class="lead">
+              <span data-business>{c.name}</span>{' '}{c.hero.lead[0]} <span data-area>{c.area}</span>.{' '}
+              {c.hero.lead[1]}
+            </p>
+            <a class="button big" href="#build" data-order
+              >Build your bowl <svg aria-hidden="true"><use href="#i-next"></use></svg></a
+            >
+          </div>
+          <div class="hero-bowl">
+            <svg class="splat" viewBox="0 0 600 600" aria-hidden="true"
+              ><path
+                d="M300 34c58 0 70 30 112 38s88-6 112 40-12 76 0 120 54 70 30 118-76 30-104 64-24 96-80 104-80-34-128-34-92 44-138 18-8-86-38-122-80-48-66-104 74-48 78-96-22-86 22-112 88 10 136-4 52-24 104-24z"
+              ></path><path
+                class="splat-dots"
+                d="M300 92c44 0 60 24 92 30s66-4 84 30-8 58 0 92 40 54 22 90-58 22-80 48-18 72-62 78-60-26-98-26-70 34-104 14-6-66-28-92-60-36-50-78 56-36 58-72-16-66 18-86 66 8 102-4 40-22 46-22z"
+              ></path></svg
+            >
+            <div
+              class="bowl-slot hero-slot"
+              data-anchor="hero"
+              tabindex="0"
+              role="img"
+              aria-label={`A 3D bowl of ${c.menu[0].name}. Drag, swipe or use the arrow keys to spin it.`}
+              data-drag
+            >
+              <img
+                class="poster"
+                data-menu-poster
+                src={assets + posterName(c.menu[0].name) + '.webp'}
+                width="720"
+                height="640"
+                alt={`${c.menu[0].name} in a green bowl`}
+                fetchpriority="high"
+              />
+            </div>
+            <p class="spin" aria-hidden="true">
+              <svg viewBox="0 0 70 54"><use href="#i-spin"></use></svg>Drag to spin it
+            </p>
+          </div>
+        </div>
+
+        <section class="menu" aria-labelledby="menu-title" data-capture="menu">
+          <svg class="drip" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"
+            ><path
+              d="M0 0h1440v26c-40 0-52 30-80 30s-30-26-70-26-50 44-86 44-40-44-80-44-46 22-90 22-56-22-110-22-62 36-100 36-48-36-96-36-60 24-110 24-50-24-104-24-52 40-92 40-40-40-88-40-60 18-112 18S80 26 0 26z"
+            ></path></svg
+          >
+          <div class="wrap menu-layout">
+            <div class="menu-copy">
+              <h2 id="menu-title">Six bowls people come back for.</h2>
+              <p class="intro">
+                Order one as it comes, or tap “Make this mine” and swap whatever you like. We won’t be offended.
+              </p>
+              <ol class="bowls" data-bowls>
+                {
+                  c.menu.map((bowl, i) => (
+                    <li style={`--sauce:${sauces.find((s) => s.id === bowl.recipe.sauce)!.colour}`}>
+                      <button type="button" class="bowl-pick" data-pick={i} aria-pressed={i === 0 ? 'true' : 'false'}>
+                        <span class="bowl-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                        <span class="bowl-name">{bowl.name}</span>
+                        <span class="bowl-line">{bowl.line}</span>
+                      </button>
+                      <a class="make" href="#build" data-order data-make={i}>
+                        Make this mine<span class="sr-only">: {bowl.name}</span>
+                        <svg aria-hidden="true"><use href="#i-next"></use></svg>
+                      </a>
+                    </li>
+                  ))
+                }
+              </ol>
+            </div>
+            <div class="menu-bowl">
+              <div class="bowl-slot" data-anchor="menu">
+                <img
+                  class="poster"
+                  data-menu-poster
+                  src={assets + posterName(c.menu[0].name) + '.webp'}
+                  width="720"
+                  height="640"
+                  alt={`${c.menu[0].name} in a green bowl`}
+                  loading="lazy"
+                />
+              </div>
+              <p class="now" aria-live="polite">In the bowl: <strong data-menu-name>{c.menu[0].name}</strong></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="layers" aria-labelledby="layers-title" data-layers>
+          <div class="layers-pin">
+            <h2 id="layers-title">How a bowl stacks up</h2>
+            <div class="bowl-slot layers-slot" data-anchor="layers">
+              <img
+                class="poster"
+                src={assets + 'bowl-layers.webp'}
+                width="720"
+                height="900"
+                alt="A pasta bowl lifted apart into five layers: sauce, pasta, protein, veggies and topping."
+                loading="lazy"
+              />
+            </div>
+            <ol class="layer-labels">
+              {
+                c.layers.map(([name, text], i) => (
+                  <li data-layer={i}>
+                    <strong>{name}</strong>
+                    <span>{text}</span>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </section>
+      </section>
+
+      <section class="scene build" id="build" data-scene-name="build" aria-labelledby="build-title">
+        <div class="wrap build-layout" data-capture="build">
+          <div class="build-bowl">
+            <div class="bowl-slot" data-anchor="build">
+              <FlatBowl id="flat-build" />
+            </div>
+            <p class="so-far" aria-live="polite">
+              <small data-so-far-label>Your bowl so far</small>
+              <strong data-bowl-name>An empty bowl. For now.</strong>
+            </p>
+          </div>
+          <form class="panel" data-builder novalidate>
+            <h2 id="build-title" tabindex="-1">Build your bowl</h2>
+            <ol class="stepbar" aria-label="Steps">
+              {
+                steps.map((step, i) => (
+                  <li>
+                    <button type="button" data-goto={i} aria-current={i === 0 ? 'step' : undefined}>
+                      <svg aria-hidden="true">
+                        <use href="#i-check" />
+                      </svg>
+                      <span>
+                        {i + 1} {step}
+                      </span>
+                    </button>
+                  </li>
+                ))
+              }
+            </ol>
+
+            <fieldset class="step" data-step="0">
+              <legend><span class="q">Pick a sauce.</span> <span class="hint">Just the one. It goes in first.</span></legend>
+              <div class="tiles">
+                {
+                  sauces.map((s) => (
+                    <label class="tile">
+                      <input type="radio" name="sauce" value={s.id} />
+                      <svg aria-hidden="true" style={`color:${s.colour}`}>
+                        <use href="#i-sauce" />
+                      </svg>
+                      <span>{s.label}</span>
+                    </label>
+                  ))
+                }
+              </div>
+              <fieldset class="heat" data-heat hidden>
+                <legend>How hot?</legend>
+                <div class="heat-row">
+                  {
+                    heats.map((h, i) => (
+                      <label>
+                        <input type="radio" name="heat" value={h.id} checked={i === 1} />
+                        <span>
+                          <i aria-hidden="true">
+                            {Array.from({ length: h.chillies }, () => (
+                              <svg>
+                                <use href="#i-chilli" />
+                              </svg>
+                            ))}
+                          </i>
+                          {h.label}
+                        </span>
+                      </label>
+                    ))
+                  }
+                </div>
+              </fieldset>
+            </fieldset>
+
+            <fieldset class="step" data-step="1" hidden>
+              <legend><span class="q">Now the protein.</span> <span class="hint">Pick one, or keep it meat-free.</span></legend>
+              <div class="tiles">
+                {
+                  proteins.map((p) => (
+                    <label class="tile">
+                      <input type="radio" name="protein" value={p.id} />
+                      <svg aria-hidden="true">
+                        <use href={'#i-' + p.id} />
+                      </svg>
+                      <span>{p.label}</span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+
+            <fieldset class="step" data-step="2" hidden>
+              <legend><span class="q">Now the veg.</span> <span class="hint" data-veg-count>Pick up to three.</span></legend>
+              <div class="tiles">
+                {
+                  veggies.map((v) => (
+                    <label class="tile">
+                      <input type="checkbox" name="veg" value={v.id} />
+                      <svg aria-hidden="true">
+                        <use href={'#i-' + v.id} />
+                      </svg>
+                      <span>{v.label}</span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+
+            <fieldset class="step" data-step="3" hidden>
+              <legend><span class="q">Pick a shape.</span> <span class="hint">Then we toss the lot together.</span></legend>
+              <div class="tiles">
+                {
+                  pastas.map((p) => (
+                    <label class="tile">
+                      <input type="radio" name="pasta" value={p.id} />
+                      <svg aria-hidden="true">
+                        <use href={'#i-' + p.id} />
+                      </svg>
+                      <span>{p.label}</span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+
+            <fieldset class="step" data-step="4" hidden>
+              <legend><span class="q">Finish it off.</span> <span class="hint">Any, all or none.</span></legend>
+              <div class="tiles">
+                {
+                  finishes.map((f) => (
+                    <label class="tile">
+                      <input type="checkbox" name="finish" value={f.id} />
+                      <svg aria-hidden="true">
+                        <use href={'#i-' + icon(f.id)} />
+                      </svg>
+                      <span>{f.label}</span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+
+            <div class="done" data-done hidden>
+              <p>Your bowl is called</p>
+              <p class="done-name" data-done-name>The Garlic Situation</p>
+              <a class="button" href="#collect" data-wipe data-to-collect
+                >Pick a collection time <svg aria-hidden="true"><use href="#i-next"></use></svg></a
+              >
+            </div>
+
+            <div class="builder-nav">
+              <div class="edit">
+                <button class="text-button" type="button" data-undo aria-disabled="true"
+                  ><svg aria-hidden="true"><use href="#i-undo"></use></svg>Undo</button
+                >
+                <button class="text-button" type="button" data-reset>Start again</button>
+              </div>
+              <div class="move">
+                <button class="button ghost" type="button" data-back aria-disabled="true"
+                  ><svg aria-hidden="true"><use href="#i-back"></use></svg>Back</button
+                >
+                <button class="button" type="button" data-next
+                  ><span data-next-label>Next: protein</span><svg aria-hidden="true"><use href="#i-next"></use></svg></button
+                >
+              </div>
+            </div>
+            <p class="demo-note">Demo: nothing is ordered or paid.</p>
+            <p class="sr-only" data-builder-status role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="scene collect" id="collect" data-scene-name="collect" aria-labelledby="collect-title">
+        <div class="wrap collect-layout" data-capture="collect">
+          <div class="collect-bowl">
+            <div class="bowl-slot" data-anchor="collect">
+              <FlatBowl id="flat-collect" />
+            </div>
+          </div>
+          <div class="collect-copy">
+            <h2 id="collect-title" tabindex="-1">Grab it hot</h2>
+            <p class="lead" data-collect-intro>
+              Pick a time and skip the queue. It’ll be lidded, labelled and waiting on the counter.
+            </p>
+            <form class="times" data-times novalidate>
+              <fieldset>
+                <legend data-times-legend>Collect today</legend>
+                <div class="slots" data-slots>
+                  {
+                    slotLabels.map((label, i) => (
+                      <label>
+                        <input type="radio" name="time" value={label} checked={i === 0} />
+                        <span>{label}</span>
+                      </label>
+                    ))
+                  }
+                </div>
+              </fieldset>
+              <button class="button" type="submit"
+                >Print my lid sticker <svg aria-hidden="true"><use href="#i-next"></use></svg></button
+              >
+            </form>
+            <article class="ticket" data-ticket hidden aria-labelledby="ticket-title" tabindex="-1">
+              <header>
+                <span class="ticket-shop" data-business>{c.name}</span>
+                <span data-ticket-number>No. 042</span>
+              </header>
+              <p class="ticket-for">This one’s called</p>
+              <h3 id="ticket-title" data-ticket-name>The Big Peri</h3>
+              <dl>
+                <div><dt>Sauce</dt><dd data-ticket-sauce>Peri peri</dd></div>
+                <div><dt>Protein</dt><dd data-ticket-protein>Chicken</dd></div>
+                <div><dt>Veggies</dt><dd data-ticket-veg>Peppers</dd></div>
+                <div><dt>Pasta</dt><dd data-ticket-pasta>Penne</dd></div>
+                <div><dt>Finish</dt><dd data-ticket-finish>Chilli flakes</dd></div>
+                <div class="ticket-time"><dt>Collect</dt><dd data-ticket-time>Today</dd></div>
+              </dl>
+              <p class="ticket-demo"><strong>Demo: nothing is ordered or paid.</strong></p>
+            </article>
+            <p class="ticket-actions" data-ticket-actions hidden>
+              <a class="text-link" href="#build" data-order>Build another bowl</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="find" id="find" aria-labelledby="find-title" data-capture="contact">
+        <div class="wrap find-layout">
+          <div class="find-copy">
+            <h2 id="find-title">Come and find us</h2>
+            <p class="lead">
+              <span data-business>{c.name}</span>, {c.address[0]}, <span data-area>{c.area}</span>.{' '}
+              {c.address[1]}.
+            </p>
+            <div class="call">
+              <a class="button" href={'tel:' + c.phone.tel} data-call
+                ><svg aria-hidden="true"><use href="#i-phone"></use></svg>Call <span data-phone
+                  >{c.phone.display}</span
+                ></a
+              ><a class="button ghost" href={'https://wa.me/' + c.phone.international} data-whatsapp rel="noopener"
+                ><svg aria-hidden="true"><use href="#i-chat"></use></svg>WhatsApp us</a
+              >
+            </div>
+            <h3>Opening hours</h3>
+            <dl class="hours">
+              {
+                c.hours.map(([day, hours]) => (
+                  <div>
+                    <dt>{day}</dt>
+                    <dd>{hours}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+          <figure class="map">
+            <svg viewBox="0 0 560 420" role="img" aria-label="Hand-drawn street map with a pin on Corn Exchange Yard, next to the bike shop.">
+              <use href="#i-map"></use>
+            </svg>
+            <figcaption>
+              <strong>{c.mapCaption[0]}</strong>
+              <span>{c.mapCaption[1]}</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="agency" aria-labelledby="agency-title">
+        <div class="wrap">
+          <p class="agency-kicker">Saucy Shapes · pasta-14 · by FinTaxTech</p>
+          <h2 id="agency-title">Want this for <span data-business>{c.name}</span>?</h2>
+          <p>Your name, your bowls and your hours, in a website people actually want to play with.</p>
+          <div class="agency-actions">
+            <a class="button" href="/client/website-brief/templates/?template=pasta-14" data-brief-link
+              >Talk to FinTaxTech</a
+            ><a class="text-link" href="/contact/" data-agency-link>Ask a question first</a>
+          </div>
+        </div>
+      </section>
+      <noscript
+        ><p class="wrap noscript">
+          The bowl builder needs JavaScript. Everything else on this page works without it. <a href="/contact/"
+            >Discuss your website with FinTaxTech.</a
+          >
+        </p></noscript
+      >
+    </main>
+    <footer class="footer" data-footer>
+      <div class="footer-steam" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="wrap footer-inner">
+        <a class="brand" href="#menu"
+          ><svg aria-hidden="true"><use href="#i-bowl"></use></svg><span data-business>{c.name}</span></a
+        >
+        <p>Website template by FinTaxTech. Fictional business for demonstration.</p>
+        <a href={threeDGallery.route}>Browse 3D templates ↗</a>
+      </div>
+    </footer>
+    <div class="wipe" data-wipe-layer aria-hidden="true">
+      <svg viewBox="-50 -50 100 100" preserveAspectRatio="xMidYMid slice"
+        ><path
+          class="swirl"
+          pathLength="1"
+          d="M0 0c4 0 6 3 6 6s-4 9-10 9-12-6-12-13S-9-15 1-15s18 8 18 18-8 22-21 22S-29 15-29 0-16-29 2-29s32 12 32 31-14 38-34 38-45-16-45-38"
+        ></path></svg
+      >
+    </div>
+    <dialog id="name-dialog" aria-labelledby="name-title" aria-describedby="name-description">
+      <button class="close" data-close type="button" aria-label="Close business name dialog">×</button><h2
+        id="name-title"
+      >
+        Put your name on the lid
+      </h2><p id="name-description">
+        See your business name across this demo. It stays in this page and its shareable link.
+      </p><form id="name-form" novalidate>
+        <label for="business-name">Business name</label><input
+          id="business-name"
+          maxlength="100"
+          placeholder="Your business name"
+          autocomplete="off"
+          aria-describedby="name-error"
+        /><p id="name-error" class="error" role="status"></p><button class="button" type="submit"
+          >Preview my website</button
+        >
+      </form><button id="restore-name" class="text-link" type="button">Back to Saucy Shapes</button>
+    </dialog>
+    <p class="sr-only" id="announcement" role="status"></p>
+    <script is:inline src="/templates/website/3d/pasta-14/app.js"></script>
+    <script>
+      import './_runtime/page';
+    </script>
+  </body>
+</html>

@@ -17,6 +17,7 @@ import { THEME as gym } from '../src/content/gym-demo';
 import { THEME as consultant } from '../src/content/consultant-demo';
 import { THEME as beauty } from '../src/content/beauty-demo';
 import { THEME as wedding } from '../src/content/wedding-demo';
+import { THEME as pasta } from '../src/content/pasta-demo';
 const themes = {
   'barber-01': barber,
   'tailoring-02': tailoring,
@@ -27,6 +28,7 @@ const themes = {
   'consultant-07': consultant,
   'beauty-08': beauty,
   'wedding-09': wedding,
+  'pasta-14': pasta,
 };
 
 describe('build-time template colours', () => {
@@ -37,7 +39,7 @@ describe('build-time template colours', () => {
       expect(result.accent).toBe(templatePalettes[id as TemplateID].accent);
       for (const original of Object.keys(templatePalettes[id as TemplateID].tones))
         expect(result.variables['--tone-' + original.slice(1)]).toBe(original);
-      const route = id === 'juice-bar-05' ? '3d' : 'motion';
+      const route = ['juice-bar-05', 'pasta-14'].includes(id) ? '3d' : 'motion';
       const page = readFileSync(`src/pages/templates/website/${route}/${id}/index.astro`, 'utf8');
       expect(page).toContain(`templateTheme('${id}', THEME)`);
       expect(page).toContain('style={theme.style}');
