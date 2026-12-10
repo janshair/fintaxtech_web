@@ -505,6 +505,22 @@ const fixtures: Record<
     },
     files: ['Photos of your work (up to 6)', 'Van photos'],
   },
+  'pasta-14': {
+    name: 'Bowl Street Pasta',
+    answers: {
+      pastaMenuSource: ownWords,
+      pastaOrdering: 'Order ahead for collection',
+    },
+    rows: {
+      pastaMenu: [
+        { name: 'The Usual', line: 'Tomato rigatoni with  chicken', price: '£9' },
+        { name: 'Green One', line: 'Pesto fusilli and spinach', price: '£8.50' },
+        { name: 'Hot Shells', line: 'Arrabbiata conchiglie', price: '£9' },
+        { name: 'Mac Night', line: 'Four-cheese macaroni', price: '£8' },
+      ],
+    },
+    files: ['Food photos (up to 8)', 'Shop or counter photos'],
+  },
 };
 export const templateIds = Object.keys(fixtures);
 

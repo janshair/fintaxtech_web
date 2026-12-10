@@ -290,6 +290,68 @@ describe('3D juice bar demonstration content and budgets', () => {
   });
 });
 
+describe('3D pasta shop demonstration content and budgets', () => {
+  const pasta = threeDTemplates.find((t) => t.id === 'pasta-14')!;
+  const route = pasta.route;
+  const poster = (name: string) =>
+    'bowl-' + name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '') + '.webp';
+  it('takes the next globally unique suffix', () => {
+    expect(Number(pasta.id.split('-').at(-1))).toBe(14);
+    const suffixes = allTemplates.map((t) => Number(t.id.split('-').at(-1)));
+    expect(new Set(suffixes).size).toBe(suffixes.length);
+  });
+  it('ships lightweight static posters for every bowl and the layers moment', async () => {
+    const { pastaDemo } = await import('../src/content/pasta-demo');
+    for (const file of ['preview.webp', 'bowl-layers.webp', ...pastaDemo.menu.map((b) => poster(b.name))]) {
+      expect(statSync(`public${route}${file}`).size).toBeGreaterThan(1000);
+      expect(statSync(`public${route}${file}`).size).toBeLessThanOrEqual(120_000);
+    }
+  });
+  it('has honest demo content: no prices, claims, reviews or placeholders', async () => {
+    const { pastaDemo, sauces, proteins, veggies, pastas, finishes } = await import('../src/content/pasta-demo');
+    expect(pastaDemo.menu).toHaveLength(6);
+    expect(pastaDemo.phone.tel).toBe('01632960123');
+    const page = readFileSync(`src/pages${route}index.astro`, 'utf8');
+    for (const hook of ['hero', 'menu', 'build', 'collect', 'contact'])
+      expect(page).toContain(`data-capture="${hook}"`);
+    for (const anchor of ['hero', 'menu', 'layers', 'build', 'collect'])
+      expect(page).toContain(`data-anchor="${anchor}"`);
+    expect(page).toContain('Demo: nothing is ordered or paid.');
+    expect(page).toContain('Website template by FinTaxTech. Fictional business for demonstration.');
+    expect(page).toContain('name="robots" content="noindex,nofollow"');
+    expect(page).toContain('3D WEBSITE DEMO · 14');
+    expect(page.match(/data-order/g)!.length).toBeGreaterThanOrEqual(4);
+    expect(page).not.toMatch(/data-order[^>]*href="#(?!build)/);
+    const content =
+      page + JSON.stringify([pastaDemo, sauces, proteins, veggies, pastas, finishes]);
+    expect(content).not.toMatch(/£|\$\d|\bprice|calorie|kcal|allergen|halal|authentic|guarantee|your \w+ here|example/i);
+    expect(content).not.toMatch(/elevate|unleash|seamless|journey|curated|crafted with love|next level/i);
+    expect(content).not.toMatch(/healthy|nutritio|protein-packed|low.fat|guilt.free|superfood/i);
+  });
+  it('never opens the name dialog by itself', () => {
+    const app = readFileSync(`public${route}app.js`, 'utf8');
+    expect(app).not.toMatch(/setTimeout|addEventListener\('scroll'/);
+    expect(app).toContain("edit.addEventListener('click', open)");
+  });
+  it('has a 3D model for every builder option and pre-fills only real options', async () => {
+    const { pastaDemo, sauces, proteins, veggies, pastas, finishes } = await import('../src/content/pasta-demo');
+    const scene = readFileSync(`src/pages${route}_runtime/scene.ts`, 'utf8');
+    for (const id of [...proteins.filter((p) => p.id !== 'none'), ...veggies, ...finishes].map((x) => x.id))
+      expect(scene).toMatch(new RegExp(`\\b${id}: \\{ geometry`));
+    for (const sauce of sauces) expect(scene).toContain(`${sauce.id}: '${sauce.colour}'`);
+    for (const p of pastas) expect(scene).toContain(`'${p.id}'`);
+    const ids = (list: readonly { id: string }[]) => list.map((x) => x.id);
+    for (const bowl of pastaDemo.menu) {
+      expect(ids(sauces)).toContain(bowl.recipe.sauce);
+      expect(ids(proteins)).toContain(bowl.recipe.protein);
+      expect(ids(pastas)).toContain(bowl.recipe.pasta);
+      expect(bowl.recipe.veg.length).toBeLessThanOrEqual(3);
+      for (const v of bowl.recipe.veg) expect(ids(veggies)).toContain(v);
+      for (const f of bowl.recipe.finish) expect(ids(finishes)).toContain(f);
+    }
+  });
+});
+
 describe('wedding supplier demonstration content', () => {
   const wedding = motionTemplates.find((t) => t.id === 'wedding-09')!;
   it('keeps its globally unique suffix and ships its own scripts', () => {
