@@ -25,7 +25,7 @@ designing-for-print-without-owning-a-press,
 rebrand-or-refresh-your-business-brand,
 giving-useful-design-feedback, organising-your-brand-files-and-assets
 
-AI Automation (19): making-tax-digital-paperwork-receipts-invoices, questions-to-ask-an-ai-development-partner, ai-for-finance-and-accounting-firms, measuring-ai-automation-roi, build-or-buy-an-ai-workflow, how-much-does-an-ai-agent-cost, ai-summaries-of-long-documents, prepare-documents-for-ai-assisted-work, ai-business-documents-to-website-content, ai-content-services-six-examples,
+AI Automation (20): ai-agents-chatbots-or-automations, making-tax-digital-paperwork-receipts-invoices, questions-to-ask-an-ai-development-partner, ai-for-finance-and-accounting-firms, measuring-ai-automation-roi, build-or-buy-an-ai-workflow, how-much-does-an-ai-agent-cost, ai-summaries-of-long-documents, prepare-documents-for-ai-assisted-work, ai-business-documents-to-website-content, ai-content-services-six-examples,
 ai-confidential-business-documents, how-to-review-ai-assisted-content,
 brand-voice-with-ai-assisted-content, who-owns-ai-assisted-content,
 which-business-tasks-to-hand-to-ai-first,
@@ -66,6 +66,7 @@ repeatable-ai-workflows-for-your-business, who-owns-an-ai-tool-after-it-is-built
 - 2026-12-07: who-owns-an-ai-tool-after-it-is-built — pushed to main, awaiting owner review
 - 2026-12-08: ai-website-builder-or-designed-website — pushed to main, awaiting owner review
 - 2026-12-09: making-tax-digital-paperwork-receipts-invoices — pushed to main, awaiting owner review (queue item 35; amounts written as "50,000 pounds" because the build check rejects currency symbols followed by digits)
+- 2026-12-10: ai-agents-chatbots-or-automations — pushed to main, awaiting owner review (queue item 36; no unused Reel music left, so image carousel)
 
 ## Drafted, not yet published
 
@@ -113,7 +114,7 @@ Daily batch 1 — researched 2026-12-02 by the owner with Claude (Search Console
 33. ~~Fri 4 Dec — Answer: Who Owns an AI Tool After It Is Built? Handover and Documentation Explained (AI Automation; ai-automation).~~ published 2026-12-07. Evidence: Search Console "which studios document and transfer ai product ownership?" 52 impressions, position 4.0. Angle: what a handover pack should contain (prompts, workflow diagrams, accounts, credentials, data, runbook). Not legal advice. Must not repeat who-owns-ai-assisted-content.
 34. ~~Sat 5 Dec — Comparison: AI Website Builders or a Designed Website? When Each Makes Sense (Website Design and Development; websites).~~ published 2026-12-08. Evidence: Google Trends UK breakouts for "base44", "emergent ai website builder" and "readdy ai website builder" under "ai website builder". Angle: honest fit by business stage, ownership and exit, no knocking named products.
 35. ~~Sun 6 Dec — Trend: Making Tax Digital and Your Paperwork: Getting Receipts and Invoices into Digital Records (AI Automation; ai-automation).~~ published 2026-12-09. Evidence: "making tax digital" had the highest UK search interest of every term tested; breakouts for "hmrc making tax digital 30000 threshold" and "making tax digital threshold landlords". Verify the current thresholds and dates on GOV.UK on the day and link them. Not tax advice; point to HMRC and an accountant. Tie to document extraction.
-36. Mon 7 Dec — AI Agents, Chatbots and Automations: What Is the Difference for a Small Business? (AI Automation; ai-automation). Evidence: "ai agent" was the most searched of the service terms tested in Google Trends UK over 12 months. Must not repeat how-much-does-an-ai-agent-cost or planning-an-ai-assistant-for-your-business.
+36. ~~Mon 7 Dec — AI Agents, Chatbots and Automations: What Is the Difference for a Small Business? (AI Automation; ai-automation).~~ published 2026-12-10. Evidence: "ai agent" was the most searched of the service terms tested in Google Trends UK over 12 months. Must not repeat how-much-does-an-ai-agent-cost or planning-an-ai-assistant-for-your-business.
 37. Tue 8 Dec — How to Get Your Business Mentioned by ChatGPT and Google's AI Overviews (Website Design and Development; websites). Evidence: Google Trends UK breakouts "what is aeo" and "ai seo agency" under "geo seo"; Search Console shows fintaxtech ranking 1-5 for many long AI-style questions. Angle: plain-English AEO/GEO — clear answers, FAQs, consistent business details, structured data. No ranking guarantees.
 38. Wed 9 Dec — Built an App with AI or Vibe Coding? When It Is Time for a Proper Rebuild (Mobile App Development; mobile-apps). Evidence: Google Trends UK breakout "vibe coding business impact". Angle: signs a prototype has outgrown itself (security, data, store rules, maintenance). FinTaxTech rebuilds only and never repairs existing code; say so.
 39. Thu 10 Dec — Translating Your Website Without Losing Your Brand Voice (Branding and Graphic Design; branding). Evidence: Search Console "how do i keep my brand voice consistent when using ai to translate my website?" position 5.2, and "what processes ensure ai-generated translations keep brand voice and tone?".

@@ -1,0 +1,45 @@
+{
+  "slug": "ai-agents-chatbots-or-automations",
+  "url": "https://fintaxtech.co.uk/blog/ai-agents-chatbots-or-automations/",
+  "date": "2026-12-10",
+  "title": "AI Agents, Chatbots and Automations: What Is the Difference for a Small Business?",
+  "category": "AI Automation",
+  "cards": [
+    {
+      "heading": "Chatbots answer questions",
+      "text": "They reply from information you give them, and pass anything unusual to a person."
+    },
+    {
+      "heading": "Automations follow fixed steps",
+      "text": "The route is set in advance, which makes them predictable for routine work."
+    },
+    {
+      "heading": "Agents choose their own steps",
+      "text": "They work towards a goal, so they need clear limits and a person reviewing."
+    },
+    {
+      "heading": "Decide by cost of a mistake",
+      "text": "If it could reach a customer or touch money, keep a person in the loop."
+    },
+    {
+      "heading": "Start with one narrow task",
+      "text": "Describe it in a few plain sentences before choosing a tool."
+    }
+  ],
+  "facebook": {
+    "message": "Chatbot, automation or AI agent: which does your business need?\nThe three words are often used as if they mean the same thing, but they do different jobs. A chatbot answers questions, an automation follows fixed steps, and an agent chooses its own steps towards a goal. Most small businesses should start with the first two. Our new guide shows how to choose. Swipe through for the key points.\n\nTo read the full article, visit the FinTaxTech website and find \"AI Agents, Chatbots and Automations: What Is the Difference for a Small Business?\" in our Blog section.\n#AIAutomation #SmallBusiness"
+  },
+  "instagram": {
+    "caption": "Chatbot, automation or AI agent? They are not the same thing, and the right choice depends on the task, not the buzzwords.\nSwipe through for a plain-English way to choose:\n→ A chatbot answers questions\n→ An automation follows fixed steps\n→ An agent picks its own steps, so it needs limits\n→ Weigh what a mistake would cost\n→ Start with one narrow task\nFull guide: link in bio, or visit fintaxtech.co.uk/blog\n#AIAutomation #AIAgents #Chatbots #SmallBusiness #BusinessAutomation #DundeeBusiness #ComplexityMadeClear"
+  },
+  "image": "src/assets/blog/ai-agents-chatbots-or-automations/ai-agents-chatbots-or-automations-social.jpg",
+  "images": [
+    "src/assets/blog/ai-agents-chatbots-or-automations/ai-agents-chatbots-or-automations-social.jpg",
+    "src/assets/blog/ai-agents-chatbots-or-automations/ai-agents-chatbots-or-automations-social-2.jpg",
+    "src/assets/blog/ai-agents-chatbots-or-automations/ai-agents-chatbots-or-automations-social-3.jpg",
+    "src/assets/blog/ai-agents-chatbots-or-automations/ai-agents-chatbots-or-automations-social-4.jpg",
+    "src/assets/blog/ai-agents-chatbots-or-automations/ai-agents-chatbots-or-automations-social-5.jpg",
+    "src/assets/blog/ai-agents-chatbots-or-automations/ai-agents-chatbots-or-automations-social-6.jpg",
+    "src/assets/blog/ai-agents-chatbots-or-automations/ai-agents-chatbots-or-automations-social-7.jpg"
+  ]
+}
