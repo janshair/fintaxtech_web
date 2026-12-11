@@ -561,6 +561,11 @@ html[data-loader='on'] .loader.is-done {
   cursor: grab;
   touch-action: pan-y;
   border-radius: 40px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hero-slot img {
+  -webkit-user-drag: none;
 }
 .hero-slot:active {
   cursor: grabbing;

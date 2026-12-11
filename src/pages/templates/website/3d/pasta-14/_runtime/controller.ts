@@ -307,11 +307,14 @@ addEventListener(
 addEventListener('resize', resize);
 dragZone.addEventListener('pointerdown', (event) => {
   if (!ready || event.button > 0) return;
+  if (event.pointerType === 'mouse') event.preventDefault();
   dragging = true;
   dragX = event.clientX;
   dragZone.setPointerCapture(event.pointerId);
   kick(800);
 });
+// A mouse drag must spin the bowl, not pick up the poster image underneath.
+dragZone.addEventListener('dragstart', (event) => event.preventDefault());
 dragZone.addEventListener('pointermove', (event) => {
   if (!dragging) return;
   const dx = event.clientX - dragX;
