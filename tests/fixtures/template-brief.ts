@@ -536,7 +536,22 @@ const fixtures: Record<
       ],
     },
     files: ['Bench or repair photos (up to 6)', 'Shopfront or counter photos'],
+  },  'driving-16': {
+    name: 'Clutch & Co Driving',
+    answers: {
+      drivingLessonsSource: ownWords,
+      drivingGearbox: 'Manual and automatic',
+    },
+    rows: {
+      drivingLessons: [
+        { name: 'First lessons', line: 'Quiet roads  first, main roads later.' },
+        { name: 'Refreshers', line: 'Back behind the wheel at your pace.' },
+        { name: 'Motorway', line: 'Slip roads and lane discipline.' },
+      ],
+    },
+    files: ['Photos of your tuition car (up to 4)', 'Instructor photos'],
   },
+
 };
 export const templateIds = Object.keys(fixtures);
 

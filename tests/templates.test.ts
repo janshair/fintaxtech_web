@@ -447,6 +447,55 @@ describe('3D gadget repair demonstration content and budgets', () => {
   });
 });
 
+describe('3D driving school demonstration content and budgets', () => {
+  const driving = threeDTemplates.find((t) => t.id === 'driving-16')!;
+  const route = driving.route;
+  it('takes the next globally unique suffix', () => {
+    expect(Number(driving.id.split('-').at(-1))).toBe(16);
+    const suffixes = allTemplates.map((t) => Number(t.id.split('-').at(-1)));
+    expect(new Set(suffixes).size).toBe(suffixes.length);
+  });
+  it('ships lightweight stills for the hero, the cabin and every demo', async () => {
+    const { lessons, manoeuvres } = await import('../src/content/driving-demo');
+    const demos = new Set([...lessons.map((l) => l.demo), ...manoeuvres.map((m) => m.id)]);
+    const files = ['preview.webp', 'hero.webp', 'inside.webp', 'cabin-manual.webp', 'cabin-auto.webp', ...[...demos].map((d) => `demo-${d}.webp`)];
+    for (const file of files) {
+      expect(statSync(`public${route}${file}`).size).toBeGreaterThan(1000);
+      expect(statSync(`public${route}${file}`).size).toBeLessThanOrEqual(120_000);
+    }
+  });
+  it('has honest demo content: no prices, promises, claims, brands or placeholders', async () => {
+    const mod = await import('../src/content/driving-demo');
+    const { drivingDemo, lessons, manoeuvres, parts, demoCaptions } = mod;
+    expect(lessons.map((l) => l.id)).toEqual(['first', 'refresher', 'motorway', 'test', 'nervous']);
+    expect(manoeuvres).toHaveLength(7);
+    for (const m of manoeuvres) expect(demoCaptions[m.id].length).toBeGreaterThan(1);
+    expect(parts.map((p) => p.id)).toEqual(['mirrors', 'wheel', 'pedals', 'gear', 'stalks', 'seat']);
+    const page = readFileSync(`src/pages${route}index.astro`, 'utf8');
+    for (const hook of ['hero', 'lessons', 'book', 'contact']) expect(page).toContain(`data-capture="${hook}"`);
+    for (const anchor of ['hero', 'lessons', 'inside', 'book']) expect(page).toContain(`data-anchor="${anchor}"`);
+    expect(page).toContain('Demo: nothing is booked or paid.');
+    expect(page).toContain('Website template by FinTaxTech. Fictional business for demonstration.');
+    expect(page).toContain('name="robots" content="noindex,nofollow"');
+    expect(page).toContain('3D WEBSITE DEMO · 16');
+    expect(page.match(/data-book/g)!.length).toBeGreaterThanOrEqual(3);
+    const content = page + JSON.stringify([drivingDemo, mod]);
+    expect(content).not.toMatch(/£|\$\d|\bprices?\b|pass first time|pass rate|guarantee|fast.track|intensive|DVSA|approved|\bgrade|qualified|registered|your \w+ here|example/i);
+    expect(content).not.toMatch(/\b(ford|vw|volkswagen|toyota|vauxhall|kia|bmw|audi|nissan|honda)\b|\bmini(?! roundabout)/i);
+    expect(content).not.toMatch(/elevate|unleash|seamless|journey|next level/i);
+  });
+  it('never opens the name dialog by itself', () => {
+    const app = readFileSync(`public${route}app.js`, 'utf8');
+    expect(app).not.toMatch(/setTimeout|addEventListener\('scroll'/);
+    expect(app).toContain("edit.addEventListener('click', open)");
+  });
+  it('gives every lesson and manoeuvre a demo the scene can play', () => {
+    const demos = readFileSync(`src/pages${route}_runtime/demos.ts`, 'utf8');
+    for (const id of ['moveoff', 'roundabout', 'speed', 'mix', 'pullover', 'parallel', 'bay', 'hill', 'stop', 'junction'])
+      expect(demos).toMatch(new RegExp(`\\b${id}\\b`));
+  });
+});
+
 describe('wedding supplier demonstration content', () => {
   const wedding = motionTemplates.find((t) => t.id === 'wedding-09')!;
   it('keeps its globally unique suffix and ships its own scripts', () => {
