@@ -22,7 +22,7 @@ const business = JSON.stringify({
       name: 'Copperwell Plumbing & Heating',
       description:
         'Plumbing and heating for homes: boiler repairs and servicing, leaks and burst pipes, radiators, bathrooms and showers.',
-      telephone: '01632 960123',
+      telephone: c.phone.display,
       areaServed: 'Your town and nearby',
       openingHoursSpecification: [
         {
@@ -133,7 +133,7 @@ const business = JSON.stringify({
             href="#contact">Contact</a
           >
         </nav>
-        <a class="call" href="tel:01632960123" data-call>Call now</a>
+        <a class="call" href={'tel:' + c.phone.tel} data-call>Call now</a>
       </div>
     </header>
 
@@ -161,7 +161,7 @@ const business = JSON.stringify({
             >. Send a photo for a clear quote, or call and talk to a real person.
           </p>
           <div class="ctas">
-            <a class="btn btn-copper" href="tel:01632960123" data-call>📞 Call now</a>
+            <a class="btn btn-copper" href={'tel:' + c.phone.tel} data-call>📞 Call now</a>
             <a class="btn btn-ghost" href="#quote">📷 Send a photo for a quote</a>
           </div>
           <div class="ok">
@@ -175,7 +175,8 @@ const business = JSON.stringify({
       <div class="emergency">
         <div class="wrap">
           <span>💧 Water where it shouldn't be? Turn off your stopcock, then call us.</span>
-          <a href="tel:01632960123" data-call>Call <span data-phone>01632 960123</span></a>
+          <a href={'tel:' + c.phone.tel} data-call>Call <span data-phone>{c.phone.display}</span></a
+          >
         </div>
       </div>
 
@@ -312,7 +313,7 @@ const business = JSON.stringify({
           <h2>Talk to <span data-business>Copperwell</span></h2>
           <p style="color:var(--muted);margin:0">Mon–Fri 8:00–18:00 · Sat 9:00–13:00</p>
           <div class="row">
-            <a href="tel:01632960123" data-call>📞 Call<b data-phone>01632 960123</b></a>
+            <a href={'tel:' + c.phone.tel} data-call>📞 Call<b data-phone>{c.phone.display}</b></a>
             <a href="#quote">💬 WhatsApp a photo<b>Get a quick quote</b></a>
             <a href="#quote">✉️ Email<b>Send us the details</b></a>
           </div>
@@ -323,12 +324,11 @@ const business = JSON.stringify({
     <footer>
       © <span data-business>Copperwell</span> Plumbing &amp; Heating · <span data-area
         >your area</span
-      ><br />Website template by FinTaxTech. Sample business and demo phone number (01632 numbers
-      are reserved for fiction).
+      ><br />Website template by FinTaxTech. Sample business. Calls to this number go to FinTaxTech.
     </footer>
 
     <div class="mbar">
-      <a href="tel:01632960123" data-call style="background:#C8743A">📞 Call</a><a
+      <a href={'tel:' + c.phone.tel} data-call style="background:#C8743A">📞 Call</a><a
         href="#quote"
         style="background:#16384c">📷 Quote</a
       >

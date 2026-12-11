@@ -2,7 +2,11 @@
   <header>
     <p class="eyebrow">Website demonstration</p>
     <h3>From postcode to WhatsApp</h3>
-    <p>Try sample details. Nothing is sent.</p>
+    <p>
+      The WhatsApp booking integration prepares an enquiry from the customer’s postcode, appliance
+      type and fault. The customer reviews and sends the message. The repair team confirms any appointment.
+    </p>
+    <p>Try the sample details here. The demo stays on this page.</p>
   </header>
   <div class="repair-steps">
     <details name="case-postcode" open>
@@ -61,6 +65,10 @@
     border: 1px solid var(--border);
     border-radius: 0.65rem;
     background: var(--surface);
+  }
+  /* WebKit can leave nested open details visible when the outer panel closes. */
+  details:not([open]) > .repair-step {
+    display: none;
   }
   summary {
     min-height: 44px;

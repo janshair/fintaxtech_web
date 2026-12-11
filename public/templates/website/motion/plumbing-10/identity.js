@@ -10,7 +10,7 @@
     Array.from((value || '').trim().replace(/\s+/gu, ' '))
       .slice(0, limit)
       .join('');
-  // UK numbers display nationally (01632 960123) and link as tel:+44…
+  // UK numbers display nationally (07442 906018) and link as tel:+44…
   function phone(raw) {
     const value = (raw || '').trim();
     if (!value || value.length > 20 || !/^[+\d ()]+$/.test(value)) return null;

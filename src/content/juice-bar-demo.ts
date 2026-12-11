@@ -20,7 +20,7 @@ export const juiceBarDemo = {
   name: 'Tumble Cup',
   monogram: 'TC',
   area: 'Dundee',
-  phone: { display: '01632 960123', tel: '01632960123', international: '441632960123' },
+  phone: { display: '+44 7442 906018', tel: '+447442906018', international: '447442906018' },
   hero: {
     title: ['Pick the fruit.', 'We’ll do the noisy bit.'],
     // The area from the preview link (or the sample area) goes between these two parts.

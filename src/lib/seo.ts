@@ -196,13 +196,17 @@ export function structuredData(
       ...(clientProject
         ? [
             {
-              '@type': 'CreativeWork',
+              '@type': 'Article',
               '@id': url + '#case-study',
               url,
               name: clientProject.caseStudy.name,
+              headline: clientProject.caseStudy.headline,
               description: clientProject.caseStudy.overview,
+              genre: 'Client case study',
+              image,
               inLanguage: 'en-GB',
-              creator: { '@id': organization },
+              author: { '@id': organization },
+              publisher: { '@id': organization },
               mainEntityOfPage: { '@id': url + '#webpage' },
               about: {
                 '@type': 'Organization',

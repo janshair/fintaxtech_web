@@ -283,9 +283,9 @@ export const automotiveDemo = {
     mapNote: 'Example address for this demo.',
     showMap: 'Show map',
     mapPrivacy: 'Loads Google Maps only when you choose to.',
-    // Example number from Ofcom's range reserved for drama, so it never reaches anyone.
+    // FinTaxTech's number, so calls and WhatsApp messages from the demo reach us.
     // ?phone= replaces it everywhere.
-    phone: '01632 960123',
+    phone: '+44 7442 906018',
     call: 'Call',
     whatsapp: 'WhatsApp',
     directions: 'Directions',

@@ -294,8 +294,8 @@ export const repairsDemo = {
   briefRoute: '/client/website-brief/templates/?template=repairs-15',
   name: 'Spudger & Co',
   area: 'Leeds',
-  // Ofcom drama-range number: safe to show, never connects to anyone.
-  phone: { display: '01632 960123', tel: '01632960123', international: '441632960123' },
+  // FinTaxTech's number, so calls and WhatsApp messages from the demo reach us.
+  phone: { display: '+44 7442 906018', tel: '+447442906018', international: '447442906018' },
   hero: {
     title: ['Dropped it.', 'Sat on it.', 'Bring it in.'],
     lead: [

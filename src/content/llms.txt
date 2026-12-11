@@ -11,7 +11,7 @@
 - [About FinTaxTech](https://fintaxtech.co.uk/about/): company background and current services. Finance, accountancy and tax services are not currently available.
 - [Fintaxtech Ltd at Companies House](https://find-and-update.company-information.service.gov.uk/company/SC807896): Scottish registered company SC807896, incorporated 22 April 2024.
 - [Our work](https://fintaxtech.co.uk/work/): published client work, FinTaxTech’s own apps and concept kits for invented businesses.
-- [Ask Appliance Repairs](https://fintaxtech.co.uk/work/client-01/): a client website and branding project with a documented AI-assisted publishing workflow. Business outcomes attributed to the client are separate from lab measurements.
+- [Ask Appliance Repairs website design case study](https://fintaxtech.co.uk/work/client-01/): FinTaxTech built a website, brand identity, guided WhatsApp enquiries and an AI-assisted article workflow for a London and Surrey repair business. The case study distinguishes client-reported outcomes, a dated Google Ads snapshot and desktop lab measurements. The client manages its ads independently.
 - [AI use and content policy](https://fintaxtech.co.uk/ai-content-policy/): FinTaxTech’s approach to oversight, privacy and accountability.
 
 ## Services

@@ -77,7 +77,8 @@
     mapQuery = c.visit.address + ', ' + town;
     // An invalid or missing ?phone= falls back to the example number.
     const ownPhone = ukPhone(query.get('phone'));
-    const phone = ownPhone || ukPhone(c.visit.phone);
+    // The example number keeps the format it is written in.
+    const phone = ownPhone || { ...ukPhone(c.visit.phone), display: c.visit.phone };
     // tel: has an opaque path: construct its URL only after the strict digits validation above.
     const tel = new URL(`tel:+${phone.international}`);
     const whatsapp = new URL('https://wa.me/');

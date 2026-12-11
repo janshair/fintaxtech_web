@@ -10,8 +10,8 @@ export const plumbingDemo = {
   label: 'Plumbing / 10 · Website demo',
   name: 'Copperwell',
   area: 'your area',
-  // 01632 960xxx numbers are reserved by Ofcom for drama and fiction.
-  phone: { display: '01632 960123', tel: '01632960123' },
+  // FinTaxTech's number, so calls and WhatsApp messages from the demo reach us.
+  phone: { display: '+44 7442 906018', tel: '+447442906018' },
   services: [
     {
       icon: '🔥',

@@ -15,7 +15,11 @@ const social = templateSocial(template);
 const image = absoluteURL(social.image);
 const theme = templateTheme('automotive-03', THEME);
 // Links for the example number; app.js swaps in ?phone= when given.
-const examplePhone = '44' + c.visit.phone.replace(/\D/g, '').slice(1);
+const phoneDigits = c.visit.phone.replace(/\D/g, '');
+// International digits for tel: and wa.me, whether the number is written +44 or 0.
+const examplePhone = c.visit.phone.trim().startsWith('+')
+  ? phoneDigits
+  : '44' + phoneDigits.slice(1);
 ---
 
 <!doctype html>

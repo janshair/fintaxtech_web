@@ -28,9 +28,9 @@ export const featuredWork = {
   id: 'client-01',
   route: '/work/client-01/',
   // Page title (without " | FinTaxTech") and meta description for the project page.
-  title: 'Ask Appliance Repairs: brand, website and AI blog',
+  title: 'Appliance Repair Website Design Case Study',
   description:
-    'How FinTaxTech designed the brand, built the website and set up AI blog writing from reviews and job photos for Ask Appliance Repairs in London.',
+    'See how FinTaxTech built the Ask Appliance Repairs website, guided WhatsApp enquiries and AI-assisted content workflow. Includes client feedback and dated evidence.',
   statusBadge: 'Live',
   cardLink: 'See the project',
   name: 'Ask Appliance Repairs',
@@ -38,28 +38,31 @@ export const featuredWork = {
   summary:
     'A logo, brand identity, responsive website and AI blog writing for a London appliance repair business. Visitors can explore repair services, check the London service area and find a way to get in touch.',
   caseStudy: {
-    name: 'Ask Appliance Repairs case study',
+    name: 'Ask Appliance Repairs website design case study',
+    headline: 'Appliance repair website design',
     summary:
       'A repair website that gathers the fault details upfront, backed by branding, useful articles and short videos. Ask Appliance Repairs reported receiving calls from people who had watched its TikTok videos.',
     overview:
-      'We helped a London and Surrey appliance repair business show customers how it works and make repair enquiries easier to explain. The new website, branding, search optimisation, articles and videos gave customers several ways to learn about the business before calling or sending a message.',
+      'FinTaxTech built a website, brand identity and AI-assisted content workflow for Ask Appliance Repairs in London and Surrey. Customers can check coverage and prepare a WhatsApp enquiry.',
+    screenshotsCaption: 'The client website on desktop and mobile, with direct routes to call or enquire.',
+    shareImageAlt: 'Ask Appliance Repairs website homepage with repair options and a WhatsApp enquiry button.',
     industry: 'Domestic appliance repair',
     serviceArea: 'London and Surrey',
     discovery: [
       [
         'SEO',
         'Search engine optimisation',
-        'Page titles, descriptions, canonical URLs and a sitemap help search engines find repair services.',
+        'Give each service a clear page title, useful content and a stable URL. Include those pages in the sitemap.',
       ],
       [
         'AEO',
         'Answer engine optimisation',
-        'Clear headings and FAQs answer common repair questions directly.',
+        'Answer common questions about coverage and booking in readable page text.',
       ],
       [
         'GEO',
         'Generative engine optimisation',
-        'Consistent business details, structured data and an llms.txt guide describe the business to AI tools.',
+        'Use consistent business details and structured data to identify the company and its services.',
       ],
     ],
     videos: [
@@ -86,7 +89,7 @@ export const featuredWork = {
       {
         source: 'Client reported',
         title: 'Telephone enquiries through Google Ads',
-        text: 'The owner reports calls from Google Ads. The client manages ads independently. Conversion tracking is yet to be verified.',
+        text: 'The owner reports receiving calls through Google Ads.',
       },
     ],
     ads: {

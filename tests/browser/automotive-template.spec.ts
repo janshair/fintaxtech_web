@@ -84,7 +84,9 @@ for (const width of [320, 390, 768, 1440]) {
       );
       for (const node of await page.locator('[data-business]').all())
         await expect(node).toHaveText(shown);
-      await expect(page).toHaveTitle(shown + c.titleSuffix);
+      // With no name in the link, the tab keeps the page's SEO title.
+      const seoTitle = await page.locator('meta[property="og:title"]').getAttribute('content');
+      await expect(page).toHaveTitle(name.trim() ? shown + c.titleSuffix : seoTitle!);
       await expect(page.locator('[data-business] img')).toHaveCount(0);
       await expect(page.locator('#name-dialog')).not.toBeVisible();
       for (const node of await page.locator('[data-phone-text]').all())
@@ -314,7 +316,7 @@ test('delayed prompt, edit, restore, first scroll, invalid inputs and history', 
   await page.goto(c.route + '?name=%20&phone=javascript:alert(1)&area=%20&ref=bad%40ref');
   await expect(page.locator('[data-business]').first()).toHaveText(c.name);
   // An invalid ?phone= falls back to the example number.
-  await expect(page.locator('[data-call]').first()).toHaveAttribute('href', 'tel:+441632960123');
+  await expect(page.locator('[data-call]').first()).toHaveAttribute('href', 'tel:+447442906018');
   for (const node of await page.locator('[data-phone-text]').all())
     await expect(node).toHaveText(c.visit.phone);
   await expect(page.locator('.agency-contact').first()).toHaveAttribute(
@@ -418,7 +420,7 @@ test('accessible page, menu, keyboard quote and no-JavaScript content', async ({
   await expect(staticPage.locator('.hero-identity')).toHaveText(c.name);
   await expect(staticPage.locator('[data-call]').first()).toHaveAttribute(
     'href',
-    'tel:+441632960123',
+    'tel:+447442906018',
   );
   await expect(staticPage.locator('[data-capture=reviews]')).toContainText('Your own customer feedback can appear here.');
   await expect(staticPage.locator('.review-label')).toHaveCount(0);

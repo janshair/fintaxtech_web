@@ -1,19 +1,40 @@
 ---
+import { getImage } from 'astro:assets';
 import SiteLayout from '../../../layouts/SiteLayout.astro';
 import ClientProject from '../../../components/ClientProject.astro';
 import FinalCTA from '../../../components/FinalCTA.astro';
+import desktop from '../../../assets/work/ask-appliance-repairs-desktop.webp';
 import { booking, home } from '../../../content/site';
 import { featuredWork as work } from '../../../content/work';
+
+const shareImage = await getImage({
+  src: desktop,
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  position: 'top',
+  format: 'jpeg',
+});
 ---
 
-<SiteLayout title={work.title} description={work.description}>
+<SiteLayout
+  title={work.title}
+  description={work.description}
+  socialImage={{
+    url: shareImage.src,
+    width: 1200,
+    height: 630,
+    type: 'image/jpeg',
+    alt: work.caseStudy.shareImageAlt,
+  }}
+>
   <div class="container project-page">
     <ClientProject />
   </div>
   <FinalCTA
     inline
     title="Make it easier for customers to find and contact you"
-    description="Let’s discuss how customers find, trust and contact your business."
+    description="Let’s plan how your website can bring in enquiries, serve returning customers and cut repeat admin."
     label={home.contactLabel}
     href={booking.route}
   />

@@ -58,6 +58,11 @@ test('client case study publishes outcomes, lab evidence and one case study enti
   }
   const page = [...elements(document)];
   const main = [...elements(page.find((node) => node.tagName === 'main')!)];
+  expect(main.filter((node) => node.tagName === 'h1').map(text)).toEqual([work.caseStudy.headline]);
+  const caseStudy = main.find((node) => node.tagName === 'article')!;
+  expect(text(caseStudy)).toContain(work.caseStudy.overview);
+  expect(text(caseStudy)).toContain('The repair team confirms any appointment.');
+  expect(text(caseStudy)).toContain('A person checks each draft before publication.');
   const headings = main.filter((node) => node.tagName === 'h2').map((node) => text(node).trim());
   expect(headings).toEqual([
     'The challenge',
@@ -73,8 +78,9 @@ test('client case study publishes outcomes, lab evidence and one case study enti
   expect(text(ads)).toContain('3–9 December 2026');
   const adsMetrics = [...elements(ads)].filter((node) => node.tagName === 'dd').map(text);
   expect(adsMetrics).toEqual(['680', '48', '£36.43', '£0.76', '7.06%']);
-  expect(text(impact)).toContain('Conversion tracking is yet to be verified.');
-  expect(text(impact)).toContain('The client manages ads independently.');
+  expect(text(ads)).toContain('The reported calls have yet to be verified as conversions.');
+  expect(text(ads)).toContain('The client manages its Google Ads campaigns independently.');
+  expect(text(ads)).toContain('cost per lead or customer acquisition savings');
   for (const fragment of ['project-overview', 'ask-appliance-brand', 'ask-appliance-automation']) {
     expect(main.some((node) => attribute(node, 'id') === fragment)).toBe(true);
   }
@@ -108,21 +114,48 @@ test('client case study publishes outcomes, lab evidence and one case study enti
       ...work.caseStudy.videos.map(({ url }) => url),
       booking.route,
       '/services/websites/',
+      '/services/websites/london/',
       '/services/branding/',
       '/services/ai-automation/',
     ]),
   );
   const canonical = page.find((node) => attribute(node, 'rel') === 'canonical')!;
-  expect(attribute(canonical, 'href')).toBe(company.url + work.route);
+  const url = company.url + work.route;
+  expect(attribute(canonical, 'href')).toBe(url);
+  const meta = (key: string) =>
+    attribute(
+      page.find(
+        (node) =>
+          node.tagName === 'meta' &&
+          (attribute(node, 'name') === key || attribute(node, 'property') === key),
+      )!,
+      'content',
+    );
+  expect(meta('description')).toBe(work.description);
+  expect(meta('og:url')).toBe(url);
+  expect(meta('og:image:alt')).toBe(work.caseStudy.shareImageAlt);
+  expect(meta('twitter:image')).toBe(meta('og:image'));
+  const socialImage = await request.get(new URL(meta('og:image')!).pathname);
+  expect(socialImage.ok()).toBe(true);
+  expect(socialImage.headers()['content-type']).toContain('image/jpeg');
   const graph = page
     .filter((node) => attribute(node, 'type') === 'application/ld+json')
     .flatMap((node) => JSON.parse(text(node))['@graph']);
-  const caseStudies = graph.filter((node) => node['@type'] === 'CreativeWork');
+  const caseStudies = graph.filter((node) => node['@id'] === url + '#case-study');
   expect(caseStudies).toHaveLength(1);
+  const organization = graph.find(
+    (node) => node['@type'] === 'Organization' && node['@id'] === company.url + '/#organization',
+  );
+  expect(organization).toBeDefined();
   expect(caseStudies[0]).toMatchObject({
-    '@id': company.url + work.route + '#case-study',
+    '@type': 'Article',
+    headline: work.caseStudy.headline,
+    author: { '@id': organization['@id'] },
+    publisher: { '@id': organization['@id'] },
+    image: meta('og:image'),
+    mainEntityOfPage: { '@id': url + '#webpage' },
     citation: work.caseStudy.audit.url,
-    about: { name: work.name, url: work.url },
+    about: { '@type': 'Organization', name: work.name, url: work.url },
   });
   expect(graph.find((node) => node['@type'] === 'WebPage').mainEntity['@id']).toBe(
     caseStudies[0]['@id'],

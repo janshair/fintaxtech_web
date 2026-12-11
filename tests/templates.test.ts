@@ -231,6 +231,31 @@ describe('beauty salon demonstration content', () => {
   });
 });
 
+describe('template sample phone numbers reach FinTaxTech', () => {
+  it('uses the company number in every template that had the 01632 demo number', async () => {
+    const { company } = await import('../src/content/site');
+    const digits = company.whatsapp;
+    const samples = [
+      (await import('../src/content/juice-bar-demo')).juiceBarDemo.phone,
+      (await import('../src/content/pasta-demo')).pastaDemo.phone,
+      (await import('../src/content/repairs-demo')).repairsDemo.phone,
+    ];
+    for (const phone of samples) {
+      expect(phone.display).toBe(company.phone);
+      expect(phone.international).toBe(digits);
+    }
+    const { plumbingDemo } = await import('../src/content/plumbing-demo');
+    expect(plumbingDemo.phone.display).toBe(company.phone);
+    const { automotiveDemo } = await import('../src/content/automotive-demo');
+    expect(automotiveDemo.visit.phone).toBe(company.phone);
+    // The static identity scripts repeat the number; keep them in step.
+    for (const id of ['juice-bar-05', 'pasta-14', 'repairs-15'])
+      expect(readFileSync(`public/templates/website/3d/${id}/identity.js`, 'utf8')).toContain(
+        `international: '${digits}'`,
+      );
+  });
+});
+
 describe('3D templates reach FinTaxTech', () => {
   it('shows FinTaxTech phone and WhatsApp in the demo strip and the closing offer', () => {
     expect(threeDTemplates.length).toBeGreaterThan(0);
@@ -264,7 +289,7 @@ describe('3D juice bar demonstration content and budgets', () => {
   it('has honest demo content: no prices, claims, reviews or placeholders', async () => {
     const { juiceBarDemo } = await import('../src/content/juice-bar-demo');
     expect(juiceBarDemo.menu).toHaveLength(6);
-    expect(juiceBarDemo.phone.tel).toBe('01632960123');
+    expect(juiceBarDemo.phone.tel).toBe('+447442906018');
     const page = readFileSync(`src/pages${route}index.astro`, 'utf8');
     for (const hook of ['hero', 'menu', 'build', 'collect', 'contact'])
       expect(page).toContain(`data-capture="${hook}"`);
@@ -321,7 +346,7 @@ describe('3D pasta shop demonstration content and budgets', () => {
   it('has honest demo content: no prices, claims, reviews or placeholders', async () => {
     const { pastaDemo, sauces, proteins, veggies, pastas, finishes } = await import('../src/content/pasta-demo');
     expect(pastaDemo.menu).toHaveLength(6);
-    expect(pastaDemo.phone.tel).toBe('01632960123');
+    expect(pastaDemo.phone.tel).toBe('+447442906018');
     const page = readFileSync(`src/pages${route}index.astro`, 'utf8');
     for (const hook of ['hero', 'menu', 'build', 'collect', 'contact'])
       expect(page).toContain(`data-capture="${hook}"`);
@@ -381,7 +406,7 @@ describe('3D gadget repair demonstration content and budgets', () => {
   });
   it('has honest demo content: no prices, promises, claims, brands or placeholders', async () => {
     const { repairsDemo, devices } = await import('../src/content/repairs-demo');
-    expect(repairsDemo.phone.tel).toBe('01632960123');
+    expect(repairsDemo.phone.tel).toBe('+447442906018');
     expect(devices.map((d) => d.id)).toEqual(['phone', 'tablet', 'laptop', 'watch', 'controller']);
     const page = readFileSync(`src/pages${route}index.astro`, 'utf8');
     for (const hook of ['hero', 'fixes', 'repair', 'dropoff', 'contact'])

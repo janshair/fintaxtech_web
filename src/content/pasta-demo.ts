@@ -66,7 +66,7 @@ export const pastaDemo = {
   route: '/templates/website/3d/pasta-14/',
   name: 'Saucy Shapes',
   area: 'Preston',
-  phone: { display: '01632 960123', tel: '01632960123', international: '441632960123' },
+  phone: { display: '+44 7442 906018', tel: '+447442906018', international: '447442906018' },
   hero: {
     title: ['Sauce first.', 'Questions later.'],
     // The business name and area go between these parts.
