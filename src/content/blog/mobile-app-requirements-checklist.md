@@ -8,8 +8,8 @@ pubDate: 2026-09-09
 author: FinTaxTech Ltd.
 category: Mobile App Development
 tags: [App planning, Requirements, Project scope]
-featuredImage: ../../assets/blog/mobile-app-requirements-checklist/mobile-app-requirements-hero.webp
-imageAlt: A mobile phone beside a completed project-planning checklist
+featuredImage: ../../assets/blog/mobile-app-requirements-checklist/mobile-app-requirements-hero.jpg
+imageAlt: A desk with an open notebook, sticky notes, a laptop and a potted plant
 faqs:
   - question: 'What should I prepare before talking to an app developer?'
     answer: 'A one-sentence description of the problem, the groups of people who will use the app and their devices, the essential launch features, a list of what can wait, the data you will collect, the services it must connect to, and who will supply the content and own the accounts.'

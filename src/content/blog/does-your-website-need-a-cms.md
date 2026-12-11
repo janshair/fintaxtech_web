@@ -8,8 +8,8 @@ pubDate: 2026-09-12
 author: FinTaxTech Ltd.
 category: Website Design and Development
 tags: [Content management, Websites, Publishing]
-featuredImage: ../../assets/blog/does-your-website-need-a-cms/does-your-website-need-a-cms-hero.png
-imageAlt: Three structured content documents flowing into a finished business website
+featuredImage: ../../assets/blog/does-your-website-need-a-cms/does-your-website-need-a-cms-hero.jpg
+imageAlt: A laptop showing a web page on a round wooden table in front of a bookcase
 faqs:
   - question: 'What is a headless CMS?'
     answer: 'A headless CMS manages content separately from the public website. Editors use a friendly interface, and a separate website fetches that content, often during its build, and turns it into finished pages. A site can therefore have an editor and still be delivered as pre-built static pages.'

@@ -8,8 +8,8 @@ pubDate: 2026-10-09
 author: FinTaxTech Ltd.
 category: AI Automation
 tags: [document extraction, ai automation, workflows]
-featuredImage: ../../assets/blog/ai-document-extraction-explained/ai-document-extraction-explained-hero.png
-imageAlt: Flat illustration of a stack of white paper pages on the left, an arrow, and a tidy blue-accented grid of organised cells on the right
+featuredImage: ../../assets/blog/ai-document-extraction-explained/ai-document-extraction-explained-hero.jpg
+imageAlt: A loose stack of printed forms and papers on a desk
 faqs:
   - question: 'How does AI document technology work?'
     answer: 'It reads the document, using OCR to turn scanned pages into text, works out the layout, finds the specific items you asked for, and puts them into a fixed format such as a table. Simple checks flag anything uncertain, and a person reviews the output before it is used.'

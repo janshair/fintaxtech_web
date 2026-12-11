@@ -8,8 +8,8 @@ pubDate: 2026-10-13
 author: FinTaxTech Ltd.
 category: Website Design and Development
 tags: [Accessibility, Website planning, Usability]
-featuredImage: ../../assets/blog/website-accessibility-basics-for-business-owners/website-accessibility-basics-for-business-owners-hero.png
-imageAlt: Illustration of a browser window with a keyboard, a magnifier and a contrast swatch around it, showing different ways people use a website
+featuredImage: ../../assets/blog/website-accessibility-basics-for-business-owners/website-accessibility-basics-for-business-owners-hero.jpg
+imageAlt: An older woman using a laptop while sitting on a sofa at home
 faqs:
   - question: 'What is WCAG?'
     answer: 'WCAG stands for the Web Content Accessibility Guidelines, published by the World Wide Web Consortium. It sets out testable success criteria at three levels: A, AA and AAA. You do not need to read it, but naming a level gives you a clear way to write down what you want.'

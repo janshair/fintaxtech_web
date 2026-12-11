@@ -8,8 +8,8 @@ pubDate: 2026-11-20
 author: FinTaxTech Ltd.
 category: AI Automation
 tags: [AI automation, ROI, Measuring results]
-featuredImage: ../../assets/blog/measuring-ai-automation-roi/measuring-ai-automation-roi-hero.png
-imageAlt: Illustration of a simple bar chart rising across three bars, with a clock and a calendar page beside it
+featuredImage: ../../assets/blog/measuring-ai-automation-roi/measuring-ai-automation-roi-hero.jpg
+imageAlt: A hand with a pencil pointing at printed charts beside a laptop
 faqs:
   - question: 'How do you calculate the ROI of automation?'
     answer: 'Take the value the automation creates over a period, subtract everything it cost over the same period, then divide by that cost. Value usually means staff time saved, errors avoided or work turned round faster. Cost includes setup, running charges and the time people spend reviewing the results.'

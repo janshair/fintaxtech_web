@@ -8,8 +8,8 @@ pubDate: 2026-09-29
 author: FinTaxTech Ltd.
 category: AI Automation
 tags: ['AI content', 'quality control', 'review process']
-featuredImage: ../../assets/blog/how-to-review-ai-assisted-content/how-to-review-ai-assisted-content-hero.png
-imageAlt: Flat illustration of a document page being checked against a marked-up list, with a magnifying glass and tick marks
+featuredImage: ../../assets/blog/how-to-review-ai-assisted-content/how-to-review-ai-assisted-content-hero.jpg
+imageAlt: A woman editing a printed draft with a green pen, with red and green marks on the page
 faqs:
   - question: 'What is a good review process for AI-assisted content?'
     answer: 'Sort the piece by risk, then check facts and names, claims, tone and length, confidential information and anything dated, in that order. Fix what you find, have one named person sign it off, and keep a short record of what was published and what changed.'

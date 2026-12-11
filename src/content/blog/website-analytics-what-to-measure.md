@@ -8,8 +8,8 @@ pubDate: 2026-11-03
 author: FinTaxTech Ltd.
 category: Website Design and Development
 tags: [Analytics, Website planning, Measurement]
-featuredImage: ../../assets/blog/website-analytics-what-to-measure/website-analytics-what-to-measure-hero.png
-imageAlt: Illustration of a browser window containing a simple bar chart and a rising line, with a magnifier highlighting one bar
+featuredImage: ../../assets/blog/website-analytics-what-to-measure/website-analytics-what-to-measure-hero.jpg
+imageAlt: A person reviewing a chart on a laptop while holding a highlighter
 faqs:
   - question: 'What is a conversion on a website?'
     answer: 'A conversion, or goal, is an action you want a visitor to take: a form sent, a booking made, a phone number tapped or a brochure downloaded. It is usually the most valuable thing to measure. Decide which two or three count, and make sure each can be recorded.'

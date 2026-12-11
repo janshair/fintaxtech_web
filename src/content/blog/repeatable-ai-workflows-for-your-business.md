@@ -8,8 +8,8 @@ pubDate: 2026-10-14
 author: FinTaxTech Ltd.
 category: AI Automation
 tags: [ai workflows, consistency, ai automation]
-featuredImage: ../../assets/blog/repeatable-ai-workflows-for-your-business/repeatable-ai-workflows-for-your-business-hero.png
-imageAlt: Flat illustration of three document cards moving along a line through a central step and emerging as matching tidy cards, with a blue accent on the line
+featuredImage: ../../assets/blog/repeatable-ai-workflows-for-your-business/repeatable-ai-workflows-for-your-business-hero.jpg
+imageAlt: A hand writing a step-by-step list in an open notebook
 faqs:
   - question: 'My AI tool answers questions but cannot do multi-step work. What should I use?'
     answer: 'Often the gap is the instructions rather than the tool. Multi-step work needs a written workflow: what goes in, the steps in order, the format of the result, the rules, and who checks it. You can write that yourself, or use a managed service that runs the workflow and hands over the finished work.'

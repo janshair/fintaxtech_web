@@ -8,8 +8,8 @@ pubDate: 2026-10-02
 author: FinTaxTech Ltd.
 category: AI Automation
 tags: [AI automation, workflow, getting started]
-featuredImage: ../../assets/blog/which-business-tasks-to-hand-to-ai-first/which-business-tasks-to-hand-to-ai-first-hero.png
-imageAlt: Flat vector illustration of a stack of papers being sorted into three trays, with one tray highlighted in blue and a checkmark card beside it
+featuredImage: ../../assets/blog/which-business-tasks-to-hand-to-ai-first/which-business-tasks-to-hand-to-ai-first-hero.jpg
+imageAlt: A woman at a desk surrounded by stacks of paper folders and a laptop
 faqs:
   - question: 'What is AI actually good at for a small business?'
     answer: 'Producing a first version quickly from material you already have: summaries, lists of key details, draft descriptions and documents that follow a template. It is not a substitute for knowing your business and cannot confirm that a claim is true, so someone on your side still reads and approves the result.'

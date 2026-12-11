@@ -8,8 +8,8 @@ pubDate: 2026-09-10
 author: FinTaxTech Ltd.
 category: Mobile App Development
 tags: [MVP, App planning, Project scope]
-featuredImage: ../../assets/blog/mvp-vs-full-mobile-app/mvp-vs-full-mobile-app-hero.webp
-imageAlt: A focused mobile app beside a broader app containing multiple feature modules
+featuredImage: ../../assets/blog/mvp-vs-full-mobile-app/mvp-vs-full-mobile-app-hero.jpg
+imageAlt: Two colleagues arranging sticky notes on a glass wall in a plant-filled office
 faqs:
   - question: 'Is an MVP the same as a prototype?'
     answer: 'No. A prototype tests a design or flow with a few people and is then discarded. An MVP delivers one real journey to real customers, is kept and built upon, and may handle real data. That makes an MVP production software, with the security and reliability that implies.'

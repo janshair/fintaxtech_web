@@ -8,8 +8,8 @@ pubDate: 2026-10-02
 author: FinTaxTech Ltd.
 category: AI Automation
 tags: [AI content, ownership, contracts]
-featuredImage: ../../assets/blog/who-owns-ai-assisted-content/who-owns-ai-assisted-content-hero.png
-imageAlt: Flat vector illustration of a locked stack of draft documents with an arrow and a key pointing to a signed agreement bearing an approval seal
+featuredImage: ../../assets/blog/who-owns-ai-assisted-content/who-owns-ai-assisted-content-hero.jpg
+imageAlt: Close-up of a hand signing a document with a white pen
 faqs:
   - question: 'Who owns AI-generated content in the UK?'
     answer: 'There is no settled special rule yet. The usual starting point is that the creator is the first owner, and content a person has directed, edited and shaped sits on firmer ground than untouched output. The Government has proposed changes for wholly computer-generated works, but they are not in force.'

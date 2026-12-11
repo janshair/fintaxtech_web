@@ -8,8 +8,8 @@ pubDate: 2026-09-14
 author: FinTaxTech Ltd.
 category: AI Automation
 tags: [AI-assisted content, Website content, Content planning]
-featuredImage: ../../assets/blog/ai-business-documents-to-website-content/ai-business-documents-to-website-content-hero.png
-imageAlt: Business documents passing through a human review checkpoint to become structured website content
+featuredImage: ../../assets/blog/ai-business-documents-to-website-content/ai-business-documents-to-website-content-hero.jpg
+imageAlt: Overhead view of a wooden desk with printed documents, an open notebook, a laptop and a phone
 faqs:
   - question: 'Can AI write my whole website from my old brochure?'
     answer: 'It can produce a starting draft, not a finished site. Old brochures hold useful descriptions but also out-of-date prices, claims and contact details. Every fact needs checking against what you deliver today, and gaps should be marked for you to answer rather than filled with something plausible.'

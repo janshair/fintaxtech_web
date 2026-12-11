@@ -8,8 +8,8 @@ pubDate: 2026-10-12
 author: FinTaxTech Ltd.
 category: Mobile App Development
 tags: [mobile apps, user accounts, app planning]
-featuredImage: ../../assets/blog/do-you-need-user-accounts-in-your-app/do-you-need-user-accounts-in-your-app-hero.png
-imageAlt: Flat vector illustration of a phone showing a simple profile card and a padlock, beside a second phone with open content cards and a blue switch
+featuredImage: ../../assets/blog/do-you-need-user-accounts-in-your-app/do-you-need-user-accounts-in-your-app-hero.jpg
+imageAlt: Hands holding a smartphone with an app screen open over a wooden table
 faqs:
   - question: 'Can customers use an app without creating an account?'
     answer: 'Often, yes. With guest access, people use the app first and are asked to create an account only when they reach something that needs one, such as making a booking. It needs planning: what happens to a guest''s choices once they sign up, and whether a guest can buy without one.'

@@ -8,8 +8,8 @@ pubDate: 2026-10-10
 author: FinTaxTech Ltd.
 category: AI Automation
 tags: [ai assistants, planning, ai automation]
-featuredImage: ../../assets/blog/planning-an-ai-assistant-for-your-business/planning-an-ai-assistant-for-your-business-hero.png
-imageAlt: Flat illustration of a speech bubble connected to a stack of documents and a checklist card, with a blue accent line linking them
+featuredImage: ../../assets/blog/planning-an-ai-assistant-for-your-business/planning-an-ai-assistant-for-your-business-hero.jpg
+imageAlt: Three colleagues discussing a plan around a laptop in a bright office
 faqs:
   - question: 'Can an AI assistant give wrong answers?'
     answer: 'Yes. An assistant can be wrong while sounding confident, and it does not understand your business the way an employee does. A good plan assumes it will sometimes make mistakes, so a named person reads its output before it reaches a customer or is published.'

@@ -8,8 +8,8 @@ pubDate: 2026-09-30
 author: FinTaxTech Ltd.
 category: AI Automation
 tags: [brand voice, AI content, tone of voice]
-featuredImage: ../../assets/blog/brand-voice-with-ai-assisted-content/brand-voice-with-ai-assisted-content-hero.png
-imageAlt: A flat vector illustration of a single page of written guidance beside three sample documents, with a magnifying glass comparing their wording
+featuredImage: ../../assets/blog/brand-voice-with-ai-assisted-content/brand-voice-with-ai-assisted-content-hero.jpg
+imageAlt: Colleagues pointing at printed marketing strategy notes on a round white table
 faqs:
   - question: 'How do I adapt AI-written text to my brand voice?'
     answer: 'Give the tool a one-page voice reference before it drafts: who the reader is, how you address them, how formal you are, the words you use and avoid, and two or three examples of your own writing. Then edit the draft against the same page, starting with the word lists.'

@@ -8,8 +8,8 @@ pubDate: 2026-10-05
 author: FinTaxTech Ltd.
 category: Website Design and Development
 tags: [Booking systems, Contact forms, Website planning]
-featuredImage: ../../assets/blog/do-you-need-a-booking-system-or-a-contact-form/do-you-need-a-booking-system-or-a-contact-form-hero.png
-imageAlt: Illustration of a simple message form on the left and a calendar with time slots on the right, joined by a line to a single browser window
+featuredImage: ../../assets/blog/do-you-need-a-booking-system-or-a-contact-form/do-you-need-a-booking-system-or-a-contact-form-hero.jpg
+imageAlt: A hairdresser looking after a client in a bright, pink-toned hair salon
 faqs:
   - question: 'Should my website have a booking calendar or a contact form?'
     answer: 'A booking calendar suits repeatable, time-based services where customers can choose without a conversation. A contact form suits varied or bespoke work where you need to understand the request first. If your answers are mixed, start with the form and revisit booking later.'

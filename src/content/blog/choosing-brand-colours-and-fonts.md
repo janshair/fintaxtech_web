@@ -8,8 +8,8 @@ pubDate: 2026-10-01
 author: FinTaxTech Ltd.
 category: Branding and Graphic Design
 tags: [branding, colour, typography]
-featuredImage: ../../assets/blog/choosing-brand-colours-and-fonts/choosing-brand-colours-and-fonts-hero.png
-imageAlt: Flat illustration of a colour palette with swatch cards beside a type specimen sheet and a contrast checker dial
+featuredImage: ../../assets/blog/choosing-brand-colours-and-fonts/choosing-brand-colours-and-fonts-hero.jpg
+imageAlt: Colour swatch fans, notebooks and blank paper on a bright orange desk
 faqs:
   - question: 'How many colours should a brand have?'
     answer: 'Four to six is enough for most small businesses: one primary colour, two to four neutrals for text and backgrounds, and one accent. Add three functional colours for success, warning and error states if you have forms or an app. A larger palette just needs more rules to keep it consistent.'

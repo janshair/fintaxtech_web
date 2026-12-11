@@ -8,8 +8,8 @@ pubDate: 2026-09-22
 author: FinTaxTech Ltd.
 category: Mobile App Development
 tags: [App maintenance, Post-launch support, Mobile apps]
-featuredImage: ../../assets/blog/mobile-app-maintenance-after-launch/mobile-app-maintenance-after-launch-hero.png
-imageAlt: A smartphone at the centre of a loop of small maintenance tasks, with a calendar, a shield and a gear around it
+featuredImage: ../../assets/blog/mobile-app-maintenance-after-launch/mobile-app-maintenance-after-launch-hero.jpg
+imageAlt: A developer typing on a laptop with code on screen, wearing a wristwatch
 faqs:
   - question: 'How much does it cost to maintain a mobile app?'
     answer: 'There is no universal figure worth quoting. The effort depends on the platforms you support, whether there is a backend, how many third-party services are involved, how often you release and the response times you need. A simple offline staff app needs far less than a customer app with accounts and payments.'

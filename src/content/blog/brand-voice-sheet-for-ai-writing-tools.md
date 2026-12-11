@@ -8,8 +8,8 @@ pubDate: 2026-12-03
 author: FinTaxTech Ltd.
 category: Branding and Graphic Design
 tags: [brand voice, style guide, AI writing]
-featuredImage: ../../assets/blog/brand-voice-sheet-for-ai-writing-tools/brand-voice-sheet-for-ai-writing-tools-hero.png
-imageAlt: A flat vector illustration of a one-page checklist in the centre with a speech bubble of wavy lines on one side and a speech bubble of plain lines on the other
+featuredImage: ../../assets/blog/brand-voice-sheet-for-ai-writing-tools/brand-voice-sheet-for-ai-writing-tools-hero.jpg
+imageAlt: A person writing notes in a notebook at a wooden table next to a laptop and a phone
 faqs:
   - question: 'What style guidelines should I set for an AI writing assistant?'
     answer: 'Give it a short sheet containing four tone words with a "but not" for each, matched do and don''t examples, a list of banned phrases with plainer replacements, one or two sample rewrites, and hard limits such as never inventing figures, prices or client names.'

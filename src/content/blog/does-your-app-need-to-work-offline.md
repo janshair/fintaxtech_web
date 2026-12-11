@@ -9,8 +9,8 @@ updatedDate: 2026-10-30
 author: FinTaxTech Ltd.
 category: Mobile App Development
 tags: [Offline apps, App planning, Mobile experience]
-featuredImage: ../../assets/blog/does-your-app-need-to-work-offline/does-your-app-need-to-work-offline-hero.png
-imageAlt: Illustration of a phone showing a broken signal symbol beside a stack of saved items and a cloud connected by a dotted line
+featuredImage: ../../assets/blog/does-your-app-need-to-work-offline/does-your-app-need-to-work-offline-hero.jpg
+imageAlt: A woman in a white hard hat checking a tablet inside an unfinished building
 faqs:
   - question: 'Does an app work without an internet connection?'
     answer: 'Only the parts designed to. Most apps need a connection for live information, payments and bookings. An app can be built to show saved content, or to let people record work and send it later, but that has to be decided and built deliberately.'

@@ -8,8 +8,8 @@ pubDate: 2026-10-11
 author: FinTaxTech Ltd.
 category: Branding and Graphic Design
 tags: [design feedback, logo design, branding]
-featuredImage: ../../assets/blog/giving-useful-design-feedback/giving-useful-design-feedback-hero.png
-imageAlt: Flat illustration of a design page on the left with three blue numbered markers pointing to different parts of it, and a checklist card on the right with ticked and unticked lines
+featuredImage: ../../assets/blog/giving-useful-design-feedback/giving-useful-design-feedback-hero.jpg
+imageAlt: A team gathered around a table reviewing printed designs and colour samples
 faqs:
   - question: 'How do I tell a designer I do not like the design?'
     answer: 'Say it, then give a reason. Follow the feeling with what you notice and why it worries you, such as the symbol and the name seeming to belong to different brands. Honest reactions matter because you will live with the result, but a reason gives the designer something to act on.'

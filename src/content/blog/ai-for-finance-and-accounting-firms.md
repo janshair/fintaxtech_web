@@ -8,8 +8,8 @@ pubDate: 2026-11-21
 author: FinTaxTech Ltd.
 category: AI Automation
 tags: [AI in finance, Accounting firms, AI automation]
-featuredImage: ../../assets/blog/ai-for-finance-and-accounting-firms/ai-for-finance-and-accounting-firms-hero.png
-imageAlt: Illustration of an invoice and a bank card beside a magnifying glass over a column of figures, with a blue tick
+featuredImage: ../../assets/blog/ai-for-finance-and-accounting-firms/ai-for-finance-and-accounting-firms-hero.jpg
+imageAlt: A person using a calculator and pen over a stack of financial documents
 faqs:
   - question: 'Can AI do bookkeeping for a small business?'
     answer: 'AI can speed up parts of it, such as reading invoices and receipts and suggesting categories, but it does not replace a bookkeeper or accountant. Extracted figures need checking against the source, and the books themselves should stay in proper accounting software, reviewed by someone who understands them.'

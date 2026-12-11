@@ -8,8 +8,8 @@ pubDate: 2026-09-25
 author: FinTaxTech Ltd.
 category: Website Design and Development
 tags: [website redesign, rebuild, planning]
-featuredImage: ../../assets/blog/redesign-or-rebuild-business-website/redesign-or-rebuild-business-website-hero.png
-imageAlt: Flat vector illustration of an old browser window beside a partly assembled new one, with blocks moving across to a fresh layout grid
+featuredImage: ../../assets/blog/redesign-or-rebuild-business-website/redesign-or-rebuild-business-website-hero.jpg
+imageAlt: Hands typing on a laptop beside a takeaway coffee, a notebook and a phone
 faqs:
   - question: 'How often should you rebuild your website?'
     answer: 'There is no set interval. A site built sensibly a few years ago, on a platform that is still supported, often needs only a content update and routine maintenance. Rebuild when the foundations fail: an unsupported platform, a structure that no longer matches the business, or functions it cannot carry.'

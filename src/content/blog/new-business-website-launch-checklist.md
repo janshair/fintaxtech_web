@@ -8,8 +8,8 @@ pubDate: 2026-09-13
 author: FinTaxTech Ltd.
 category: Website Design and Development
 tags: [Website planning, Launch checklist, New businesses]
-featuredImage: ../../assets/blog/new-business-website-launch-checklist/new-business-website-launch-checklist-hero.png
-imageAlt: Illustration of a website layout, mobile preview and completed launch checklist
+featuredImage: ../../assets/blog/new-business-website-launch-checklist/new-business-website-launch-checklist-hero.jpg
+imageAlt: A smiling shop owner in an apron holding a crate of oranges at the door of his shop
 faqs:
   - question: 'What information must a UK limited company show on its website?'
     answer: 'The full company name, including Limited or Ltd, the registered number, the registered office address and where the company is registered. VAT-registered businesses must show their VAT number on VAT invoices; whether it belongs on the website depends on the business. Check the gov.uk guidance for your own case.'

@@ -8,8 +8,8 @@ pubDate: 2026-09-15
 author: FinTaxTech Ltd.
 category: Mobile App Development
 tags: [Mobile apps, Mobile websites, Product planning]
-featuredImage: ../../assets/blog/mobile-app-or-mobile-friendly-website/mobile-app-or-mobile-friendly-website-hero.png
-imageAlt: A website and an app shown as equally valid paths to a mobile experience
+featuredImage: ../../assets/blog/mobile-app-or-mobile-friendly-website/mobile-app-or-mobile-friendly-website-hero.jpg
+imageAlt: Hands holding a smartphone in front of a desktop computer screen showing a photo gallery
 faqs:
   - question: 'Do I need an app for my business?'
     answer: 'Only if customers will use it often, or it needs something a website cannot do well, such as offline working, timely notifications or particular device features. If people find you by searching and contact you occasionally, a mobile-friendly website is usually the better first step.'

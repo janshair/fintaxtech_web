@@ -8,8 +8,8 @@ pubDate: 2026-10-18
 author: FinTaxTech Ltd.
 category: AI Automation
 tags: [document preparation, ai automation, business documents]
-featuredImage: ../../assets/blog/prepare-documents-for-ai-assisted-work/prepare-documents-for-ai-assisted-work-hero.png
-imageAlt: Flat illustration of scattered, skewed paper sheets passing through a checklist frame with blue ticks and emerging as a neat aligned stack of pages
+featuredImage: ../../assets/blog/prepare-documents-for-ai-assisted-work/prepare-documents-for-ai-assisted-work-hero.jpg
+imageAlt: Hands flicking through paper files in a desk organiser
 faqs:
   - question: 'Can AI read scanned documents and handwriting?'
     answer: 'Often, but only as well as the scan allows. Scans need to be straight, complete and sharp enough to read the small print. Handwriting is a useful test: if you struggle to read it, a tool is likely to struggle too. Flag anything unclear rather than hoping it works out.'

@@ -8,8 +8,8 @@ pubDate: 2026-12-11
 author: FinTaxTech Ltd.
 category: Website Design and Development
 tags: [AI search, SEO basics, website content]
-featuredImage: ../../assets/blog/get-mentioned-by-chatgpt-and-google-ai-overviews/get-mentioned-by-chatgpt-and-google-ai-overviews-hero.png
-imageAlt: Flat vector illustration of a website page with a clear question and answer block, a map pin and a checklist, feeding a speech bubble that quotes the page
+featuredImage: ../../assets/blog/get-mentioned-by-chatgpt-and-google-ai-overviews/get-mentioned-by-chatgpt-and-google-ai-overviews-hero.jpg
+imageAlt: A person searching on a smartphone at a cafe table with mugs and woven placemats
 faqs:
   - question: 'Do small businesses really need to worry about AI search?'
     answer: 'It is worth awareness, not alarm. More people ask AI tools for recommendations, but the groundwork is the same as for ordinary search: a crawlable site, clear answers and accurate business details. If your website already serves customers well, you are most of the way there.'

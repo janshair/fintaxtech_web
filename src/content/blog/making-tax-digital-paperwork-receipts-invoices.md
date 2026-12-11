@@ -8,8 +8,8 @@ pubDate: 2026-12-09
 author: FinTaxTech Ltd.
 category: AI Automation
 tags: [Making Tax Digital, bookkeeping paperwork, document extraction]
-featuredImage: ../../assets/blog/making-tax-digital-paperwork-receipts-invoices/making-tax-digital-paperwork-receipts-invoices-hero.png
-imageAlt: Flat vector illustration of loose paper receipts and invoices being gathered into a tidy digital ledger on a laptop screen
+featuredImage: ../../assets/blog/making-tax-digital-paperwork-receipts-invoices/making-tax-digital-paperwork-receipts-invoices-hero.jpg
+imageAlt: A hand holding a company invoice on a clipboard
 faqs:
   - question: 'Do I need to scan every paper receipt for Making Tax Digital?'
     answer: 'The rules centre on keeping digital records of your income and expenses, not on scanning everything. Many people photograph or scan receipts anyway, so the details are easy to record and the original is easy to find. Check HMRC guidance or ask your accountant what you must keep.'

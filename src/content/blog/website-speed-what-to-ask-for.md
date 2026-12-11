@@ -8,8 +8,8 @@ pubDate: 2026-12-01
 author: FinTaxTech Ltd.
 category: Website Design and Development
 tags: [Website speed, Performance, Website planning]
-featuredImage: ../../assets/blog/website-speed-what-to-ask-for/website-speed-what-to-ask-for-hero.png
-imageAlt: Illustration of a browser window beside a stopwatch, with a simple loading bar nearly complete
+featuredImage: ../../assets/blog/website-speed-what-to-ask-for/website-speed-what-to-ask-for-hero.jpg
+imageAlt: A woman sitting on a bench looking at her phone in a quiet corridor
 faqs:
   - question: 'What is a good loading time for a business website?'
     answer: 'Google suggests the main content of a page should appear within 2.5 seconds for most visitors, judged at the 75th percentile of real page loads. Treat that as a sensible target rather than a promise, because real results depend on visitors'' phones, networks and the page itself.'

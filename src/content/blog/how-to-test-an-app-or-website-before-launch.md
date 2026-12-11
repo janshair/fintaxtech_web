@@ -8,8 +8,8 @@ pubDate: 2026-12-02
 author: FinTaxTech Ltd.
 category: Mobile App Development
 tags: [Software testing, User acceptance testing, App launch]
-featuredImage: ../../assets/blog/how-to-test-an-app-or-website-before-launch/how-to-test-an-app-or-website-before-launch-hero.png
-imageAlt: A smartphone and a browser window beside a clipboard of checkboxes, two of them ticked, with a magnifying glass over the phone screen
+featuredImage: ../../assets/blog/how-to-test-an-app-or-website-before-launch/how-to-test-an-app-or-website-before-launch-hero.jpg
+imageAlt: A tablet and a smartphone on a dark metal table beside a potted plant
 faqs:
   - question: 'How long should testing take before an app or website launches?'
     answer: 'There is no fixed figure worth quoting. It depends on how many screens and user journeys there are, how many devices you support, whether payments or accounts are involved and how quickly problems are fixed. Plan time for at least one full round of your own checks, fixes, and a second look at whatever was fixed.'

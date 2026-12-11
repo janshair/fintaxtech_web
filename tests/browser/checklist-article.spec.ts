@@ -9,7 +9,7 @@ const seoTitle = 'Mobile App Requirements Checklist | App Developer Scotland | F
 const description =
   "Define your app's users, platforms, essential features, data, integrations, ownership and ongoing support before requesting a mobile app development quotation in the UK.";
 const alts = [
-  'A mobile phone beside a completed project-planning checklist',
+  'A desk with an open notebook, sticky notes, a laptop and a potted plant',
   'Three selected features for version one beside seven ideas reserved for later',
   'Seven completed items and four remaining items in a project checklist',
 ];

@@ -8,8 +8,8 @@ pubDate: 2026-10-04
 author: FinTaxTech Ltd.
 category: Website Design and Development
 tags: [Website copy, Content planning, Customer questions]
-featuredImage: ../../assets/blog/website-copy-that-answers-customer-questions/website-copy-that-answers-customer-questions-hero.png
-imageAlt: Illustration of a web page layout with speech bubbles on one side being matched to content blocks on the other
+featuredImage: ../../assets/blog/website-copy-that-answers-customer-questions/website-copy-that-answers-customer-questions-hero.jpg
+imageAlt: A shop assistant in an apron answering a customer's question at a wooden counter
 faqs:
   - question: 'What should I write on my website home page?'
     answer: 'Start with what you do and who it is for, in plain words a stranger would understand. The heading and the first sentence do most of the work, because visitors skim. Then point people towards your main services and one clear next step.'

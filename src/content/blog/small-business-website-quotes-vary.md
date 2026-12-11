@@ -8,8 +8,8 @@ pubDate: 2026-09-20
 author: FinTaxTech Ltd.
 category: Website Design and Development
 tags: [Website pricing, Project scope, Small business websites]
-featuredImage: ../../assets/blog/small-business-website-quotes-vary/small-business-website-quotes-vary-hero.png
-imageAlt: Two website proposals of different lengths side by side, one listing far more deliverables than the other
+featuredImage: ../../assets/blog/small-business-website-quotes-vary/small-business-website-quotes-vary-hero.jpg
+imageAlt: A hand using a calculator next to printed documents and a keyboard on a wooden desk
 faqs:
   - question: 'How much does a small business website cost in the UK?'
     answer: 'It depends on what is included, which is why quotes differ so widely. Pages and layouts, copywriting, custom design, integrations, a CMS and aftercare all change the figure. A written brief sent to every supplier is the only way to get prices you can compare.'

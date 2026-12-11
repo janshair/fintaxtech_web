@@ -8,8 +8,8 @@ pubDate: 2026-11-10
 author: FinTaxTech Ltd.
 category: AI Automation
 tags: [ai summaries, documents, ai automation]
-featuredImage: ../../assets/blog/ai-summaries-of-long-documents/ai-summaries-of-long-documents-hero.png
-imageAlt: Flat illustration of a tall stack of document pages on the left narrowing through a blue line into one short summary card on the right
+featuredImage: ../../assets/blog/ai-summaries-of-long-documents/ai-summaries-of-long-documents-hero.jpg
+imageAlt: A hand highlighting lines of a printed contract with a yellow highlighter
 faqs:
   - question: 'Can I trust an AI summary of a contract?'
     answer: 'Use it to prepare, not to decide. A summary can drop a deadline or condition, or slightly change the wording. Contracts with significant obligations, regulatory notices and anything with legal or financial weight should still be read in full by a person, with professional advice where it matters.'

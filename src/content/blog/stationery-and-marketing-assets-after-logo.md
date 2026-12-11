@@ -8,8 +8,8 @@ pubDate: 2026-09-24
 author: FinTaxTech Ltd.
 category: Branding and Graphic Design
 tags: [branding, stationery, print]
-featuredImage: ../../assets/blog/stationery-and-marketing-assets-after-logo/stationery-and-marketing-assets-after-logo-hero.png
-imageAlt: Flat illustration of branded business assets arranged in a grid - a letterhead, an invoice, a laptop showing an email signature, an envelope, two business cards and a pen
+featuredImage: ../../assets/blog/stationery-and-marketing-assets-after-logo/stationery-and-marketing-assets-after-logo-hero.jpg
+imageAlt: A blank card held by a black clip on a cork board, beside a keyboard
 faqs:
   - question: 'Do I still need business cards?'
     answer: 'For most businesses, yes. A business card is still useful for handing over contact details in person, and it is usually the cheapest branded item you will buy. Keep it to the details you genuinely want someone to use, because a crowded card gets ignored.'

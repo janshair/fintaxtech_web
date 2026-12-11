@@ -8,8 +8,8 @@ pubDate: 2026-09-18
 author: FinTaxTech Ltd.
 category: Mobile App Development
 tags: [App pricing, Project scope, Mobile apps]
-featuredImage: ../../assets/blog/why-mobile-app-quotes-vary/why-mobile-app-quotes-vary-hero.png
-imageAlt: Three mobile phones showing progressively more complex app layouts
+featuredImage: ../../assets/blog/why-mobile-app-quotes-vary/why-mobile-app-quotes-vary-hero.jpg
+imageAlt: A woman writing app ideas on a green chalkboard covered in sticky notes
 faqs:
   - question: 'How much does it cost to build a mobile app in the UK?'
     answer: 'There is no meaningful figure without a scope. A single-screen tool for a few staff and a customer app with accounts, payments and an admin dashboard are both apps, but they are not the same job. A written brief is what turns a guess into a quote you can compare.'

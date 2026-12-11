@@ -8,8 +8,8 @@ pubDate: 2026-09-23
 author: FinTaxTech Ltd.
 category: Branding and Graphic Design
 tags: [brand guidelines, brand identity, small business]
-featuredImage: ../../assets/blog/what-to-include-in-brand-guidelines/what-to-include-in-brand-guidelines-hero.png
-imageAlt: Flat illustration of an open brand guidelines document beside colour swatch cards, a type sample sheet and a logo spacing diagram
+featuredImage: ../../assets/blog/what-to-include-in-brand-guidelines/what-to-include-in-brand-guidelines-hero.jpg
+imageAlt: A woman holding up an open blank book in front of her face
 faqs:
   - question: 'What should be included in brand guidelines?'
     answer: 'At minimum: approved logo versions with clear space and minimum size, exact colour values for screen and print, typefaces with fallbacks, imagery direction, examples of incorrect use, and where the master files are kept. Growing businesses add tone of voice, layout rules, application examples and a version history.'

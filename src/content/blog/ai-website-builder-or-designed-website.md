@@ -8,8 +8,8 @@ pubDate: 2026-12-08
 author: FinTaxTech Ltd.
 category: Website Design and Development
 tags: [AI website builder, web design, comparison]
-featuredImage: ../../assets/blog/ai-website-builder-or-designed-website/ai-website-builder-or-designed-website-hero.png
-imageAlt: Flat vector illustration of two paths leading to a website window, one a quick draft assembled from blocks and the other a carefully planned layout grid
+featuredImage: ../../assets/blog/ai-website-builder-or-designed-website/ai-website-builder-or-designed-website-hero.jpg
+imageAlt: A designer in a grey jumper sketching a web page layout by hand with a black pen
 faqs:
   - question: 'Can I start with an AI website builder and move to a custom site later?'
     answer: 'Yes, many businesses do. Keep your own copy, images and logo files outside the builder, and own your domain name, so nothing is trapped. A later rebuild is then a fresh start with your material ready, not a rescue of something awkward to extract.'

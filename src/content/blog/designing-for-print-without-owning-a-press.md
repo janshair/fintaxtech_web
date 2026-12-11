@@ -8,8 +8,8 @@ pubDate: 2026-10-06
 author: FinTaxTech Ltd.
 category: Branding and Graphic Design
 tags: [print, artwork, branding]
-featuredImage: ../../assets/blog/designing-for-print-without-owning-a-press/designing-for-print-without-owning-a-press-hero.png
-imageAlt: Flat illustration of a sheet of artwork with crop marks and a ruler beside a stack of trimmed cards and a magnifying loupe
+featuredImage: ../../assets/blog/designing-for-print-without-owning-a-press/designing-for-print-without-owning-a-press-hero.jpg
+imageAlt: Printed conference programmes with teal stripes fanned out on a dark wooden surface
 faqs:
   - question: 'What does print-ready mean?'
     answer: 'It means ready for a particular printer''s process, not a universal standard. A print-ready file is usually built to the trim size with bleed added, keeps key content inside the safe area, uses the colour mode the printer asks for, and has fonts embedded or converted to shapes.'

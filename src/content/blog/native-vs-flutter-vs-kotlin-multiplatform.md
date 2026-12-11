@@ -8,8 +8,8 @@ pubDate: 2026-09-09
 author: FinTaxTech Ltd.
 category: Mobile App Development
 tags: [Android, iOS, Flutter, Kotlin Multiplatform, App planning]
-featuredImage: ../../assets/blog/native-vs-flutter-vs-kotlin-multiplatform/mobile-platforms.webp
-imageAlt: Three phones displaying Android and Apple, Flutter, and Kotlin logos
+featuredImage: ../../assets/blog/native-vs-flutter-vs-kotlin-multiplatform/mobile-platforms.jpg
+imageAlt: Two people at a wooden table with open notebooks, a phone and cups of coffee
 faqs:
   - question: 'What does native app mean?'
     answer: 'A native app is built specifically for one platform, such as iPhone or Android, using that platform''s own language and tools: Swift for iOS and Kotlin for Android. It is installed from the platform''s app store and uses the platform''s own interface components.'

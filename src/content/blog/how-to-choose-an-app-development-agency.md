@@ -8,8 +8,8 @@ pubDate: 2026-11-23
 author: FinTaxTech Ltd.
 category: Mobile App Development
 tags: [App agencies, App planning, Choosing a developer]
-featuredImage: ../../assets/blog/how-to-choose-an-app-development-agency/how-to-choose-an-app-development-agency-hero.png
-imageAlt: Illustration of a phone outline beside a checklist card with ticks and a blue badge with a star
+featuredImage: ../../assets/blog/how-to-choose-an-app-development-agency/how-to-choose-an-app-development-agency-hero.jpg
+imageAlt: Three professionals discussing a project over coffee at a desk in a stylish office
 faqs:
   - question: 'Should I hire a freelancer or an agency to build my app?'
     answer: 'It depends on the size of the app and how much support you need. A freelancer can suit a small, well-defined app. An agency usually covers design, development, testing and support together. Whichever you choose, ask the same questions about evidence, testing, ownership and support after launch.'

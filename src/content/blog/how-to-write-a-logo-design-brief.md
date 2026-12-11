@@ -8,8 +8,8 @@ pubDate: 2026-09-16
 author: FinTaxTech Ltd.
 category: Branding and Graphic Design
 tags: [Logo design, Design briefs, Branding]
-featuredImage: ../../assets/blog/how-to-write-a-logo-design-brief/how-to-write-a-logo-design-brief-hero.png
-imageAlt: A completed design brief leading to a group of possible abstract logo directions
+featuredImage: ../../assets/blog/how-to-write-a-logo-design-brief/how-to-write-a-logo-design-brief-hero.jpg
+imageAlt: A designer sketching logo ideas in a spiral notebook
 faqs:
   - question: 'How long should a logo design brief be?'
     answer: 'It does not need to be long. It should contain the things only you know: what your business does, who you are trying to reach, where the logo will appear and who decides when it is finished. Honest gaps are more useful than padded guesses, because a designer can ask about a gap.'

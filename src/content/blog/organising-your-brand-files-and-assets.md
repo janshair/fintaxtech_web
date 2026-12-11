@@ -8,8 +8,8 @@ pubDate: 2026-10-15
 author: FinTaxTech Ltd.
 category: Branding and Graphic Design
 tags: [brand assets, file organisation, branding]
-featuredImage: ../../assets/blog/organising-your-brand-files-and-assets/organising-your-brand-files-and-assets-hero.png
-imageAlt: Flat illustration of a folder opening to reveal a tidy stack of file cards, with a smaller folder and a checklist card beside it
+featuredImage: ../../assets/blog/organising-your-brand-files-and-assets/organising-your-brand-files-and-assets-hero.jpg
+imageAlt: A black ring binder, notebooks, sticky notes and coffee cups on a wooden table
 faqs:
   - question: 'Where should a small business store its logo and brand files?'
     answer: 'In shared cloud storage, in an account the business controls rather than a personal one that disappears when someone leaves. Let most people view and download, limit editing to one or two people, and make sure the folder is covered by your existing backups.'

@@ -8,8 +8,8 @@ pubDate: 2026-11-17
 author: FinTaxTech Ltd.
 category: Branding and Graphic Design
 tags: [brand templates, brand consistency, design handover]
-featuredImage: ../../assets/blog/brand-templates-your-team-can-reuse/brand-templates-your-team-can-reuse-hero.png
-imageAlt: Flat illustration of three matching page layouts, with a blue content block being placed into the central one
+featuredImage: ../../assets/blog/brand-templates-your-team-can-reuse/brand-templates-your-team-can-reuse-hero.jpg
+imageAlt: Overhead view of a team around a wooden table covered with printed design layouts and a desktop computer
 faqs:
   - question: 'What brand templates does a small business actually need?'
     answer: 'Start with whatever your team makes most often. For many businesses that means a slide deck, a quote or proposal layout, a letterhead or document cover and a handful of social post layouts. Add more only when people keep asking for them or keep improvising.'

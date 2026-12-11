@@ -8,8 +8,8 @@ pubDate: 2026-11-24
 author: FinTaxTech Ltd.
 category: Mobile App Development
 tags: [Wireframes, App planning, App design]
-featuredImage: ../../assets/blog/app-wireframes-before-you-build/app-wireframes-before-you-build-hero.png
-imageAlt: Illustration of three plain phone outlines with simple boxes and lines, linked by arrows, beside a pencil
+featuredImage: ../../assets/blog/app-wireframes-before-you-build/app-wireframes-before-you-build-hero.jpg
+imageAlt: Close-up of hand-drawn app wireframes on white paper
 faqs:
   - question: 'What is the difference between a wireframe and a prototype?'
     answer: 'A wireframe is a static sketch of screens showing layout and content. A prototype links those screens so you can tap through them as if the app worked. Wireframes settle what each screen holds; prototypes help you test whether the journey between screens makes sense.'

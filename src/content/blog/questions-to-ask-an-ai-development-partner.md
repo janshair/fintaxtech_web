@@ -8,8 +8,8 @@ pubDate: 2026-11-22
 author: FinTaxTech Ltd.
 category: AI Automation
 tags: [AI suppliers, AI planning, Due diligence]
-featuredImage: ../../assets/blog/questions-to-ask-an-ai-development-partner/questions-to-ask-an-ai-development-partner-hero.png
-imageAlt: Illustration of a clipboard with a ticked checklist beside two speech bubbles, one of them blue
+featuredImage: ../../assets/blog/questions-to-ask-an-ai-development-partner/questions-to-ask-an-ai-development-partner-hero.jpg
+imageAlt: Two men talking across a small table with a laptop and a coffee in an office
 faqs:
   - question: 'What is the difference between an AI agency and an AI consultant?'
     answer: 'The labels overlap and are used loosely. In general, a consultant advises on what to do, while an agency or studio also builds or runs the work. What matters more than the label is what they will actually deliver, so ask for the deliverables in writing whichever term they use.'

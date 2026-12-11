@@ -8,8 +8,8 @@ pubDate: 2026-10-19
 author: FinTaxTech Ltd.
 category: Branding and Graphic Design
 tags: [brand imagery, photography, branding]
-featuredImage: ../../assets/blog/choosing-photography-and-imagery-for-your-brand/choosing-photography-and-imagery-for-your-brand-hero.png
-imageAlt: Flat illustration of three framed picture cards in a row on a wall, with a blue circle sun in the first, a hill shape in the second and a checkmark tag hanging from the third
+featuredImage: ../../assets/blog/choosing-photography-and-imagery-for-your-brand/choosing-photography-and-imagery-for-your-brand-hero.jpg
+imageAlt: A photographer setting up a product photoshoot in a studio with lights and a beige backdrop
 faqs:
   - question: 'Can I use images I found on Google on my website?'
     answer: 'Not without checking. A picture being easy to find online does not make it free to use. Photographs are normally protected by copyright, and the owner''s permission is generally needed. Find out who made the image and what its licence allows first. This is general information, not legal advice.'

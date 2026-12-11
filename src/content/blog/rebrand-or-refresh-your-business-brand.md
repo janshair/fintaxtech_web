@@ -8,8 +8,8 @@ pubDate: 2026-10-08
 author: FinTaxTech Ltd.
 category: Branding and Graphic Design
 tags: [rebrand, brand refresh, branding]
-featuredImage: ../../assets/blog/rebrand-or-refresh-your-business-brand/rebrand-or-refresh-your-business-brand-hero.png
-imageAlt: Flat illustration of a dashed rough sketch of a shape on the left and a clean solid blue version on the right, with a pencil and four colour swatches below
+featuredImage: ../../assets/blog/rebrand-or-refresh-your-business-brand/rebrand-or-refresh-your-business-brand-hero.jpg
+imageAlt: A green OPEN sign hanging in the glass door of a shop
 faqs:
   - question: 'Do we need a type refresh or a full rebrand?'
     answer: 'If the idea behind the brand is still right and only the typeface, colours or layout look dated, a refresh is usually enough. A full rebrand is worth considering when your customers, services, name or market position have changed and the brand no longer describes the business.'

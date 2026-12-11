@@ -8,8 +8,8 @@ pubDate: 2026-09-27
 author: FinTaxTech Ltd.
 category: AI Automation
 tags: [AI-assisted content, Confidentiality, Data protection]
-featuredImage: ../../assets/blog/ai-confidential-business-documents/ai-confidential-business-documents-hero.png
-imageAlt: A flat illustration of a document being sorted into three trays, with one page partly covered by a blue redaction bar
+featuredImage: ../../assets/blog/ai-confidential-business-documents/ai-confidential-business-documents-hero.jpg
+imageAlt: A pale teal document box full of paper files on a wooden table
 faqs:
   - question: 'Is it safe to put client documents into an AI tool like ChatGPT or Claude?'
     answer: 'Not without the client''s permission and a check of the tool''s terms. Information that belongs to someone else stays with you unless you are allowed to share it. Terms also differ between free consumer plans and business plans, so read the current data terms for the plan you actually use.'

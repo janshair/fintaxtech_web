@@ -8,8 +8,8 @@ pubDate: 2026-09-28
 author: FinTaxTech Ltd.
 category: Mobile App Development
 tags: [mobile apps, ux design, accessibility]
-featuredImage: ../../assets/blog/mobile-app-ux-basics/mobile-app-ux-basics-hero.png
-imageAlt: Flat vector illustration of a phone screen broken into simple interface blocks, with a hand tapping a button and arrows showing the path between screens
+featuredImage: ../../assets/blog/mobile-app-ux-basics/mobile-app-ux-basics-hero.jpg
+imageAlt: Close-up of a hand tapping through an app on a smartphone
 faqs:
   - question: 'Is UX the same as how an app looks?'
     answer: 'No. UX is the whole path a person takes through your app: what they see first, what they tap, what happens next and how they feel about it. Visual design is how it looks. An app can look polished and still be exhausting to use.'

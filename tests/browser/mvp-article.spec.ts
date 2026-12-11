@@ -9,7 +9,7 @@ const seoTitle = 'MVP vs Full Mobile App: What Should UK Businesses Build First?
 const description =
   'Learn whether your business should begin with an MVP or a fuller mobile app, what the first release must include, and which features can wait. Guidance from a Dundee-based app developer.';
 const alts = [
-  'A focused mobile app beside a broader app containing multiple feature modules',
+  'Two colleagues arranging sticky notes on a glass wall in a plant-filled office',
   'Five connected steps representing the core journey, surrounded by six optional ideas',
 ];
 

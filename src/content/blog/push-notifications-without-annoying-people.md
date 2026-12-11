@@ -8,8 +8,8 @@ pubDate: 2026-10-07
 author: FinTaxTech Ltd.
 category: Mobile App Development
 tags: [push notifications, mobile apps, app planning]
-featuredImage: ../../assets/blog/push-notifications-without-annoying-people/push-notifications-without-annoying-people-hero.png
-imageAlt: Flat vector illustration of a phone with a few calm notification cards above it, one marked with a blue dot, beside a small bell and a toggle switch turned on
+featuredImage: ../../assets/blog/push-notifications-without-annoying-people/push-notifications-without-annoying-people-hero.jpg
+imageAlt: A hand picking up a smartphone from a windowsill next to a smartwatch
 faqs:
   - question: 'Why do people turn off app notifications?'
     answer: 'Usually because messages arrive too often or are about nothing in particular. Promotional messages cause most of the annoyance. Essential ones, such as a booking confirmation or a dispatched order, are rarely resented, which is why it helps to separate the types and let people switch promotions off.'

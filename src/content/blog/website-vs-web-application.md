@@ -8,8 +8,8 @@ pubDate: 2026-09-11
 author: FinTaxTech Ltd.
 category: Website Design and Development
 tags: [Websites, Web applications, Project planning]
-featuredImage: ../../assets/blog/website-vs-web-application/website-vs-web-application-hero.webp
-imageAlt: A content-led business website beside a task-led web application dashboard
+featuredImage: ../../assets/blog/website-vs-web-application/website-vs-web-application-hero.jpg
+imageAlt: A developer working on two laptops, one showing code, on a wooden desk
 faqs:
   - question: 'Is a website with a login a web application?'
     answer: 'Not automatically. A login alone does not define a web application, but ongoing tasks tied to each user are a strong signal. If people return to manage their own data, bookings or documents, you are describing an application, with the security and upkeep that implies.'

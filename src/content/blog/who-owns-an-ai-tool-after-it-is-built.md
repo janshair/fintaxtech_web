@@ -8,8 +8,8 @@ pubDate: 2026-12-07
 author: FinTaxTech Ltd.
 category: AI Automation
 tags: [AI handover, ownership, documentation]
-featuredImage: ../../assets/blog/who-owns-an-ai-tool-after-it-is-built/who-owns-an-ai-tool-after-it-is-built-hero.png
-imageAlt: A flat vector illustration of a folder, a document with a ticked checklist in the centre and an arrow pointing to a key
+featuredImage: ../../assets/blog/who-owns-an-ai-tool-after-it-is-built/who-owns-an-ai-tool-after-it-is-built-hero.jpg
+imageAlt: Two people passing documents across a table next to a laptop
 faqs:
   - question: 'What documents should come with a finished AI tool?'
     answer: 'It should list the accounts and access, the instructions the AI follows, your data and how it is stored, the connections to other services, the third-party tools and their terms, and a short runbook. Ask to see an example handover list before you agree to a project.'

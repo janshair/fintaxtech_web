@@ -8,8 +8,8 @@ pubDate: 2026-09-19
 author: FinTaxTech Ltd.
 category: AI Automation
 tags: [AI-assisted content, Business documents, Content services]
-featuredImage: ../../assets/blog/ai-content-services-six-examples/ai-content-services-six-examples-hero.png
-imageAlt: Business documents passing through a review checkpoint into six structured content outputs
+featuredImage: ../../assets/blog/ai-content-services-six-examples/ai-content-services-six-examples-hero.jpg
+imageAlt: A person writing in a notebook beside a laptop and a cup of coffee on a cafe table
 faqs:
   - question: 'Is AI-generated content ready to publish as it is?'
     answer: 'No. We plan the work before using AI to help draft it. A person traces claims back to your documents and flags anything missing, inconsistent or out of date. You confirm the facts before the content is used.'

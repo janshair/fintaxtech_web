@@ -8,8 +8,8 @@ pubDate: 2026-11-19
 author: FinTaxTech Ltd.
 category: AI Automation
 tags: [AI workflows, Automation, AI planning]
-featuredImage: ../../assets/blog/build-or-buy-an-ai-workflow/build-or-buy-an-ai-workflow-hero.png
-imageAlt: Illustration of a path splitting three ways towards a ready-made box, a set of linked blocks and a blue custom-built block
+featuredImage: ../../assets/blog/build-or-buy-an-ai-workflow/build-or-buy-an-ai-workflow-hero.jpg
+imageAlt: A hand drawing a process flowchart in red marker on a whiteboard
 faqs:
   - question: 'Is Zapier good for AI automation?'
     answer: 'It can be a good fit when a task moves data between apps the platform already connects to, and the AI step is simple, such as summarising or sorting a message. It is less suited to tasks that need your own documents, detailed rules, careful checking or systems it cannot connect to.'

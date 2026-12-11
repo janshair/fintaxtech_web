@@ -8,8 +8,8 @@ pubDate: 2026-09-14
 author: FinTaxTech Ltd.
 category: Branding and Graphic Design
 tags: [Branding, Logo design, Brand identity]
-featuredImage: ../../assets/blog/logo-vs-brand-identity/logo-vs-brand-identity-hero.png
-imageAlt: One simple mark used consistently across colours, typography, stationery and a website
+featuredImage: ../../assets/blog/logo-vs-brand-identity/logo-vs-brand-identity-hero.jpg
+imageAlt: Blank stationery and kraft gift tags laid out on linen fabric
 faqs:
   - question: 'Is a logo the same as a brand?'
     answer: 'No. A logo is one component that identifies you. The brand identity is the wider system that makes everything look like it belongs to the same business: colours, typography, imagery, the way you write and the rules for using them.'

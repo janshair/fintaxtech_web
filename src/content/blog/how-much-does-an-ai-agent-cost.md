@@ -8,8 +8,8 @@ pubDate: 2026-11-18
 author: FinTaxTech Ltd.
 category: AI Automation
 tags: [AI agents, AI costs, AI planning]
-featuredImage: ../../assets/blog/how-much-does-an-ai-agent-cost/how-much-does-an-ai-agent-cost-hero.png
-imageAlt: Illustration of a long receipt beside a stack of coins and a small blue panel with a gear, connected by a dotted line
+featuredImage: ../../assets/blog/how-much-does-an-ai-agent-cost/how-much-does-an-ai-agent-cost-hero.jpg
+imageAlt: A person writing budget notes in a notebook beside a calculator and a laptop
 faqs:
   - question: 'Is it cheaper to use ChatGPT or Claude directly than to build an AI agent?'
     answer: 'For occasional, one-off tasks, often yes. A general assistant with a monthly subscription can summarise a document or draft a reply. A built agent becomes worth considering when the same task repeats, needs your own documents or systems, and must come out the same way every time.'

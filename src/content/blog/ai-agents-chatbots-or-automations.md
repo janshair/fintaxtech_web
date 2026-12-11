@@ -8,8 +8,8 @@ pubDate: 2026-12-10
 author: FinTaxTech Ltd.
 category: AI Automation
 tags: [AI agents, chatbots, automation]
-featuredImage: ../../assets/blog/ai-agents-chatbots-or-automations/ai-agents-chatbots-or-automations-hero.png
-imageAlt: A flat vector illustration of three white cards in a row, showing a speech bubble, a short chain of linked steps and a branching set of connected circles, joined by teal arrows
+featuredImage: ../../assets/blog/ai-agents-chatbots-or-automations/ai-agents-chatbots-or-automations-hero.jpg
+imageAlt: A shop owner in an orange beanie working on a laptop at the counter of a clothing shop
 faqs:
   - question: 'Is an AI agent just a smarter chatbot?'
     answer: 'Not quite. A chatbot mainly replies to messages. An agent is given a goal and can choose steps, use connected tools and carry on until it finishes or stops. That freedom is useful for open-ended work, but it also means more checking, clearer limits and a person who can step in.'

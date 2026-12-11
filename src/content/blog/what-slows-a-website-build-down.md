@@ -8,8 +8,8 @@ pubDate: 2026-10-03
 author: FinTaxTech Ltd.
 category: Website Design and Development
 tags: [Website planning, Launch timing, Content readiness]
-featuredImage: ../../assets/blog/what-slows-a-website-build-down/what-slows-a-website-build-down-hero.png
-imageAlt: Illustration of a website page layout with a path of stepping stones, one of them blocked by a pending item
+featuredImage: ../../assets/blog/what-slows-a-website-build-down/what-slows-a-website-build-down-hero.jpg
+imageAlt: A person marking dates on a large paper planner with a pen
 faqs:
   - question: 'How long does it take to build a website?'
     answer: 'It depends on the size of the site, how quickly decisions are made and how ready your content is, so a fixed number of weeks would be misleading. A ten-page brochure site and a booking system are very different jobs. Your written proposal should set out the stages.'

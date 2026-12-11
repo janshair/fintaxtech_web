@@ -8,8 +8,8 @@ pubDate: 2026-09-21
 author: FinTaxTech Ltd.
 category: Branding and Graphic Design
 tags: [Logo files, Brand handover, File formats]
-featuredImage: ../../assets/blog/logo-file-formats-explained/logo-file-formats-explained-hero.png
-imageAlt: One simple mark shown as several files of different sizes and colour treatments, fanned out from a single source
+featuredImage: ../../assets/blog/logo-file-formats-explained/logo-file-formats-explained-hero.jpg
+imageAlt: A graphic designer working on a desktop computer with a drawing tablet
 faqs:
   - question: 'What is the best file format for a logo?'
     answer: 'There is no single best format. A logo should originate as vector artwork, with SVG for websites, PNG with a transparent background for everyday use, and vector PDF or EPS for printers and signmakers. Which one to use depends on where the logo is going.'

@@ -8,8 +8,8 @@ pubDate: 2026-09-26
 author: FinTaxTech Ltd.
 category: Mobile App Development
 tags: [App launch, App Store, Google Play]
-featuredImage: ../../assets/blog/app-store-and-google-play-submission-checklist/app-store-and-google-play-submission-checklist-hero.png
-imageAlt: Flat vector illustration of a mobile phone beside a checklist and two review gates, representing app store submission preparation
+featuredImage: ../../assets/blog/app-store-and-google-play-submission-checklist/app-store-and-google-play-submission-checklist-hero.jpg
+imageAlt: A developer working on a laptop with code on screen, holding a smartphone beside a cup of coffee
 faqs:
   - question: 'How much does it cost to publish an app on the App Store and Google Play?'
     answer: 'At the time of writing, Apple lists its Developer Program at 99 US dollars per membership year, with prices varying by region, and Google lists a one-time registration fee of 25 US dollars for a Play Console account. Fees change, so check Apple''s and Google''s own pages before budgeting.'

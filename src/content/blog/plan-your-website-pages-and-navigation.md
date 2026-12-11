@@ -8,8 +8,8 @@ pubDate: 2026-10-17
 author: FinTaxTech Ltd.
 category: Website Design and Development
 tags: [Site structure, Navigation, Website planning]
-featuredImage: ../../assets/blog/plan-your-website-pages-and-navigation/plan-your-website-pages-and-navigation-hero.png
-imageAlt: Illustration of a home page connected to four main page cards, with smaller supporting pages beneath some of them, representing a website structure
+featuredImage: ../../assets/blog/plan-your-website-pages-and-navigation/plan-your-website-pages-and-navigation-hero.jpg
+imageAlt: A woman studying rows of sticky notes on a dark green wall
 faqs:
   - question: 'What pages should a small business website have?'
     answer: 'Most rely on a similar core: a home page saying what you do and for whom, services or products, an about page, a contact or enquiry page, and supporting pages such as pricing guidance, frequently asked questions and policies. A sole trader with one service may need far fewer.'

@@ -8,8 +8,8 @@ pubDate: 2026-09-17
 author: FinTaxTech Ltd.
 category: Website Design and Development
 tags: [Website ownership, Domains, Website planning]
-featuredImage: ../../assets/blog/who-owns-your-business-website/who-owns-your-business-website-hero.png
-imageAlt: Five panels representing a domain, hosting, website code, content and an access key
+featuredImage: ../../assets/blog/who-owns-your-business-website/who-owns-your-business-website-hero.jpg
+imageAlt: A hand signing a sheet of paper with a fountain pen
 faqs:
   - question: 'Who owns a domain name, me or my web designer?'
     answer: 'It depends whose name is on the registration and who controls the account. For a business website, the registrant should normally be your business, not the supplier, and you should have administrator access. If an agency registered it in its own name, transferring control later may take extra work.'

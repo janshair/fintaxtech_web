@@ -9,7 +9,7 @@ const title =
 const description =
   'Compare static websites, traditional CMS platforms and headless CMS options to choose the right content-management approach for your UK business.';
 const alts = [
-  'Three structured content documents flowing into a finished business website',
+  'A laptop showing a web page on a round wooden table in front of a bookcase',
   'Content moving from an editor through a build process into three static pages',
 ];
 const references = [

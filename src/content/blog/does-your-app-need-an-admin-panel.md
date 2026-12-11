@@ -8,8 +8,8 @@ pubDate: 2026-10-27
 author: FinTaxTech Ltd.
 category: Mobile App Development
 tags: [Admin panel, App planning, App management]
-featuredImage: ../../assets/blog/does-your-app-need-an-admin-panel/does-your-app-need-an-admin-panel-hero.png
-imageAlt: Illustration of a phone beside a desktop dashboard with toggles, a list of items and a pencil, joined by a dotted line
+featuredImage: ../../assets/blog/does-your-app-need-an-admin-panel/does-your-app-need-an-admin-panel-hero.jpg
+imageAlt: A woman working at her laptop while a colleague hands her a clipboard
 faqs:
   - question: 'Can I update my app''s content without a developer?'
     answer: 'Only if that was planned. With simple content editing or a full admin panel, your staff can change text, prices, images or opening hours themselves. Without either, every change is a request to the developer, with a wait and often a bill.'
