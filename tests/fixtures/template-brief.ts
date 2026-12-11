@@ -521,6 +521,22 @@ const fixtures: Record<
     },
     files: ['Food photos (up to 8)', 'Shop or counter photos'],
   },
+  'repairs-15': {
+    name: 'Bench Mark Repairs',
+    answers: {
+      repairsFixesSource: ownWords,
+      repairsBooking: 'Drop-off or wait in store',
+    },
+    rows: {
+      repairsFixes: [
+        { device: 'Phone', q: 'Cracked screen?', a: 'Bring it in and  we will show you the part.' },
+        { device: 'Laptop', q: 'Noisy fan?', a: 'Usually dust. We clean it out.' },
+        { device: 'Watch', q: 'Snapped strap?', a: 'New strap, same pins.' },
+        { device: 'Controller', q: 'Stick drift?', a: 'We fit a fresh stick.' },
+      ],
+    },
+    files: ['Bench or repair photos (up to 6)', 'Shopfront or counter photos'],
+  },
 };
 export const templateIds = Object.keys(fixtures);
 
