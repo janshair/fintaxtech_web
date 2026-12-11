@@ -266,6 +266,22 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     seoTitle: 'Saucy Shapes — Pasta shop website demo by FinTaxTech',
     seoDescription:
       'Explore a personalised 3D pasta shop website demo with a build-your-own bowl and an order-ahead ticket. Nothing is ordered or paid.',
+  },  {
+    id: 'repairs-15',
+    name: 'Spudger & Co',
+    industry: 'Phone, laptop and gadget repair shops',
+    description:
+      'Ink, cobalt and a green repair mat. Spin five 3D devices, watch them come apart in layers, then pick a fault, see it fixed and book a drop-off.',
+    route: '/templates/website/3d/repairs-15/',
+    preview: {
+      src: '/templates/website/3d/repairs-15/preview.webp',
+      alt: 'Spudger & Co gadget repair demo: “Dropped it. Sat on it. Bring it in.” beside a 3D phone on a green repair mat.',
+      width: 1200,
+      height: 900,
+    },
+    seoTitle: 'Spudger & Co — Gadget repair website demo by FinTaxTech',
+    seoDescription:
+      'Explore a personalised 3D gadget repair shop website demo: pick a device and a fault, watch the fix and book a drop-off. Nothing is booked or paid.',
   },
 ];
 export const allTemplates = [...motionTemplates, ...threeDTemplates];
