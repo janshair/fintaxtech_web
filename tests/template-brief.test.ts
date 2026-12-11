@@ -41,6 +41,7 @@ import { beautyDemo, treatments } from '../src/content/beauty-demo';
 import { allergenLine, presets, weddingDemo } from '../src/content/wedding-demo';
 import { plumbingDemo } from '../src/content/plumbing-demo';
 import { pastaDemo } from '../src/content/pasta-demo';
+import { repairsDemo } from '../src/content/repairs-demo';
 import {
   barberReview,
   barberServices,
@@ -109,6 +110,10 @@ const contentFiles: Record<string, { file: unknown; extras: string[]; samples: s
     file: pastaDemo,
     extras: ['ordering', 'menu[].price'],
     samples: ['menu'],
+  },  'repairs-15': {
+    file: repairsDemo,
+    extras: ['booking'],
+    samples: ['fixes'],
   },
 };
 // Every key the brief writes exists in the content file with the same type, item by item.
@@ -274,6 +279,7 @@ const requiredFacts: Record<string, string> = {
   weddingFairs: 'real fairs or none',
   plumbingGasSafe: 'gas work only when Gas Safe registered',
   pastaOrdering: 'how customers order',
+  repairsBooking: 'how customers bring things in',
 };
 describe('every required content group can use the template’s sample', () => {
   it.each(templateIds)('%s', (id) => {

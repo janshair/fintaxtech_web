@@ -352,6 +352,65 @@ describe('3D pasta shop demonstration content and budgets', () => {
   });
 });
 
+describe('3D gadget repair demonstration content and budgets', () => {
+  const repairs = threeDTemplates.find((t) => t.id === 'repairs-15')!;
+  const route = repairs.route;
+  it('takes the next globally unique suffix', () => {
+    expect(Number(repairs.id.split('-').at(-1))).toBe(15);
+    const suffixes = allTemplates.map((t) => Number(t.id.split('-').at(-1)));
+    expect(new Set(suffixes).size).toBe(suffixes.length);
+  });
+  it('ships lightweight static posters for every device, assembled and apart', async () => {
+    const { devices } = await import('../src/content/repairs-demo');
+    const files = ['preview.webp', ...devices.flatMap((d) => [`device-${d.id}.webp`, `layers-${d.id}.webp`])];
+    for (const file of files) {
+      expect(statSync(`public${route}${file}`).size).toBeGreaterThan(1000);
+      expect(statSync(`public${route}${file}`).size).toBeLessThanOrEqual(120_000);
+    }
+  });
+  it('has honest demo content: no prices, promises, claims, brands or placeholders', async () => {
+    const { repairsDemo, devices } = await import('../src/content/repairs-demo');
+    expect(repairsDemo.phone.tel).toBe('01632960123');
+    expect(devices.map((d) => d.id)).toEqual(['phone', 'tablet', 'laptop', 'watch', 'controller']);
+    const page = readFileSync(`src/pages${route}index.astro`, 'utf8');
+    for (const hook of ['hero', 'fixes', 'repair', 'dropoff', 'contact'])
+      expect(page).toContain(`data-capture="${hook}"`);
+    for (const anchor of ['hero', 'fix', 'layers', 'repair', 'dropoff'])
+      expect(page).toContain(`data-anchor="${anchor}"`);
+    expect(page).toContain('Demo: nothing is booked or paid.');
+    expect(page).toContain('Website template by FinTaxTech. Fictional business for demonstration.');
+    expect(page).toContain('name="robots" content="noindex,nofollow"');
+    expect(page).toContain('3D WEBSITE DEMO · 15');
+    expect(page.match(/data-book/g)!.length).toBeGreaterThanOrEqual(3);
+    const content = page + JSON.stringify([repairsDemo, devices]);
+    expect(content).not.toMatch(/£|\$\d|\bprice|warrant|guarantee|no fix|same.day|\bminutes?\b|authori[sz]ed|approved|success rate|your \w+ here|example/i);
+    expect(content).not.toMatch(/apple|iphone|ipad|macbook|samsung|galaxy|playstation|xbox|nintendo|pixel\b/i);
+    expect(content).not.toMatch(/elevate|unleash|seamless|journey|cutting.edge|one.stop|next level|fast, reliable/i);
+    expect(content).not.toMatch(/data (is|stays) safe|your data|100%|99%/i);
+  });
+  it('never opens the name dialog by itself', () => {
+    const app = readFileSync(`public${route}app.js`, 'utf8');
+    expect(app).not.toMatch(/setTimeout|addEventListener\('scroll'/);
+    expect(app).toContain("edit.addEventListener('click', open)");
+  });
+  it('builds every layer of every device in the scene, and every fault points at a real layer', async () => {
+    const { devices } = await import('../src/content/repairs-demo');
+    const scene = readFileSync(`src/pages${route}_runtime/scene.ts`, 'utf8');
+    for (const d of devices) {
+      for (const layer of d.layers) expect(scene).toContain(`part('${layer.id}'`);
+      for (const p of d.problems) {
+        if (p.part) expect(d.layers.map((l) => l.id)).toContain(p.part);
+      }
+    }
+    const { repairsDemo } = await import('../src/content/repairs-demo');
+    for (const f of repairsDemo.fixes) {
+      const d = devices.find((x) => x.id === f.device)!;
+      expect(d.layers.map((l) => l.id)).toContain(f.part);
+      expect(d.problems.map((p) => p.id)).toContain(f.problem);
+    }
+  });
+});
+
 describe('wedding supplier demonstration content', () => {
   const wedding = motionTemplates.find((t) => t.id === 'wedding-09')!;
   it('keeps its globally unique suffix and ships its own scripts', () => {

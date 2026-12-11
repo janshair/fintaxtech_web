@@ -254,6 +254,21 @@ export const templatePalettes = {
       '--on-accent-ffffff': ['accent', '#ffffff'],
     },
   },
+  'repairs-15': {
+    brand: '#14181b',
+    accent: '#2b4dff',
+    paper: '#eceee8',
+    dark: false,
+    // Tints are mixed in CSS with color-mix(), so only the primaries are authored.
+    tones: {
+      '#14181b': 'brand',
+      '#2b4dff': 'accent',
+    },
+    foregrounds: {
+      '--on-brand-eceee8': ['brand', '#eceee8'],
+      '--on-accent-ffffff': ['accent', '#ffffff'],
+    },
+  },
   'gym-06': {
     brand: '#2b1f4f',
     accent: '#c8f04b',
