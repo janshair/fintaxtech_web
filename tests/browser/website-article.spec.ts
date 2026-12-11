@@ -5,9 +5,9 @@ import { blogCopy } from '../../src/content/blog';
 const route = '/blog/website-vs-web-application/';
 const canonical = `https://fintaxtech.co.uk${route}`;
 const title = 'Website vs Web Application: What Does Your Business Actually Need?';
-const seoTitle = 'Website vs Web Application: Which Does Your UK Business Need? | FinTaxTech';
+const seoTitle = 'Website vs Web Application: Which Do UK Businesses Need?';
 const description =
-  'Understand the difference between a business website and a web application, when you need each, and how to choose the right approach — with guidance from a web development agency in Scotland.';
+  'The difference between a business website and a web application, when you need each, and how to choose. From a web development agency in Scotland.';
 const alts = [
   'A developer working on two laptops, one showing code, on a wooden desk',
   'A public content website connected to a private application dashboard',
@@ -39,7 +39,7 @@ for (const theme of ['light', 'dark']) {
       await page.keyboard.press('Enter');
       await expect(page).toHaveURL(route);
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
-      await expect(page.locator('.blog-article img')).toHaveCount(2);
+      await expect(page.locator('.article-heading img, .article-body img')).toHaveCount(2);
       for (const alt of alts) {
         const image = page.getByRole('img', { name: alt, exact: true });
         await image.scrollIntoViewIfNeeded();
@@ -86,8 +86,9 @@ for (const theme of ['light', 'dark']) {
       .click();
     await expect(page).toHaveURL('/start/');
     await page.goBack();
-    await page.locator('.final-cta a').click();
-    await expect(page).toHaveURL('/start/');
+    // The closing box points website articles to the animated website templates.
+    await page.getByRole('complementary', { name: 'What next?' }).getByRole('link').click();
+    await expect(page).toHaveURL('/templates/website/motion/');
     await page.goBack();
     await page
       .locator('.article-footer')
@@ -112,10 +113,10 @@ test('website article content, hero dimensions and SEO are present without JavaS
   await expect(page).toHaveTitle(seoTitle);
   await expect(page.locator('h1')).toHaveText(title);
   await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.locator('.article-body h2')).toHaveCount(14);
+  await expect(page.locator('.article-body h2')).toHaveCount(15);
   await expect(page.locator('.article-body input[type=checkbox]:disabled')).toHaveCount(10);
-  await expect(page.locator('.article-meta')).toContainText('Published 11 September 2026');
-  await expect(page.locator('.article-meta')).toContainText('By FinTaxTech Ltd.');
+  await expect(page.locator('.article-heading .article-meta')).toContainText('Published 11 September 2026');
+  await expect(page.locator('.article-heading .article-meta')).toContainText('By FinTaxTech Ltd.');
   await expect(page.locator('meta[name=description]')).toHaveAttribute('content', description);
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', canonical);
   await expect(page.locator('meta[name=robots]')).toHaveCount(0);

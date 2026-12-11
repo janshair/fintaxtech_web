@@ -5,9 +5,9 @@ import { blogCopy } from '../../src/content/blog';
 const route = '/blog/mobile-app-requirements-checklist/';
 const canonical = `https://fintaxtech.co.uk${route}`;
 const title = 'Mobile App Requirements Checklist: What to Prepare Before Development';
-const seoTitle = 'Mobile App Requirements Checklist | App Developer Scotland | FinTaxTech';
+const seoTitle = 'Mobile App Requirements Checklist | App Developer Scotland';
 const description =
-  "Define your app's users, platforms, essential features, data, integrations, ownership and ongoing support before requesting a mobile app development quotation in the UK.";
+  "Define your app's users, platforms, features, data, integrations, ownership and support before you request a mobile app development quote in the UK.";
 const alts = [
   'A desk with an open notebook, sticky notes, a laptop and a potted plant',
   'Three selected features for version one beside seven ideas reserved for later',
@@ -32,8 +32,8 @@ for (const theme of ['light', 'dark']) {
       await expect(page).toHaveURL(route);
       await expect(page).toHaveTitle(seoTitle);
       await expect(page.locator('h1')).toHaveText(title);
-      await expect(page.locator('.article-meta')).toContainText('Published 9 September 2026');
-      await expect(page.locator('.article-meta')).toContainText('By FinTaxTech Ltd.');
+      await expect(page.locator('.article-heading .article-meta')).toContainText('Published 9 September 2026');
+      await expect(page.locator('.article-heading .article-meta')).toContainText('By FinTaxTech Ltd.');
       await expect(page.locator('meta[name=description]')).toHaveAttribute('content', description);
       await expect(page.locator('meta[name=robots]')).toHaveCount(0);
       await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', canonical);
@@ -51,7 +51,7 @@ for (const theme of ['light', 'dark']) {
         'content',
         imageURL!,
       );
-      await expect(page.locator('.blog-article img')).toHaveCount(3);
+      await expect(page.locator('.article-heading img, .article-body img')).toHaveCount(3);
       for (const alt of alts) {
         const image = page.getByRole('img', { name: alt, exact: true });
         await image.scrollIntoViewIfNeeded();
@@ -93,8 +93,9 @@ for (const theme of ['light', 'dark']) {
       .click();
     await expect(page).toHaveURL('/start/');
     await page.goBack();
-    await page.locator('.final-cta a').click();
-    await expect(page).toHaveURL('/start/');
+    // The closing box points to the service that matches the article's category.
+    await page.getByRole('complementary', { name: 'What next?' }).getByRole('link').click();
+    await expect(page).toHaveURL('/services/mobile-apps/');
     await page.goto('/');
     await page.getByRole('link', { name: blogCopy.all }).click();
     await expect(
@@ -110,7 +111,7 @@ test('checklist content and metadata are present in static HTML and feeds', asyn
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   expect((await page.goto(`http://localhost:4323${route}`))?.status()).toBe(200);
-  await expect(page.locator('.article-body h2')).toHaveCount(14);
+  await expect(page.locator('.article-body h2')).toHaveCount(15);
   await expect(page.locator('.article-body input[type=checkbox]')).toHaveCount(33);
   await expect(
     page.getByRole('checkbox', {

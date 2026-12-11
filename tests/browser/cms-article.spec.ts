@@ -33,7 +33,7 @@ for (const theme of ['light', 'dark']) {
       await page.keyboard.press('Enter');
       await expect(page).toHaveURL(route);
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
-      await expect(page.locator('.blog-article img')).toHaveCount(2);
+      await expect(page.locator('.article-heading img, .article-body img')).toHaveCount(2);
       for (const alt of alts) {
         const image = page.getByRole('img', { name: alt, exact: true });
         await image.scrollIntoViewIfNeeded();
@@ -87,8 +87,9 @@ for (const theme of ['light', 'dark']) {
       .click();
     await expect(page).toHaveURL('/start/');
     await page.goBack();
-    await page.locator('.final-cta a').click();
-    await expect(page).toHaveURL('/start/');
+    // The closing box points website articles to the animated website templates.
+    await page.getByRole('complementary', { name: 'What next?' }).getByRole('link').click();
+    await expect(page).toHaveURL('/templates/website/motion/');
   });
 }
 
@@ -102,10 +103,10 @@ test('CMS article publishes complete static HTML, metadata and feeds', async ({
   await expect(page).toHaveTitle('Does Your Business Website Need a CMS? UK Guide | FinTaxTech');
   await expect(page.locator('h1')).toHaveText(title);
   await expect(page.locator('h1')).toHaveCount(1);
-  await expect(page.locator('.article-body h2')).toHaveCount(15);
+  await expect(page.locator('.article-body h2')).toHaveCount(16);
   await expect(page.locator('.article-body input[type=checkbox]:disabled')).toHaveCount(11);
-  await expect(page.locator('.article-meta')).toContainText('Published 12 September 2026');
-  await expect(page.locator('.article-meta')).toContainText('By FinTaxTech Ltd.');
+  await expect(page.locator('.article-heading .article-meta')).toContainText('Published 12 September 2026');
+  await expect(page.locator('.article-heading .article-meta')).toContainText('By FinTaxTech Ltd.');
   await expect(page.locator('.article-body')).toContainText(
     'The editor manages content, the build process produces the site, and visitors receive finished static pages.',
   );

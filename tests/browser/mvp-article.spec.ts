@@ -5,9 +5,9 @@ import { blogCopy } from '../../src/content/blog';
 const path = '/blog/mvp-vs-full-mobile-app/';
 const canonical = `https://fintaxtech.co.uk${path}`;
 const title = 'MVP vs Full Mobile App: What Should Your Business Build First?';
-const seoTitle = 'MVP vs Full Mobile App: What Should UK Businesses Build First? | FinTaxTech';
+const seoTitle = 'MVP vs Full Mobile App: What to Build First (UK Guide)';
 const description =
-  'Learn whether your business should begin with an MVP or a fuller mobile app, what the first release must include, and which features can wait. Guidance from a Dundee-based app developer.';
+  'Learn whether to begin with an MVP or a fuller mobile app, what the first release must include and which features can wait. From a Dundee app developer.';
 const alts = [
   'Two colleagues arranging sticky notes on a glass wall in a plant-filled office',
   'Five connected steps representing the core journey, surrounded by six optional ideas',
@@ -29,8 +29,8 @@ for (const theme of ['light', 'dark']) {
       await expect(page).toHaveURL(path);
       await expect(page).toHaveTitle(seoTitle);
       await expect(page.locator('h1')).toHaveText(title);
-      await expect(page.locator('.article-meta')).toContainText('Published 10 September 2026');
-      await expect(page.locator('.article-meta')).toContainText('By FinTaxTech Ltd.');
+      await expect(page.locator('.article-heading .article-meta')).toContainText('Published 10 September 2026');
+      await expect(page.locator('.article-heading .article-meta')).toContainText('By FinTaxTech Ltd.');
       await expect(page.locator('meta[name=description]')).toHaveAttribute('content', description);
       await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', canonical);
       await expect(page.locator('meta[name=robots]')).toHaveCount(0);
@@ -47,7 +47,7 @@ for (const theme of ['light', 'dark']) {
         'content',
         imageURL!,
       );
-      await expect(page.locator('.blog-article img')).toHaveCount(2);
+      await expect(page.locator('.article-heading img, .article-body img')).toHaveCount(2);
       for (const alt of alts) {
         const image = page.getByRole('img', { name: alt, exact: true });
         await image.scrollIntoViewIfNeeded();
@@ -101,8 +101,9 @@ for (const theme of ['light', 'dark']) {
       await expect(page).toHaveURL(destination);
       await page.goBack();
     }
-    await page.locator('.final-cta a').click();
-    await expect(page).toHaveURL('/start/');
+    // The closing box points to the service that matches the article's category.
+    await page.getByRole('complementary', { name: 'What next?' }).getByRole('link').click();
+    await expect(page).toHaveURL('/services/mobile-apps/');
     await page.goto('/');
     await page.getByRole('link', { name: blogCopy.all }).click();
     await expect(

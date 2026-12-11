@@ -45,12 +45,13 @@ for (const theme of ['light', 'dark']) {
       await expect(page).toHaveURL(route);
       await expect(page.locator('h1')).toHaveText(title);
       await expect(page.locator('h1')).toHaveCount(1);
-      await expect(page.locator('.article-meta')).toContainText('9 September 2026');
-      await expect(page.locator('.article-meta')).toContainText('FinTaxTech');
-      await expect(page.locator('.article-meta time').locator('..')).toHaveText(
+      await expect(page.locator('.article-heading .article-meta')).toContainText('9 September 2026');
+      await expect(page.locator('.article-heading .article-meta')).toContainText('FinTaxTech');
+      await expect(page.locator('.article-heading .article-meta time').locator('..')).toHaveText(
         'Published 9 September 2026',
       );
-      const images = page.locator('.blog-article img');
+      // Related-article cards below the article carry their own images; count only the article's.
+      const images = page.locator('.article-heading img, .article-body img');
       await expect(images).toHaveCount(2);
       for (const img of await images.all()) {
         await img.scrollIntoViewIfNeeded();
@@ -110,10 +111,10 @@ for (const theme of ['light', 'dark']) {
         await table.screenshot({ path: `docs/blog-preview/table-${width}-${theme}.png` });
       }
     }
-    await page.getByRole('link', { name: blogCopy.mobileCTA.label, exact: true }).click();
-    await expect(page).toHaveURL('/enquiry/?service=mobile-apps');
-    await expect(page.locator('#questionnaire h1')).toHaveText('Mobile App Development');
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow');
+    // The closing box points mobile app articles to the matching service page.
+    const next = page.getByRole('complementary', { name: 'What next?' });
+    await next.getByRole('link', { name: 'Explore app development', exact: true }).click();
+    await expect(page).toHaveURL('/services/mobile-apps/');
     await page.goto('/blog/');
     const latestURLs = await page
       .locator('.article-card a')

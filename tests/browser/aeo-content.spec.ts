@@ -23,7 +23,7 @@ for (const width of [390, 1440]) {
       await page.keyboard.press('Enter');
       const details = summary.locator('..');
       await expect(details).toHaveAttribute('open', '');
-      await expect(details.locator('p')).toBeVisible();
+      await expect(details.locator('p').first()).toBeVisible();
       await expect(details).toContainText(answer);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
@@ -214,9 +214,9 @@ test('the article answer is available without JavaScript', async ({ browser }) =
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto('/blog/does-your-app-need-to-work-offline/');
-  await expect(page.locator('.article-body > p').first()).toContainText(
+  await expect(page.locator('.article-summary p')).toContainText(
     'Your app needs offline support when',
   );
-  await expect(page.locator('.article-meta')).toContainText('2026');
+  await expect(page.locator('.article-heading .article-meta')).toContainText('2026');
   await context.close();
 });
