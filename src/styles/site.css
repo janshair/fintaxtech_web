@@ -208,6 +208,8 @@ button {
   text-decoration: none;
   font: var(--weight-strong) var(--brand-size)/1 var(--font-heading);
   letter-spacing: var(--tracking-heading);
+}
+.header-brand {
   margin-right: auto;
 }
 .brand-mark {
@@ -826,7 +828,7 @@ textarea {
     gap: var(--space-5);
     flex-wrap: nowrap;
   }
-  .brand {
+  .header-brand {
     margin-right: var(--space-5);
   }
 }
@@ -848,6 +850,9 @@ textarea {
   }
   .header-inner {
     gap: var(--space-2);
+  }
+  .header-inner .menu-toggle {
+    padding-inline: var(--space-2);
   }
   .hero-art .hero-mark {
     padding: var(--hero-mark-padding-compact);

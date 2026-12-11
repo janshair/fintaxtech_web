@@ -1,6 +1,12 @@
 import { blogCopy } from './blog.ts';
+
+const brandName = 'FinTaxTech';
+const brandAbbreviation = 'FTT';
+const fullBrandName = `${brandName} (${brandAbbreviation})`;
+
 export const company = {
-  name: 'FinTaxTech',
+  name: brandName,
+  abbreviation: brandAbbreviation,
   legal: 'Fintaxtech Ltd',
   tagline: 'Smarter systems. Human standards.',
   scope:
@@ -16,7 +22,7 @@ export const company = {
   bookingURL:
     'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1bPB3zkV37qZYkX-F8pplsZjHiMOCKoPVz9rT_ZNEqtD2aHW0t-ga3Iaj2ClvE0LZzpZhvpcgA?gv=true',
   description:
-    'FinTaxTech is an engineering-led technology company based in Dundee, Scotland. We build websites, mobile apps, custom software and business automation, and design brand identities for clients across the UK and internationally.',
+    `${fullBrandName} is an engineering-led technology company based in Dundee, Scotland. We build websites, mobile apps, custom software and business automation, and design brand identities for clients across the UK and internationally.`,
   registryName: 'Companies House',
   registryURL: 'https://find-and-update.company-information.service.gov.uk/company/SC807896',
 };
@@ -93,7 +99,7 @@ export const home = {
   headline: 'Technology That Connects Your Business and Powers',
   headlineWords: ['Growth', 'Productivity', 'Efficiency', 'Innovation'],
   intro:
-    'We design and develop mobile apps, websites and custom software that solve real business challenges, simplify everyday operations and support growth.',
+    `At ${fullBrandName}, we design and develop mobile apps, websites and custom software that solve real business challenges, simplify everyday operations and support growth.`,
   supportingIntro:
     'We design recognisable brand identities and connect existing tools to reduce manual work. Our team takes responsibility for technical decisions, testing and delivery.',
   serviceArea: 'Based in Dundee, Scotland · Supporting businesses across the UK and beyond',
@@ -163,7 +169,7 @@ export const consentCopy = {
   save: 'Save preferences',
   essential: 'Essential preferences',
   essentialDetail:
-    'Theme, consent and Project Assistant display preferences stay on this device. Your answers are kept only in memory while this page is open.',
+    'Theme, brand animation, consent and Project Assistant display preferences stay on this device. Your answers are kept only in memory while this page is open.',
   analytics: 'Optional analytics and advertising',
   analyticsDetail: 'Google tags can measure visits and interactions, measure advertising and personalise ads. We do not send form answers, contact details or PDF contents in these events.',
   close: 'Close preferences',

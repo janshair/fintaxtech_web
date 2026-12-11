@@ -114,6 +114,7 @@ export function structuredData(
         '@type': 'Organization',
         '@id': organization,
         name: company.name,
+        alternateName: company.abbreviation,
         legalName: company.legal,
         slogan: company.tagline,
         description: `${company.description} ${company.scope}`,

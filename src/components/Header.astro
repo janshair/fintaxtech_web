@@ -1,12 +1,45 @@
 ---
 import Mark from './Mark.astro';
 import { company, ui, navigation } from '../content/site';
+
+const [fin, tax, tech] = company.name.split(/(?=[A-Z])/);
 ---
 
 <a class="skip" href="#main">{ui.skip}</a>
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="/"><span class="brand-mark"><Mark /></span>{company.name}</a>
+    <div class="header-brand" data-header-brand>
+      <a class="brand" href="/" aria-label={company.name}>
+        <span class="brand-mark"><Mark /></span>
+        <span class="wordmark" aria-hidden="true">
+          <span class="wordmark-name">{company.name}</span>
+          <span class="wordmark-letters">
+            {fin[0]}<span class="wordmark-fold">
+              <span class="wordmark-lower">{fin.slice(1)}</span>
+              <span class="wordmark-tail">
+                {tax[0]}<span class="wordmark-fold">
+                  <span class="wordmark-lower">{tax.slice(1)}</span>
+                  <span class="wordmark-tail">
+                    {tech[0]}<span class="wordmark-lower">{tech.slice(1)}</span>
+                  </span>
+                </span>
+              </span>
+            </span>
+          </span>
+        </span>
+      </a>
+      <button
+        class="wordmark-toggle"
+        type="button"
+        data-wordmark-toggle
+        aria-label="Pause brand animation"
+      >
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
+          <path class="wordmark-pause" d="M7 5h3v14H7zm7 0h3v14h-3z"></path>
+          <path class="wordmark-play" d="M8 5v14l11-7z"></path>
+        </svg>
+      </button>
+    </div>
     <nav id="main-navigation" class="main-nav" aria-label={ui.nav}>
       {
         navigation
@@ -30,3 +63,104 @@ import { company, ui, navigation } from '../content/site';
     >
   </div>
 </header>
+
+<style>
+  .header-brand {
+    display: flex;
+    align-items: center;
+  }
+  .wordmark {
+    position: relative;
+    white-space: nowrap;
+  }
+  .wordmark-letters,
+  .wordmark-toggle,
+  .wordmark-play {
+    display: none;
+  }
+  .wordmark-toggle {
+    place-items: center;
+    flex: none;
+    inline-size: 44px;
+    block-size: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    visibility: hidden;
+  }
+  .wordmark-toggle:hover {
+    background: var(--soft);
+    color: var(--text);
+  }
+  [data-wordmark-paused] .wordmark-play {
+    display: block;
+  }
+  [data-wordmark-paused] .wordmark-pause {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .wordmark-toggle {
+      display: inline-grid;
+    }
+    [data-wordmark-ready] .wordmark-toggle {
+      visibility: visible;
+    }
+    /* The original name reserves the full link width in every phase. */
+    [data-wordmark-ready] .wordmark-name {
+      visibility: hidden;
+    }
+    [data-wordmark-ready] .wordmark-letters {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      display: flex;
+      line-height: 1;
+      --wordmark-cycle: 16s ease-in-out infinite;
+    }
+    /* Each fold is only as wide as its lowercase text. Its tail moves with it. */
+    .wordmark-fold {
+      position: relative;
+      animation: fold-wordmark var(--wordmark-cycle);
+    }
+    .wordmark-tail {
+      display: flex;
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 100%;
+      inline-size: max-content;
+    }
+    .wordmark-lower {
+      animation: fade-wordmark var(--wordmark-cycle);
+    }
+    [data-wordmark-paused] :is(.wordmark-fold, .wordmark-lower) {
+      animation-play-state: paused;
+    }
+  }
+  @keyframes fade-wordmark {
+    0%,
+    24%,
+    83%,
+    100% {
+      opacity: 1;
+    }
+    33%,
+    74% {
+      opacity: 0;
+    }
+  }
+  @keyframes fold-wordmark {
+    0%,
+    33%,
+    74%,
+    100% {
+      transform: translateX(0);
+    }
+    42%,
+    65% {
+      transform: translateX(-100%);
+    }
+  }
+</style>

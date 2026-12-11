@@ -1,6 +1,6 @@
 import { appKnowledge } from '../src/content/app-knowledge';
 import { describe, expect, it, vi } from 'vitest';
-import { company, homepageFaqs } from '../src/content/site';
+import { company, home, homepageFaqs } from '../src/content/site';
 import { pages } from '../src/content/pages';
 import { publicProfiles } from '../src/content/social';
 import { indexablePaths, seoPages } from '../src/content/seo';
@@ -34,11 +34,14 @@ describe('company identity and discovery', () => {
   });
 
   it('connects the visible company identity to the registered entity and official profiles', () => {
+    expect(home.intro).toContain('FinTaxTech (FTT)');
+    expect(pages.about.intro).toContain('FinTaxTech (FTT)');
     const graph = structuredData('/about/', pages.about.title, pages.about.intro)['@graph'];
     const organization = graph.find((node) => node['@type'] === 'Organization');
     expect(organization).toMatchObject({
       '@id': `${company.url}/#organization`,
       name: company.name,
+      alternateName: 'FTT',
       legalName: company.legal,
       description: `${company.description} ${company.scope}`,
       slogan: company.tagline,

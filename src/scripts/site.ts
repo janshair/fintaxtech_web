@@ -1,5 +1,25 @@
 import { readPreference, writePreference } from '../lib/storage';
 import { hasAnalyticsConsent, setAnalyticsConsent, track } from '../lib/analytics';
+
+const headerBrand = document.querySelector<HTMLElement>('[data-header-brand]');
+const wordmarkToggle = headerBrand?.querySelector<HTMLButtonElement>('[data-wordmark-toggle]');
+if (headerBrand && wordmarkToggle) {
+  const setPaused = (paused: boolean) => {
+    headerBrand.toggleAttribute('data-wordmark-paused', paused);
+    wordmarkToggle.setAttribute(
+      'aria-label',
+      paused ? 'Resume brand animation' : 'Pause brand animation',
+    );
+  };
+  setPaused(readPreference('wordmark-motion') === 'paused');
+  wordmarkToggle.addEventListener('click', () => {
+    const paused = !headerBrand.hasAttribute('data-wordmark-paused');
+    setPaused(paused);
+    writePreference('wordmark-motion', paused ? 'paused' : 'playing');
+  });
+  headerBrand.setAttribute('data-wordmark-ready', '');
+}
+
 function syncThemeMetadata() {
   const color = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
   document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {

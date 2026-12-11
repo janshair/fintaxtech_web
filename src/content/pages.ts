@@ -148,7 +148,7 @@ export const pages: Record<string, InfoPage> = {
       ],
       [
         'Preferences and analytics',
-        'Theme and consent choices may be saved locally. Optional Google Analytics and Google Ads tags load only after consent and when their IDs are configured. No names, answers, company details, passwords, filenames, prices, or PDF contents are sent as analytics events. Hosting providers may process technical request data.',
+        'Theme, brand animation and consent choices may be saved locally. Optional Google Analytics and Google Ads tags load only after consent and when their IDs are configured. No names, answers, company details, passwords, filenames, prices, or PDF contents are sent as analytics events. Hosting providers may process technical request data.',
       ],
       [
         'When you contact us',
@@ -183,7 +183,7 @@ export const pages: Record<string, InfoPage> = {
     sections: [
       [
         'Essential preferences',
-        'We save your theme and consent choices locally where your browser permits it. The Project Assistant remembers whether it has offered help in this tab and pauses automatic invitations for seven days if you dismiss one. Questionnaire answers are kept in page memory, not persistent browser storage.',
+        'We save your theme, brand animation and consent choices locally where your browser permits it. The Project Assistant remembers whether it has offered help in this tab and pauses automatic invitations for seven days if you dismiss one. Questionnaire answers are kept in page memory, not persistent browser storage.',
       ],
       [
         'Optional analytics',
