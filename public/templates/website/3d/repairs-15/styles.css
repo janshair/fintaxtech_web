@@ -393,6 +393,7 @@ textarea {
 }
 html[data-three='live'] .slot .poster {
   opacity: 0;
+  pointer-events: none;
 }
 
 /* The repair mat: a gridded, ruled green bench the devices sit on. */
@@ -604,6 +605,11 @@ html[data-loader='on'] .loader.is-done {
   inset: 7% 6% 9%;
   cursor: grab;
   border-radius: 24px;
+  /* Sideways drags spin the device; up and down still scroll the page. */
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
 }
 .bench .slot:active {
   cursor: grabbing;

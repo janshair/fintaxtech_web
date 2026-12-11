@@ -452,8 +452,13 @@ addEventListener(
   { passive: true },
 );
 addEventListener('resize', resize);
+// The poster image under the canvas must never start a native image drag:
+// that cancels the pointer and the spin stops after the first move.
+dragZone.addEventListener('dragstart', (event) => event.preventDefault());
 dragZone.addEventListener('pointerdown', (event) => {
   if (!ready || event.button > 0) return;
+  // A mouse press would otherwise begin a text selection or image drag.
+  if (event.pointerType === 'mouse') event.preventDefault();
   dragging = true;
   dragX = event.clientX;
   lastDrag = performance.now();
