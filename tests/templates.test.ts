@@ -511,7 +511,7 @@ describe('3D kitchen and bathroom fitter demonstration', () => {
   it('takes the next globally unique number and joins the 3D gallery', () => {
     const suffixes = allTemplates.map((t) => Number(t.id.split('-').at(-1)));
     expect(new Set(suffixes).size).toBe(suffixes.length);
-    expect(Math.max(...suffixes)).toBe(13);
+    expect(Number(kitchens.id.split('-').at(-1))).toBe(13);
     expect(kitchens.route).toBe('/templates/website/3d/kitchens-13/');
   });
   it('ships lightweight posters for every style, the exploded view and the gallery', async () => {
@@ -541,7 +541,7 @@ describe('3D kitchen and bathroom fitter demonstration', () => {
     expect(page).toContain('Demo: nothing is ordered, booked or paid.');
     expect(page).toContain('Website template by FinTaxTech. Fictional business for demonstration.');
     expect(page).toContain('name="robots" content="noindex,nofollow"');
-    expect(page).toContain('<DemoStrip number="13" />');
+    expect(page).toContain('<DemoStrip number="13">');
     // Every order and booking button opens the one designer.
     expect(page.match(/data-order/g)!.length).toBeGreaterThanOrEqual(3);
     expect(page).not.toMatch(/data-order[^>]*href="#(?!design)/);

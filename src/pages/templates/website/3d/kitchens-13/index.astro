@@ -1,5 +1,6 @@
 ---
 import GoogleTag from '../../../../../components/GoogleTag.astro';
+import AgencyContact from '../../../../../components/AgencyContact.astro';
 import DemoStrip from '../../../../../components/templates/three/DemoStrip.astro';
 import NameDialog from '../../../../../components/templates/three/NameDialog.astro';
 import Icons from './_parts/Icons.astro';
@@ -120,7 +121,9 @@ const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'
       <button class="loader-skip" type="button" data-loader-skip>Skip</button>
     </div>
     <a class="skip" href="#main">Skip to content</a>
-    <DemoStrip number="13" />
+    <DemoStrip number="13">
+      <AgencyContact template="kitchens-13" variant="strip" />
+    </DemoStrip>
     <header class="bar">
       <a class="brand" href="#projects" data-wipe
         ><svg aria-hidden="true"><use href="#i-mark"></use></svg><span data-business>{c.name}</span
@@ -603,6 +606,7 @@ const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'
               data-brief-link>Talk to FinTaxTech</a
             ><a class="text-link" href="/contact/" data-agency-link>Ask a question first</a>
           </div>
+          <AgencyContact template="kitchens-13" variant="agency" />
         </div>
       </section>
       <noscript
