@@ -3,13 +3,14 @@
 // Usage: node scripts/social-cards.mjs <slug>
 //
 // Reads social/posts/<slug>.json (needs "title", "category" and 3–5 "cards", each with a
-// "heading" and a "text") and the article hero at src/assets/blog/<slug>/<slug>-hero.png.
+// "heading" and a "text") and the article hero named by "featuredImage" in the article.
 // Writes 1080×1350 JPEGs next to the hero — a cover, one card per point and a closing card —
 // then stores their paths in the post file as "image" (cover) and "images" (all, in order).
 //
 // Set PW_CHROMIUM_PATH to use a specific Chromium binary.
 import { readFile, writeFile, stat } from 'node:fs/promises';
 import { chromium } from '@playwright/test';
+import { articleHero } from './article-hero.mjs';
 
 const slug = process.argv[2];
 if (!slug) throw new Error('Usage: node scripts/social-cards.mjs <slug>');
@@ -36,7 +37,7 @@ const fonts = (
     font('PlexMono', 500, 'ibm-plex-mono', 'ibm-plex-mono-latin-500-normal.woff2'),
   ])
 ).join('');
-const hero = await b64(`${assetDir}/${slug}-hero.png`);
+const hero = (await articleHero(slug)).dataURL;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const total = cards.length + 2;
@@ -48,7 +49,7 @@ body{width:1080px;height:1350px;background:#F6F4EF;padding:64px;display:flex;fle
 .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;border-top:2px solid #D8DCE3;padding-top:28px;font:500 28px Plex;color:#596170}
 .swipe{color:#176B72}
 .dot{width:18px;height:18px;border-radius:50%;background:#176B72}
-.hero{width:952px;height:660px;flex:none;border:2px solid #D8DCE3;border-radius:20px;background:#fff url(data:image/png;base64,${hero}) center/cover}
+.hero{width:952px;height:660px;flex:none;border:2px solid #D8DCE3;border-radius:20px;background:#fff url(${hero}) center/cover}
 .fit{font-family:Archivo;font-weight:600;line-height:1.1;letter-spacing:-.01em}
 .mid{margin:auto 0}
 .num{font:600 150px/1 Archivo;color:#176B72;letter-spacing:-.02em}

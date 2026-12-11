@@ -17,6 +17,7 @@ import { join } from 'node:path';
 import { chromium } from '@playwright/test';
 
 import { company } from '../src/content/site.ts';
+import { articleHero } from './article-hero.mjs';
 
 const [slug, outFile, ...rest] = process.argv.slice(2);
 const option = (name) => (rest.includes(name) ? rest[rest.indexOf(name) + 1] : undefined);
@@ -54,7 +55,7 @@ try {
     category: post.category,
     cards: post.cards,
     hook: post.facebook.message.split('\n')[0],
-    hero: `data:image/png;base64,${await b64(`src/assets/blog/${slug}/${slug}-hero.png`)}`,
+    hero: (await articleHero(slug)).dataURL,
     logo: `data:image/png;base64,${await b64('social/brand/logo.png')}`,
     beatMs: 60000 / bpm,
     fonts: [
