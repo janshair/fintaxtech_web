@@ -62,7 +62,7 @@ for (const theme of ['light', 'dark'] as const) {
 
     await page.goto('/pricing/');
     await expect(footerEmail).toHaveCSS('color', palettes[switched].brand);
-    await expect(page.getByRole('link', { name: 'Pricing', exact: true }).first()).toHaveCSS(
+    await expect(page.getByRole('link', { name: 'Packages', exact: true }).first()).toHaveCSS(
       'color',
       palettes[switched].brand,
     );

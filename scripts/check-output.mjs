@@ -43,10 +43,10 @@ const broken = [];
 for (const file of all.filter((f) => f.endsWith('.html'))) {
   const html = await readFile(file, 'utf8');
   assert(!html.includes('x-dc') && !html.includes('support.js') && !html.includes('dc.html'), file);
-  assert(
-    !/(?:[£€]|&pound;|&euro;|(?:US)?\$)\s*\d/.test(html),
-    `${file}: contains a monetary amount`,
-  );
+  const monetaryAmounts = html.match(/(?:[£€]|&pound;|&euro;|(?:US)?\$)\s*\d+(?:[.,]\d+)*/g) ?? [];
+  // This client case study reports a historical lead cost and a dated ad snapshot.
+  const allowedAmounts = file === 'dist/work/client-01/index.html' ? ['£12', '£36.43', '£0.76'] : [];
+  assert.deepEqual(monetaryAmounts, allowedAmounts, `${file}: unexpected monetary amounts`);
   assert(
     !/\bprinting\b|\bSyncKey\b|AI calling agent/i.test(html),
     `${file}: contains excluded wording`,

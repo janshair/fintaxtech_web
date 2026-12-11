@@ -1,0 +1,112 @@
+<div class="repair-demo">
+  <header>
+    <p class="eyebrow">Website demonstration</p>
+    <h3>From postcode to WhatsApp</h3>
+    <p>Try sample details. Nothing is sent.</p>
+  </header>
+  <div class="repair-steps">
+    <details name="case-postcode" open>
+      <summary>Check TW19</summary>
+      <div class="repair-step">
+        <p class="coverage">TW19 is in the listed service area.</p>
+        <details>
+          <summary>Prepare an enquiry</summary>
+          <div class="repair-step">
+            <dl class="sample-enquiry">
+              <div><dt>Appliance</dt><dd>Washing machine</dd></div>
+              <div><dt>Fault</dt><dd>Won’t drain</dd></div>
+              <div><dt>Postcode</dt><dd>TW19</dd></div>
+            </dl>
+            <details>
+              <summary>Preview the WhatsApp message</summary>
+              <p class="message">
+                Hello Ask Appliance Repairs, I’d like to book a repair. My washing machine won’t
+                drain. My postcode is TW19.
+              </p>
+            </details>
+          </div>
+        </details>
+      </div>
+    </details>
+    <details name="case-postcode">
+      <summary>Check G1</summary>
+      <div class="repair-step">
+        <p>G1 is outside the listed service area. The live checker suggests contacting the team.</p>
+      </div>
+    </details>
+  </div>
+</div>
+
+<style>
+  .repair-demo {
+    display: grid;
+    gap: var(--space-4) var(--space-7);
+    align-items: start;
+    padding: clamp(var(--space-4), 4vw, var(--space-7));
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: linear-gradient(145deg, var(--soft), var(--bg));
+  }
+  .repair-demo header p:last-child {
+    margin: 0;
+    color: var(--muted);
+  }
+  .repair-steps {
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+  details {
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 0.65rem;
+    background: var(--surface);
+  }
+  summary {
+    min-height: 44px;
+    padding: var(--space-3);
+    font-weight: var(--weight-strong);
+    cursor: pointer;
+  }
+  summary::marker,
+  .coverage {
+    color: var(--accent);
+  }
+  summary:focus-visible {
+    outline-offset: -3px;
+  }
+  .repair-step {
+    padding: 0 var(--space-3) var(--space-3);
+  }
+  .repair-step p {
+    margin: 0 0 var(--space-2);
+  }
+  .sample-enquiry {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-3);
+  }
+  .sample-enquiry div {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+  }
+  .sample-enquiry dt {
+    color: var(--muted);
+  }
+  .sample-enquiry dd {
+    margin: 0;
+  }
+  .repair-step .message {
+    margin: 0 var(--space-2) var(--space-2);
+    padding: var(--space-2);
+    border-radius: 0.4rem;
+    background: var(--soft);
+  }
+  @media (--tablet) {
+    .repair-demo {
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    }
+  }
+</style>

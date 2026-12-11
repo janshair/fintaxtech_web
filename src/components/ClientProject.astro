@@ -1,161 +1,136 @@
 ---
 import { Image } from 'astro:assets';
+import ClientContentWorkflow from './ClientContentWorkflow.astro';
 import ClientFeedback from './ClientFeedback.astro';
 import ClientProjectPerformance from './ClientProjectPerformance.astro';
+import ClientRepairJourney from './ClientRepairJourney.astro';
 import desktop from '../assets/work/ask-appliance-repairs-desktop.webp';
 import mobile from '../assets/work/ask-appliance-repairs-mobile.webp';
 import logo from '../assets/work/ask-appliance-repairs-logo.webp';
 import guideCover from '../assets/work/ask-appliance-repairs-guidelines-cover.webp';
 import guideColour from '../assets/work/ask-appliance-repairs-guidelines-colour.webp';
 import guideType from '../assets/work/ask-appliance-repairs-guidelines-type.webp';
-import jobPhoto from '../assets/work/ask-appliance-repairs-job-photo.webp';
-import article from '../assets/work/ask-appliance-repairs-blog-article.webp';
+import businessCard from '../assets/work/ask-appliance-repairs-business-card.webp';
+import mapsPromo from '../assets/work/ask-appliance-repairs-maps-promo.webp';
+import siemensReel from '../assets/work/ask-appliance-repairs-siemens-reel.webp';
+import boschReel from '../assets/work/ask-appliance-repairs-bosch-reel.webp';
 import { featuredWork as work } from '../content/work';
 
-const { brand, automation, caseStudy } = work;
+const { brand, caseStudy } = work;
 const guidePages = { cover: guideCover, colour: guideColour, type: guideType };
 const brandImages = [
   { image: logo, alt: brand.logoAlt, caption: brand.logoCaption },
   ...brand.guide.map(([key, alt, caption]) => ({ image: guidePages[key], alt, caption })),
+  {
+    image: businessCard,
+    alt: 'Front and back of the Ask Appliance Repairs business card in navy and teal.',
+    caption: 'Business card',
+  },
+  {
+    image: mapsPromo,
+    alt: 'Ask Appliance Repairs promotional graphic for Google Maps, with appliances and the service area.',
+    caption: 'Google Maps promotion',
+  },
+];
+const challenges = [
+  ['Reach nearby customers', 'Postcode coverage before booking.'],
+  ['Show how the engineers work', 'Consistent branding and real repair stories.'],
+  ['Get fault details upfront', 'A guided WhatsApp enquiry with the details ready to send.'],
 ];
 const sections = [
-  ['project-overview', 'Project overview'],
   ['project-challenge', 'The challenge'],
-  ['project-approach', 'Our approach'],
+  ['project-approach', 'What we built'],
   ['business-impact', 'Business impact'],
   ['technical-quality', 'Technical quality'],
+];
+const reels = [
+  { image: siemensReel, alt: 'Siemens tumble dryer opened for a drive belt repair.' },
+  { image: boschReel, alt: 'Bosch washing machine with a Check inlet message in the reel.' },
+];
+const { ads } = caseStudy;
+const adMetrics = [
+  ['Impressions', ads.impressions],
+  ['Clicks', ads.clicks],
+  ['Ad spend', `£${ads.spend.toFixed(2)}`],
+  ['Average cost per click', `£${(ads.spend / ads.clicks).toFixed(2)}`],
+  ['Click-through rate', `${((ads.clicks / ads.impressions) * 100).toFixed(2)}%`],
 ];
 ---
 
 <article class="client-case-study" aria-labelledby="featured-work-title">
-  <header class="case-hero">
+  <header class="case-hero" id="project-overview">
     <div class="hero-copy">
-      <p class="eyebrow">Client case study</p>
+      <p class="eyebrow">Client case study · London &amp; Surrey</p>
       <h1 id="featured-work-title">{work.name}</h1>
-      <p class="lead">
-        Helping customers find a repair engineer, see their work and explain what needs fixing.
-      </p>
-      <a
-        class="button"
-        href={work.url}
-        data-external-project
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        {work.visitLabel}
-        <span aria-hidden="true">↗</span>
+      <p class="lead">Helping a repair business get found, earn trust and start better-informed enquiries.</p>
+      <p class="hero-scope">Brand identity · Website · Search · Content</p>
+      <a class="text-link" href={work.url} data-external-project>
+        {work.visitLabel} <span aria-hidden="true">↗</span>
       </a>
     </div>
-    <div class="website-evidence">
-      <figure>
-        <a class="work-preview desktop-preview" href={desktop.src}>
+    <div class="case-devices">
+      <figure class="case-desktop">
+        <a href={desktop.src} class="device-screen">
           <Image
             src={desktop}
             alt={work.desktopAlt}
-            widths={[480, 800, 1120]}
-            sizes="(min-width: 64rem) 520px, (min-width: 48rem) 45vw, 65vw"
+            widths={[448, 720, 1120]}
+            sizes="(min-width: 64rem) 510px, (min-width: 48rem) 47vw, 73vw"
             loading="eager"
-            decoding="async"
+            fetchpriority="high"
           />
         </a>
-        <figcaption>{work.desktopCaption}</figcaption>
       </figure>
-      <figure>
-        <a class="work-preview" href={mobile.src}>
+      <figure class="case-mobile">
+        <a href={mobile.src} class="device-screen">
           <Image
             src={mobile}
             alt={work.mobileAlt}
-            widths={[160, 320]}
-            sizes="(min-width: 64rem) 140px, 20vw"
-            decoding="async"
+            widths={[120, 200, 320]}
+            sizes="(min-width: 64rem) 140px, 24vw"
+            loading="eager"
           />
         </a>
-        <figcaption>{work.mobileCaption}</figcaption>
       </figure>
     </div>
   </header>
 
   <nav class="case-nav" aria-label="On this page">
-    {sections.map(([id, name]) => <a href={`#${id}`}>{name}</a>)}
+    {sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
   </nav>
-
-  <section class="case-block overview" id="project-overview" aria-labelledby="overview-title">
-    <div>
-      <h2 id="overview-title">Project overview</h2>
-      <p>{caseStudy.overview}</p>
-    </div>
-    <dl class="project-facts">
-      <div><dt>Client</dt><dd>{work.name}</dd></div>
-      <div><dt>Business type</dt><dd>{caseStudy.industry}</dd></div>
-      <div><dt>Service area</dt><dd>{caseStudy.serviceArea}</dd></div>
-      <div>
-        <dt>Services delivered</dt><dd>
-          Website, branding, search optimisation, blog and video content
-        </dd>
-      </div>
-    </dl>
-  </section>
 
   <section class="case-block" id="project-challenge" aria-labelledby="challenge-title">
     <h2 id="challenge-title">The challenge</h2>
-    <div class="case-copy">
-      <p>
-        When an appliance breaks, customers need to find an engineer who covers their area, see what
-        they repair and decide whether to trust them. Service pages, repair articles and videos each
-        answer a different part of that decision.
-      </p>
-      <p>
-        Once someone gets in touch, the engineer needs enough detail to discuss the next step. We
-        wanted customers to share the type of appliance, where they live and what had gone wrong
-        before the initial call, so less of that conversation is spent gathering the basics.
-      </p>
+    <div class="case-cards challenge-cards">
+      {
+        challenges.map(([challenge, response]) => (
+          <div>
+            <h3>{challenge}</h3>
+            <p>{response}</p>
+          </div>
+        ))
+      }
     </div>
+    <p class="past-context">
+      <strong>Owner’s account:</strong> Previously, about £12 per Checkatrade lead and around 10 miles of travel for jobs.
+    </p>
   </section>
 
-  <section class="case-block approach" id="project-approach" aria-labelledby="approach-title">
-    <h2 id="approach-title">Our approach</h2>
-    <section class="approach-group" aria-labelledby="website-title">
-      <h3 id="website-title">An easier way to enquire about a repair</h3>
-      <div class="case-copy">
-        <p>
-          We designed and developed a responsive website with clear repair services, a postcode
-          coverage checker and a guided enquiry. The form brings the appliance type, fault
-          description and postcode together in a WhatsApp message that the customer can review and
-          send.
-        </p>
-        <p>
-          We optimised image delivery and used clear headings and labelled form controls to support
-          performance and accessibility across screen sizes.
-        </p>
-      </div>
-      <a class="text-link" href="/services/websites/"
-        >Explore website design and development <span aria-hidden="true">→</span></a
-      >
-      <p>
-        <a class="text-link" href="/services/websites/london/"
-          >Website design and development for London businesses</a>
-      </p>
-    </section>
-
-    <section class="approach-group" id="ask-appliance-brand" aria-labelledby="brand-work-title">
-      <h3 id="brand-work-title">A consistent identity wherever customers find the business</h3>
-      <div class="case-copy">
-        <p>
-          We designed the logo and a 12-page brand guide so the business could use the same colours
-          and typography on its website and business materials. Business cards and a Google Maps
-          promotion graphic followed the same design.
-        </p>
-      </div>
-      <div class="brand-evidence">
+  <section class="case-block" id="project-approach" aria-labelledby="approach-title">
+    <h2 id="approach-title">What we built</h2>
+    <section class="case-feature" id="ask-appliance-brand" aria-labelledby="brand-work-title">
+      <h3 id="brand-work-title">One identity across every touchpoint</h3>
+      <p class="muted">A logo, 12-page brand guide, stationery and marketing graphics.</p>
+      <div class="case-gallery">
         {
           brandImages.map(({ image, alt, caption }) => (
             <figure>
-              <a class="work-preview" href={image.src}>
+              <a class="artwork" href={image.src}>
                 <Image
                   src={image}
                   alt={alt}
-                  widths={[240, 480]}
-                  sizes="(min-width: 48rem) 24vw, 46vw"
+                  widths={[240, 440, 640]}
+                  sizes="(min-width: 48rem) 31vw, 43vw"
                 />
               </a>
               <figcaption>{caption}</figcaption>
@@ -163,310 +138,337 @@ const sections = [
           ))
         }
       </div>
-      <a class="text-link" href="/services/branding/"
-        >Explore branding and graphic design <span aria-hidden="true">→</span></a
-      >
+      <a class="text-link" href="/services/branding/">Explore branding and graphic design</a>
     </section>
 
-    <section
-      class="approach-group"
-      id="ask-appliance-automation"
-      aria-labelledby="automation-title"
-    >
-      <h3 id="automation-title">Useful repair content that people can find</h3>
-      <div class="case-copy">
-        <p>
-          We set up an AI-assisted workflow that turns customer reviews and job photos into repair
-          articles. Each example explains the symptoms, diagnosis and repair in plain English, so
-          readers can see how the engineers work before they enquire.
-        </p>
-      </div>
-      <dl class="discovery-grid">
-        {
-          caseStudy.discovery.map(([name, text]) => (
-            <div>
-              <>
-                <dt>{name}</dt>
-                <dd>{text}</dd>
-              </>
-            </div>
-          ))
-        }
-      </dl>
-      <div class="article-evidence">
-        <figure>
-          <a class="work-preview" href={jobPhoto.src}>
-            <Image
-              src={jobPhoto}
-              alt={automation.inputAlt}
-              widths={[320, 640]}
-              sizes="(min-width: 48rem) 30vw, 90vw"
-            />
-          </a>
-          <figcaption>Source photo from a repair job</figcaption>
-        </figure>
-        <figure>
-          <a class="work-preview" href={automation.articleURL}>
-            <Image
-              src={article}
-              alt={automation.outputAlt}
-              widths={[320, 640, 960]}
-              sizes="(min-width: 48rem) 52vw, 90vw"
-            />
-          </a>
-          <figcaption>Published De’Longhi repair article</figcaption>
-        </figure>
-      </div>
+    <div class="case-feature">
+      <ClientRepairJourney />
       <div class="case-links">
-        <a class="text-link" href={automation.articleURL}
-          >{automation.articleLabel} <span aria-hidden="true">↗</span></a
-        >
-        <a class="text-link" href={automation.blogURL}
-          >{automation.blogLabel} <span aria-hidden="true">↗</span></a
-        >
-        <a class="text-link" href="/services/ai-automation/"
-          >Explore AI automation <span aria-hidden="true">→</span></a
-        >
+        <a class="text-link" href="/services/websites/">Explore website design and development</a>
+        <a class="text-link" href="/services/websites/london/">Website design for London businesses</a>
       </div>
-    </section>
+    </div>
 
-    <section class="approach-group" aria-labelledby="video-title">
-      <h3 id="video-title">Short videos that show the work</h3>
-      <div class="case-copy">
-        <p>
-          We supported short-form TikTok content featuring real repair jobs. The videos give
-          customers another way to see the type of faults the engineers investigate and how they go
-          about fixing them.
-        </p>
-      </div>
-      <ul class="video-links" role="list">
+    <div class="case-feature"><ClientContentWorkflow /></div>
+
+    <section class="case-feature" id="repair-videos" aria-labelledby="video-title">
+      <h3 id="video-title">Real repair videos</h3>
+      <ul class="case-reels" role="list">
         {
-          caseStudy.videos.map(({ label, url }) => (
+          caseStudy.videos.map(({ label, url }, index) => (
             <li>
-              <a class="button" href={url}>
-                <span aria-hidden="true">▶</span> {label}
+              <a href={url} data-external-project>
+                <Image src={reels[index].image} alt={reels[index].alt} widths={[160, 280, 440]} sizes="(min-width: 48rem) 145px, 28vw" />
+                <span><span class="reel-play" aria-hidden="true">▶</span>{label}</span>
               </a>
             </li>
           ))
         }
       </ul>
     </section>
+
+    <section class="case-feature" aria-labelledby="case-discovery-title">
+      <h3 id="case-discovery-title">Built to be found and understood</h3>
+      <dl class="case-cards discovery-cards">
+        {
+          caseStudy.discovery.map(([short, name, text]) => (
+            <div>
+              <dt><span>{short}</span>{name}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
   </section>
 
-  <section class="case-block impact" id="business-impact" aria-labelledby="impact-title">
+  <section class="case-block" id="business-impact" aria-labelledby="impact-title">
     <h2 id="impact-title">Business impact</h2>
-    <div class="impact-grid">
-      {
-        caseStudy.impact.map(({ source, title, text }) => (
-          <div class="impact-card">
-            <p class="impact-source">{source}</p>
-            <h3>{title}</h3>
-            <p>{text}</p>
-          </div>
-        ))
-      }
+    <div class="impact">
+      <ClientFeedback />
+      <div>
+        <h3 class="eyebrow">{caseStudy.impact[0].source} outcomes</h3>
+        <dl class="reported-outcomes">
+          {
+            caseStudy.impact.map(({ title, text }) => (
+              <div><dt>{title}</dt><dd>{text}</dd></div>
+            ))
+          }
+        </dl>
+      </div>
     </div>
-    <ClientFeedback />
+    <section class="ad-results" aria-labelledby="case-ads-title">
+      <header>
+        <h3 id="case-ads-title">Google Ads activity</h3>
+        <p class="muted">{ads.dateLabel} · Google Ads dashboard and export</p>
+      </header>
+      <dl class="ad-metrics">
+        {adMetrics.map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}
+      </dl>
+      <p class="muted">These figures measure ad activity. The reported calls were not verified as conversions.</p>
+    </section>
   </section>
 
   <ClientProjectPerformance />
 </article>
 
 <style>
-  .case-hero,
-  .overview {
-    display: grid;
-    gap: clamp(var(--space-5), 4vw, var(--space-8));
-    align-items: start;
+  .client-case-study {
+    --case-gap: clamp(var(--space-5), 5vw, var(--space-8));
   }
   .case-hero {
+    display: grid;
     align-items: center;
+    gap: var(--space-5);
+  }
+  .hero-copy h1 {
+    max-width: 13ch;
   }
   .hero-copy .lead {
-    margin-block: var(--space-4) var(--space-5);
+    margin-block: var(--space-3) var(--space-4);
   }
-  .website-evidence {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 23%);
-    gap: var(--space-3);
-    align-items: start;
-    padding: clamp(var(--space-3), 2vw, var(--space-5));
+  .hero-scope {
+    color: var(--muted);
+    font-size: var(--small);
+  }
+  .case-devices {
+    position: relative;
+    padding: clamp(var(--space-3), 4vw, var(--space-6)) 10% 12% 5%;
     border: 1px solid var(--border);
     border-radius: 1rem;
-    background: linear-gradient(145deg, var(--soft), var(--surface));
-  }
-  .desktop-preview {
-    aspect-ratio: 6 / 5;
-  }
-  .desktop-preview :global(img) {
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
+    background: radial-gradient(ellipse at 30% 0%, var(--surface), var(--soft));
   }
   figure {
     min-width: 0;
     margin: 0;
   }
-  figcaption {
-    margin-top: var(--space-2);
-    color: var(--muted);
-    font-size: var(--small);
+  .device-screen {
+    display: block;
+    overflow: hidden;
+    border: 3px solid var(--text);
+    border-radius: 0.55rem;
+    background: var(--surface);
+    box-shadow: 0 0.75rem 1.5rem rgb(0 0 0 / 16%);
+  }
+  .case-desktop {
+    width: 96%;
+  }
+  .case-desktop .device-screen {
+    aspect-ratio: 1.25;
+    border-block-start-width: 10px;
+  }
+  .case-mobile {
+    position: absolute;
+    width: 25%;
+    inset: auto 4% 6% auto;
+  }
+  .case-mobile .device-screen {
+    border-width: clamp(3px, 0.5vw, 6px);
+    border-radius: clamp(0.55rem, 1.25vw, 1rem);
+  }
+  .device-screen img,
+  .artwork img,
+  .case-reels img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
   }
   .case-nav,
   .case-links {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-1) var(--space-5);
+    gap: 0 var(--space-5);
   }
   .case-nav {
-    margin-top: var(--space-6);
+    margin-block-start: var(--space-5);
     border-block: 1px solid var(--border);
-    padding-block: var(--space-2);
   }
   .case-nav a,
-  .case-links a {
+  .case-links a,
+  .case-feature > .text-link,
+  .hero-copy .text-link {
     display: inline-flex;
-    gap: var(--space-2);
     align-items: center;
+    gap: var(--space-1);
     min-height: 44px;
-  }
-  .case-nav a {
     font-weight: var(--weight-strong);
   }
-  .case-block {
-    margin-top: clamp(var(--space-7), 6vw, var(--space-9));
-    scroll-margin-block-start: var(--space-5);
+  .case-block,
+  .case-feature {
+    margin-block-start: var(--case-gap);
   }
-  .case-copy {
-    max-width: var(--reading);
-  }
-  .case-copy p,
-  .overview p {
-    color: var(--muted);
-  }
-  .project-facts,
-  .discovery-grid,
-  .impact-grid {
+  .case-cards,
+  .case-gallery,
+  .case-reels,
+  .impact,
+  .ad-metrics {
     display: grid;
     gap: var(--space-3);
   }
-  .project-facts {
-    margin: 0;
-    padding: var(--space-5);
+  .case-cards,
+  .ad-metrics {
+    margin-block-end: 0;
+  }
+  .case-cards > div {
+    min-width: 0;
+    padding: var(--space-4);
     border: 1px solid var(--border);
     border-radius: 0.75rem;
     background: var(--surface);
   }
-  dt {
-    font-weight: var(--weight-strong);
+  .challenge-cards > div {
+    border-inline-start: 3px solid var(--accent);
   }
-  dd {
-    margin: var(--space-1) 0 0;
+  .case-cards p,
+  .case-cards dd,
+  .reported-outcomes dd {
+    margin: 0;
     color: var(--muted);
   }
-  .approach-group {
-    margin-top: var(--space-6);
-    padding-top: var(--space-5);
-    border-top: 1px solid var(--border);
+  .past-context {
+    margin-block: var(--space-3) 0;
+    color: var(--muted);
+    font-size: var(--small);
   }
-  .approach-group h3 {
-    font-size: clamp(var(--h3), 2.5vw, 1.625rem);
+  #project-approach > .case-feature:first-of-type {
+    margin-block-start: var(--space-4);
   }
-  .brand-evidence,
-  .article-evidence {
-    display: grid;
-    gap: var(--space-4);
-    margin-block: var(--space-5);
-  }
-  .brand-evidence {
+  .case-gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .brand-evidence .work-preview {
+  .case-gallery figcaption {
+    margin-block-start: var(--space-1);
+    color: var(--muted);
+    font-size: var(--small);
+  }
+  .artwork {
+    display: block;
+    overflow: hidden;
     aspect-ratio: 4 / 3;
+    border: 1px solid var(--border);
+    border-radius: 0.6rem;
     background: white;
   }
-  .brand-evidence :global(img) {
-    height: 100%;
+  .artwork img {
     object-fit: contain;
+    object-position: center;
   }
-  .article-evidence {
-    align-items: start;
-  }
-  .article-evidence .work-preview {
-    aspect-ratio: 4 / 3;
-  }
-  .article-evidence :global(img) {
-    height: 100%;
-    object-fit: cover;
-    object-position: top;
-  }
-  .discovery-grid div,
-  .impact-card {
-    padding: var(--space-5);
-    border: 1px solid var(--border);
-    border-radius: 0.75rem;
-    background: var(--surface);
-  }
-  .video-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
+  .case-reels {
     margin: 0;
     padding: 0;
     list-style: none;
   }
-  .video-links li {
-    margin: 0;
-  }
-  .video-links .button {
-    justify-content: flex-start;
-  }
-  .video-links span {
-    color: var(--accent);
-  }
-  .impact {
-    padding: clamp(var(--space-4), 4vw, var(--space-7));
+  .case-reels a {
+    display: grid;
+    grid-template-columns: minmax(0, 0.58fr) minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: center;
+    height: 100%;
+    padding: var(--space-3);
     border: 1px solid var(--border);
-    border-radius: 1rem;
-    background: var(--soft);
-  }
-  .impact-source {
-    margin-bottom: var(--space-2);
-    color: var(--accent);
-    font-size: var(--small);
+    border-radius: 0.8rem;
+    background: var(--surface);
+    color: var(--text);
     font-weight: var(--weight-strong);
   }
-  .impact-card p:last-child {
-    margin: 0;
-    color: var(--muted);
+  .case-reels a:hover {
+    border-color: var(--accent);
+  }
+  .case-reels img {
+    max-height: 11rem;
+    max-width: 11rem;
+    border-radius: 0.45rem;
+    object-position: center;
+  }
+  .reel-play {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-block-end: var(--space-2);
+    border-radius: 50%;
+    background: var(--soft);
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .discovery-cards dt {
+    margin-block-end: var(--space-2);
+    font-weight: var(--weight-strong);
+  }
+  .discovery-cards dt span {
+    display: block;
+    margin-block-end: var(--space-2);
+    color: var(--accent);
+    font: var(--weight-strong) var(--h3) / 1.1 var(--font-heading);
+  }
+  .impact {
+    padding: clamp(var(--space-4), 3vw, var(--space-6));
+    align-items: start;
+    border: 1px solid var(--border);
+    border-radius: 0.9rem;
+    background: var(--soft);
   }
   .impact :global(.work-feedback) {
-    margin-top: var(--space-4);
+    margin: 0;
   }
-  @media (width >= 40rem) {
-    .impact-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .reported-outcomes {
+    margin: 0;
+  }
+  .reported-outcomes > div + div {
+    margin-block-start: var(--space-3);
+  }
+  .reported-outcomes dt {
+    font-weight: var(--weight-strong);
+  }
+  .ad-results {
+    margin-block-start: var(--space-3);
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--surface);
+  }
+  .ad-results h3,
+  .ad-results p {
+    margin-block-end: 0;
+  }
+  .ad-results p:last-child {
+    font-size: var(--small);
+  }
+  .ad-metrics {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+    margin-block: var(--space-3);
+  }
+  .ad-metrics > div {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-2);
+    border-inline-start: 2px solid var(--border);
+  }
+  .ad-metrics dt {
+    font-size: var(--small);
+    color: var(--muted);
+  }
+  .ad-metrics dd {
+    order: -1;
+    margin: 0;
+    color: var(--text);
+    font: var(--weight-strong) var(--h3) / 1.1 var(--font-heading);
+    font-variant-numeric: tabular-nums;
   }
   @media (--tablet) {
     .case-hero {
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     }
-    .overview {
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    }
-    .project-facts {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .brand-evidence {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-    .article-evidence {
-      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    }
-    .discovery-grid {
+    .case-cards,
+    .case-gallery {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .case-reels,
+    .impact {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>

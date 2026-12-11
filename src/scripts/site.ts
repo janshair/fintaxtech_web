@@ -2,23 +2,7 @@ import { readPreference, writePreference } from '../lib/storage';
 import { hasAnalyticsConsent, setAnalyticsConsent, track } from '../lib/analytics';
 
 const headerBrand = document.querySelector<HTMLElement>('[data-header-brand]');
-const wordmarkToggle = headerBrand?.querySelector<HTMLButtonElement>('[data-wordmark-toggle]');
-if (headerBrand && wordmarkToggle) {
-  const setPaused = (paused: boolean) => {
-    headerBrand.toggleAttribute('data-wordmark-paused', paused);
-    wordmarkToggle.setAttribute(
-      'aria-label',
-      paused ? 'Resume brand animation' : 'Pause brand animation',
-    );
-  };
-  setPaused(readPreference('wordmark-motion') === 'paused');
-  wordmarkToggle.addEventListener('click', () => {
-    const paused = !headerBrand.hasAttribute('data-wordmark-paused');
-    setPaused(paused);
-    writePreference('wordmark-motion', paused ? 'paused' : 'playing');
-  });
-  headerBrand.setAttribute('data-wordmark-ready', '');
-}
+headerBrand?.toggleAttribute('data-wordmark-ready', readPreference('wordmark-motion') !== 'paused');
 
 function syncThemeMetadata() {
   const color = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
@@ -67,6 +51,7 @@ if (menu && nav) {
 const banner = document.querySelector<HTMLElement>('#consent-banner');
 const dialog = document.querySelector<HTMLDialogElement>('#consent-dialog');
 const choice = document.querySelector<HTMLInputElement>('#analytics-choice');
+const wordmarkChoice = document.querySelector<HTMLInputElement>('#wordmark-choice');
 if (banner && !hasAnalyticsConsent() && readPreference('consent') !== 'rejected')
   banner.hidden = false;
 function save(value: string) {
@@ -81,12 +66,19 @@ document
 document.querySelectorAll('[data-consent-manage]').forEach((b) =>
   b.addEventListener('click', () => {
     if (choice) choice.checked = hasAnalyticsConsent();
+    if (wordmarkChoice && headerBrand) {
+      wordmarkChoice.checked = headerBrand.hasAttribute('data-wordmark-ready');
+    }
     dialog?.showModal();
   }),
 );
-document
-  .querySelector('#consent-save')
-  ?.addEventListener('click', () => save(choice?.checked ? 'accepted' : 'rejected'));
+document.querySelector('#consent-save')?.addEventListener('click', () => {
+  if (wordmarkChoice && headerBrand) {
+    headerBrand.toggleAttribute('data-wordmark-ready', wordmarkChoice.checked);
+    writePreference('wordmark-motion', wordmarkChoice.checked ? 'playing' : 'paused');
+  }
+  save(choice?.checked ? 'accepted' : 'rejected');
+});
 document.querySelector('#consent-close')?.addEventListener('click', () => dialog?.close());
 document
   .querySelectorAll('[data-external-project]')

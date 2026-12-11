@@ -354,7 +354,7 @@ export const startingLabel = (group: PricingGroup) =>
   `from ${money(group.startingPrice)} ${vatSuffix}`;
 
 export const pricingCopy = {
-  title: 'Project packages and proposals',
+  title: 'Packages',
   intro: 'Compare what is included in our branding, website, mobile app and AI automation packages. We review your requirements before proposing a scope.',
   seoTitle: 'Website, App, Branding & AI Automation Packages UK',
   seoDescription: 'Compare FinTaxTech project packages for branding, websites, mobile apps and AI automation. Tell us what you need for a written proposal.',

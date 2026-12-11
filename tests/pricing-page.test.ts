@@ -74,6 +74,7 @@ describe('pricing page packages', () => {
 
   it('keeps public metadata, schema and llms.txt free of prices', () => {
     const seo = seoPages['/pricing/'];
+    expect(pricingCopy.title).toBe('Packages');
     expect(seo.title).toBe(pricingCopy.seoTitle);
     expect(seo.description).not.toMatch(/[£€$]\s*\d/);
     expect(seo.description.length).toBeLessThanOrEqual(200);

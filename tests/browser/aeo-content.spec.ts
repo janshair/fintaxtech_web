@@ -60,17 +60,35 @@ test('client case study publishes outcomes, lab evidence and one case study enti
   const main = [...elements(page.find((node) => node.tagName === 'main')!)];
   const headings = main.filter((node) => node.tagName === 'h2').map((node) => text(node).trim());
   expect(headings).toEqual([
-    'Project overview',
     'The challenge',
-    'Our approach',
+    'What we built',
     'Business impact',
     'Technical quality',
     'Make it easier for customers to find and contact you',
   ]);
   const impact = main.find((node) => attribute(node, 'id') === 'business-impact')!;
-  expect(text(impact)).toContain('Client reported');
+  expect(text(impact)).toContain('Client reported outcomes');
   expect(text(impact)).toContain(work.caseStudy.impact[0].text);
+  const ads = main.find((node) => attribute(node, 'class') === 'ad-results')!;
+  expect(text(ads)).toContain('3–9 December 2026');
+  const adsMetrics = [...elements(ads)].filter((node) => node.tagName === 'dd').map(text);
+  expect(adsMetrics).toEqual(['680', '48', '£36.43', '£0.76', '7.06%']);
+  expect(text(impact)).toContain('Conversion tracking is yet to be verified.');
+  expect(text(impact)).toContain('The client manages ads independently.');
+  for (const fragment of ['project-overview', 'ask-appliance-brand', 'ask-appliance-automation']) {
+    expect(main.some((node) => attribute(node, 'id') === fragment)).toBe(true);
+  }
+  const reels = main.find((node) => attribute(node, 'class') === 'case-reels')!;
+  const reelImages = [...elements(reels)].filter((node) => node.tagName === 'img');
+  expect(reelImages).toHaveLength(work.caseStudy.videos.length);
+  for (const image of reelImages) {
+    expect(attribute(image, 'alt')).toBeTruthy();
+    expect((await request.get(attribute(image, 'src')!)).ok()).toBe(true);
+  }
   const quality = main.find((node) => attribute(node, 'id') === 'technical-quality')!;
+  const metricsDisclosure = [...elements(quality)].find((node) => node.tagName === 'details')!;
+  expect(attribute(metricsDisclosure, 'open')).toBeUndefined();
+  expect(text(metricsDisclosure)).toContain('Desktop lab metrics');
   const terms = [...elements(quality)].filter((node) => node.tagName === 'dt');
   const definition = (label: string) => {
     const term = terms.find((node) => text(node).trim() === label)!;
@@ -123,6 +141,8 @@ test('case study navigation and scorecard remain accessible across screen widths
   await expect(page).toHaveURL(/#technical-quality$/);
   const report = page.getByRole('link', { name: 'View the original PageSpeed Insights report' });
   await expect(report).toHaveAttribute('href', work.caseStudy.audit.url);
+  await page.locator('summary').filter({ hasText: 'Desktop lab metrics' }).press('Enter');
+  await expect(page.getByText('Total Blocking Time')).toBeVisible();
   for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
@@ -133,6 +153,28 @@ test('case study navigation and scorecard remain accessible across screen widths
       (await new AxeBuilder({ page }).include('.client-case-study').analyze()).violations,
     ).toEqual([]);
   }
+});
+
+test('case study demos work by keyboard and keep sample messages on the page', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto(work.route);
+  const coverage = page.locator('.repair-demo');
+  await coverage.getByText('Prepare an enquiry', { exact: true }).press('Enter');
+  await coverage.getByText('Preview the WhatsApp message', { exact: true }).press('Enter');
+  await expect(coverage.getByText(/My washing machine won’t drain/)).toBeVisible();
+  await expect(coverage.locator('a, form')).toHaveCount(0);
+  await coverage.getByText('Check G1', { exact: true }).press('Enter');
+  await expect(coverage.getByText(/G1 is outside/)).toBeVisible();
+  await expect(coverage.getByText(/My washing machine won’t drain/)).toBeHidden();
+  const workflow = page.getByRole('region', { name: 'From repair job to useful content' });
+  await workflow.getByRole('button', { name: 'Play workflow' }).press('Enter');
+  await workflow.getByRole('button', { name: 'Pause workflow' }).press('Space');
+  await expect(workflow).toHaveAttribute('data-paused', '');
+  await workflow.getByRole('button', { name: 'Resume workflow' }).press('Enter');
+  await expect(workflow.getByRole('button', { name: 'Replay workflow' })).toBeVisible();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(workflow.getByRole('button')).toBeHidden();
+  await expect(workflow.getByText('Capture the job', { exact: true })).toBeVisible();
 });
 
 test('the article answer is available without JavaScript', async ({ browser }) => {

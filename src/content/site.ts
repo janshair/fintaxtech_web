@@ -59,7 +59,7 @@ export const ui = {
   draftLegal:
     'This policy reflects our intended operating practices. Final legal review is pending before public launch.',
   process: 'How It Works',
-  pricing: 'Pricing',
+  pricing: 'Packages',
   about: 'About',
   nojs: 'The information on this site is available without JavaScript. To use the questionnaire and create a PDF, enable JavaScript or contact us by email or WhatsApp.',
 };
@@ -85,7 +85,7 @@ export const navigation = [
   ['/work/', 'Our work'],
   ['/templates/website/motion/', 'Website templates'],
   // ['/how-it-works/', 'How It Works'],
-  ['/pricing/', 'Pricing'],
+  ['/pricing/', ui.pricing],
   // ['/about/', 'About'],
   ['/blog/', blogCopy.label],
   ['/contact/', 'Contact'],
@@ -170,6 +170,7 @@ export const consentCopy = {
   essential: 'Essential preferences',
   essentialDetail:
     'Theme, brand animation, consent and Project Assistant display preferences stay on this device. Your answers are kept only in memory while this page is open.',
+  wordmark: 'Animate the FinTaxTech wordmark',
   analytics: 'Optional analytics and advertising',
   analyticsDetail: 'Google tags can measure visits and interactions, measure advertising and personalise ads. We do not send form answers, contact details or PDF contents in these events.',
   close: 'Close preferences',

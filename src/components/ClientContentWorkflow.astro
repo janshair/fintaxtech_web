@@ -1,0 +1,182 @@
+---
+import { Image } from 'astro:assets';
+import jobPhoto from '../assets/work/ask-appliance-repairs-job-photo.webp';
+import article from '../assets/work/ask-appliance-repairs-blog-article.webp';
+import { featuredWork } from '../content/work';
+
+const { automation } = featuredWork;
+---
+
+<section class="workflow" id="ask-appliance-automation" aria-labelledby="case-workflow-title" data-case-workflow>
+  <header class="workflow-header">
+    <div>
+      <h3 id="case-workflow-title">From repair job to useful content</h3>
+      <p>One job can educate customers across several channels.</p>
+    </div>
+    <button type="button" class="button workflow-play" hidden>Play workflow</button>
+  </header>
+  <ol class="workflow-stages" aria-label="Repair content workflow">
+    <li>
+      <Image src={jobPhoto} alt={automation.inputAlt} widths={[280, 480, 640]} sizes="(min-width: 48rem) 29vw, 90vw" />
+      <div class="stage-copy">
+        <h4>Capture the job</h4>
+        <p>Repair photos, video clips, job descriptions and reviews.</p>
+      </div>
+    </li>
+    <li>
+      <div class="review-preview" aria-hidden="true">
+        <span>Symptoms</span><span>Diagnosis</span><span>Repair</span>
+      </div>
+      <div class="stage-copy">
+        <h4>Draft and review</h4>
+        <p>Organise symptoms, diagnosis and the fix. Review AI-assisted article drafts.</p>
+      </div>
+    </li>
+    <li>
+      <Image src={article} alt={automation.outputAlt} widths={[280, 480, 640]} sizes="(min-width: 48rem) 29vw, 90vw" />
+      <div class="stage-copy">
+        <h4>Publish across channels</h4>
+        <p>Educational articles, social videos and branded graphics.</p>
+      </div>
+    </li>
+  </ol>
+  <div class="workflow-links">
+    <a class="text-link" href={automation.articleURL}>{automation.articleLabel}</a>
+    <a class="text-link" href={automation.blogURL}>See the repair blog</a>
+    <a class="text-link" href="/services/ai-automation/">Explore AI automation</a>
+  </div>
+</section>
+
+<script>
+  const workflow = document.querySelector<HTMLElement>('[data-case-workflow]');
+  const button = workflow?.querySelector<HTMLButtonElement>('.workflow-play');
+  const lastStage = workflow?.querySelector('.workflow-stages li:last-child');
+  if (workflow && button && lastStage) {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const reset = () => {
+      workflow.removeAttribute('data-playing');
+      workflow.removeAttribute('data-paused');
+      button.hidden = motion.matches;
+      button.textContent = 'Play workflow';
+    };
+    reset();
+    motion.addEventListener('change', reset);
+    button.addEventListener('click', () => {
+      if (!workflow.hasAttribute('data-playing')) {
+        workflow.setAttribute('data-playing', '');
+        button.textContent = 'Pause workflow';
+      } else {
+        const paused = workflow.toggleAttribute('data-paused');
+        button.textContent = paused ? 'Resume workflow' : 'Pause workflow';
+      }
+    });
+    lastStage.addEventListener('animationend', () => {
+      reset();
+      button.textContent = 'Replay workflow';
+    });
+  }
+</script>
+
+<style>
+  .workflow-header,
+  .workflow-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+  }
+  .workflow-header {
+    justify-content: space-between;
+    margin-block-end: var(--space-4);
+  }
+  .workflow-header p,
+  .stage-copy p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .workflow-stages {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding-inline-start: 0;
+    list-style-position: inside;
+  }
+  .workflow-stages li {
+    position: relative;
+    padding: var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: 0.8rem;
+    background: var(--surface);
+    color: var(--accent);
+    font-weight: var(--weight-strong);
+  }
+  .workflow-stages li::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--accent);
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .workflow-stages img,
+  .review-preview {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-block-start: var(--space-1);
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 0.45rem;
+  }
+  .review-preview {
+    display: grid;
+    place-content: center;
+    gap: var(--space-2);
+    background: var(--soft);
+    color: var(--text);
+    font-size: var(--small);
+  }
+  .review-preview span {
+    padding-inline-start: var(--space-3);
+    border-inline-start: 2px solid var(--accent);
+  }
+  .stage-copy {
+    margin-block-start: var(--space-3);
+    color: var(--text);
+  }
+  .stage-copy p {
+    font-weight: normal;
+  }
+  .workflow-links {
+    margin-block-start: var(--space-2);
+  }
+  .workflow-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  @media (--tablet) {
+    .workflow-stages {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-playing] li::after {
+      animation: highlight-stage 1.5s ease-in-out;
+    }
+    [data-playing] li:nth-child(2)::after {
+      animation-delay: 1.15s;
+    }
+    [data-playing] li:nth-child(3)::after {
+      animation-delay: 2.3s;
+    }
+    [data-paused] li::after {
+      animation-play-state: paused;
+    }
+  }
+  @keyframes highlight-stage {
+    30%, 65% { opacity: 1; }
+  }
+</style>

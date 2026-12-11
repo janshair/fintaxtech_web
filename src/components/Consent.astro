@@ -14,7 +14,9 @@ import { consentCopy as c } from '../content/site';
   </div>
 </aside>
 <dialog id="consent-dialog" aria-labelledby="preferences-title">
-  <h2 id="preferences-title">{c.manage}</h2><h3>{c.essential}</h3><p>{c.essentialDetail}</p><label
+  <h2 id="preferences-title">{c.manage}</h2><h3>{c.essential}</h3><p>{c.essentialDetail}</p>
+  <p><label><input type="checkbox" id="wordmark-choice" /> {c.wordmark}</label></p>
+  <label
     ><input type="checkbox" id="analytics-choice" /> {c.analytics}</label
   ><p>{c.analyticsDetail}</p><div class="actions">
     <button class="button" id="consent-save">{c.save}</button><button

@@ -34,23 +34,21 @@ const { audit } = featuredWork.caseStudy;
     }
   </dl>
 
-  <h3>Desktop lab metrics</h3>
-  <dl class="audit-metrics">
-    {
-      audit.metrics.map(([label, value]) => (
-        <div>
-          <>
+  <details class="audit-details">
+    <summary>Desktop lab metrics</summary>
+    <dl class="audit-metrics">
+      {
+        audit.metrics.map(([label, value]) => (
+          <div>
             <dt>{label}</dt>
             <dd>{value}</dd>
-          </>
-        </div>
-      ))
-    }
-  </dl>
+          </div>
+        ))
+      }
+    </dl>
+  </details>
   <p class="audit-note">
-    These are lab measurements from one desktop test of the client’s homepage. Scores can vary
-    between runs. The test measures technical quality, and customer feedback is reported separately
-    above.
+    Lab measurements from one desktop test of the client’s homepage. Scores can vary between runs.
   </p>
 </section>
 
@@ -69,7 +67,7 @@ const { audit } = featuredWork.caseStudy;
     align-items: end;
     justify-content: space-between;
     gap: var(--space-2) var(--space-5);
-    margin-bottom: var(--space-5);
+    margin-bottom: var(--space-3);
   }
   .audit-header h2 {
     margin-bottom: var(--space-2);
@@ -90,7 +88,7 @@ const { audit } = featuredWork.caseStudy;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-3);
-    margin: 0 0 var(--space-5);
+    margin: 0 0 var(--space-3);
   }
   .audit-score-card,
   .audit-metrics div {
@@ -102,7 +100,7 @@ const { audit } = featuredWork.caseStudy;
   }
   .audit-score-card {
     display: grid;
-    grid-template-rows: auto 1fr;
+    align-content: start;
     justify-items: center;
     gap: var(--space-2);
     text-align: center;
@@ -120,7 +118,7 @@ const { audit } = featuredWork.caseStudy;
     display: grid;
     place-items: center;
     align-self: center;
-    width: min(100%, 5rem);
+    width: min(100%, 4rem);
     aspect-ratio: 1;
     margin: 0;
     padding: 3px;
@@ -139,7 +137,7 @@ const { audit } = featuredWork.caseStudy;
     line-height: 1.15;
   }
   .audit-number strong {
-    font: var(--weight-strong) 1.45rem / 1.1 var(--font-heading);
+    font: var(--weight-strong) 1.2rem / 1.1 var(--font-heading);
     font-variant-numeric: tabular-nums;
   }
   .audit-unit {
@@ -155,13 +153,22 @@ const { audit } = featuredWork.caseStudy;
     max-width: var(--reading);
     font-size: var(--small);
   }
+  .audit-details summary {
+    min-height: 44px;
+    padding-block: var(--space-2);
+    font-weight: var(--weight-strong);
+    cursor: pointer;
+  }
+  .audit-details summary::marker {
+    color: var(--accent);
+  }
   @media (width >= 42rem) {
     .audit-scores,
     .audit-metrics {
       grid-template-columns: repeat(5, minmax(0, 1fr));
     }
     .audit-score-card {
-      grid-template-rows: minmax(2rem, auto) 1fr 1rem;
+      grid-template-rows: minmax(2rem, auto) 1fr;
     }
     .audit-score-card:last-child,
     .audit-metrics > div:last-child {

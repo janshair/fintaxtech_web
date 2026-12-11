@@ -47,16 +47,19 @@ export const featuredWork = {
     serviceArea: 'London and Surrey',
     discovery: [
       [
-        'Search engine optimisation (SEO)',
-        'Clear page titles and descriptions, canonical URLs and a sitemap help search engines discover and understand service pages and repair guides.',
+        'SEO',
+        'Search engine optimisation',
+        'Page titles, descriptions, canonical URLs and a sitemap help search engines find repair services.',
       ],
       [
-        'Answer engine optimisation (AEO)',
-        'Plain-English headings, quick answers and frequently asked questions respond directly to common repair queries before giving the technical detail.',
+        'AEO',
+        'Answer engine optimisation',
+        'Clear headings and FAQs answer common repair questions directly.',
       ],
       [
-        'Generative engine optimisation (GEO)',
-        'Consistent business and service information, structured data and an llms.txt guide make the site’s published information easier for AI-assisted tools to interpret.',
+        'GEO',
+        'Generative engine optimisation',
+        'Consistent business details, structured data and an llms.txt guide describe the business to AI tools.',
       ],
     ],
     videos: [
@@ -73,24 +76,25 @@ export const featuredWork = {
       {
         source: 'Client reported',
         title: 'Telephone enquiries after TikTok videos',
-        text: 'Ask Appliance Repairs reported receiving calls from customers who had watched its TikTok videos.',
-      },
-      {
-        source: 'Observed in the enquiry flow',
-        title: 'Better-qualified website enquiries',
-        text: 'The website asks for the appliance type, fault description and postcode before opening WhatsApp. When customers send the message, the engineer has those details upfront and has fewer basic questions to ask on an initial call.',
+        text: 'The owner reports calls from people who watched the repair videos.',
       },
       {
         source: 'Client reported',
-        title: 'Greater discoverability and trust',
-        text: 'The client said that the repair blog helped improve the website’s visibility and gave customers more confidence in the business.',
+        title: 'Visibility and trust',
+        text: 'The owner says the repair blog helped customers find and trust the business.',
       },
       {
-        source: 'Qualitative observation',
-        title: 'A more professional digital presence',
-        text: 'The consistent branding, website, repair articles and videos give customers several ways to understand the business, its services and its approach to repairs before making contact.',
+        source: 'Client reported',
+        title: 'Telephone enquiries through Google Ads',
+        text: 'The owner reports calls from Google Ads. The client manages ads independently. Conversion tracking is yet to be verified.',
       },
     ],
+    ads: {
+      dateLabel: '3–9 December 2026',
+      spend: 36.43,
+      clicks: 48,
+      impressions: 680,
+    },
     audit: {
       url: 'https://pagespeed.web.dev/analysis/https-askappliancerepairs-com/dgemd3w92nkh1vzkkto77s?form_factor=desktop',
       date: '2026-11-29',

@@ -28,17 +28,6 @@ const [fin, tax, tech] = company.name.split(/(?=[A-Z])/);
           </span>
         </span>
       </a>
-      <button
-        class="wordmark-toggle"
-        type="button"
-        data-wordmark-toggle
-        aria-label="Pause brand animation"
-      >
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
-          <path class="wordmark-pause" d="M7 5h3v14H7zm7 0h3v14h-3z"></path>
-          <path class="wordmark-play" d="M8 5v14l11-7z"></path>
-        </svg>
-      </button>
     </div>
     <nav id="main-navigation" class="main-nav" aria-label={ui.nav}>
       {
@@ -73,41 +62,11 @@ const [fin, tax, tech] = company.name.split(/(?=[A-Z])/);
     position: relative;
     white-space: nowrap;
   }
-  .wordmark-letters,
-  .wordmark-toggle,
-  .wordmark-play {
-    display: none;
-  }
-  .wordmark-toggle {
-    place-items: center;
-    flex: none;
-    inline-size: 44px;
-    block-size: 44px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    color: var(--muted);
-    visibility: hidden;
-  }
-  .wordmark-toggle:hover {
-    background: var(--soft);
-    color: var(--text);
-  }
-  [data-wordmark-paused] .wordmark-play {
-    display: block;
-  }
-  [data-wordmark-paused] .wordmark-pause {
+  .wordmark-letters {
     display: none;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .wordmark-toggle {
-      display: inline-grid;
-    }
-    [data-wordmark-ready] .wordmark-toggle {
-      visibility: visible;
-    }
     /* The original name reserves the full link width in every phase. */
     [data-wordmark-ready] .wordmark-name {
       visibility: hidden;
@@ -118,7 +77,7 @@ const [fin, tax, tech] = company.name.split(/(?=[A-Z])/);
       inset-inline-start: 0;
       display: flex;
       line-height: 1;
-      --wordmark-cycle: 16s ease-in-out infinite;
+      --wordmark-cycle: calc(16s / 3) ease-in-out infinite;
     }
     /* Each fold is only as wide as its lowercase text. Its tail moves with it. */
     .wordmark-fold {
@@ -134,9 +93,6 @@ const [fin, tax, tech] = company.name.split(/(?=[A-Z])/);
     }
     .wordmark-lower {
       animation: fade-wordmark var(--wordmark-cycle);
-    }
-    [data-wordmark-paused] :is(.wordmark-fold, .wordmark-lower) {
-      animation-play-state: paused;
     }
   }
   @keyframes fade-wordmark {
