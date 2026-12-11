@@ -283,6 +283,23 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     seoDescription:
       'Explore a personalised 3D gadget repair shop website demo: pick a device and a fault, watch the fix and book a drop-off. Nothing is booked or paid.',
   },
+  {
+    id: 'driving-16',
+    name: 'Steady On',
+    industry: 'Driving schools and instructors',
+    description:
+      'Tarmac grey, L-plate red and indicator amber. A little learner car drives a 3D road island: roundabouts, parking and hill starts, then book a lesson in four steps.',
+    route: '/templates/website/3d/driving-16/',
+    preview: {
+      src: '/templates/website/3d/driving-16/preview.webp',
+      alt: 'Steady On driving school demo: “Mirror. Signal. Breathe.” beside a floating 3D road island with a mini roundabout and a white learner car with L plates.',
+      width: 1200,
+      height: 900,
+    },
+    seoTitle: 'Steady On — Driving school website demo by FinTaxTech',
+    seoDescription:
+      'Explore a personalised 3D driving school website demo: watch a learner car practise on a road island, then book a lesson in four steps. Nothing is booked or paid.',
+  },
 ];
 export const allTemplates = [...motionTemplates, ...threeDTemplates];
 
