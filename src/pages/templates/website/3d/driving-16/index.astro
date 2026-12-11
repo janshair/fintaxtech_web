@@ -619,11 +619,12 @@ const stillAlt = (id: string) => {
             </dl>
           </div>
           <figure class="coverage">
-            <svg viewBox="0 0 520 420" role="img" aria-labelledby="coverage-title">
-              <title id="coverage-title">
-                Drawn map of the area covered: a circle around the town centre, with pick-ups inside
-                it and a little further.
-              </title>
+            <!-- Named with aria-label, not an SVG title element: the page keeps a single title. -->
+            <svg
+              viewBox="0 0 520 420"
+              role="img"
+              aria-label="Drawn map of the area covered: a circle around the town centre, with pick-ups inside it and a little further."
+            >
               <rect class="cov-bg" width="520" height="420" rx="28"></rect>
               <path
                 class="cov-green"
