@@ -239,6 +239,7 @@ describe('template sample phone numbers reach FinTaxTech', () => {
       (await import('../src/content/juice-bar-demo')).juiceBarDemo.phone,
       (await import('../src/content/pasta-demo')).pastaDemo.phone,
       (await import('../src/content/repairs-demo')).repairsDemo.phone,
+      (await import('../src/content/driving-demo')).drivingDemo.phone,
     ];
     for (const phone of samples) {
       expect(phone.display).toBe(company.phone);
@@ -249,7 +250,7 @@ describe('template sample phone numbers reach FinTaxTech', () => {
     const { automotiveDemo } = await import('../src/content/automotive-demo');
     expect(automotiveDemo.visit.phone).toBe(company.phone);
     // The static identity scripts repeat the number; keep them in step.
-    for (const id of ['juice-bar-05', 'pasta-14', 'repairs-15'])
+    for (const id of ['juice-bar-05', 'pasta-14', 'repairs-15', 'driving-16'])
       expect(readFileSync(`public/templates/website/3d/${id}/identity.js`, 'utf8')).toContain(
         `international: '${digits}'`,
       );

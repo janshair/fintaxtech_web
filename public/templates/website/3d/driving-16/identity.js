@@ -4,9 +4,8 @@
   root.dataset.js = 'true';
   const sample = 'Steady On';
   const sampleArea = 'Leeds';
-  // A drama-range number (Ofcom reserves 01632 960xxx for fiction), so the
-  // fictional school never rings a real phone. ?phone= shows a real one.
-  const samplePhone = { display: '01632 960123', tel: '01632960123', international: '441632960123' };
+  // FinTaxTech's number, so calls and WhatsApp messages from the demo reach us.
+  const samplePhone = { display: '+44 7442 906018', tel: '+447442906018', international: '447442906018' };
   // The loader plays once per browser session and never under reduced motion.
   try {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
