@@ -1,5 +1,6 @@
 ---
 import GoogleTag from '../../../../../components/GoogleTag.astro';
+import AgencyContact from '../../../../../components/AgencyContact.astro';
 import Icons from './_parts/Icons.astro';
 import FlatBowl from './_parts/FlatBowl.astro';
 import { templateTheme } from '../../../../../lib/template-theme';
@@ -99,6 +100,7 @@ const slotLabels = ['In 20 minutes', 'In 35 minutes', 'In 50 minutes', 'In 65 mi
       <a href="/">FinTaxTech ↗</a><span>3D WEBSITE DEMO · 14</span>
       <a href={threeDGallery.route}>All 3D templates</a>
       <a href="/contact/" data-agency-link>Discuss this website ↗</a>
+      <AgencyContact template="pasta-14" variant="strip" />
       <button type="button" data-edit>Change business name</button>
     </aside>
     <header class="bar">
@@ -509,6 +511,7 @@ const slotLabels = ['In 20 minutes', 'In 35 minutes', 'In 50 minutes', 'In 65 mi
               >Talk to FinTaxTech</a
             ><a class="text-link" href="/contact/" data-agency-link>Ask a question first</a>
           </div>
+          <AgencyContact template="pasta-14" variant="agency" />
         </div>
       </section>
       <noscript

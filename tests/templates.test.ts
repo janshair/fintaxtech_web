@@ -231,6 +231,17 @@ describe('beauty salon demonstration content', () => {
   });
 });
 
+describe('3D templates reach FinTaxTech', () => {
+  it('shows FinTaxTech phone and WhatsApp in the demo strip and the closing offer', () => {
+    expect(threeDTemplates.length).toBeGreaterThan(0);
+    for (const t of threeDTemplates) {
+      const page = readFileSync(`src/pages${t.route}index.astro`, 'utf8');
+      expect(page).toContain(`<AgencyContact template="${t.id}" variant="strip" />`);
+      expect(page).toContain(`<AgencyContact template="${t.id}" variant="agency" />`);
+    }
+  });
+});
+
 describe('3D juice bar demonstration content and budgets', () => {
   const route = threeDTemplates[0].route;
   it('reserves the next globally unique suffix', () => {

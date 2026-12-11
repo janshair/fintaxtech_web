@@ -1,0 +1,35 @@
+---
+// FinTaxTech's own phone and WhatsApp, for the 3D template demos. The number
+// comes from the site's company record, so it changes in one place.
+// The attributes are data-agency-*, never data-call or data-whatsapp: each
+// template's identity script rewrites those to the demo business's number.
+import { company } from '../content/site';
+
+interface Props {
+  template: string;
+  variant: 'strip' | 'agency';
+}
+const { template, variant } = Astro.props;
+const message = `Hi ${company.name}, I'm interested in the ${template} 3D website template.`;
+const whatsapp = `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(message)}`;
+const tel = `tel:+${company.whatsapp}`;
+---
+
+{
+  variant === 'strip' ? (
+    <a href={whatsapp} rel="noopener" data-agency-whatsapp>
+      WhatsApp {company.name}
+    </a>
+  ) : (
+    <p class="agency-reach">
+      Or call or WhatsApp {company.name} on{' '}
+      <a href={tel} data-agency-call>
+        {company.phone}
+      </a>
+      {' · '}
+      <a href={whatsapp} rel="noopener" data-agency-whatsapp>
+        Message us on WhatsApp
+      </a>
+    </p>
+  )
+}

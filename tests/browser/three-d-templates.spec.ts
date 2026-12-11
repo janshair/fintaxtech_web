@@ -89,6 +89,21 @@ test('every order button opens the same builder', async ({ page }) => {
   }
 });
 
+for (const t of threeDTemplates)
+  test('FinTaxTech phone and WhatsApp survive a personalised link: ' + t.id, async ({ page }) => {
+    await page.goto(t.route + '?name=Reach%20Test&phone=07700%20900123');
+    // The demo business takes the link's number; FinTaxTech keeps its own.
+    await expect(page.locator('[data-call]').first()).not.toHaveAttribute('href', /7442906018/);
+    await expect(page.locator('.agency [data-agency-call]')).toHaveAttribute(
+      'href',
+      'tel:+447442906018',
+    );
+    await expect(page.locator('.agency [data-agency-call]')).toHaveText('+44 7442 906018');
+    for (const link of await page.locator('[data-agency-whatsapp]').all())
+      await expect(link).toHaveAttribute('href', /^https:\/\/wa\.me\/447442906018\?text=/);
+    await expect(page.locator('.demo-strip [data-agency-whatsapp]')).toBeVisible();
+  });
+
 test('fruit in the air still lands if 3D falls back', async ({ page }) => {
   await page.goto(route + '?name=Flight%20Test#build');
   await page.waitForFunction(() =>

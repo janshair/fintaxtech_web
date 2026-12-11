@@ -1198,6 +1198,16 @@ html[data-three='live'] .layer-labels li {
   background: var(--milk);
   color: #12402a;
 }
+.agency .agency-reach {
+  margin-top: 24px;
+  font-weight: 700;
+}
+.agency .agency-reach a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
 .agency :focus-visible {
   outline-color: var(--milk);
 }

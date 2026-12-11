@@ -1,5 +1,6 @@
 ---
 import GoogleTag from '../../../../../components/GoogleTag.astro';
+import AgencyContact from '../../../../../components/AgencyContact.astro';
 import Icons from './_parts/Icons.astro';
 import FlatCup from './_parts/FlatCup.astro';
 import { templateTheme } from '../../../../../lib/template-theme';
@@ -100,6 +101,7 @@ const theme = templateTheme('juice-bar-05', THEME);
       <a href="/">FinTaxTech ↗</a><span>3D WEBSITE DEMO · 05</span>
       <a href={threeDGallery.route}>All 3D templates</a>
       <a href="/contact/" data-agency-link>Discuss this website ↗</a>
+      <AgencyContact template="juice-bar-05" variant="strip" />
       <button type="button" data-edit>Change business name</button>
     </aside>
     <header class="bar">
@@ -434,6 +436,7 @@ const theme = templateTheme('juice-bar-05', THEME);
               data-brief-link>Talk to FinTaxTech</a
             ><a class="text-link" href="/contact/" data-agency-link>Ask a question first</a>
           </div>
+          <AgencyContact template="juice-bar-05" variant="agency" />
         </div>
       </section>
       <noscript
