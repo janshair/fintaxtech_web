@@ -44,6 +44,7 @@ import { plumbingDemo } from '../src/content/plumbing-demo';
 import { pastaDemo } from '../src/content/pasta-demo';
 import { repairsDemo } from '../src/content/repairs-demo';
 import { drivingDemo } from '../src/content/driving-demo';
+import { consultingDemo, areas as consultingAreas } from '../src/content/consulting-demo';
 import {
   barberReview,
   barberServices,
@@ -126,6 +127,11 @@ const contentFiles: Record<string, { file: unknown; extras: string[]; samples: s
     file: drivingDemo,
     extras: ['gearbox'],
     samples: ['lessons'],
+  },
+  'consulting-17': {
+    file: { ...consultingDemo, areas: consultingAreas },
+    extras: ['voice'],
+    samples: ['areas'],
   },
 };
 // Every key the brief writes exists in the content file with the same type, item by item.
@@ -293,6 +299,7 @@ const requiredFacts: Record<string, string> = {
   pastaOrdering: 'how customers order',
   repairsBooking: 'how customers bring things in',
   drivingGearbox: 'which gearboxes they teach in',
+  consultingVoice: 'whether the site says we or I',
   kitchensRooms: 'which rooms they really fit',
   kitchensVisits: 'how design visits really work',
 };

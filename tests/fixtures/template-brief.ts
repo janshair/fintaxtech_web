@@ -567,6 +567,21 @@ const fixtures: Record<
     },
     files: ['Photos of your tuition car (up to 4)', 'Instructor photos'],
   },
+  'consulting-17': {
+    name: 'Calder Business Help',
+    answers: {
+      consultingAreasSource: ownWords,
+      consultingVoice: '“I”: just me',
+    },
+    rows: {
+      consultingAreas: [
+        { label: 'Cash flow', problem: 'Never sure what is in the bank.', help: 'A weekly  ten-minute look at money in and out.' },
+        { label: 'Hiring', problem: 'I hire in a panic.', help: 'A simple way to plan the next hire.' },
+        { label: 'Focus', problem: 'Too many ideas at once.', help: 'One page on what comes first.' },
+      ],
+    },
+    files: ['Photos of where you meet people (up to 4)', 'Photos of you or your team'],
+  },
 
 };
 export const templateIds = Object.keys(fixtures);
