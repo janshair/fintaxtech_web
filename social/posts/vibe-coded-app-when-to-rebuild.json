@@ -1,0 +1,45 @@
+{
+  "slug": "vibe-coded-app-when-to-rebuild",
+  "url": "https://fintaxtech.co.uk/blog/vibe-coded-app-when-to-rebuild/",
+  "date": "2026-12-12",
+  "title": "Built an App with AI or Vibe Coding? When It Is Time for a Proper Rebuild",
+  "category": "Mobile App Development",
+  "cards": [
+    {
+      "heading": "Prototypes are good for testing",
+      "text": "They show whether anyone wants the idea. They are not the same as a finished product."
+    },
+    {
+      "heading": "Watch for real dependence",
+      "text": "Customers, personal data or payments mean the app now needs to be reliable."
+    },
+    {
+      "heading": "Beware of unexplained code",
+      "text": "If nobody can say how it works, every change becomes a risk."
+    },
+    {
+      "heading": "Store approval is never guaranteed",
+      "text": "Apple and Google publish their rules. Build with them in view from the start."
+    },
+    {
+      "heading": "Use the prototype as the brief",
+      "text": "A rebuild keeps what you learned: the screens, flows and features that matter."
+    }
+  ],
+  "facebook": {
+    "message": "Did an AI tool build your app, and is it now carrying real customers?\nAI-built prototypes are a quick way to test an idea. The trouble starts when people, data or payments begin to depend on one. Our new guide covers the signs it has outgrown itself and what a rebuild involves. Swipe through for the key points.\n\nTo read the full article, visit the FinTaxTech website and find \"Built an App with AI or Vibe Coding? When It Is Time for a Proper Rebuild\" in our Blog section.\n#AppDevelopment"
+  },
+  "instagram": {
+    "caption": "Built your app with AI? It may be a great prototype, but real customers, data and payments need more than a demo.\nSwipe through for the signs it is time to rebuild:\n→ Prototypes test ideas well\n→ Real dependence raises the stakes\n→ Unexplained code makes changes risky\n→ Store approval is never guaranteed\n→ Your prototype becomes the brief\nFull guide: link in bio, or visit fintaxtech.co.uk/blog\n#AppDevelopment #VibeCoding #AIApps #MobileApps #SmallBusiness #DundeeBusiness #ComplexityMadeClear"
+  },
+  "image": "src/assets/blog/vibe-coded-app-when-to-rebuild/vibe-coded-app-when-to-rebuild-social.jpg",
+  "images": [
+    "src/assets/blog/vibe-coded-app-when-to-rebuild/vibe-coded-app-when-to-rebuild-social.jpg",
+    "src/assets/blog/vibe-coded-app-when-to-rebuild/vibe-coded-app-when-to-rebuild-social-2.jpg",
+    "src/assets/blog/vibe-coded-app-when-to-rebuild/vibe-coded-app-when-to-rebuild-social-3.jpg",
+    "src/assets/blog/vibe-coded-app-when-to-rebuild/vibe-coded-app-when-to-rebuild-social-4.jpg",
+    "src/assets/blog/vibe-coded-app-when-to-rebuild/vibe-coded-app-when-to-rebuild-social-5.jpg",
+    "src/assets/blog/vibe-coded-app-when-to-rebuild/vibe-coded-app-when-to-rebuild-social-6.jpg",
+    "src/assets/blog/vibe-coded-app-when-to-rebuild/vibe-coded-app-when-to-rebuild-social-7.jpg"
+  ]
+}
