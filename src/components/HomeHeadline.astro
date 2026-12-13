@@ -14,9 +14,12 @@ const { headline } = Astro.props;
         {home.headline} <span class="sr-only">{home.headlineWords[0]}.</span>
         <span class="headline-words" aria-hidden="true" data-headline-words>
           {home.headlineWords.map((word, index) => (
-            <span class="headline-word" data-current={index === 0 ? '' : undefined}>
-              {word}
-              <span class="headline-stop">.</span>
+            <span
+              class="headline-word"
+              data-word={word}
+              data-current={index === 0 ? '' : undefined}
+            >
+              <span class="headline-stop" />
             </span>
           ))}
         </span>
@@ -118,10 +121,17 @@ const { headline } = Astro.props;
     grid-area: 1 / 1;
     opacity: 0;
   }
+  /* Drawn by CSS so the heading's text holds one word, not all of them. */
+  .headline-word::before {
+    content: attr(data-word);
+  }
   .headline-word[data-current] {
     opacity: 1;
   }
   .headline-stop {
     color: var(--text);
+  }
+  .headline-stop::after {
+    content: '.';
   }
 </style>

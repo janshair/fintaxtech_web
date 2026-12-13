@@ -42,6 +42,7 @@ import {
   mobileAppService,
   services,
   websiteService,
+  customSoftwareService,
 } from './services';
 import { booking, company, contactRedirect, ui } from './site';
 import { showcase, showcaseIndex, workRedirects } from '../data/showcase';
@@ -286,6 +287,10 @@ export const seoPages: Record<string, PageSEO> = {
   [brandingService.route]: {
     title: brandingService.heading,
     description: brandingService.description,
+  },
+  [customSoftwareService.route]: {
+    title: customSoftwareService.heading,
+    description: customSoftwareService.description,
   },
   [websiteService.route]: {
     title: websiteService.heading,

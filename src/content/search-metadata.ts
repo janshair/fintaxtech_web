@@ -1,10 +1,20 @@
-import { automationService, brandingService, mobileAppService, websiteService } from './services';
+import {
+  automationService,
+  brandingService,
+  customSoftwareService,
+  mobileAppService,
+  websiteService,
+} from './services';
 
 export const searchMetadata: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'Websites, Apps & Business Automation | FinTaxTech',
+    title: 'Software Company in Dundee serving global clients | Branding, Automation, Websites & Apps | FinTaxTech',
     description:
-      'Engineering-led technology company in Dundee. Websites, mobile apps, custom software, business automation and branding for UK and international clients.',
+      'FinTaxTech is a software company in Dundee building websites, mobile apps, custom software and business automation, plus branding, for UK and global clients.',
+  },
+  [customSoftwareService.route]: {
+    title: customSoftwareService.seoTitle,
+    description: customSoftwareService.description,
   },
   [websiteService.route]: {
     title: websiteService.seoTitle,

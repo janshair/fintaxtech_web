@@ -16,7 +16,7 @@ export const company = {
   whatsapp: '447442906018',
   number: 'SC807896',
   address: '79 Yarrow Terrace, Dundee, Scotland, DD2 4DX',
-  hours: 'Monday to Friday, 09:00–18:00 UK time',
+  hours: 'Monday to Friday, 09:00–18:00 UK time. Closed Saturday and Sunday',
   response: 'We aim to reply within two UK business days.',
   url: 'https://fintaxtech.co.uk',
   bookingURL:

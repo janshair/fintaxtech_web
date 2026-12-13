@@ -25,32 +25,32 @@ test('headline rotates about every 1.17 seconds without moving surrounding conte
   const trackStart = await track.boundingBox();
   expect(trackStart!.x + trackStart!.width).toBeLessThanOrEqual(320);
   await page.clock.runFor(rotationInterval - 1);
-  await expect(word).toHaveText('Growth.');
+  await expect(word).toHaveAttribute('data-word', 'Growth');
   await page.clock.runFor(1);
   for (const next of ['Productivity.', 'Efficiency.', 'Innovation.', 'Growth.']) {
-    await expect(word).toHaveText(next);
+    await expect(word).toHaveAttribute('data-word', next.replace('.', ''));
     expect(await track.boundingBox()).toEqual(trackStart);
     expect(await heading.boundingBox()).toEqual(start);
     if (next !== 'Growth.') await page.clock.runFor(rotationInterval);
   }
   await page.clock.runFor(rotationInterval);
-  await expect(word).toHaveText('Productivity.');
+  await expect(word).toHaveAttribute('data-word', 'Productivity');
   await pause.focus();
   await pause.press('Enter');
   await expect(page.getByRole('button', { name: 'Play headline animation' })).toBeFocused();
   await page.clock.runFor(2 * rotationInterval);
-  await expect(word).toHaveText('Productivity.');
+  await expect(word).toHaveAttribute('data-word', 'Productivity');
   await page.getByRole('button', { name: 'Play headline animation' }).press('Enter');
   await page.clock.runFor(rotationInterval);
-  await expect(word).toHaveText('Efficiency.');
+  await expect(word).toHaveAttribute('data-word', 'Efficiency');
   await expect(heading).toHaveAccessibleName(
     'Technology That Connects Your Business and Powers Growth.',
   );
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(word).toHaveText('Growth.');
+  await expect(word).toHaveAttribute('data-word', 'Growth');
   await expect(pause).toHaveCount(0);
   await page.clock.runFor(2 * rotationInterval);
-  await expect(word).toHaveText('Growth.');
+  await expect(word).toHaveAttribute('data-word', 'Growth');
 });
 
 test('location pages run the shared demonstration and pause it offscreen', async ({ page }) => {
@@ -309,7 +309,10 @@ test('reduced motion and JavaScript unavailable both show the final artwork', as
     'opacity',
     '1',
   );
-  await expect(staticPage.locator('[data-headline-words] [data-current]')).toHaveText('Growth.');
+  await expect(staticPage.locator('[data-headline-words] [data-current]')).toHaveAttribute(
+    'data-word',
+    'Growth',
+  );
   const demo = staticPage.getByRole('figure', { name: 'Illustrative service demos' });
   await expect(demo.getByRole('tablist')).toHaveCount(0);
   await expect(demo.getByRole('heading', { name: 'Manually processing enquiries' })).toBeVisible();

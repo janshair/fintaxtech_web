@@ -8,7 +8,7 @@ import { serviceLocationFromPath, servicePages } from '../content/service-locati
 import { company, homepageFaqs, ui } from '../content/site';
 import { seoPages } from '../content/seo';
 import { publicProfiles } from '../content/social';
-import { services } from '../content/services';
+import { services, customSoftwareService } from '../content/services';
 import { blogCopy } from '../content/blog';
 import { metoni } from '../content/metoni';
 import { safos } from '../content/safos';
@@ -94,7 +94,9 @@ export function structuredData(
   const serviceLocation = serviceLocationFromPath(path);
   const service = serviceLocation
     ? servicePages[serviceLocation.service]
-    : services.find((s) => path === `/services/${s.id}/`);
+    : path === customSoftwareService.route
+      ? customSoftwareService
+      : services.find((s) => path === `/services/${s.id}/`);
   const kit = showcase.find((entry) => entry.url === path);
   const clientProject = path === featuredWork.route ? featuredWork : undefined;
   const isShowcaseIndex = path === showcaseIndex.route;
@@ -128,6 +130,18 @@ export function structuredData(
         logo: absoluteURL('/mark.svg'),
         email: company.email,
         telephone: company.phone,
+        contactPoint: {
+          '@type': 'ContactPoint',
+          contactType: 'customer service',
+          telephone: company.phone,
+          email: company.email,
+          hoursAvailable: {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+            opens: '09:00',
+            closes: '18:00',
+          },
+        },
         address: {
           '@type': 'PostalAddress',
           streetAddress: '79 Yarrow Terrace',

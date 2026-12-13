@@ -11,6 +11,7 @@ import {
   brandingService,
   mobileAppService,
   websiteService,
+  customSoftwareService,
 } from '../../content/services';
 import { booking, home, ui } from '../../content/site';
 import { featuredWork as work } from '../../content/work';
@@ -109,8 +110,8 @@ const offerings: Offering[] = [
     ],
     details: [
       {
-        href: `${websiteService.route}#website-capabilities-title`,
-        label: 'Explore custom web applications',
+        href: customSoftwareService.route,
+        label: 'Explore custom software development',
       },
       {
         href: `${automationService.route}#automation-capabilities`,

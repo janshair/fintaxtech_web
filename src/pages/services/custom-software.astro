@@ -1,0 +1,154 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+import { automationService, customSoftwareService, websiteService } from '../../content/services';
+import { booking, home } from '../../content/site';
+
+const capabilities = [
+  {
+    title: 'Dashboards and reporting',
+    description:
+      'See jobs, orders or enquiries in one place, with the status of each and who needs to act next.',
+  },
+  {
+    title: 'Internal tools',
+    description:
+      'Replace a shared spreadsheet with screens built for the job: add a record, approve it, assign it and find it again later.',
+  },
+  {
+    title: 'Web applications and portals',
+    description:
+      'Give customers their own login to send requests, track progress or download documents, without phoning your team.',
+  },
+  {
+    title: 'Backend services and integrations',
+    description:
+      'Connect booking, CRM and other business tools through their APIs, so the same information is entered once.',
+  },
+];
+
+const signs = [
+  'Two people edit the same spreadsheet and nobody is sure which copy is current.',
+  'Approvals happen in email or chat, so you search messages to find who agreed what.',
+  'Someone types the same customer details into more than one system.',
+  'A monthly report takes hours of copying figures before anyone can read it.',
+];
+
+const steps = [
+  {
+    title: 'Describe the job',
+    description:
+      'Tell us one task your team repeats, the tools involved and where it goes wrong. You don’t need a technical specification.',
+  },
+  {
+    title: 'Agree a written scope',
+    description:
+      'We set out the first release, the deliverables, third-party costs and price in a written proposal before development starts.',
+  },
+  {
+    title: 'Build and check it',
+    description:
+      'We design, build and test the main user journeys, and you review them against what was agreed.',
+  },
+  {
+    title: 'Hand it over',
+    description:
+      'Your domain and service accounts stay in your name. After full payment you own the agreed deliverables, subject to third-party licences.',
+  },
+];
+
+const questions = [
+  {
+    question: 'Do we need custom software, or would an existing product do?',
+    answer:
+      'If an existing product fits how you work, it is usually the cheaper choice. Custom software makes sense when your process doesn’t fit one, or when the gaps between your tools cause the work.',
+  },
+  {
+    question: 'Can it work with the tools we already use?',
+    answer:
+      'Often, yes. It depends on what each tool allows through its API or exports, which we check before agreeing the scope.',
+  },
+  {
+    question: 'Can we start small?',
+    answer:
+      'Yes. A first release can cover one task for one team, so you can use it before deciding what to add.',
+  },
+];
+---
+
+<SiteLayout title={customSoftwareService.heading} description={customSoftwareService.description}>
+  <header class="container page-head">
+    <div>
+      <h1>{customSoftwareService.heading}</h1>
+      <p class="lead">{customSoftwareService.intro}</p>
+      <p class="muted">
+        Based in Dundee, Scotland. We work remotely with businesses across the UK and worldwide.
+      </p>
+      <div class="actions">
+        <a class="button primary" href={booking.route}>{home.contactLabel}</a>
+        <a class="text-link contact-link" href="/contact/">Contact us</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container prose">
+    <section>
+      <h2>What we build</h2>
+      {
+        capabilities.map(({ title, description }) => (
+          <>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </>
+        ))
+      }
+    </section>
+    <section>
+      <h2>Signs you have outgrown spreadsheets</h2>
+      <ul>
+        {signs.map((sign) => <li>{sign}</li>)}
+      </ul>
+    </section>
+    <section>
+      <h2>How a software project runs</h2>
+      {
+        steps.map(({ title, description }) => (
+          <>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </>
+        ))
+      }
+      <p><a href="/how-it-works/">See how our project process works</a></p>
+    </section>
+    <section>
+      <h2>Questions before we begin</h2>
+      {
+        questions.map(({ question, answer }) => (
+          <>
+            <h3>{question}</h3>
+            <p>{answer}</p>
+          </>
+        ))
+      }
+    </section>
+    <section>
+      <h2>Related services</h2>
+      <p>
+        For a public website or online booking, see <a href={websiteService.route}
+          >website design and development</a
+        >. To sort enquiries and pull details from documents, see <a href={automationService.route}
+          >AI automation</a
+        >.
+      </p>
+    </section>
+  </div>
+
+  <FinalCTA
+    inline
+    title="Start with one task"
+    description="Book a 30-minute Google Meet consultation and describe the job you want the software to take on."
+    href={booking.route}
+    label={home.contactLabel}
+  />
+</SiteLayout>

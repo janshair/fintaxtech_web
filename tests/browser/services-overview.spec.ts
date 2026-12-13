@@ -19,7 +19,7 @@ const destinationGroups = [
     '/services/ai-automation/#ai-practice-heading',
   ],
   [
-    '/services/websites/#website-capabilities-title',
+    '/services/custom-software/',
     '/services/ai-automation/#automation-capabilities',
   ],
   ['/services/branding/', '/work/client-01/#ask-appliance-brand'],

@@ -26,6 +26,17 @@ export const websiteService = {
     'Website design and development from Dundee, Scotland. Responsive websites, booking experiences and web apps for UK businesses that want clearer enquiries.',
 };
 
+export const customSoftwareService = {
+  route: '/services/custom-software/',
+  name: 'Custom Software Development',
+  heading: 'Custom Software Development for UK Businesses',
+  seoTitle: 'Custom Software Company in Dundee | FinTaxTech',
+  description:
+    'Dundee software company building custom dashboards, internal tools, web applications and integrations for UK businesses that have outgrown spreadsheets.',
+  intro:
+    'FinTaxTech is a software company in Dundee. We build tools around the way your team works, so records, approvals and reporting sit in one place instead of across spreadsheets, inboxes and separate apps.',
+};
+
 export const mobileAppService = {
   route: '/services/mobile-apps/',
   name: 'Mobile App Development',
