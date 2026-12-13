@@ -601,6 +601,21 @@ const fixtures: Record<
     },
     files: ['Photos of gardens you’ve worked on (up to 6)', 'Photos of you or your team'],
   },
+  'accounts-19': {
+    name: 'Moorside Books',
+    answers: {
+      accountsServicesSource: ownWords,
+      accountsMeet: 'Video and phone only',
+    },
+    rows: {
+      accountsServices: [
+        { label: 'Bookkeeping', line: 'Monthly books  kept up to date.' },
+        { label: 'Payroll', line: 'Payslips for small teams.' },
+        { label: 'Self Assessment', line: 'Your tax return, done with you.' },
+      ],
+    },
+    files: ['Photos of where you meet clients (up to 4)', 'Photos of you or your team'],
+  },
 
 };
 export const templateIds = Object.keys(fixtures);

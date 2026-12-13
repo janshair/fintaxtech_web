@@ -351,6 +351,23 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     seoDescription:
       'Explore a personalised 3D gardener and landscaper website demo: tidy an overgrown garden, add a patio, decking or planting and book a garden visit. Nothing is booked.',
   },
+  {
+    id: 'accounts-19',
+    name: 'Kettle & Ledger',
+    industry: 'Accountants and bookkeepers',
+    description:
+      'Paper white, ink and five stationery tabs. A storm of receipts files itself into one marbled binder: say who you are, pick the help you need and book a call.',
+    route: '/templates/website/3d/accounts-19/',
+    preview: {
+      src: '/templates/website/3d/accounts-19/preview.webp',
+      alt: 'Kettle & Ledger accountant demo: “You run the business. We’ll run the numbers.” beside a swirl of receipts, bank statements and invoices settling into an open marbled lever arch binder with five coloured tabs.',
+      width: 1200,
+      height: 900,
+    },
+    seoTitle: 'Kettle & Ledger — Accountant and bookkeeper website demo by FinTaxTech',
+    seoDescription:
+      'Explore a personalised 3D accountant and bookkeeper website demo: watch the paperwork file itself into a binder, pick the help you need and book a call. Nothing is booked.',
+  },
 ];
 export const allTemplates = [...motionTemplates, ...threeDTemplates];
 

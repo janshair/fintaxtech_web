@@ -1,0 +1,586 @@
+---
+import GoogleTag from '../../../../../components/GoogleTag.astro';
+import AgencyContact from '../../../../../components/AgencyContact.astro';
+import Icons from './_parts/Icons.astro';
+import DemoStrip from '../../../../../components/templates/three/DemoStrip.astro';
+import NameDialog from '../../../../../components/templates/three/NameDialog.astro';
+import { templateTheme } from '../../../../../lib/template-theme';
+import {
+  THEME,
+  accountsDemo as c,
+  callTypes,
+  people,
+  records,
+  services,
+  tabs,
+} from '../../../../../content/accounts-demo';
+import { threeDTemplates, threeDGallery } from '../../../../../content/templates';
+import { seoPages } from '../../../../../content/seo';
+import { absoluteURL, structuredData } from '../../../../../lib/seo';
+const template = threeDTemplates.find((item) => item.id === c.id)!;
+const { title, description } = seoPages[c.route];
+const canonical = absoluteURL(c.route);
+const image = absoluteURL(template.preview.src);
+const assets = c.route;
+const theme = templateTheme('accounts-19', THEME);
+// The five tab colours are fixed (not part of THEME) and arrive inline on <body>.
+const tabStyle = tabs.map((t) => `--tab-${t.id}:${t.colour};--ink-${t.id}:${t.ink}`).join(';');
+const tabOf = (id: string) => tabs.find((t) => t.id === id);
+const recordIcon: Record<string, string> = { box: 'box', stack: 'sheet', tablet: 'tablet', single: 'lonely' };
+// The till roll's printed lines, as dashes of different lengths.
+const tillLines = Array.from({ length: 22 }, (_, i) => ({ x: 40 + i * 44, w: 14 + ((i * 37) % 22) }));
+---
+
+<!doctype html>
+<html lang="en" style={theme.style} data-custom-theme={theme.custom || undefined}>
+  <head>
+    <!-- Charset and referrer policy come first, so no request (analytics
+         included) can carry the personalised preview URL as its referrer. -->
+    <meta charset="utf-8" /><meta name="referrer" content="no-referrer" />
+    <GoogleTag />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content={theme.pageBackground} />
+    <title>{title}</title><meta name="description" content={description} />
+    <link rel="canonical" href={canonical} /><link rel="icon" href="/mark.svg" />
+    <meta property="og:title" content={title} /><meta property="og:description" content={description} />
+    <meta property="og:type" content="website" /><meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} /><meta property="og:image:alt" content={template.preview.alt} />
+    <meta property="og:image:width" content={String(template.preview.width)} /><meta
+      property="og:image:height"
+      content={String(template.preview.height)}
+    />
+    <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} /><meta name="twitter:image" content={image} /><meta
+      name="twitter:image:alt"
+      content={template.preview.alt}
+    />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData(c.route, title, description, undefined, image)).replace(/</g, '\\u003c')}
+    />
+    <link rel="preload" href={assets + 'fonts/young-serif-400.woff2'} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={assets + 'fonts/atkinson-next-400.woff2'} as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href={assets + 'styles.css'} />
+    <!-- The blocking script observes streamed identity nodes before their first paint.
+         Values are assigned only as text. No query data enters requests or storage. -->
+    <script
+      is:inline
+      src="/templates/website/3d/_shared/identity.js"
+      data-sample-name={c.name}
+      data-sample-area={c.area}
+      data-sample-initials={c.monogram}
+      data-template-id={c.id}
+      data-title-suffix="Accountant and bookkeeper website demo by FinTaxTech"
+      data-sample-phone={c.phone.display}
+      data-sample-tel={c.phone.tel}
+      data-sample-intl={c.phone.international}
+      data-loader-key="kettle-ledger-loader"></script>
+  </head>
+  <body style={tabStyle}>
+    <Icons />
+    <div class="loader" data-loader>
+      <div class="loader-row">
+        <svg class="receipts" viewBox="0 0 200 190" aria-hidden="true">
+          <ellipse class="lr-shadow" cx="100" cy="176" rx="62" ry="7"></ellipse>
+          <g class="lr lr-1">
+            <path d="M58 70l7-5 7 5 7-5 7 5 7-5 7 5 7-5 7 5 7-5 7 5v96l-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5z"></path>
+            <path class="lr-ink" d="M70 88h44M70 100h56M70 112h36M70 124h50M98 146h28"></path>
+          </g>
+          <g class="lr lr-2">
+            <path d="M58 70l7-5 7 5 7-5 7 5 7-5 7 5 7-5 7 5 7-5 7 5v96l-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5z"></path>
+            <path class="lr-ink" d="M70 88h50M70 100h40M70 112h56M70 124h30M94 146h32"></path>
+          </g>
+          <g class="lr lr-3">
+            <path d="M58 70l7-5 7 5 7-5 7 5 7-5 7 5 7-5 7 5 7-5 7 5v96l-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5z"></path>
+            <path class="lr-ink" d="M70 88h36M70 100h56M70 112h44M70 124h50M100 146h26"></path>
+            <path class="lr-mark" d="M66 140h66v12H66z"></path>
+          </g>
+          <g class="lr-clip">
+            <path d="M80 50h40v26H80z"></path>
+            <path class="lr-wire" d="M86 50c0-18 28-18 28 0M90 76v-8M110 76v-8"></path>
+          </g>
+        </svg>
+        <p class="loader-word" aria-hidden="true" data-business>{c.name}</p>
+      </div>
+      <button class="loader-skip" type="button" data-loader-skip>Skip</button>
+    </div>
+    <a class="skip" href="#main">Skip to content</a>
+    <DemoStrip number="19">
+      <AgencyContact template="accounts-19" variant="strip" />
+    </DemoStrip>
+    <header class="bar">
+      <a class="brand" href="#top" data-wipe
+        ><span class="brand-mark" aria-hidden="true"><svg><use href="#i-binder"></use></svg></span><span
+          data-business>{c.name}</span
+        ></a
+      >
+      <nav aria-label="Kettle and Ledger">
+        <a href="#what">What we do</a><a href="#layers">Inside the binder</a><a href="#sort" data-wipe>Sort it</a><a
+          href="#find">Find us</a
+        >
+      </nav>
+      <a class="button small" href="#sort" data-wipe data-book>Book a call</a>
+    </header>
+    <div class="stage" data-stage aria-hidden="true"></div>
+    <main id="main">
+      <section class="scene" id="top" data-scene-name="top" aria-labelledby="hero-title">
+        <div class="hero-track" data-hero-track>
+          <div class="hero-pin">
+            <div class="hero wrap" data-capture="hero">
+              <div class="hero-copy">
+                <h1 id="hero-title" tabindex="-1">
+                  <span>{c.hero.title[0]}</span>
+                  <span>{c.hero.title[1]} <em>{c.hero.title[2]}</em></span>
+                </h1>
+                <p class="lead">
+                  <strong data-business>{c.name}</strong>{' '}{c.hero.lead[0]}{' '}<strong data-area>{c.area}</strong>{' '}{
+                    c.hero.lead[1]
+                  }
+                </p>
+                <div class="actions">
+                  <a class="button big" href="#sort" data-wipe data-book
+                    >Get sorted <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a
+                  >
+                </div>
+              </div>
+              <div class="hero-model">
+                <div
+                  class="slot hero-slot"
+                  data-anchor="hero"
+                  tabindex="0"
+                  role="img"
+                  aria-label="A 3D storm of receipts, bank statements, invoices, payslips and letters that sorts itself into a grey ring binder as you scroll. Drag, swipe or use the arrow keys to turn it."
+                  data-drag
+                >
+                  <img
+                    class="poster"
+                    src={assets + 'storm.webp'}
+                    width="1200"
+                    height="900"
+                    alt="Loose receipts, bank statements, invoices, payslips and tax letters swirling above an open grey marbled ring binder."
+                    fetchpriority="high"
+                    draggable="false"
+                  />
+                  <img
+                    class="poster after"
+                    src={assets + 'tidy.webp'}
+                    width="1200"
+                    height="900"
+                    alt="The same paperwork filed away: the ring binder closed, with a label on its spine."
+                    draggable="false"
+                  />
+                  <span
+                    class="poster-label after"
+                    aria-hidden="true"><span data-business>{c.name}</span></span>
+                  <p class="spin" aria-hidden="true">
+                    <svg viewBox="0 0 44 20"><use href="#i-turn"></use></svg>Drag to turn it
+                  </p>
+                </div>
+                <p class="scroll-cue" aria-hidden="true"><span></span>Scroll, and it sorts itself out</p>
+                <p class="sr-only" aria-live="polite" data-hero-status></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="what" id="what" aria-labelledby="what-title" data-capture="what">
+          <div class="wrap what-layout">
+            <div class="what-copy">
+              <h2 id="what-title">What we do</h2>
+              <p class="intro">
+                The everyday paperwork and the once-a-year returns, kept in one place. Tap one to see where it lives.
+              </p>
+              <ul class="ledger">
+                {
+                  services.map((s) => {
+                    const t = tabOf(s.tab);
+                    return (
+                      <li>
+                        <button
+                          type="button"
+                          class="service"
+                          data-service={s.id}
+                          aria-pressed="false"
+                          style={t ? `--tab:var(--tab-${t.id});--tab-ink:var(--ink-${t.id})` : '--tab:var(--brand);--tab-ink:var(--brand)'}
+                        >
+                          <span class="service-tab" aria-hidden="true">
+                            {t ? t.label : 'All'}
+                          </span>
+                          <span class="service-name">{s.label}</span>
+                          <span class="service-line">{s.line}</span>
+                        </button>
+                      </li>
+                    );
+                  })
+                }
+              </ul>
+            </div>
+            <div class="what-model">
+              <div class="slot" data-anchor="what">
+                <img
+                  class="poster"
+                  src={assets + 'open.webp'}
+                  width="1200"
+                  height="900"
+                  alt="The binder open, papers filed behind five coloured divider tabs: Receipts, Bank, Sales, Wages and Tax."
+                  loading="lazy"
+                />
+              </div>
+              <p class="now" aria-live="polite" data-service-status>Tap a service to pull out its tab.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="layers" id="layers" aria-labelledby="layers-title" data-layers>
+          <div class="layers-pin" data-capture="layers">
+            <div class="layers-head">
+              <h2 id="layers-title">Inside the binder</h2>
+              <p>Five sections. Everything you hand over ends up behind one of them.</p>
+            </div>
+            <div class="slot layers-slot" data-anchor="layers">
+              <img
+                class="poster"
+                src={assets + 'layers.webp'}
+                width="1200"
+                height="900"
+                alt="The binder's five sections fanned apart, each a coloured divider with its own papers: Receipts, Bank, Sales, Wages and Tax."
+                loading="lazy"
+              />
+            </div>
+            <ol class="layer-labels">
+              {
+                tabs.map((t, i) => (
+                  <li data-layer={i} style={`--tab:var(--tab-${t.id});--tab-ink:var(--ink-${t.id})`}>
+                    <strong>{t.label}</strong>
+                    <span>{t.line}</span>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </section>
+      </section>
+
+      <section class="scene sort" id="sort" data-scene-name="sort" aria-labelledby="sort-title">
+        <div class="wrap sort-layout" data-capture="sort">
+          <div class="sort-model">
+            <div class="slot" data-anchor="sort">
+              <div class="flat" data-flat role="img" aria-label="Your binder, drawn flat."></div>
+            </div>
+          </div>
+          <form class="flow" data-flow novalidate>
+            <h2 id="sort-title" tabindex="-1">Sort it</h2>
+            <p class="flow-intro">Four short steps to a call. The binder fills in as you go.</p>
+            <ol class="stepbar" aria-label="Steps">
+              {
+                ['You', 'Help', 'Records', 'Call'].map((name, i) => (
+                  <li>
+                    <button type="button" data-goto={i + 1}>
+                      <b>{i + 1}</b>
+                      <span>{name}</span>
+                    </button>
+                  </li>
+                ))
+              }
+            </ol>
+
+            <fieldset class="step" data-step="1">
+              <legend tabindex="-1">Who are you?</legend>
+              <p class="step-hint">Pick the one that fits best. It goes on the spine.</p>
+              <div class="options">
+                {
+                  people.map((p) => (
+                    <label class="option">
+                      <input type="radio" name="who" value={p.id} />
+                      <span style={`--spine:${p.spine}`}>
+                        <i class="spine-chip" aria-hidden="true" />
+                        <strong>{p.label}</strong>
+                        <small>{p.line}</small>
+                      </span>
+                    </label>
+                  ))
+                }
+              </div>
+              <p class="step-error" role="alert"></p>
+            </fieldset>
+
+            <fieldset class="step" data-step="2" hidden>
+              <legend tabindex="-1">What do you need a hand with?</legend>
+              <p class="step-hint">Pick as many as you like. Each one slots in as its own tab.</p>
+              <div class="options help">
+                {
+                  services.map((s) => {
+                    const t = tabOf(s.tab);
+                    return (
+                      <label class="option tick">
+                        <input type="checkbox" name="help" value={s.id} />
+                        <span style={t ? `--tab:var(--tab-${t.id})` : '--tab:#b9b4a6'}>
+                          <i class="tab-chip" aria-hidden="true">
+                            {s.short}
+                          </i>
+                          <strong>{s.label}</strong>
+                        </span>
+                      </label>
+                    );
+                  })
+                }
+              </div>
+              <p class="step-error" role="alert"></p>
+            </fieldset>
+
+            <fieldset class="step" data-step="3" hidden>
+              <legend tabindex="-1">How do you keep your records now?</legend>
+              <p class="step-hint">There’s no wrong answer. We start from wherever you are.</p>
+              <div class="options records">
+                {
+                  records.map((r) => (
+                    <label class="option">
+                      <input type="radio" name="records" value={r.id} />
+                      <span>
+                        <svg aria-hidden="true">
+                          <use href={`#i-${recordIcon[r.source]}`} />
+                        </svg>
+                        <strong>{r.label}</strong>
+                      </span>
+                    </label>
+                  ))
+                }
+              </div>
+              <p class="records-line" aria-live="polite" data-records-line></p>
+              <p class="step-error" role="alert"></p>
+            </fieldset>
+
+            <fieldset class="step" data-step="4" hidden>
+              <legend tabindex="-1">When shall we talk?</legend>
+              <p class="step-hint">Half an hour, to hear how the business works. Bring nothing.</p>
+              <div class="call-grid">
+                <fieldset class="chips">
+                  <legend>Day</legend>
+                  {
+                    c.days.map((d) => (
+                      <label class="chip">
+                        <input type="radio" name="day" value={d} />
+                        <span>{d}</span>
+                      </label>
+                    ))
+                  }
+                </fieldset>
+                <fieldset class="chips">
+                  <legend>Time</legend>
+                  {
+                    c.times.map((t) => (
+                      <label class="chip mono-chip">
+                        <input type="radio" name="time" value={t} />
+                        <span>{t}</span>
+                      </label>
+                    ))
+                  }
+                </fieldset>
+                <fieldset class="chips">
+                  <legend>How</legend>
+                  {
+                    callTypes.map((t) => (
+                      <label class="chip">
+                        <input type="radio" name="how" value={t.id} />
+                        <span>
+                          <svg aria-hidden="true">
+                            <use href={`#i-${t.icon}`} />
+                          </svg>
+                          {t.label}
+                        </span>
+                      </label>
+                    ))
+                  }
+                </fieldset>
+                <div class="field">
+                  <label for="call-note">One line about your business <small>(optional)</small></label>
+                  <input
+                    id="call-note"
+                    name="note"
+                    maxlength="90"
+                    autocomplete="off"
+                    placeholder="I run a mobile dog-grooming van"
+                  />
+                </div>
+              </div>
+              <p class="step-error" role="alert"></p>
+            </fieldset>
+
+            <div class="flow-nav">
+              <button class="button ghost" type="button" data-back hidden
+                ><svg aria-hidden="true"><use href="#i-back"></use></svg>Back</button
+              >
+              <button class="button" type="button" data-next
+                >Next <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button
+              >
+              <button class="button" type="submit" data-finish hidden
+                >Book my call <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button
+              >
+            </div>
+            <p class="flow-foot">
+              <span>Demo: nothing is booked or sent.</span>
+              <button class="text-link" type="button" data-restart
+                ><svg aria-hidden="true"><use href="#i-restart"></use></svg>Start again</button
+              >
+            </p>
+            <p class="sr-only" role="status" aria-live="polite" data-flow-status></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="scene call" id="call" data-scene-name="call" aria-labelledby="call-title">
+        <div class="wrap call-layout" data-capture="card">
+          <div class="call-model">
+            <div class="slot" data-anchor="call">
+              <div class="flat" data-flat role="img" aria-label="Your binder, drawn flat."></div>
+            </div>
+          </div>
+          <div class="call-copy">
+            <h2 id="call-title" tabindex="-1">Filed under “to talk”.</h2>
+            <p class="lead" data-card-empty>
+              Answer four quick questions and your call card turns up here.
+              <a class="text-link" href="#sort" data-wipe data-book>Sort it</a>
+            </p>
+            <article class="card" data-card hidden tabindex="-1" aria-labelledby="card-title" aria-live="polite">
+              <header class="card-head">
+                <span class="card-name"
+                  ><span class="mono" data-monogram aria-hidden="true">{c.monogram}</span><span data-business
+                    >{c.name}</span
+                  ></span
+                >
+                <span class="card-ref" data-card-ref>Ref KL-0000</span>
+              </header>
+              <h3 id="card-title"><span class="card-kind">Call</span> <span data-card-when>Tuesday, 11:00am</span></h3>
+              <dl>
+                <div><dt>How</dt><dd data-card-how>Video call</dd></div>
+                <div><dt>You</dt><dd data-card-who>Sole trader</dd></div>
+                <div class="wide"><dt>Help with</dt><dd><ul class="card-tabs" data-card-help></ul></dd></div>
+                <div class="wide"><dt>Records now</dt><dd data-card-records>A spreadsheet</dd></div>
+                <div class="wide" data-card-note-row hidden><dt>Your note</dt><dd data-card-note></dd></div>
+              </dl>
+              <p class="card-demo"><strong>Demo: nothing is booked or sent.</strong></p>
+            </article>
+            <p class="card-actions" data-card-actions hidden>
+              <button class="text-link" type="button" data-restart
+                ><svg aria-hidden="true"><use href="#i-restart"></use></svg>Start again</button
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="wrap about-layout">
+          <svg class="kettle" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-kettle"></use></svg>
+          <div class="about-copy">
+            <h2 id="about-title">Nobody here will tut at your shoebox.</h2>
+            {c.about.map((p) => <p>{p}</p>)}
+          </div>
+          <ol class="expect" aria-label="What happens on the call">
+            <li><b>1</b>You tell us how the business works, in your own words.</li>
+            <li><b>2</b>We say what we’d look after, and what we’d need from you.</li>
+            <li><b>3</b>You go away and think about it. No chasing.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="find" id="find" aria-labelledby="find-title" data-capture="contact">
+        <div class="wrap find-layout">
+          <div class="find-copy">
+            <h2 id="find-title">Find us</h2>
+            <p class="lead">
+              An office in <strong data-area>{c.area}</strong> with the kettle on, and calls with businesses all over the
+              country {c.coverage}.
+            </p>
+            <div class="reach">
+              <a class="button" href={'tel:' + c.phone.tel} data-call
+                ><svg aria-hidden="true"><use href="#i-phone"></use></svg>Call <span data-phone>{c.phone.display}</span></a
+              ><a class="button ghost" href={'https://wa.me/' + c.phone.international} data-whatsapp rel="noopener"
+                ><svg aria-hidden="true"><use href="#i-chat"></use></svg>WhatsApp us</a
+              ><a class="text-link" href={'mailto:' + c.email}
+                ><svg aria-hidden="true"><use href="#i-mail"></use></svg>{c.email}</a
+              >
+            </div>
+            <h3>When we’re in</h3>
+            <dl class="hours">
+              {
+                c.hours.map(([day, hours]) => (
+                  <div>
+                    <dt>{day}</dt>
+                    <dd>{hours}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+          <figure class="map">
+            <div class="map-art">
+              <svg viewBox="0 0 520 300" role="img" aria-label="A drawn street map: a river, a few streets and a pin by the main road.">
+                <use href="#i-map"></use>
+              </svg>
+            </div>
+            <figcaption class="map-label">
+              <strong><span data-area>{c.area}</span> {c.coverage}</strong>
+              <span>Come in for a cup of tea, or stay put and we’ll do it by video.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="agency" aria-labelledby="agency-title">
+        <div class="wrap">
+          <p class="agency-kicker"><span data-business>{c.name}</span> · accounts-19 · by FinTaxTech</p>
+          <h2 id="agency-title">Want this for <span data-business>{c.name}</span>?</h2>
+          <p>Your name, your services and your area, on a website that sorts the paperwork in front of your visitors.</p>
+          <div class="agency-actions">
+            <a class="button" href="/client/website-brief/templates/?template=accounts-19" data-brief-link
+              >Talk to FinTaxTech</a
+            ><a class="text-link" href="/contact/" data-agency-link>Ask a question first</a>
+          </div>
+          <AgencyContact template="accounts-19" variant="agency" />
+        </div>
+      </section>
+      <noscript
+        ><p class="wrap noscript">
+          Booking a call needs JavaScript. Everything else on this page works without it. <a href="/contact/"
+            >Discuss your website with FinTaxTech.</a
+          >
+        </p></noscript
+      >
+    </main>
+    <footer class="footer" data-footer>
+      <svg class="till" viewBox="0 0 1100 120" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <g class="till-strip">
+          <path class="till-paper" d="M0 30H980c40 0 70 14 86 40 10 18 6 36-10 40-14 4-26-6-22-20 4-12 20-12 24-2"></path>
+          <g class="till-ink">
+            {tillLines.map((l) => <path d={`M${l.x} 52h${l.w}`} />)}
+          </g>
+          <path class="till-tear" d="M0 30l8 8-8 8 8 8-8 8"></path>
+        </g>
+      </svg>
+      <div class="wrap footer-inner">
+        <a class="brand" href="#top"
+          ><span class="brand-mark" aria-hidden="true"><svg><use href="#i-binder"></use></svg></span><span
+            data-business>{c.name}</span
+          ></a
+        >
+        <p>Website template by FinTaxTech. Fictional business for demonstration.</p>
+        <a href={threeDGallery.route}>Browse 3D templates ↗</a>
+      </div>
+    </footer>
+    <div class="wipe" data-wipe-layer aria-hidden="true">
+      <i class="wipe-sheet"></i>
+    </div>
+    <NameDialog
+      title="Put your name on the spine"
+      placeholder="e.g. Moorside Books"
+      restoreLabel="Back to Kettle & Ledger"
+    />
+    <script is:inline src="/templates/website/3d/_shared/name-dialog.js"></script>
+    <script>
+      import './_runtime/page';
+    </script>
+  </body>
+</html>

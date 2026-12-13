@@ -677,6 +677,60 @@ describe('3D gardener and landscaper demonstration', () => {
   });
 });
 
+describe('3D accountant and bookkeeper demonstration', () => {
+  const accounts = threeDTemplates.find((t) => t.id === 'accounts-19')!;
+  const route = accounts.route;
+  it('takes the next globally unique number and joins the 3D gallery', () => {
+    expect(Number(accounts.id.split('-').at(-1))).toBe(19);
+    expect(route).toBe('/templates/website/3d/accounts-19/');
+  });
+  it('ships lightweight posters for the storm, the tidy binder, the open binder and the sections', () => {
+    for (const file of ['preview.webp', 'storm.webp', 'tidy.webp', 'open.webp', 'layers.webp']) {
+      expect(statSync(`public${route}${file}`).size).toBeGreaterThan(1000);
+      expect(statSync(`public${route}${file}`).size).toBeLessThanOrEqual(120_000);
+    }
+  });
+  it('has honest demo content: no prices, credentials, claims, software names or reviews', async () => {
+    const mod = await import('../src/content/accounts-demo');
+    const { accountsDemo, tabs, services, records } = mod;
+    expect(tabs.map((t) => t.label)).toEqual(['Receipts', 'Bank', 'Sales', 'Wages', 'Tax']);
+    expect(services).toHaveLength(7);
+    expect(records.map((r) => r.source)).toEqual(['box', 'stack', 'tablet', 'single']);
+    // A number from Ofcom's drama range, as the brief asks.
+    expect(accountsDemo.phone.tel).toBe('01632960123');
+    const page = readFileSync(`src/pages${route}index.astro`, 'utf8');
+    for (const hook of ['hero', 'what', 'layers', 'sort', 'card', 'contact'])
+      expect(page).toContain(`data-capture="${hook}"`);
+    for (const anchor of ['hero', 'what', 'layers', 'sort', 'call'])
+      expect(page).toContain(`data-anchor="${anchor}"`);
+    expect(page).toContain('Demo: nothing is booked or sent.');
+    expect(page).toContain('Website template by FinTaxTech. Fictional business for demonstration.');
+    expect(page).toContain('name="robots" content="noindex,nofollow"');
+    expect(page).toContain('<DemoStrip number="19">');
+    // No document upload of any kind.
+    expect(page).not.toMatch(/type="file"|upload/i);
+    // Every booking button opens the one flow.
+    expect(page.match(/data-book/g)!.length).toBeGreaterThanOrEqual(2);
+    expect(page).not.toMatch(/data-book[^>]*href="#(?!sort)/);
+    const content = page + JSON.stringify(mod);
+    expect(content).not.toMatch(
+      /£|\$\d|\bprices?\b|free consultation|\bsav(e|es|ing|ings)\b|refund|penalt|guarantee|chartered|\bACCA\b|ICAEW|\bAAT\b|CIMA|regulated|HMRC approved|Xero|QuickBooks|\bSage\b|FreeAgent|peace of mind|maximi[sz]e|tax-efficient|deadline|\d%|your \w+ here|example|award|testimonial/i,
+    );
+    expect(content).not.toMatch(
+      /elevate|unleash|seamless|journey|next level|take the stress out|focus on what you do best|number crunching/i,
+    );
+  });
+  it('never opens the name dialog by itself and personalises the hero', () => {
+    const page = readFileSync(`src/pages${route}index.astro`, 'utf8');
+    expect(page).toContain('src="/templates/website/3d/_shared/name-dialog.js"');
+    expect(page).toMatch(/class="lead">\s*<strong data-business>/);
+    const runtime = ['page', 'controller', 'scene', 'flat']
+      .map((f) => readFileSync(`src/pages${route}_runtime/${f}.ts`, 'utf8'))
+      .join('\n');
+    expect(runtime).not.toMatch(/name-dialog|showModal|#change-name/);
+  });
+});
+
 describe('wedding supplier demonstration content', () => {
   const wedding = motionTemplates.find((t) => t.id === 'wedding-09')!;
   it('keeps its globally unique suffix and ships its own scripts', () => {
