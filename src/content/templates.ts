@@ -317,6 +317,23 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     seoDescription:
       'Explore a personalised 3D driving school website demo: watch a learner car practise on a road island, then book a lesson in four steps. Nothing is booked or paid.',
   },
+  {
+    id: 'consulting-17',
+    name: 'Hartley & Lane',
+    industry: 'Business consultants and small consultancies',
+    description:
+      'Linen, ink and five warm colours. Five wooden blocks sit in a jumbled pile: pick what’s stuck, watch them settle into order and book a discovery call.',
+    route: '/templates/website/3d/consulting-17/',
+    preview: {
+      src: '/templates/website/3d/consulting-17/preview.webp',
+      alt: 'Hartley & Lane consultant demo: “It’s not a mess. It’s just in the wrong order.” beside five coloured wooden blocks in a jumbled pile on a linen page.',
+      width: 1200,
+      height: 900,
+    },
+    seoTitle: 'Hartley & Lane — Business consultant website demo by FinTaxTech',
+    seoDescription:
+      'Explore a personalised 3D business consultant website demo: pick what’s stuck, watch five blocks settle into order and book a discovery call. Nothing is booked.',
+  },
 ];
 export const allTemplates = [...motionTemplates, ...threeDTemplates];
 

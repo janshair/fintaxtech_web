@@ -245,6 +245,7 @@ describe('template sample phone numbers reach FinTaxTech', () => {
       (await import('../src/content/pasta-demo')).pastaDemo.phone,
       (await import('../src/content/repairs-demo')).repairsDemo.phone,
       (await import('../src/content/driving-demo')).drivingDemo.phone,
+      (await import('../src/content/consulting-demo')).consultingDemo.phone,
     ];
     for (const phone of samples) {
       expect(phone.display).toBe(company.phone);
@@ -550,6 +551,61 @@ describe('3D kitchen and bathroom fitter demonstration', () => {
     expect(content).not.toMatch(
       /elevate|unleash|seamless|journey|curated|crafted with love|next level/i,
     );
+  });
+});
+
+describe('3D business consultant demonstration', () => {
+  const consulting = threeDTemplates.find((t) => t.id === 'consulting-17')!;
+  const route = consulting.route;
+  it('takes the next globally unique number and joins the 3D gallery', () => {
+    const suffixes = allTemplates.map((t) => Number(t.id.split('-').at(-1)));
+    expect(new Set(suffixes).size).toBe(suffixes.length);
+    expect(Number(consulting.id.split('-').at(-1))).toBe(17);
+    expect(route).toBe('/templates/website/3d/consulting-17/');
+  });
+  it('ships lightweight posters for the pile, the stack and the layers moment', () => {
+    for (const file of ['preview.webp', 'pile.webp', 'stack.webp', 'layers.webp']) {
+      expect(statSync(`public${route}${file}`).size).toBeGreaterThan(1000);
+      expect(statSync(`public${route}${file}`).size).toBeLessThanOrEqual(120_000);
+    }
+  });
+  it('has honest demo content: no prices, results, credentials, reviews or advice', async () => {
+    const mod = await import('../src/content/consulting-demo');
+    const { consultingDemo, areas, stages, ways } = mod;
+    expect(areas.map((a) => a.id)).toEqual(['sales', 'cash', 'people', 'ops', 'direction']);
+    expect(new Set(areas.map((a) => a.shape)).size).toBe(5);
+    expect(stages).toHaveLength(4);
+    expect(ways).toHaveLength(4);
+    expect(consultingDemo.phone.tel).toBe('+447442906018');
+    expect(consultingDemo.email).toMatch(/\.test$/);
+    const page = readFileSync(`src/pages${route}index.astro`, 'utf8');
+    for (const hook of ['hero', 'help', 'sort', 'card', 'contact'])
+      expect(page).toContain(`data-capture="${hook}"`);
+    for (const anchor of ['hero', 'help', 'work', 'sort', 'book'])
+      expect(page).toContain(`data-anchor="${anchor}"`);
+    expect(page).toContain('Demo: nothing is booked.');
+    expect(page).toContain('Website template by FinTaxTech. Fictional business for demonstration.');
+    expect(page).toContain('name="robots" content="noindex,nofollow"');
+    expect(page).toContain('<DemoStrip number="17">');
+    // Every booking button opens the one flow.
+    expect(page.match(/data-book/g)!.length).toBeGreaterThanOrEqual(2);
+    expect(page).not.toMatch(/data-book[^>]*href="#(?!sort)/);
+    const content = page + JSON.stringify(mod);
+    expect(content).not.toMatch(
+      /£|\$\d|\bprices?\b|\d%|\bROI\b|guarantee|revenue|profit|award|certified|accredited|chartered|\bex-|former|testimonial|your \w+ here|example/i,
+    );
+    expect(content).not.toMatch(
+      /elevate|unleash|unlock|empower|synergy|seamless|holistic|bespoke|journey|next level|drive growth|transform your business|game.changer/i,
+    );
+  });
+  it('never opens the name dialog by itself and personalises the hero', () => {
+    const page = readFileSync(`src/pages${route}index.astro`, 'utf8');
+    expect(page).toContain('src="/templates/website/3d/_shared/name-dialog.js"');
+    expect(page).toMatch(/class="lead">\s*<strong data-business>/);
+    const runtime = ['page', 'controller', 'scene']
+      .map((f) => readFileSync(`src/pages${route}_runtime/${f}.ts`, 'utf8'))
+      .join('\n');
+    expect(runtime).not.toMatch(/name-dialog|showModal|#change-name/);
   });
 });
 
