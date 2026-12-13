@@ -1,0 +1,748 @@
+---
+import GoogleTag from '../../../../../components/GoogleTag.astro';
+import AgencyContact from '../../../../../components/AgencyContact.astro';
+import Icons from './_parts/Icons.astro';
+import DemoStrip from '../../../../../components/templates/three/DemoStrip.astro';
+import NameDialog from '../../../../../components/templates/three/NameDialog.astro';
+import { templateTheme } from '../../../../../lib/template-theme';
+import {
+  THEME,
+  deckTones,
+  features,
+  fenceStyles,
+  fixedColours,
+  frequencies,
+  gardenDemo as c,
+  helpTypes,
+  layers,
+  MAX_FEATURES,
+  moods,
+  newServices,
+  patioTones,
+  seasons,
+  sizes,
+  tasks,
+  tidyServices,
+} from '../../../../../content/garden-demo';
+import { threeDTemplates, threeDGallery } from '../../../../../content/templates';
+import { seoPages } from '../../../../../content/seo';
+import { absoluteURL, structuredData } from '../../../../../lib/seo';
+const template = threeDTemplates.find((item) => item.id === c.id)!;
+const { title, description } = seoPages[c.route];
+const canonical = absoluteURL(c.route);
+const image = absoluteURL(template.preview.src);
+const assets = c.route;
+const theme = templateTheme('garden-18', THEME);
+const fixedStyle = Object.entries(fixedColours)
+  .map(([k, v]) => `--${k.replace(/[A-Z]/g, (m) => '-' + m.toLowerCase())}:${v}`)
+  .join(';');
+const taskIcon = (id: string) => tidyServices.find((s) => s.id === id)?.icon ?? 'seedling';
+const monthLetters = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
+const monthNames = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+const blades = Array.from({ length: 34 }, (_, i) => i);
+---
+
+<!doctype html>
+<html lang="en" style={theme.style} data-custom-theme={theme.custom || undefined}>
+  <head>
+    <!-- Charset and referrer policy come first, so no request (analytics
+         included) can carry the personalised preview URL as its referrer. -->
+    <meta charset="utf-8" /><meta name="referrer" content="no-referrer" />
+    <GoogleTag />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content={theme.pageBackground} />
+    <title>{title}</title><meta name="description" content={description} />
+    <link rel="canonical" href={canonical} /><link rel="icon" href="/mark.svg" />
+    <meta property="og:title" content={title} /><meta property="og:description" content={description} />
+    <meta property="og:type" content="website" /><meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} /><meta property="og:image:alt" content={template.preview.alt} />
+    <meta property="og:image:width" content={String(template.preview.width)} /><meta
+      property="og:image:height"
+      content={String(template.preview.height)}
+    />
+    <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} /><meta name="twitter:image" content={image} /><meta
+      name="twitter:image:alt"
+      content={template.preview.alt}
+    />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData(c.route, title, description, undefined, image)).replace(/</g, '\\u003c')}
+    />
+    <link rel="preload" href={assets + 'fonts/caprasimo-400.woff2'} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={assets + 'fonts/albert-sans-400.woff2'} as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href={assets + 'styles.css'} />
+    <!-- The blocking script observes streamed identity nodes before their first paint.
+         Values are assigned only as text. No query data enters requests or storage. -->
+    <script
+      is:inline
+      src="/templates/website/3d/_shared/identity.js"
+      data-sample-name={c.name}
+      data-sample-area={c.area}
+      data-sample-initials={c.monogram}
+      data-template-id={c.id}
+      data-title-suffix="Gardener and landscaper website demo by FinTaxTech"
+      data-sample-phone={c.phone.display}
+      data-sample-tel={c.phone.tel}
+      data-sample-intl={c.phone.international}
+      data-loader-key="bramble-edge-loader"></script>
+  </head>
+  <body style={fixedStyle}>
+    <Icons />
+    <div class="loader" data-loader>
+      <div class="loader-row">
+        <svg class="seedling" viewBox="0 0 160 170" aria-hidden="true">
+          <path class="sd-stem" d="M80 132c0-22 2-40-2-62"></path>
+          <path class="sd-leaf sd-left" d="M78 74C62 72 44 60 40 42c18-2 34 10 38 32z"></path>
+          <path class="sd-leaf sd-right" d="M79 66c6-18 24-30 44-28-2 20-22 30-44 28z"></path>
+          <path class="sd-soil" d="M8 150c14-22 40-24 72-24s58 2 72 24z"></path>
+          <g class="sd-crumbs"><circle cx="58" cy="128" r="4"></circle><circle cx="104" cy="130" r="3.4"></circle><circle cx="86" cy="124" r="2.6"></circle></g>
+        </svg>
+        <p class="loader-word" aria-hidden="true" data-business>{c.name}</p>
+      </div>
+      <button class="loader-skip" type="button" data-loader-skip>Skip</button>
+    </div>
+    <a class="skip" href="#main">Skip to content</a>
+    <DemoStrip number="18">
+      <AgencyContact template="garden-18" variant="strip" />
+    </DemoStrip>
+    <header class="bar">
+      <a class="brand" href="#work" data-wipe
+        ><svg aria-hidden="true"><use href="#i-seedling"></use></svg><span data-business>{c.name}</span></a
+      >
+      <nav aria-label="Gardener">
+        <a href="#work" data-wipe>Our work</a><a href="#garden" data-wipe>Your garden</a><a href="#visit" data-wipe
+          >Book a visit</a
+        ><a href="#find">Find us</a>
+      </nav>
+      <a class="button small" href="#garden" data-wipe data-book>Plan my garden</a>
+    </header>
+    <div class="stage" data-stage aria-hidden="true"></div>
+    <main id="main">
+      <section class="scene" id="work" data-scene-name="work" aria-labelledby="hero-title">
+        <div class="hero wrap" data-capture="hero">
+          <div class="hero-copy">
+            <h1 id="hero-title" tabindex="-1">
+              <span>{c.hero.title[0]}</span>
+              <span class="pop">{c.hero.title[1]}</span>
+            </h1>
+            <p class="lead">
+              <strong data-business>{c.name}</strong>{' '}{c.hero.lead[0]}{' '}<strong data-area>{c.area}</strong>{' '}{
+                c.hero.lead[1]
+              }
+            </p>
+            <div class="actions">
+              <a class="button big" href="#garden" data-wipe data-book
+                >Plan my garden <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a
+              ><a class="text-link" href="#services">What we do</a>
+            </div>
+          </div>
+          <div class="hero-model">
+            <div
+              class="plot-slot hero-slot"
+              data-anchor="hero"
+              tabindex="0"
+              role="img"
+              aria-label="A 3D model of a back garden: brick wall and back door, lawn, hedge, fence and gate. Drag, swipe or use the arrow keys to turn it."
+              data-drag
+            >
+              <img
+                class="poster"
+                src={assets + 'overgrown.webp'}
+                width="1200"
+                height="900"
+                alt="The garden overgrown: long uneven grass, dandelions, a straggly hedge, mossy paving and a leaning fence panel."
+                fetchpriority="high"
+                draggable="false"
+              />
+              <img
+                class="poster after"
+                src={assets + 'tidy.webp'}
+                width="1200"
+                height="900"
+                alt="The same garden tidied: lawn mown in stripes, hedge squared off, fence straight and paving clean."
+                draggable="false"
+              />
+              <p class="spin" aria-hidden="true">
+                <svg viewBox="0 0 44 20"><use href="#i-turn"></use></svg>Drag to turn it
+              </p>
+            </div>
+            <div class="tidy-handle">
+              <span aria-hidden="true">Before</span>
+              <span class="track">
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="1"
+                  value="0"
+                  data-tidy
+                  aria-label="Tidy the garden, from before to after"
+                />
+              </span>
+              <span aria-hidden="true">After</span>
+            </div>
+            <fieldset class="seasons">
+              <legend>Season</legend>
+              {
+                seasons.map((s) => (
+                  <label title={s.label}>
+                    <input type="radio" name="season" value={s.id} checked={s.id === 'summer'} />
+                    <span>
+                      <svg aria-hidden="true">
+                        <use href={`#i-${s.id}`} />
+                      </svg>
+                      <span class="sr-only">{s.label}</span>
+                    </span>
+                  </label>
+                ))
+              }
+            </fieldset>
+            <p class="sr-only" aria-live="polite" data-hero-status></p>
+          </div>
+        </div>
+
+        <section class="services" id="services" aria-labelledby="services-title" data-capture="services">
+          <div class="wrap services-layout">
+            <div class="services-copy">
+              <h2 id="services-title">Two kinds of help.</h2>
+              <p class="intro">
+                Some gardens need keeping on top of. Some need starting again. Most need a bit of both. Tap a job to see
+                it on the garden.
+              </p>
+              <div class="service-groups">
+                {
+                  [
+                    { title: 'Keeping it tidy', list: tidyServices },
+                    { title: 'Making it new', list: newServices },
+                  ].map((group) => (
+                    <div class="service-group">
+                      <h3>{group.title}</h3>
+                      <ul>
+                        {group.list.map((s) => (
+                          <li>
+                            <button type="button" class="service" data-service={s.id} aria-pressed="false">
+                              <svg aria-hidden="true">
+                                <use href={`#i-${s.icon}`} />
+                              </svg>
+                              <span class="service-name">{s.label}</span>
+                              <span class="service-line">{s.line}</span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))
+                }
+              </div>
+            </div>
+            <div class="services-model">
+              <div class="plot-slot" data-anchor="services">
+                <img
+                  class="poster"
+                  src={assets + 'tidy.webp'}
+                  width="1200"
+                  height="900"
+                  alt="The tidied garden: striped lawn, square hedge, straight fence."
+                  loading="lazy"
+                />
+              </div>
+              <p class="now" aria-live="polite" data-service-status>Tap a job to see it on the garden.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="layers" id="layers" aria-labelledby="layers-title" data-layers>
+          <div class="layers-pin">
+            <div class="layers-head">
+              <h2 id="layers-title">Under the patio</h2>
+              <p>Five layers. You only ever see the top one.</p>
+            </div>
+            <div class="plot-slot layers-slot" data-anchor="layers">
+              <img
+                class="poster"
+                src={assets + 'layers.webp'}
+                width="900"
+                height="1200"
+                alt="A corner of patio lifted apart into five layers with gaps between: slabs, bedding mortar, sub-base, membrane and ground."
+                loading="lazy"
+              />
+            </div>
+            <ol class="layer-labels">
+              {
+                layers.map(([name, text], i) => (
+                  <li data-layer={i}>
+                    <strong>{name}</strong>
+                    <span>{text}</span>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </section>
+      </section>
+
+      <section class="scene garden" id="garden" data-scene-name="garden" aria-labelledby="garden-title">
+        <div class="wrap garden-layout" data-capture="garden">
+          <div class="garden-model">
+            <div class="plot-slot" data-anchor="garden">
+              <svg class="flat-plan" viewBox="0 0 210 210" role="img" aria-label="Your garden, drawn from above." data-flat-plan
+              ></svg>
+            </div>
+          </div>
+          <form class="flow" data-flow novalidate>
+            <h2 id="garden-title" tabindex="-1">Your garden</h2>
+            <p class="flow-intro">Four quick steps. Every tap changes the garden.</p>
+            <ol class="stepbar" aria-label="Steps">
+              {
+                ['Help', 'Size', 'Features', 'Visit'].map((name, i) => (
+                  <li>
+                    <button type="button" data-goto={i + 1}>
+                      <b>{i + 1}</b>
+                      <span>{name}</span>
+                    </button>
+                  </li>
+                ))
+              }
+            </ol>
+
+            <fieldset class="step" data-step="1">
+              <legend tabindex="-1">What do you need a hand with?</legend>
+              <p class="step-hint">Pick one, or both.</p>
+              <div class="options">
+                {
+                  helpTypes.map((h) => (
+                    <label class="option tick">
+                      <input type="checkbox" name="help" value={h.id} />
+                      <span>
+                        <svg aria-hidden="true">
+                          <use href={h.id === 'tidy' ? '#i-mower' : '#i-slab'} />
+                        </svg>
+                        <strong>{h.label}</strong>
+                        <small>{h.line}</small>
+                      </span>
+                    </label>
+                  ))
+                }
+              </div>
+              <p class="step-error" role="alert"></p>
+            </fieldset>
+
+            <fieldset class="step" data-step="2" hidden>
+              <legend tabindex="-1">How big is it?</legend>
+              <p class="step-hint">A guess is fine. We’ll see it properly on the visit.</p>
+              <div class="options sizes">
+                {
+                  sizes.map((s, i) => (
+                    <label class="option">
+                      <input type="radio" name="size" value={s.id} />
+                      <span>
+                        <i class="size-dot" style={`--s:${0.55 + i * 0.22}`} aria-hidden="true" />
+                        <strong>{s.label}</strong>
+                        <small>{s.line}</small>
+                      </span>
+                    </label>
+                  ))
+                }
+              </div>
+              <p class="step-error" role="alert"></p>
+            </fieldset>
+
+            <fieldset class="step" data-step="3" hidden>
+              <legend tabindex="-1">What’s on the list?</legend>
+              <div class="group" data-group="tidy">
+                <h3>Keeping it tidy</h3>
+                <div class="chips tasks" role="group" aria-label="Jobs">
+                  {
+                    tasks.map((t) => (
+                      <label class="chip">
+                        <input type="checkbox" name="task" value={t.id} />
+                        <span>
+                          <svg aria-hidden="true">
+                            <use href={`#i-${taskIcon(t.id)}`} />
+                          </svg>
+                          {t.label}
+                        </span>
+                      </label>
+                    ))
+                  }
+                </div>
+                <fieldset class="often">
+                  <legend>How often?</legend>
+                  <div class="chips">
+                    {
+                      frequencies.map((f) => (
+                        <label class="chip">
+                          <input type="radio" name="frequency" value={f.id} />
+                          <span>{f.label}</span>
+                        </label>
+                      ))
+                    }
+                  </div>
+                </fieldset>
+                <figure class="year">
+                  <ol class="months" aria-hidden="true">
+                    {
+                      monthLetters.map((m, i) => (
+                        <li data-month={i} data-visits="0" title={monthNames[i]}>
+                          <span>{m}</span>
+                          <i />
+                          <i />
+                        </li>
+                      ))
+                    }
+                  </ol>
+                  <figcaption>
+                    <svg aria-hidden="true"><use href="#i-calendar"></use></svg>
+                    <span data-year-text aria-live="polite">Pick how often to see the year.</span>
+                  </figcaption>
+                </figure>
+              </div>
+              <div class="group" data-group="new">
+                <h3>Making it new</h3>
+                <p class="step-hint">Pick up to {MAX_FEATURES}. <span data-feature-count>0 of {MAX_FEATURES}</span></p>
+                <div class="features">
+                  {
+                    features.map((f) => (
+                      <div class="feature">
+                        <label class="option tick">
+                          <input type="checkbox" name="feature" value={f.id} />
+                          <span>
+                            <svg aria-hidden="true">
+                              <use href={`#i-${f.icon}`} />
+                            </svg>
+                            <strong>{f.label}</strong>
+                            <small>{f.line}</small>
+                          </span>
+                        </label>
+                        {f.id === 'patio' && (
+                          <fieldset class="sub swatches" data-options-for="patio" hidden>
+                            <legend>Stone</legend>
+                            {patioTones.map((t, i) => (
+                              <label style={`--sw:${t.colour}`}>
+                                <input type="radio" name="patio" value={t.id} checked={i === 0} />
+                                <span>{t.label}</span>
+                              </label>
+                            ))}
+                          </fieldset>
+                        )}
+                        {f.id === 'decking' && (
+                          <fieldset class="sub swatches" data-options-for="decking" hidden>
+                            <legend>Boards</legend>
+                            {deckTones.map((t, i) => (
+                              <label style={`--sw:${t.colour}`}>
+                                <input type="radio" name="deck" value={t.id} checked={i === 0} />
+                                <span>{t.label}</span>
+                              </label>
+                            ))}
+                          </fieldset>
+                        )}
+                        {f.id === 'fencing' && (
+                          <fieldset class="sub" data-options-for="fencing" hidden>
+                            <legend>Panels</legend>
+                            {fenceStyles.map((t, i) => (
+                              <label>
+                                <input type="radio" name="fence" value={t.id} checked={i === 0} />
+                                <span>{t.label}</span>
+                              </label>
+                            ))}
+                          </fieldset>
+                        )}
+                        {f.id === 'planting' && (
+                          <fieldset class="sub moods" data-options-for="planting" hidden>
+                            <legend>Colour mood</legend>
+                            {moods.map((m, i) => (
+                              <label>
+                                <input type="radio" name="mood" value={m.id} checked={i === 0} />
+                                <span>
+                                  <i aria-hidden="true">
+                                    {m.colours.map((col) => (
+                                      <b style={`background:${col}`} />
+                                    ))}
+                                  </i>
+                                  {m.label}
+                                </span>
+                              </label>
+                            ))}
+                          </fieldset>
+                        )}
+                      </div>
+                    ))
+                  }
+                </div>
+              </div>
+              <p class="step-error" role="alert"></p>
+            </fieldset>
+
+            <fieldset class="step" data-step="4" hidden>
+              <legend tabindex="-1">When can we come and have a look?</legend>
+              <div class="visit-grid">
+                <fieldset class="chips">
+                  <legend>Day</legend>
+                  {
+                    c.days.map((d) => (
+                      <label class="chip">
+                        <input type="radio" name="day" value={d} />
+                        <span>{d}</span>
+                      </label>
+                    ))
+                  }
+                </fieldset>
+                <fieldset class="chips">
+                  <legend>Time</legend>
+                  {
+                    c.times.map((t) => (
+                      <label class="chip">
+                        <input type="radio" name="time" value={t} />
+                        <span>
+                          <svg aria-hidden="true">
+                            <use href={t === 'Morning' ? '#i-sunrise' : '#i-sun'} />
+                          </svg>
+                          {t}
+                        </span>
+                      </label>
+                    ))
+                  }
+                </fieldset>
+                <div class="field">
+                  <label for="visit-postcode">Postcode</label>
+                  <input
+                    id="visit-postcode"
+                    name="postcode"
+                    autocomplete="postal-code"
+                    autocapitalize="characters"
+                    maxlength="9"
+                    inputmode="text"
+                    placeholder="HG1 2AB"
+                  />
+                </div>
+                <div class="field">
+                  <label for="visit-note">Anything we should know? <small>(optional)</small></label>
+                  <input id="visit-note" name="note" maxlength="120" autocomplete="off" placeholder="The back corner floods" />
+                </div>
+                <div class="field photo">
+                  <input id="visit-photo" type="file" accept="image/*" class="sr-only" />
+                  <label for="visit-photo" class="button ghost"
+                    ><svg aria-hidden="true"><use href="#i-camera"></use></svg>Add a photo <small>(optional)</small></label
+                  >
+                  <p class="photo-name" data-photo-name aria-live="polite"></p>
+                </div>
+              </div>
+              <p class="step-error" role="alert"></p>
+            </fieldset>
+
+            <div class="flow-nav">
+              <button class="button ghost" type="button" data-back hidden
+                ><svg aria-hidden="true"><use href="#i-back"></use></svg>Back</button
+              >
+              <button class="button" type="button" data-next
+                >Next <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button
+              >
+              <button class="button" type="submit" data-finish hidden
+                >Book my visit <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button
+              >
+            </div>
+            <p class="flow-foot">
+              <span>Demo: nothing is booked.</span>
+              <button class="text-link" type="button" data-restart
+                ><svg aria-hidden="true"><use href="#i-restart"></use></svg>Start again</button
+              >
+            </p>
+            <p class="sr-only" role="status" aria-live="polite" data-flow-status></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="scene visit" id="visit" data-scene-name="visit" aria-labelledby="visit-title">
+        <div class="wrap visit-layout" data-capture="card">
+          <div class="visit-model">
+            <div class="plot-slot" data-anchor="visit">
+              <svg class="flat-plan" viewBox="0 0 210 210" role="img" aria-label="Your garden, drawn from above." data-flat-plan
+              ></svg>
+            </div>
+          </div>
+          <div class="visit-copy">
+            <h2 id="visit-title" tabindex="-1">See you at the gate.</h2>
+            <p class="lead" data-card-empty>
+              Plan your garden and pick a day, and your visit card turns up here.
+              <a class="text-link" href="#garden" data-wipe data-book>Plan my garden</a>
+            </p>
+            <article class="card" data-card hidden tabindex="-1" aria-labelledby="card-title" aria-live="polite">
+              <div class="card-turn">
+                <div class="card-face card-front" data-card-front>
+                  <header class="packet">
+                    <span class="packet-name"
+                      ><span class="mono" data-monogram aria-hidden="true">{c.monogram}</span><span data-business
+                        >{c.name}</span
+                      ></span
+                    >
+                    <span class="packet-kind">Garden visit</span>
+                    <svg class="packet-art" viewBox="0 0 320 90" aria-hidden="true">
+                      <path d="M0 70c40-14 80-14 120-4s90 12 130-2 60-10 70-6v32H0z" fill="#7fae4c"></path>
+                      <path d="M0 80c50-10 100-8 150 0s110 6 170-4v14H0z" fill="#5b8f37"></path>
+                      <g stroke="#1e4a38" stroke-width="2.4" stroke-linecap="round" fill="none">
+                        <path d="M60 72V34M110 70V22M170 70V40M226 70V28M270 72V44"></path>
+                      </g>
+                      <g fill="#d9457a"><circle cx="60" cy="30" r="9"></circle><circle cx="226" cy="24" r="10"></circle></g>
+                      <g fill="#f4f0e6"><circle cx="110" cy="18" r="8"></circle><circle cx="270" cy="40" r="7"></circle></g>
+                      <g fill="#9a7cc9"><circle cx="170" cy="36" r="8"></circle></g>
+                      <g fill="#f2c12e"><circle cx="110" cy="18" r="3"></circle><circle cx="270" cy="40" r="2.6"></circle></g>
+                    </svg>
+                  </header>
+                  <div class="card-body">
+                    <p class="card-ref" data-card-ref>Ref BE-0000</p>
+                    <h3 id="card-title"><span class="card-label">Visit</span> <span data-card-when>Tuesday morning</span></h3>
+                    <dl>
+                      <div><dt>Help</dt><dd data-card-help>Keep it tidy</dd></div>
+                      <div><dt>Size</dt><dd data-card-size>Medium</dd></div>
+                      <div data-card-often-row><dt>How often</dt><dd data-card-often>Fortnightly</dd></div>
+                      <div class="wide"><dt>On the list</dt><dd><ul class="card-list" data-card-list></ul></dd></div>
+                      <div class="wide">
+                        <dt>Where</dt><dd><span data-card-postcode>HG1 2AB</span>, round <span data-area>{c.area}</span></dd>
+                      </div>
+                      <div class="wide" data-card-note-row hidden><dt>Your note</dt><dd data-card-note></dd></div>
+                      <div class="wide" data-card-photo-row hidden><dt>Photo</dt><dd data-card-photo></dd></div>
+                    </dl>
+                    <p class="card-demo"><strong>Demo: nothing is booked.</strong></p>
+                  </div>
+                </div>
+                <div class="card-face card-back" data-card-back inert>
+                  <p class="back-title">Your garden, from above</p>
+                  <svg class="card-plan" viewBox="0 0 210 210" data-card-plan role="img" aria-label="A sketch of the planned garden from above"></svg>
+                  <p class="back-key">House at the top, gate on the right.</p>
+                  <p class="card-demo"><strong>Demo: nothing is booked.</strong></p>
+                </div>
+              </div>
+            </article>
+            <p class="card-actions" data-card-actions hidden>
+              <button class="button ghost" type="button" data-flip aria-pressed="false"
+                ><svg aria-hidden="true"><use href="#i-flip"></use></svg><span>Turn it over</span></button
+              ><button class="text-link" type="button" data-restart
+                ><svg aria-hidden="true"><use href="#i-restart"></use></svg>Start again</button
+              >
+            </p>
+            <p class="sr-only" aria-live="polite" data-card-status></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="find" id="find" aria-labelledby="find-title" data-capture="contact">
+        <div class="wrap find-layout">
+          <div class="find-copy">
+            <h2 id="find-title">Where we work</h2>
+            <p class="lead">
+              Gardens round <strong data-area>{c.area}</strong> {c.coverage}. Not sure if that’s you? Ask. If we can’t
+              get to you, we’ll say so.
+            </p>
+            <div class="call">
+              <a class="button" href={'tel:' + c.phone.tel} data-call
+                ><svg aria-hidden="true"><use href="#i-phone"></use></svg>Call <span data-phone>{c.phone.display}</span></a
+              ><a class="button ghost" href={'https://wa.me/' + c.phone.international} data-whatsapp rel="noopener"
+                ><svg aria-hidden="true"><use href="#i-chat"></use></svg>WhatsApp us</a
+              >
+            </div>
+            <h3>When we’re out and about</h3>
+            <dl class="hours">
+              {
+                c.hours.map(([day, hours]) => (
+                  <div>
+                    <dt>{day}</dt>
+                    <dd>{hours}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+          <figure class="map">
+            <div class="map-art">
+              <svg viewBox="0 0 560 420" role="img" aria-label="A drawn map: a pin in the middle of town, a dotted ring round it and village dots inside the ring.">
+                <use href="#i-map"></use>
+              </svg>
+              <span class="map-town" data-area>{c.area}</span>
+            </div>
+            <figcaption>
+              <strong><span data-area>{c.area}</span> {c.coverage}</strong>
+              <span>If it’s inside the dotted line, we’re probably already passing.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="agency" aria-labelledby="agency-title">
+        <div class="wrap">
+          <p class="agency-kicker"><span data-business>{c.name}</span> · garden-18 · by FinTaxTech</p>
+          <h2 id="agency-title">Want this for <span data-business>{c.name}</span>?</h2>
+          <p>Your name, your jobs and your patch, in a website people actually have a go on.</p>
+          <div class="agency-actions">
+            <a class="button" href="/client/website-brief/templates/?template=garden-18" data-brief-link
+              >Talk to FinTaxTech</a
+            ><a class="text-link" href="/contact/" data-agency-link>Ask a question first</a>
+          </div>
+          <AgencyContact template="garden-18" variant="agency" />
+        </div>
+      </section>
+      <noscript
+        ><p class="wrap noscript">
+          The garden planner needs JavaScript. Everything else on this page works without it. <a href="/contact/"
+            >Discuss your website with FinTaxTech.</a
+          >
+        </p></noscript
+      >
+    </main>
+    <footer class="footer" data-footer>
+      <svg class="blades" viewBox="0 0 680 70" preserveAspectRatio="none" aria-hidden="true">
+        {
+          blades.map((i) => {
+            const x = 8 + i * 20 + ((i * 37) % 11);
+            const h = 34 + ((i * 53) % 30);
+            const lean = ((i * 29) % 13) - 6;
+            return (
+              <path
+                class="blade"
+                style={`--d:${(i % 7) * -0.4}s`}
+                d={`M${x - 4} 70Q${x + lean * 0.4} ${70 - h * 0.6} ${x + lean} ${70 - h}Q${x + 2} ${70 - h * 0.5} ${x + 4} 70z`}
+              />
+            );
+          })
+        }
+      </svg>
+      <div class="wrap footer-inner">
+        <a class="brand" href="#work"
+          ><svg aria-hidden="true"><use href="#i-seedling"></use></svg><span data-business>{c.name}</span></a
+        >
+        <p>Website template by FinTaxTech. Fictional business for demonstration.</p>
+        <a href={threeDGallery.route}>Browse 3D templates ↗</a>
+      </div>
+    </footer>
+    <div class="wipe" data-wipe-layer aria-hidden="true">
+      <i class="wipe-band"></i>
+      <svg class="wipe-leaves" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path d="M20 30c-4-6-2-12 6-14 2 8-1 12-6 14z"></path>
+        <path d="M64 18c-6-2-8-8-3-14 6 4 7 9 3 14z"></path>
+        <path d="M44 70c-6 0-10-5-8-12 7 1 10 6 8 12z"></path>
+        <path d="M82 58c-5-3-6-9 0-13 4 6 4 10 0 13z"></path>
+        <path d="M12 82c-3-6 0-11 7-12 1 7-2 11-7 12z"></path>
+      </svg>
+    </div>
+    <NameDialog title="Put your name on the gate" placeholder="e.g. Fernside Gardening" restoreLabel="Back to Bramble & Edge" />
+    <script is:inline src="/templates/website/3d/_shared/name-dialog.js"></script>
+    <script>
+      import './_runtime/page';
+    </script>
+  </body>
+</html>

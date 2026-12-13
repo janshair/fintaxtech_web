@@ -334,6 +334,23 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     seoDescription:
       'Explore a personalised 3D business consultant website demo: pick what’s stuck, watch five blocks settle into order and book a discovery call. Nothing is booked.',
   },
+  {
+    id: 'garden-18',
+    name: 'Bramble & Edge',
+    industry: 'Gardeners and landscapers',
+    description:
+      'Dew green, hedge and clay. A floating back garden goes from jungle to striped lawn: add a patio, decking or planting, watch it go in and book a garden visit.',
+    route: '/templates/website/3d/garden-18/',
+    preview: {
+      src: '/templates/website/3d/garden-18/preview.webp',
+      alt: 'Bramble & Edge gardener demo: “Bit of a jungle? Give us a morning.” beside a 3D back garden half mown into stripes, with a brick wall, back door, hedge and fence.',
+      width: 1200,
+      height: 900,
+    },
+    seoTitle: 'Bramble & Edge — Gardener and landscaper website demo by FinTaxTech',
+    seoDescription:
+      'Explore a personalised 3D gardener and landscaper website demo: tidy an overgrown garden, add a patio, decking or planting and book a garden visit. Nothing is booked.',
+  },
 ];
 export const allTemplates = [...motionTemplates, ...threeDTemplates];
 

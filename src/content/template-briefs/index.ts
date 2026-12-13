@@ -19,6 +19,7 @@ import { pasta14 } from './pasta-14';
 import { repairs15 } from './repairs-15';
 import { driving16 } from './driving-16';
 import { consulting17 } from './consulting-17';
+import { garden18 } from './garden-18';
 
 // One schema per template. Field ids must be unique across all schemas
 // (prefix them with the template, like barberServices), because answers are flat.
@@ -53,5 +54,6 @@ export const templateBriefSchemas: Record<string, TemplateBriefSchema> = Object.
     repairs15,
     driving16,
     consulting17,
+    garden18,
   ].map((schema) => [schema.id, schema]),
 );
