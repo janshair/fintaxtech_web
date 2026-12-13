@@ -316,6 +316,21 @@ export const templatePalettes = {
       '--on-accent-ffffff': ['accent', '#ffffff'],
     },
   },
+  'accounts-19': {
+    brand: '#1e2230',
+    accent: '#b2431f',
+    paper: '#f6f4ee',
+    dark: false,
+    // Tints are mixed in CSS with color-mix(), so only the primaries are authored.
+    tones: {
+      '#1e2230': 'brand',
+      '#b2431f': 'accent',
+    },
+    foregrounds: {
+      '--on-brand-f6f4ee': ['brand', '#f6f4ee'],
+      '--on-accent-ffffff': ['accent', '#ffffff'],
+    },
+  },
   'garden-18': {
     brand: '#1e4a38',
     accent: '#c0582b',
