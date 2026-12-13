@@ -582,6 +582,25 @@ const fixtures: Record<
     },
     files: ['Photos of where you meet people (up to 4)', 'Photos of you or your team'],
   },
+  'garden-18': {
+    name: 'Fernside Gardening',
+    answers: {
+      gardenScope: 'Garden care and landscaping',
+      gardenTidySource: ownWords,
+      gardenNewSource: ownWords,
+    },
+    rows: {
+      gardenTidy: [
+        { label: 'Mowing', line: 'Every other week from spring to autumn.' },
+        { label: 'Hedges', line: 'Cut twice a year and the clippings taken away.' },
+      ],
+      gardenNew: [
+        { label: 'Turf', line: 'Ground dug over, levelled and turfed.' },
+        { label: 'Raised beds', line: 'Sleeper beds for veg, filled and ready.' },
+      ],
+    },
+    files: ['Photos of gardens you’ve worked on (up to 6)', 'Photos of you or your team'],
+  },
 
 };
 export const templateIds = Object.keys(fixtures);
