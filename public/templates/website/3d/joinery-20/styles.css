@@ -797,10 +797,10 @@ html:not([data-three='live']) .spin {
     position: absolute;
     left: 0;
     top: 0;
-    width: 270px;
+    width: var(--label-w, 270px);
     padding: 0 0 0 20px;
     border-left: 0;
-    opacity: calc(var(--o, 0) * 0.55);
+    opacity: calc(var(--o, 0) * 0.86);
     transform: translate(var(--x, 0), calc(var(--y, 0px) - 14px));
   }
   html[data-three='live'] .layer-labels li::before {
@@ -1375,7 +1375,11 @@ input[type='range']::-moz-range-thumb {
 .agency {
   position: relative;
 }
-/* THE JOB TICKET: an offcut tag, written up in pencil and tied on. */
+/* THE JOB TICKET: an offcut tag, written up in pencil and tied on. The
+   section stays hidden until the five steps are done. */
+.ticket-scene[hidden] {
+  display: none;
+}
 .ticket-scene {
   padding-block: 90px 110px;
   background:

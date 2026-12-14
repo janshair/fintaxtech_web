@@ -451,7 +451,8 @@ bar.forEach((b) => b.addEventListener('click', () => showStep(Number(b.dataset.g
 
 // THE JOB TICKET
 const ticket = $('[data-ticket]');
-const ticketEmpty = $('[data-ticket-empty]');
+// The ticket's section only shows once there is a ticket to show.
+const ticketScene = $('[data-ticket-scene]');
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   if (flow.step < LAST || problem(LAST)) return void advance();
@@ -506,8 +507,7 @@ function fillTicket() {
   $('[data-t-photo-row]').hidden = !photoURL;
   $('[data-t-drawing]').innerHTML = drawing(true).svg;
   ticket.hidden = false;
-  ticketEmpty.hidden = true;
-  $('[data-ticket-actions]').hidden = false;
+  ticketScene.hidden = false;
 }
 
 // Start again: everything back to how it was.
@@ -520,8 +520,7 @@ function restart() {
   setPiece(work, true);
   setWood('oak', true);
   ticket.hidden = true;
-  ticketEmpty.hidden = false;
-  $('[data-ticket-actions]').hidden = true;
+  ticketScene.hidden = true;
   showStep(1, false);
   say('Started again. Back to step 1.');
 }

@@ -511,15 +511,11 @@ const steps = ['Piece', 'Wood', 'Size', 'Details', 'Visit'];
         </div>
       </section>
 
-      <section class="scene ticket-scene" id="ticket" data-scene-name="ticket" aria-labelledby="ticket-title">
+      <section class="scene ticket-scene" id="ticket" data-scene-name="ticket" aria-labelledby="ticket-title" data-ticket-scene hidden>
         <div class="wrap ticket-layout" data-capture="ticket">
           <div class="ticket-copy">
-            <h2 id="ticket-title" tabindex="-1">On the bench, in pencil.</h2>
-            <p class="lead" data-ticket-empty>
-              Go through the five steps and your job ticket turns up here, tied to the offcut it’ll be made from.
-              <a class="text-link" href="#make" data-wipe data-book>Make it</a>
-            </p>
-            <p class="ticket-actions" data-ticket-actions hidden>
+            <h2 id="ticket-title" tabindex="-1">Your job ticket.</h2>
+            <p class="ticket-actions">
               <span>We’ll ring to confirm the visit. In this demo, nobody will.</span>
               <button class="text-link" type="button" data-restart
                 ><svg aria-hidden="true"><use href="#i-restart"></use></svg>Start again</button

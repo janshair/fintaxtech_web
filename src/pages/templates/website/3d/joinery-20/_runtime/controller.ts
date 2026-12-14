@@ -206,7 +206,7 @@ function target(now: number): Pose {
     s.look.active = active >= 0 ? (labelList()[active].dataset.layer as never) : '';
     spin = -0.62;
     tilt = 0.3;
-    fit = s.fit(s.whole, r.width, r.height, tilt, spin, 0.94);
+    fit = s.fit(s.whole, r.width, r.height, tilt, spin, 0.86);
     return place(goal, r, fit, now, spin, tilt, false);
   }
   if (mode === 'make') {
@@ -242,10 +242,12 @@ function place(goal: Pose, r: DOMRect, fit: Fit, now: number, spin: number, tilt
   return goal;
 }
 
-// Exploded view labels sit in a column beside the piece, never over it, each
-// with a leader line back to its part.
+// Exploded view labels sit in a column to the right of the piece's box, never
+// over the piece, each with a leader line back to its part.
 const labelList = () => [...layersPin.querySelectorAll<HTMLElement>('[data-layer]')];
+const layersSlot = layersPin.querySelector<HTMLElement>('[data-anchor="layers"]')!;
 const LABEL_GAP = 14;
+const LABEL_CLEAR = 28;
 function placeLabels() {
   if (!scene) return;
   const labels = labelList();
@@ -254,7 +256,9 @@ function placeLabels() {
   const points = wide && inLayers ? scene.layerPoints(labels.map((l) => l.dataset.layer!)) : [];
   const pin = layersPin.getBoundingClientRect();
   const real = points.filter((p): p is { x: number; y: number } => !!p);
-  const column = real.length ? Math.max(...real.map((p) => p.x)) + 70 : 0;
+  const column = layersSlot.getBoundingClientRect().right + LABEL_CLEAR;
+  const room = pin.right - parseFloat(getComputedStyle(layersPin).paddingRight) - column;
+  layersPin.style.setProperty('--label-w', Math.round(Math.min(300, room)) + 'px');
   // Labels go down the column in order; each clears the one above it.
   const ys: number[] = [];
   let last = -Infinity;
