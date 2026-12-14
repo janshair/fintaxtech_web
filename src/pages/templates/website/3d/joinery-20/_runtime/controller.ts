@@ -248,6 +248,14 @@ const labelList = () => [...layersPin.querySelectorAll<HTMLElement>('[data-layer
 const layersSlot = layersPin.querySelector<HTMLElement>('[data-anchor="layers"]')!;
 const LABEL_GAP = 14;
 const LABEL_CLEAR = 28;
+type P = { x: number; y: number };
+// Whether the line from (x, ya) to a crosses the line from (x, yb) to b.
+function crosses(x: number, ya: number, a: P, yb: number, b: P) {
+  const side = (p: P, q: P, r: P) => Math.sign((q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x));
+  const a0 = { x, y: ya },
+    b0 = { x, y: yb };
+  return side(a0, a, b0) !== side(a0, a, b) && side(b0, b, a0) !== side(b0, b, a);
+}
 function placeLabels() {
   if (!scene) return;
   const labels = labelList();
@@ -255,34 +263,51 @@ function placeLabels() {
   const wide = innerWidth > 1060;
   const points = wide && inLayers ? scene.layerPoints(labels.map((l) => l.dataset.layer!)) : [];
   const pin = layersPin.getBoundingClientRect();
-  const real = points.filter((p): p is { x: number; y: number } => !!p);
   const column = layersSlot.getBoundingClientRect().right + LABEL_CLEAR;
   const room = pin.right - parseFloat(getComputedStyle(layersPin).paddingRight) - column;
   layersPin.style.setProperty('--label-w', Math.round(Math.min(300, room)) + 'px');
-  // Labels go down the column in order; each clears the one above it.
-  const ys: number[] = [];
-  let last = -Infinity;
-  let lastHeight = 0;
-  points.forEach((p, i) => {
-    const y = p ? Math.max(p.y, last + lastHeight + LABEL_GAP) : last;
-    ys.push(y);
-    if (p) {
-      last = y;
+  // Labels go down the column in the order their parts sit on screen, top
+  // first; each clears the one above it. Each line then finds a spot on its
+  // own part, level with its label. If two neighbouring lines still cross,
+  // the two labels swap places.
+  const ids = labels.map((l) => l.dataset.layer!);
+  const order = points.map((_, i) => i).filter((i) => points[i]);
+  order.sort((a, b) => points[a]!.y - points[b]!.y);
+  const layout = () => {
+    const ys: number[] = points.map(() => 0);
+    let last = -Infinity;
+    let lastHeight = 0;
+    for (const i of order) {
+      ys[i] = Math.max(points[i]!.y, last + lastHeight + LABEL_GAP);
+      last = ys[i];
       lastHeight = labels[i].offsetHeight;
     }
-  });
-  const shift = real.length
-    ? (real.reduce((a, p) => a + p.y, 0) - ys.filter((_, i) => points[i]).reduce((a, y) => a + y, 0)) / real.length
-    : 0;
+    const shift = order.length
+      ? (order.reduce((a, i) => a + points[i]!.y - ys[i], 0)) / order.length
+      : 0;
+    return ys.map((y) => y + shift);
+  };
+  let ys = layout();
+  let anchors = order.length ? scene.layerAnchors(ids, ys, column) : [];
+  for (let pass = 0; pass < 3 && order.length; pass++) {
+    const k = order.findIndex((i, n) => {
+      const j = order[n + 1];
+      return j !== undefined && anchors[i] && anchors[j] && crosses(column, ys[i], anchors[i]!, ys[j], anchors[j]!);
+    });
+    if (k < 0) break;
+    [order[k], order[k + 1]] = [order[k + 1], order[k]];
+    ys = layout();
+    anchors = scene.layerAnchors(ids, ys, column);
+  }
   labels.forEach((li, i) => {
-    const point = points[i];
+    const point = points[i] && anchors[i];
     li.style.setProperty('--o', String(inLayers && (point || !wide) ? explode : 0));
     li.toggleAttribute('data-active', inLayers && active === i);
     if (!point) {
       for (const v of ['--x', '--y', '--dx', '--dy', '--len', '--angle']) li.style.removeProperty(v);
       return;
     }
-    const y = ys[i] + shift;
+    const y = ys[i];
     const dx = point.x - column,
       dy = point.y - y;
     li.style.setProperty('--x', Math.round(column - pin.left) + 'px');

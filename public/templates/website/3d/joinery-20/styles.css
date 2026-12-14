@@ -785,8 +785,13 @@ html:not([data-three='live']) .spin {
   font-size: 15.5px;
   line-height: 1.5;
 }
-/* With 3D on a wide screen, labels sit beside each part with a leader line. */
+/* With 3D on a wide screen, labels sit beside each part with a leader line.
+   The pin comes after the canvas in the page at the same level, so the lines
+   and their dots draw on top of the piece and land on the part itself. */
 @media (min-width: 1061px) {
+  html[data-three='live'] .layers-pin {
+    z-index: 4;
+  }
   html[data-three='live'] .layer-labels {
     position: absolute;
     inset: 0;
@@ -811,7 +816,7 @@ html:not([data-three='live']) .spin {
     width: var(--len, 0);
     border-top: 2px dashed var(--line-strong);
     transform-origin: 0 0;
-    transform: rotate(var(--angle, 180deg)) scaleX(var(--o, 0));
+    transform: rotate(var(--angle, 180deg));
   }
   html[data-three='live'] .layer-labels li::after {
     content: '';

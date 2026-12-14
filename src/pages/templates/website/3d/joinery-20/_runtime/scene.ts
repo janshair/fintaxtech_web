@@ -3,12 +3,16 @@
 // placed and scaled over whichever HTML box it belongs to. See wood.ts for the
 // texture credits.
 import {
+  Box3,
+  Raycaster,
+  Vector2,
   BufferGeometry,
   Color,
   DirectionalLight,
   EquirectangularReflectionMapping,
   Float32BufferAttribute,
   Group,
+  Object3D,
   HemisphereLight,
   LineBasicMaterial,
   LineSegments,
@@ -641,20 +645,64 @@ export class Workshop {
 
   // Screen points (CSS px) for each layer label, or null where this piece
   // has no such layer (a wardrobe with no drawers).
+  private toScreen(v: Vector3) {
+    const c = v.clone().project(this.camera);
+    return { x: ((c.x + 1) / 2) * this.width, y: ((1 - c.y) / 2) * this.height };
+  }
+
+  // The middle of each layer's parts, on screen: puts the labels in order.
   layerPoints(layers: string[]) {
     this.world.updateMatrixWorld();
-    const v = new Vector3(),
+    const box = new Box3(),
+      v = new Vector3(),
       c = new Vector3();
     return layers.map((layer) => {
-      const ls = this.live.filter((l) => l.part.layer === layer);
+      const ls = this.live.filter((l) => l.part.layer === layer && l.group.visible);
       if (!ls.length) return null;
       v.set(0, 0, 0);
-      for (const l of ls) {
-        l.group.getWorldPosition(c);
-        v.add(c);
+      for (const l of ls) v.add(box.setFromObject(l.group).getCenter(c));
+      return this.toScreen(v.divideScalar(ls.length));
+    });
+  }
+
+  // Where each leader line lands: a point on one of the layer's own parts that
+  // the camera can see, as level with its label (at want[i]) as possible and
+  // not far into the piece. Each part offers a grid of points across its
+  // middle; the best few are checked with a ray from the camera, so a dot never
+  // lands on a part that is hidden behind another.
+  private ray = new Raycaster();
+  layerAnchors(layers: string[], want: number[], column: number) {
+    this.world.updateMatrixWorld();
+    const shown = this.live.filter((l) => l.group.visible);
+    const targets = shown.map((l) => l.group);
+    const box = new Box3(),
+      c = new Vector3(),
+      p = new Vector3(),
+      ndc = new Vector2();
+    const sees = (group: Group, s: { x: number; y: number }) => {
+      ndc.set((s.x / this.width) * 2 - 1, 1 - (s.y / this.height) * 2);
+      this.ray.setFromCamera(ndc, this.camera);
+      let o = this.ray.intersectObjects(targets, true)[0]?.object as Object3D | null | undefined;
+      while (o && o !== group) o = o.parent;
+      return !!o;
+    };
+    const steps = [0.1, 0.3, 0.5, 0.7, 0.9];
+    return layers.map((layer, i) => {
+      const options: { x: number; y: number; score: number; group: Group }[] = [];
+      for (const l of shown) {
+        if (l.part.layer !== layer) continue;
+        box.setFromObject(l.group).getCenter(c);
+        for (const u of steps)
+          for (const v of steps) {
+            p.set(box.min.x + (box.max.x - box.min.x) * u, box.min.y + (box.max.y - box.min.y) * v, c.z);
+            const s = this.toScreen(p);
+            options.push({ ...s, score: Math.abs(s.y - want[i]) + 0.35 * Math.max(0, column - s.x), group: l.group });
+          }
       }
-      v.divideScalar(ls.length).project(this.camera);
-      return { x: ((v.x + 1) / 2) * this.width, y: ((1 - v.y) / 2) * this.height };
+      if (!options.length) return null;
+      options.sort((a, b) => a.score - b.score);
+      const best = options.find((o) => sees(o.group, o)) ?? options[0];
+      return { x: best.x, y: best.y };
     });
   }
 
