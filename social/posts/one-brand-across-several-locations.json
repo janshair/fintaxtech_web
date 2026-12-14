@@ -1,0 +1,40 @@
+{
+  "slug": "one-brand-across-several-locations",
+  "url": "https://fintaxtech.co.uk/blog/one-brand-across-several-locations/",
+  "date": "2026-12-14",
+  "title": "How Do You Keep One Brand Consistent Across Several Locations?",
+  "category": "Branding and Graphic Design",
+  "cards": [
+    {
+      "heading": "Keep one source of truth",
+      "text": "One shared place for approved logos, fonts, colours and wording. Remove old versions so nobody picks the wrong file."
+    },
+    {
+      "heading": "Lock the templates",
+      "text": "Decide what head office fixes and what locations may change, such as the offer, date or opening hours."
+    },
+    {
+      "heading": "Add a light approval step",
+      "text": "Unchanged templates need no check. Anything new goes to a named approver with a stated response time."
+    },
+    {
+      "heading": "Name an owner and plan exceptions",
+      "text": "One person keeps the rules current. Record agreed differences and review them every year."
+    }
+  ],
+  "facebook": {
+    "message": "Does every one of your locations look like the same business?\nWhen each site makes its own signs and posts, a brand can drift quickly. Our latest guide explains how head office can keep one source of truth, give local teams locked templates and add a quick approval step. Swipe through for the key points.\n\nTo read the full article, visit the FinTaxTech website and find \"How Do You Keep One Brand Consistent Across Several Locations?\" in our Blog section.\n#BrandConsistency #Branding"
+  },
+  "instagram": {
+    "caption": "Several locations, one brand: it works when the right files are easy to find and the templates do the heavy lifting. A named owner and a simple check keep it that way.\nSwipe through for what to put in place:\n→ One shared source for approved files\n→ Locked templates for local teams\n→ A light, predictable approval step\n→ A named owner and a yearly review\nFull guide: link in bio, or visit fintaxtech.co.uk/blog\n#BrandConsistency #Branding #BrandGuidelines #SmallBusiness #MultiLocation #BrandGovernance #DundeeBusiness #ComplexityMadeClear"
+  },
+  "image": "src/assets/blog/one-brand-across-several-locations/one-brand-across-several-locations-social.jpg",
+  "images": [
+    "src/assets/blog/one-brand-across-several-locations/one-brand-across-several-locations-social.jpg",
+    "src/assets/blog/one-brand-across-several-locations/one-brand-across-several-locations-social-2.jpg",
+    "src/assets/blog/one-brand-across-several-locations/one-brand-across-several-locations-social-3.jpg",
+    "src/assets/blog/one-brand-across-several-locations/one-brand-across-several-locations-social-4.jpg",
+    "src/assets/blog/one-brand-across-several-locations/one-brand-across-several-locations-social-5.jpg",
+    "src/assets/blog/one-brand-across-several-locations/one-brand-across-several-locations-social-6.jpg"
+  ]
+}
