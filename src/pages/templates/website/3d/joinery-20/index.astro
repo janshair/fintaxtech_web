@@ -1,0 +1,675 @@
+---
+import GoogleTag from '../../../../../components/GoogleTag.astro';
+import AgencyContact from '../../../../../components/AgencyContact.astro';
+import Icons from './_parts/Icons.astro';
+import DemoStrip from '../../../../../components/templates/three/DemoStrip.astro';
+import NameDialog from '../../../../../components/templates/three/NameDialog.astro';
+import { templateTheme } from '../../../../../lib/template-theme';
+import {
+  THEME,
+  joineryDemo as c,
+  finishes,
+  handles,
+  layers,
+  paints,
+  pieces,
+  seats,
+  woods,
+} from '../../../../../content/joinery-demo';
+import { threeDTemplates, threeDGallery } from '../../../../../content/templates';
+import { seoPages } from '../../../../../content/seo';
+import { absoluteURL, structuredData } from '../../../../../lib/seo';
+const template = threeDTemplates.find((item) => item.id === c.id)!;
+const { title, description } = seoPages[c.route];
+const canonical = absoluteURL(c.route);
+const image = absoluteURL(template.preview.src);
+const assets = c.route;
+const theme = templateTheme('joinery-20', THEME);
+const table = pieces.find((p) => p.id === 'table')!;
+// Shavings in the footer: one long curl.
+const steps = ['Piece', 'Wood', 'Size', 'Details', 'Visit'];
+---
+
+<!doctype html>
+<html lang="en" style={theme.style} data-custom-theme={theme.custom || undefined}>
+  <head>
+    <!-- Charset and referrer policy come first, so no request (analytics
+         included) can carry the personalised preview URL as its referrer. -->
+    <meta charset="utf-8" /><meta name="referrer" content="no-referrer" />
+    <GoogleTag />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content={theme.pageBackground} />
+    <title>{title}</title><meta name="description" content={description} />
+    <link rel="canonical" href={canonical} /><link rel="icon" href="/mark.svg" />
+    <meta property="og:title" content={title} /><meta property="og:description" content={description} />
+    <meta property="og:type" content="website" /><meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} /><meta property="og:image:alt" content={template.preview.alt} />
+    <meta property="og:image:width" content={String(template.preview.width)} /><meta
+      property="og:image:height"
+      content={String(template.preview.height)}
+    />
+    <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} /><meta name="twitter:image" content={image} /><meta
+      name="twitter:image:alt"
+      content={template.preview.alt}
+    />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData(c.route, title, description, undefined, image)).replace(/</g, '\\u003c')}
+    />
+    <link rel="preload" href={assets + 'fonts/besley-800.woff2'} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={assets + 'fonts/libre-franklin-400.woff2'} as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href={assets + 'styles.css'} />
+    <!-- The blocking script observes streamed identity nodes before their first paint.
+         Values are assigned only as text. No query data enters requests or storage. -->
+    <script
+      is:inline
+      src="/templates/website/3d/_shared/identity.js"
+      data-sample-name={c.name}
+      data-sample-area={c.area}
+      data-sample-initials={c.monogram}
+      data-template-id={c.id}
+      data-title-suffix="Carpenter and joiner website demo by FinTaxTech"
+      data-sample-phone={c.phone.display}
+      data-sample-tel={c.phone.tel}
+      data-sample-intl={c.phone.international}
+      data-loader-key="scribe-shaving-loader"></script>
+  </head>
+  <body>
+    <Icons />
+    <div class="loader" data-loader>
+      <div class="loader-row">
+        <svg class="planing" viewBox="0 0 320 120" aria-hidden="true">
+          <g class="lp-board">
+            <path d="M10 92h300v16H10z"></path>
+            <path class="lp-grain" d="M18 98c40-2 70 2 110 0s80-3 120 0 40 1 54 0M24 103c50 1 90-2 140 0s90 2 140-1"></path>
+          </g>
+          <g class="lp-move">
+            <g class="lp-curl">
+              <path d="M74 88c-4-12-2-30 12-38 13-8 30-2 32 12 2 12-8 20-18 18-9-2-11-12-6-17 4-4 11-2 11 3"></path>
+            </g>
+            <g class="lp-plane">
+              <path d="M40 92l6-26h52l10 26z"></path>
+              <path class="lp-iron" d="M70 92l14-40"></path>
+              <path d="M58 66c0-10 6-16 14-16h6"></path>
+              <circle cx="56" cy="78" r="3"></circle>
+            </g>
+          </g>
+        </svg>
+        <p class="loader-word" aria-hidden="true"><span data-business>{c.name}</span></p>
+      </div>
+      <button class="loader-skip" type="button" data-loader-skip>Skip</button>
+    </div>
+    <a class="skip" href="#main">Skip to content</a>
+    <DemoStrip number="20">
+      <AgencyContact template="joinery-20" variant="strip" />
+    </DemoStrip>
+    <header class="bar">
+      <a class="brand" href="#top" data-wipe
+        ><span class="brand-mark" aria-hidden="true"><svg><use href="#i-shaving"></use></svg></span><span
+          data-business>{c.name}</span
+        ></a
+      >
+      <nav aria-label="Scribe and Shaving">
+        <a href="#work">Our work</a><a href="#layers">How it goes together</a><a href="#make" data-wipe>Make it</a><a
+          href="#find">Find us</a
+        >
+      </nav>
+      <a class="button small" href="#make" data-wipe data-book>Make it with us</a>
+    </header>
+    <div class="stage" data-stage data-assets={assets} aria-hidden="true"></div>
+    <main id="main">
+      <section class="scene" id="top" data-scene-name="top" aria-labelledby="hero-title">
+        <div class="hero-track" data-hero-track>
+          <div class="hero-pin">
+            <div class="hero wrap" data-capture="hero">
+              <div class="hero-copy">
+                <h1 id="hero-title" tabindex="-1">
+                  <span>{c.hero.title[0]}</span>
+                  <span>{c.hero.title[1]} <em>{c.hero.title[2]}</em></span>
+                </h1>
+                <p class="lead">
+                  <strong data-business>{c.name}</strong>{' '}{c.hero.lead[0]}{' '}<strong data-area>{c.area}</strong>{' '}{
+                    c.hero.lead[1]
+                  }
+                </p>
+                <div class="actions">
+                  <a class="button big" href="#make" data-wipe data-book
+                    >Make it with us <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a
+                  >
+                </div>
+              </div>
+              <div class="hero-model">
+                <div
+                  class="slot hero-slot"
+                  data-anchor="hero"
+                  tabindex="0"
+                  role="img"
+                  aria-label="A 3D oak dining table on a plinth. As you scroll, the view moves in on one leg as it slides home on the rail's tenon. Drag, swipe or use the arrow keys to turn it."
+                  data-drag
+                >
+                  <img
+                    class="poster"
+                    src={assets + 'hero.webp'}
+                    width="1200"
+                    height="900"
+                    alt="An oak dining table with square legs and a top glued up from several boards, on a pale plinth."
+                    fetchpriority="high"
+                    draggable="false"
+                  />
+                  <img
+                    class="poster after"
+                    src={assets + 'tenon.webp'}
+                    width="1200"
+                    height="900"
+                    alt="Close up: the table's front rail, with the tenon on its end, beside the leg it slides into."
+                    loading="lazy"
+                    draggable="false"
+                  />
+                  <p class="spin" aria-hidden="true">
+                    <svg viewBox="0 0 44 20"><use href="#i-turn"></use></svg>Drag to turn it
+                  </p>
+                </div>
+                <p class="scroll-cue" aria-hidden="true"><span></span>Scroll for a closer look at a joint</p>
+                <p class="sr-only" aria-live="polite" data-hero-status></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="work" id="work" aria-labelledby="work-title" data-capture="work">
+          <div class="wrap work-layout">
+            <div class="work-copy">
+              <h2 id="work-title">Our work</h2>
+              <p class="intro">Five things we make most. Pick one and watch it go together.</p>
+              <ul class="pieces">
+                {
+                  pieces.map((p) => (
+                    <li>
+                      <button type="button" class="piece" data-work={p.id} aria-pressed={p.id === 'table' ? 'true' : 'false'}>
+                        <svg class="piece-art" aria-hidden="true">
+                          <use href={`#p-${p.id}`} />
+                        </svg>
+                        <span class="piece-name">{p.label}</span>
+                        <span class="piece-line">{p.line}</span>
+                      </button>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+            <div class="work-model">
+              <div class="slot" data-anchor="work" data-drag tabindex="0" role="img" aria-label="The piece you picked, in 3D. Drag or use the arrow keys to turn it.">
+                <img
+                  class="poster"
+                  src={assets + 'piece-table.webp'}
+                  width="1200"
+                  height="900"
+                  alt="Dining table in oiled oak, on a plinth."
+                  loading="lazy"
+                  draggable="false"
+                  data-work-poster
+                />
+                <button class="skip-build" type="button" data-skip-build hidden>Skip</button>
+              </div>
+              <p class="now" aria-live="polite" data-work-status>{table.label}. {table.line}</p>
+              <a class="text-link" href="#make" data-wipe data-book data-make-work
+                >Make one like this <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a
+              >
+            </div>
+          </div>
+        </section>
+
+        <section class="layers" id="layers" aria-labelledby="layers-title" data-layers>
+          <div class="layers-pin" data-capture="layers">
+            <div class="layers-head">
+              <h2 id="layers-title">How it goes together</h2>
+              <p>The <span data-layers-piece>dining table</span>, pulled apart. Glue and joints hold it, not brackets.</p>
+            </div>
+            <div class="slot layers-slot" data-anchor="layers">
+              <img
+                class="poster"
+                src={assets + 'layers-table.webp'}
+                width="1200"
+                height="900"
+                alt="The dining table pulled apart into its parts: top, rails, legs."
+                loading="lazy"
+                data-layers-poster
+              />
+            </div>
+            <ol class="layer-labels" data-layer-list>
+              {
+                layers.table.map((l) => (
+                  <li data-layer={l.id}>
+                    <strong>{l.label}</strong>
+                    <span>{l.line}</span>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </section>
+
+        <section class="joints" aria-labelledby="joints-title">
+          <div class="wrap">
+            <h2 id="joints-title">Two joints we use all the time</h2>
+            <div class="joint-row">
+              <figure class="joint">
+                <img
+                  src={assets + 'dovetail.webp'}
+                  width="1200"
+                  height="900"
+                  alt="Close up of a drawer corner: wedge-shaped tails on the side interlock with pins on the front."
+                  loading="lazy"
+                />
+                <figcaption>
+                  <strong>Dovetail</strong>
+                  <span>For drawers and carcass tops. The wedge shapes lock together, so the front can’t pull off.</span>
+                </figcaption>
+              </figure>
+              <figure class="joint">
+                <img
+                  src={assets + 'tenon.webp'}
+                  width="1200"
+                  height="900"
+                  alt="Close up of a table leg and rail: the tenon on the end of the rail, and the leg it fits into."
+                  loading="lazy"
+                />
+                <figcaption>
+                  <strong>Mortise and tenon</strong>
+                  <span>For legs and rails. A tongue on the rail, glued into a slot in the leg.</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="scene make" id="make" data-scene-name="make" aria-labelledby="make-title">
+        <div class="wrap make-layout" data-capture="make">
+          <div class="make-model">
+            <div class="slot" data-anchor="make" data-drag tabindex="0" role="img" aria-label="Your piece in 3D, changing as you choose. Drag or use the arrow keys to turn it.">
+              <div class="flat" data-flat role="img" aria-label="Your piece, drawn from the front."></div>
+            </div>
+          </div>
+          <form class="flow" data-flow novalidate>
+            <h2 id="make-title" tabindex="-1">Make it</h2>
+            <p class="flow-intro">Five steps to a measuring visit. The piece changes as you go.</p>
+            <ol class="stepbar" aria-label="Steps">
+              {
+                steps.map((name, i) => (
+                  <li>
+                    <button type="button" data-goto={i + 1}>
+                      <b>{i + 1}</b>
+                      <span>{name}</span>
+                    </button>
+                  </li>
+                ))
+              }
+            </ol>
+
+            <fieldset class="step" data-step="1">
+              <legend tabindex="-1">What are we making?</legend>
+              <div class="options pick-piece">
+                {
+                  pieces.map((p) => (
+                    <label class="option">
+                      <input type="radio" name="piece" value={p.id} checked={p.id === 'table'} />
+                      <span>
+                        <svg aria-hidden="true">
+                          <use href={`#p-${p.id}`} />
+                        </svg>
+                        <strong>{p.label}</strong>
+                      </span>
+                    </label>
+                  ))
+                }
+              </div>
+              <p class="step-error" role="alert"></p>
+            </fieldset>
+
+            <fieldset class="step" data-step="2" hidden>
+              <legend tabindex="-1">Which wood?</legend>
+              <p class="step-hint">The grain changes over as you pick.</p>
+              <div class="options woods">
+                {
+                  woods.map((w) => (
+                    <label class="option">
+                      <input type="radio" name="wood" value={w.id} checked={w.id === 'oak'} />
+                      <span>
+                        <i class="swatch" style={`--swatch:${w.swatch}`} aria-hidden="true" />
+                        <strong>{w.label}</strong>
+                        <small>{w.line}</small>
+                      </span>
+                    </label>
+                  ))
+                }
+              </div>
+              <fieldset class="chips paints" data-paints hidden>
+                <legend>Colour</legend>
+                {
+                  paints.map((p) => (
+                    <label class="chip paint">
+                      <input type="radio" name="paint" value={p.id} checked={p.id === 'green'} />
+                      <span>
+                        <i style={`--swatch:${p.colour}`} aria-hidden="true" />
+                        {p.label}
+                      </span>
+                    </label>
+                  ))
+                }
+              </fieldset>
+              <p class="step-error" role="alert"></p>
+            </fieldset>
+
+            <fieldset class="step" data-step="3" hidden>
+              <legend tabindex="-1">Roughly what size?</legend>
+              <p class="step-hint">Rough size: we’ll measure properly when we come round.</p>
+              <div class="sizes">
+                <div class="size">
+                  <label for="size-w"><span data-size-label="w">{table.sizes[0]}</span> <output data-out-w for="size-w">{table.width[1]} cm</output></label>
+                  <input type="range" id="size-w" min={table.width[0]} max={table.width[2]} step="5" value={table.width[1]} />
+                  <small data-range-w>{table.width[0]} to {table.width[2]} cm</small>
+                </div>
+                <div class="size">
+                  <label for="size-h"><span data-size-label="h">{table.sizes[1]}</span> <output data-out-h for="size-h">{table.height[1]} cm</output></label>
+                  <input type="range" id="size-h" min={table.height[0]} max={table.height[2]} step="5" value={table.height[1]} />
+                  <small data-range-h>{table.height[0]} to {table.height[2]} cm</small>
+                </div>
+              </div>
+              <fieldset class="chips" data-seats>
+                <legend>Seats</legend>
+                {
+                  seats.map((s) => (
+                    <label class="chip">
+                      <input type="radio" name="seats" value={String(s.n)} checked={s.n === 6} />
+                      <span>{s.n}</span>
+                    </label>
+                  ))
+                }
+              </fieldset>
+              <p class="step-error" role="alert"></p>
+            </fieldset>
+
+            <fieldset class="step" data-step="4" hidden>
+              <legend tabindex="-1">The details</legend>
+              <div class="details">
+                <fieldset class="chips" data-handles hidden>
+                  <legend>Handles</legend>
+                  {
+                    handles.map((h) => (
+                      <label class="chip">
+                        <input type="radio" name="handle" value={h.id} checked={h.id === 'none'} />
+                        <span>{h.label}</span>
+                      </label>
+                    ))
+                  }
+                </fieldset>
+                <p class="handles-none" data-handles-none>No doors or drawers on a dining table, so no handles to choose.</p>
+                <fieldset class="chips">
+                  <legend>Finish</legend>
+                  {
+                    finishes.map((f) => (
+                      <label class="chip">
+                        <input type="radio" name="finish" value={f.id} checked={f.id === 'oiled'} />
+                        <span>{f.label}</span>
+                      </label>
+                    ))
+                  }
+                </fieldset>
+                <fieldset class="chips" data-option>
+                  <legend data-option-label>{table.option.label}</legend>
+                  <div class="chip-row" data-option-choices>
+                    {
+                      table.option.choices.map(([v, label]) => (
+                        <label class="chip">
+                          <input type="radio" name="option" value={v} checked={v === table.option.sample} />
+                          <span>{label}</span>
+                        </label>
+                      ))
+                    }
+                  </div>
+                </fieldset>
+                <label class="toggle">
+                  <input type="checkbox" id="show-joints" role="switch" />
+                  <span class="toggle-track" aria-hidden="true"></span>
+                  <span>Show the joints</span>
+                </label>
+              </div>
+              <p class="step-error" role="alert"></p>
+            </fieldset>
+
+            <fieldset class="step" data-step="5" hidden>
+              <legend tabindex="-1">When can we come and measure?</legend>
+              <p class="step-hint">We bring a tape, a pencil and some wood samples.</p>
+              <div class="visit">
+                <fieldset class="chips">
+                  <legend>Day</legend>
+                  {
+                    c.days.map((d) => (
+                      <label class="chip">
+                        <input type="radio" name="day" value={d} />
+                        <span>{d}</span>
+                      </label>
+                    ))
+                  }
+                </fieldset>
+                <fieldset class="chips">
+                  <legend>Time</legend>
+                  {
+                    c.times.map((t) => (
+                      <label class="chip">
+                        <input type="radio" name="time" value={t} />
+                        <span>{t}</span>
+                      </label>
+                    ))
+                  }
+                </fieldset>
+                <div class="field">
+                  <label for="postcode">Postcode</label>
+                  <input id="postcode" name="postcode" maxlength="9" autocomplete="postal-code" placeholder="HX7 8AD" />
+                </div>
+                <div class="field">
+                  <label for="visit-note">Anything we should know <small>(optional)</small></label>
+                  <input id="visit-note" name="note" maxlength="90" autocomplete="off" placeholder="The left wall leans out about an inch" />
+                </div>
+                <div class="field photo">
+                  <span class="photo-label">A photo of the space <small>(optional)</small></span>
+                  <label class="photo-pick" for="visit-photo"
+                    ><svg aria-hidden="true"><use href="#i-camera"></use></svg>Choose a photo</label
+                  >
+                  <input id="visit-photo" class="sr-only" type="file" accept="image/*" aria-describedby="photo-note" />
+                  <img data-photo-preview alt="Your photo of the space" hidden />
+                  <button class="text-link" type="button" data-photo-clear hidden>Remove photo</button>
+                  <small id="photo-note">Demo: the photo stays on your device. Nothing is uploaded or sent.</small>
+                </div>
+              </div>
+              <p class="step-error" role="alert"></p>
+            </fieldset>
+
+            <div class="flow-nav">
+              <button class="button ghost" type="button" data-back hidden
+                ><svg aria-hidden="true"><use href="#i-back"></use></svg>Back</button
+              >
+              <button class="button" type="button" data-next
+                >Next <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button
+              >
+              <button class="button" type="submit" data-finish hidden
+                >Book the visit <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button
+              >
+            </div>
+            <p class="flow-foot">
+              <span>Demo: nothing is booked.</span>
+              <button class="text-link" type="button" data-restart
+                ><svg aria-hidden="true"><use href="#i-restart"></use></svg>Start again</button
+              >
+            </p>
+            <p class="sr-only" role="status" aria-live="polite" data-flow-status></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="scene ticket-scene" id="ticket" data-scene-name="ticket" aria-labelledby="ticket-title" data-ticket-scene hidden>
+        <div class="wrap ticket-layout" data-capture="ticket">
+          <div class="ticket-copy">
+            <h2 id="ticket-title" tabindex="-1">Your job ticket.</h2>
+            <p class="ticket-actions">
+              <span>We’ll ring to confirm the visit. In this demo, nobody will.</span>
+              <button class="text-link" type="button" data-restart
+                ><svg aria-hidden="true"><use href="#i-restart"></use></svg>Start again</button
+              >
+            </p>
+          </div>
+          <article class="ticket" data-ticket hidden tabindex="-1" aria-labelledby="ticket-name" aria-live="polite">
+            <span class="ticket-hole" aria-hidden="true"></span>
+            <header class="ticket-head">
+              <h3 id="ticket-name"
+                ><span class="sr-only">Job ticket from </span><span data-business>{c.name}</span></h3
+              >
+              <p class="pencil ticket-ref">Job <span data-t-ref>SS-0000</span><span class="sr-only">,</span> <span class="mono" data-monogram aria-hidden="true">{c.monogram}</span></p>
+            </header>
+            <div class="ticket-drawing" data-t-drawing></div>
+            <dl>
+              <div><dt>Piece</dt><dd data-t-piece class="pencil">Dining table</dd></div>
+              <div><dt>Wood</dt><dd data-t-wood class="pencil">Oak</dd></div>
+              <div class="wide"><dt>Rough size, cm</dt><dd class="pencil"><span data-t-size>180 × 90</span> <small>(we’ll measure properly)</small></dd></div>
+              <div class="wide"><dt>Details</dt><dd data-t-details class="pencil">Oiled</dd></div>
+              <div><dt>Visit</dt><dd data-t-visit class="pencil">Tuesday morning</dd></div>
+              <div><dt>Postcode</dt><dd data-t-postcode class="pencil">HX7 8AD</dd></div>
+              <div class="wide" data-t-note-row hidden><dt>Your note</dt><dd data-t-note class="pencil"></dd></div>
+              <div class="wide" data-t-photo-row hidden><dt>Photo</dt><dd class="pencil">One photo, kept on your device</dd></div>
+            </dl>
+            <p class="ticket-demo"><strong>Demo: nothing is booked.</strong></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="wrap about-layout">
+          <svg class="about-shaving" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shaving"></use></svg>
+          <div class="about-copy">
+            <h2 id="about-title">Two benches, one van, a lot of sawdust.</h2>
+            {c.about.map((p) => <p>{p}</p>)}
+          </div>
+          <ol class="expect" aria-label="How a job goes">
+            <li><b>1</b>We come round, measure up and talk it through.</li>
+            <li><b>2</b>You get a drawing, with the wood and sizes on it.</li>
+            <li><b>3</b>We make it in the workshop, then come back and fit it.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="find" id="find" aria-labelledby="find-title" data-capture="contact">
+        <div class="wrap find-layout">
+          <div class="find-copy">
+            <h2 id="find-title">Find us</h2>
+            <p class="lead">
+              A workshop in <strong data-area>{c.area}</strong>, making for houses in <span data-area>{c.area}</span> {
+                c.coverage
+              }.
+            </p>
+            <div class="reach">
+              <a class="button" href={'tel:' + c.phone.tel} data-call
+                ><svg aria-hidden="true"><use href="#i-phone"></use></svg>Call <span data-phone>{c.phone.display}</span></a
+              ><a class="button ghost" href={'https://wa.me/' + c.phone.international} data-whatsapp rel="noopener"
+                ><svg aria-hidden="true"><use href="#i-chat"></use></svg>WhatsApp us</a
+              ><a class="text-link" href={'mailto:' + c.email}
+                ><svg aria-hidden="true"><use href="#i-mail"></use></svg>{c.email}</a
+              >
+            </div>
+            <h3>When we’re in</h3>
+            <dl class="hours">
+              {
+                c.hours.map(([day, hours]) => (
+                  <div>
+                    <dt>{day}</dt>
+                    <dd>{hours}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+          </div>
+          <figure class="map">
+            <div class="map-art">
+              <svg viewBox="0 0 520 320" role="img" aria-label="A drawn map: a valley with a river and a canal along the bottom, a few streets, and a pin by the canal marking the workshop.">
+                <g class="contours">
+                  <path d="M0 60c80 20 150-10 230 6s150 30 290-4"></path>
+                  <path d="M0 100c90 18 160-6 240 10s160 24 280-6"></path>
+                  <path d="M0 270c90-14 170 10 250-4s170-24 270 2"></path>
+                  <path d="M0 300c100-10 170 8 260-2s160-20 260 0"></path>
+                </g>
+                <path class="river" d="M-10 196c70-10 110 14 180 6s120-26 190-14 110 18 170 6"></path>
+                <path class="canal" d="M-10 172h540"></path>
+                <path class="road" d="M-10 140c120 0 200 10 300 0s170-6 240 4M120 140l-30 160M300 142l20-140M300 142l70 170"></path>
+                <path class="lane" d="M190 142v30M420 145c-10 40-40 70-90 90"></path>
+                <g class="pin" transform="translate(236 160)">
+                  <path d="M0 0c-14-18-20-28-20-38a20 20 0 0 1 40 0c0 10-6 20-20 38z"></path>
+                  <circle cx="0" cy="-38" r="7"></circle>
+                </g>
+                <text class="map-note" x="268" y="118">the workshop</text>
+                <path class="map-arrow" d="M266 114c-12-2-22 6-24 22"></path>
+              </svg>
+            </div>
+            <figcaption class="map-label">
+              <strong><span data-area>{c.area}</span> {c.coverage}</strong>
+              <span>Visits by appointment. The kettle’s usually on.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="agency" aria-labelledby="agency-title">
+        <div class="wrap">
+          <p class="agency-kicker"><span data-business>{c.name}</span> · joinery-20 · by FinTaxTech</p>
+          <h2 id="agency-title">Want this for <span data-business>{c.name}</span>?</h2>
+          <p>Your name, your pieces and your area, on a website that builds your work in front of your customers.</p>
+          <div class="agency-actions">
+            <a class="button" href="/client/website-brief/templates/?template=joinery-20" data-brief-link
+              >Talk to FinTaxTech</a
+            ><a class="text-link" href="/contact/" data-agency-link>Ask a question first</a>
+          </div>
+          <AgencyContact template="joinery-20" variant="agency" />
+        </div>
+      </section>
+      <noscript
+        ><p class="wrap noscript">
+          Booking a visit needs JavaScript. Everything else on this page works without it. <a href="/contact/"
+            >Discuss your website with FinTaxTech.</a
+          >
+        </p></noscript
+      >
+    </main>
+    <footer class="footer" data-footer>
+      <svg class="curl" viewBox="0 0 1100 140" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <path
+          class="curl-strip"
+          d="M0 96C220 92 420 102 640 96s300-8 360-24c40-12 60-40 44-62-16-22-52-14-58 10-6 22 14 38 32 30 14-6 14-24 2-28"
+        ></path>
+        <path class="curl-edge" d="M0 104C220 100 420 110 640 104s300-8 362-26"></path>
+      </svg>
+      <div class="wrap footer-inner">
+        <a class="brand" href="#top"
+          ><span class="brand-mark" aria-hidden="true"><svg><use href="#i-shaving"></use></svg></span><span
+            data-business>{c.name}</span
+          ></a
+        >
+        <p>Website template by FinTaxTech. Fictional business for demonstration.</p>
+        <a href={threeDGallery.route}>Browse 3D templates ↗</a>
+      </div>
+    </footer>
+    <div class="wipe" data-wipe-layer aria-hidden="true">
+      <i class="wipe-plank"></i>
+    </div>
+    <NameDialog
+      title="Burn your name into it"
+      placeholder="e.g. Ridge &amp; Rebate"
+      restoreLabel="Back to Scribe & Shaving"
+    />
+    <script is:inline src="/templates/website/3d/_shared/name-dialog.js"></script>
+    <script>
+      import './_runtime/page';
+    </script>
+  </body>
+</html>
