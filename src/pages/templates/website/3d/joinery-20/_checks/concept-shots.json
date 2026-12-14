@@ -1,0 +1,6 @@
+[
+  { "name": "hero-oak", "piece": "alcove", "options": { "width": 90, "height": 200 }, "species": "oak", "spin": -0.55, "tilt": 0.14 },
+  { "name": "exploded", "piece": "alcove", "options": { "width": 90, "height": 200 }, "species": "oak", "explode": 1, "joints": 1, "spin": -0.62, "tilt": 0.32 },
+  { "name": "painted", "piece": "alcove", "options": { "width": 90, "height": 200 }, "species": "oak", "paint": "#3f5446", "spin": -0.4, "tilt": 0.14 },
+  { "name": "table-walnut", "piece": "table", "options": { "width": 180, "height": 90 }, "species": "walnut", "explode": 1, "joints": 1, "spin": -0.6, "tilt": 0.42 }
+]

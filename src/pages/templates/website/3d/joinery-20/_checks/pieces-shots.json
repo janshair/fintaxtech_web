@@ -1,0 +1,13 @@
+[
+  { "name": "wardrobe", "piece": "wardrobe", "options": { "width": 120, "height": 230, "drawers": 1 }, "spin": -0.5, "tilt": 0.14 },
+  { "name": "wardrobe-open", "piece": "wardrobe", "options": { "width": 120, "height": 230, "drawers": 2, "handle": "bar" }, "open": 1, "spin": -0.45, "tilt": 0.14 },
+  { "name": "wardrobe-exploded", "piece": "wardrobe", "options": { "width": 120, "height": 230, "drawers": 1 }, "explode": 1, "joints": 1, "spin": -0.6, "tilt": 0.3 },
+  { "name": "seat", "piece": "seat", "options": { "width": 120, "height": 45 }, "spin": -0.5, "tilt": 0.2 },
+  { "name": "seat-open", "piece": "seat", "options": { "width": 120, "height": 45, "cushion": false, "handle": "cutout" }, "open": 1, "spin": -0.5, "tilt": 0.3, "species": "walnut" },
+  { "name": "seat-exploded", "piece": "seat", "options": { "width": 120, "height": 45 }, "explode": 1, "joints": 1, "spin": -0.6, "tilt": 0.32 },
+  { "name": "bookcase", "piece": "bookcase", "options": { "width": 90, "height": 180, "shelves": 4 }, "spin": -0.5, "tilt": 0.14, "species": "cherry" },
+  { "name": "bookcase-exploded", "piece": "bookcase", "options": { "width": 90, "height": 180, "shelves": 4 }, "explode": 1, "joints": 1, "spin": -0.6, "tilt": 0.3 },
+  { "name": "table-closeup", "piece": "table", "options": { "width": 180, "height": 90 }, "slide": 1, "frame": "closeup", "spin": -0.75, "tilt": 0.28, "share": 0.8 },
+  { "name": "table-mark", "piece": "table", "options": { "width": 180, "height": 90 }, "frame": "closeup", "spin": -0.35, "tilt": 0.12, "share": 0.8 },
+  { "name": "drawer-close", "piece": "wardrobe", "options": { "width": 120, "height": 230, "drawers": 1, "handle": "knob" }, "open": 1, "joints": 1, "bounds": [[0, 8, 0], [60, 32, 64]], "spin": -0.7, "tilt": 0.35, "share": 0.9 }
+]

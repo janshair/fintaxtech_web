@@ -731,6 +731,75 @@ describe('3D accountant and bookkeeper demonstration', () => {
   });
 });
 
+describe('3D carpenter and joiner demonstration', () => {
+  const joinery = threeDTemplates.find((t) => t.id === 'joinery-20')!;
+  const route = joinery.route;
+  it('takes the next globally unique number and joins the 3D gallery', () => {
+    expect(Number(joinery.id.split('-').at(-1))).toBe(20);
+    expect(route).toBe('/templates/website/3d/joinery-20/');
+  });
+  it('ships lightweight posters, close-ups and CC0 wood textures', () => {
+    const posters = ['preview', 'hero', 'tenon', 'dovetail'];
+    for (const id of ['alcove', 'wardrobe', 'table', 'seat', 'bookcase']) posters.push('piece-' + id, 'layers-' + id);
+    for (const file of posters) {
+      expect(statSync(`public${route}${file}.webp`).size).toBeGreaterThan(1000);
+      expect(statSync(`public${route}${file}.webp`).size).toBeLessThanOrEqual(120_000);
+    }
+    // Phones get the 512px textures; nothing over 1K ships.
+    for (const wood of ['oak', 'walnut', 'ash', 'cherry'])
+      for (const size of [512, 1024]) expect(statSync(`public${route}wood/${wood}-${size}.webp`).size).toBeLessThanOrEqual(100_000);
+    expect(readFileSync(`src/pages${route}_runtime/wood.ts`, 'utf8')).toMatch(/CC0, Poly Haven/);
+  });
+  it('has honest demo content: no prices, lead times, guarantees, claims or reviews', async () => {
+    const mod = await import('../src/content/joinery-demo');
+    const { joineryDemo, pieces, woods, paints, finishes, handles } = mod;
+    expect(pieces.map((p) => p.id)).toEqual(['alcove', 'wardrobe', 'table', 'seat', 'bookcase']);
+    expect(woods.map((w) => w.id)).toEqual(['oak', 'walnut', 'ash', 'cherry', 'painted']);
+    expect(paints).toHaveLength(6);
+    expect(finishes.map((f) => f.id)).toEqual(['oiled', 'waxed', 'lacquered', 'painted']);
+    expect(handles.map((h) => h.id)).toEqual(['none', 'knob', 'bar', 'cutout']);
+    // A number from Ofcom's drama range, as the brief asks.
+    expect(joineryDemo.phone.tel).toBe('01632960123');
+    const page = readFileSync(`src/pages${route}index.astro`, 'utf8');
+    for (const hook of ['hero', 'work', 'layers', 'make', 'ticket', 'contact'])
+      expect(page).toContain(`data-capture="${hook}"`);
+    for (const anchor of ['hero', 'work', 'layers', 'make']) expect(page).toContain(`data-anchor="${anchor}"`);
+    expect(page).toContain('Demo: nothing is booked.');
+    expect(page).toContain('Website template by FinTaxTech. Fictional business for demonstration.');
+    expect(page).toContain('name="robots" content="noindex,nofollow"');
+    expect(page).toContain('<DemoStrip number="20">');
+    // The demo photo never leaves the device.
+    expect(page).toContain('Nothing is uploaded or sent.');
+    expect(page).not.toMatch(/<form[^>]*action=|fetch\(|XMLHttpRequest/);
+    // Every booking button opens the one flow.
+    expect(page.match(/data-book/g)!.length).toBeGreaterThanOrEqual(3);
+    expect(page).not.toMatch(/data-book[^>]*href="#(?!make)/);
+    const runtime = ['page', 'controller', 'scene', 'flat', 'pieces']
+      .map((f) => readFileSync(`src/pages${route}_runtime/${f}.ts`, 'utf8'))
+      .join('\n');
+    expect(runtime).not.toMatch(/fetch\(|XMLHttpRequest|sendBeacon|FormData/);
+    const content = page + JSON.stringify(mod);
+    expect(content).not.toMatch(
+      /£|\$\d|\bprices?\b|free quote|quotation|lead time|\d+\s*weeks?\b|guarantee|warrant|insured|insurance|qualified|city (&|and) guilds|\bFSC\b|sustainab|eco-|eco friendly|reclaimed|\bawards?\b|testimonial|\breviews?\b|\d+ years|since \d{4}|your \w+ here|\bexample/i,
+    );
+    expect(content).not.toMatch(
+      /elevate|unleash|seamless|journey|bespoke solutions|crafted with passion|timeless elegance|attention to detail|second to none|next level/i,
+    );
+  });
+  it('never opens the name dialog by itself and personalises the hero and ticket', () => {
+    const page = readFileSync(`src/pages${route}index.astro`, 'utf8');
+    expect(page).toContain('src="/templates/website/3d/_shared/name-dialog.js"');
+    expect(page).toMatch(/class="lead">\s*<strong data-business>/);
+    expect(page).toMatch(/data-ticket[^>]*>[\s\S]*data-business/);
+    const runtime = ['page', 'controller', 'scene', 'flat']
+      .map((f) => readFileSync(`src/pages${route}_runtime/${f}.ts`, 'utf8'))
+      .join('\n');
+    expect(runtime).not.toMatch(/name-dialog|showModal|#change-name/);
+    // The maker's mark burnt into the wood follows the name.
+    expect(runtime).toMatch(/setMark\(/);
+  });
+});
+
 describe('wedding supplier demonstration content', () => {
   const wedding = motionTemplates.find((t) => t.id === 'wedding-09')!;
   it('keeps its globally unique suffix and ships its own scripts', () => {

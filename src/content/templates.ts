@@ -368,6 +368,23 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     seoDescription:
       'Explore a personalised 3D accountant and bookkeeper website demo: watch the paperwork file itself into a binder, pick the help you need and book a call. Nothing is booked.',
   },
+  {
+    id: 'joinery-20',
+    name: 'Scribe & Shaving',
+    industry: 'Carpenters and joiners',
+    description:
+      'Linen, timber and workshop red. One piece of furniture in real oak, walnut, ash or cherry that builds itself joint by joint: pick a piece, wood and size and book a measuring visit.',
+    route: '/templates/website/3d/joinery-20/',
+    preview: {
+      src: '/templates/website/3d/joinery-20/preview.webp',
+      alt: 'Scribe & Shaving joinery demo: “Measured in your house. Made in ours.” beside a 3D oak dining table with square legs and a glued-up top, on a pale plinth.',
+      width: 1200,
+      height: 900,
+    },
+    seoTitle: 'Scribe & Shaving — Carpenter and joiner website demo by FinTaxTech',
+    seoDescription:
+      'Explore a personalised 3D carpenter and joiner website demo: watch furniture go together joint by joint, choose the wood and size and book a measuring visit. Nothing is booked.',
+  },
 ];
 export const allTemplates = [...motionTemplates, ...threeDTemplates];
 

@@ -47,6 +47,7 @@ import { drivingDemo } from '../src/content/driving-demo';
 import { consultingDemo, areas as consultingAreas } from '../src/content/consulting-demo';
 import { gardenDemo, tidyServices, newServices } from '../src/content/garden-demo';
 import { accountsDemo, services as accountsServices } from '../src/content/accounts-demo';
+import { joineryDemo, pieces as joineryPieces } from '../src/content/joinery-demo';
 import {
   barberReview,
   barberServices,
@@ -144,6 +145,11 @@ const contentFiles: Record<string, { file: unknown; extras: string[]; samples: s
     file: { ...accountsDemo, services: accountsServices },
     extras: ['meet'],
     samples: ['services'],
+  },
+  'joinery-20': {
+    file: { ...joineryDemo, pieces: joineryPieces },
+    extras: ['visits'],
+    samples: ['pieces'],
   },
 };
 // Every key the brief writes exists in the content file with the same type, item by item.
@@ -314,6 +320,7 @@ const requiredFacts: Record<string, string> = {
   consultingVoice: 'whether the site says we or I',
   gardenScope: 'whether they build patios and fences or only keep gardens',
   accountsMeet: 'how clients can really talk to them',
+  joineryVisits: 'how measuring visits really work',
   kitchensRooms: 'which rooms they really fit',
   kitchensVisits: 'how design visits really work',
 };

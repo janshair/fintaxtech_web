@@ -1,0 +1,15 @@
+[
+  { "name": "hero", "piece": "table", "options": { "width": 180, "height": 90 }, "spin": -0.55, "tilt": 0.16, "share": 0.92 },
+  { "name": "tenon", "piece": "table", "options": { "width": 180, "height": 90 }, "slide": 0.75, "joints": 0.6, "frame": "closeup", "spin": 0.38, "tilt": 0.24, "share": 0.86 },
+  { "name": "dovetail", "piece": "wardrobe", "options": { "width": 120, "height": 230, "drawers": 1, "handle": "knob" }, "open": 1, "joints": 1, "bounds": [[0, 8, 0], [60, 32, 64]], "spin": -0.7, "tilt": 0.35, "share": 0.9 },
+  { "name": "piece-alcove", "piece": "alcove", "options": { "width": 90, "height": 200, "shelves": 3 }, "spin": -0.55, "tilt": 0.16, "share": 0.9 },
+  { "name": "piece-wardrobe", "piece": "wardrobe", "options": { "width": 120, "height": 230, "drawers": 1 }, "spin": -0.55, "tilt": 0.16, "share": 0.9 },
+  { "name": "piece-table", "piece": "table", "options": { "width": 180, "height": 90 }, "spin": -0.55, "tilt": 0.16, "share": 0.9 },
+  { "name": "piece-seat", "piece": "seat", "options": { "width": 120, "height": 45, "cushion": true }, "spin": -0.55, "tilt": 0.16, "share": 0.9 },
+  { "name": "piece-bookcase", "piece": "bookcase", "options": { "width": 90, "height": 180, "shelves": 4 }, "spin": -0.55, "tilt": 0.16, "share": 0.9 },
+  { "name": "layers-alcove", "piece": "alcove", "options": { "width": 90, "height": 200, "shelves": 3 }, "explode": 1, "joints": 1, "spin": -0.62, "tilt": 0.3, "share": 0.94 },
+  { "name": "layers-wardrobe", "piece": "wardrobe", "options": { "width": 120, "height": 230, "drawers": 1 }, "explode": 1, "joints": 1, "spin": -0.62, "tilt": 0.3, "share": 0.94 },
+  { "name": "layers-table", "piece": "table", "options": { "width": 180, "height": 90 }, "explode": 1, "joints": 1, "spin": -0.62, "tilt": 0.3, "share": 0.94 },
+  { "name": "layers-seat", "piece": "seat", "options": { "width": 120, "height": 45, "cushion": true }, "explode": 1, "joints": 1, "spin": -0.62, "tilt": 0.3, "share": 0.94 },
+  { "name": "layers-bookcase", "piece": "bookcase", "options": { "width": 90, "height": 180, "shelves": 4 }, "explode": 1, "joints": 1, "spin": -0.62, "tilt": 0.3, "share": 0.94 }
+]

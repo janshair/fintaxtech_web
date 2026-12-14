@@ -616,6 +616,23 @@ const fixtures: Record<
     },
     files: ['Photos of where you meet clients (up to 4)', 'Photos of you or your team'],
   },
+  'joinery-20': {
+    name: 'Ridge & Rebate',
+    answers: {
+      joineryPiecesSource: ownWords,
+      joineryVisits: 'Customers send sizes and photos first, then we visit',
+    },
+    rows: {
+      joineryPieces: [
+        { label: 'Alcove units', line: 'Cupboards and shelves cut to your walls.' },
+        { label: 'Wardrobes', line: 'Built in, floor  to ceiling.' },
+        { label: 'Tables', line: 'Solid timber, made to seat your family.' },
+        { label: 'Window seats', line: 'Storage under, cushion on top.' },
+        { label: 'Bookcases', line: 'Housed shelves, no pegs.' },
+      ],
+    },
+    files: ['Photos of pieces you’ve made (up to 6)', 'Photos of you, your team or the workshop'],
+  },
 
 };
 export const templateIds = Object.keys(fixtures);
