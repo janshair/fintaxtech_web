@@ -5,6 +5,7 @@ import { locationAliases, locationFromSlug } from '../../src/content/locations';
 import {
   serviceLocationAliases,
   serviceLocationFromPath,
+  scotlandLinks,
   serviceLocationPages,
   servicePages,
 } from '../../src/content/service-locations';
@@ -58,7 +59,10 @@ test('canonical service variants share the parent content in the initial HTML', 
     ),
   ).toEqual([
     company.url + '/services/websites/london/',
+    company.url + '/services/websites/scotland/',
     company.url + '/services/mobile-apps/scotland/',
+    company.url + '/services/ai-automation/scotland/',
+    company.url + '/services/branding/scotland/',
   ]);
 
   for (const path of representatives) {
@@ -146,6 +150,17 @@ test('Scotland app development has product evidence and links from both parent p
         node.tagName === 'a' && text(node).trim() === 'Explore mobile app development in Scotland',
     );
     expect(attr(link!, 'href')).toBe(path);
+  }
+});
+
+test('every main service page links to its Scotland page', async ({ request }) => {
+  for (const { href, label } of Object.values(scotlandLinks)) {
+    const parent = href.replace(/scotland\/$/, '');
+    const html = await (await request.get(parent)).text();
+    const link = [...elements(parse(html))].find(
+      (node) => node.tagName === 'a' && text(node).trim() === label,
+    );
+    expect(attr(link!, 'href'), parent).toBe(href);
   }
 });
 

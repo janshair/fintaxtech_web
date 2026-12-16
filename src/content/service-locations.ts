@@ -19,9 +19,16 @@ const serviceHeadings: Record<ServiceId, string> = {
   branding: 'Branding & Graphic Design',
 };
 
-export const scotlandMobileAppLink = {
-  href: `${mobileAppService.route}scotland/`,
-  label: 'Explore mobile app development in Scotland',
+const scotlandLink = (route: string, subject: string) => ({
+  href: `${route}scotland/`,
+  label: `Explore ${subject} in Scotland`,
+});
+
+export const scotlandLinks: Record<ServiceId, { href: string; label: string }> = {
+  websites: scotlandLink(websiteService.route, 'website design'),
+  'mobile-apps': scotlandLink(mobileAppService.route, 'mobile app development'),
+  'ai-automation': scotlandLink(automationService.route, 'AI automation'),
+  branding: scotlandLink(brandingService.route, 'branding and design'),
 };
 
 interface LocalEvidence {
@@ -50,6 +57,24 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
         'Website design and development for London businesses. See how we built a postcode checker and guided repair enquiries for Ask Appliance Repairs, working remotely from Dundee.',
       indexingReason:
         'The published London project documents postcode coverage and a guided enquiry. The page explains how a business serving selected London postcodes can apply those decisions.',
+    },
+    scotland: {
+      title: 'Plan your website with our Dundee studio',
+      paragraphs: [
+        'We work remotely with businesses across Scotland, so you don’t need to be near Dundee. In a 30-minute Google Meet consultation, we can talk through what your customers need to do on your website and what your current one makes difficult.',
+        'Start with where you work. A business covering a few towns needs to name them plainly. One that travels further, or serves islands and rural areas, may need to explain where it goes, how often and whether there is a travel charge. Putting that on the page saves both sides an enquiry that was never going to work.',
+        'You can see how a design might look before committing to it. Our website templates are built for trades and local businesses, including barbers, garages, cleaners, plumbers and gyms, and you can preview them with your own business name. They are sample designs, which we customise around your services, photographs and booking process.',
+        'For the first conversation, bring your current web address if you have one, the services you want more enquiries about, the areas you cover and the questions customers ask before they book. We set out the agreed scope and price in a written proposal before work starts.',
+      ],
+      links: [
+        { href: '/templates/website/motion/', label: 'Preview website templates' },
+        { href: `${featuredWork.route}#project-approach`, label: 'See a website we built' },
+        { href: '/pricing/', label: 'See how pricing works' },
+      ],
+      description:
+        'Website design for businesses across Scotland from our Dundee studio. Preview templates with your business name and book a 30-minute consultation.',
+      indexingReason:
+        'Practical guidance on describing Scottish service areas, previewable website designs and a consultation for businesses across Scotland.',
     },
   },
   'mobile-apps': {
@@ -87,6 +112,31 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
       description:
         'AI automation for London businesses, delivered remotely from Dundee. See the publishing workflow we built for Ask Appliance Repairs.',
     },
+    scotland: {
+      title: 'Start with one task your team repeats',
+      paragraphs: [
+        'We work remotely with businesses across Scotland from our Dundee studio. The best first project is usually small and easy to check: one inbox, one type of document or one handover between two systems.',
+        'For an accountancy or bookkeeping practice, that might be preparing a draft entry from a supplier invoice and flagging a possible duplicate. For a trade business, it might be turning a site voice note into a scope for the estimator. For a hotel or guest house, it might be drafting the routine part of a guest’s reply. In each case a person checks the result and makes the decision.',
+        'These are worked examples to show the approach, not client projects. A published project of ours is the workflow for Ask Appliance Repairs, which turns job photographs and customer reviews into repair articles.',
+        'Before a 30-minute Google Meet consultation, note how often the task happens, which tools it touches and who checks it now. Describe the kinds of information involved, but don’t send customer records or passwords. We will look at whether automation suits the task before proposing any work.',
+      ],
+      links: [
+        {
+          href: '/templates/ai-automation/accounting-bookkeeping/',
+          label: 'Accounting and bookkeeping example',
+        },
+        { href: '/templates/ai-automation/construction-trades/', label: 'Trades example' },
+        { href: '/templates/ai-automation/hotels-hospitality/', label: 'Hospitality example' },
+        {
+          href: `${featuredWork.route}#ask-appliance-automation`,
+          label: 'See the publishing workflow we built',
+        },
+      ],
+      description:
+        'AI automation for businesses across Scotland, from our Dundee studio. See worked examples for accounting, trades and hospitality, with a person checking results.',
+      indexingReason:
+        'Worked examples by sector, a published workflow and scoping advice for a first automation, with a consultation for businesses across Scotland.',
+    },
   },
   branding: {
     london: {
@@ -103,6 +153,27 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
       ],
       description:
         'Branding and graphic design for London businesses, delivered remotely from Dundee. Explore the identity we designed for Ask Appliance Repairs.',
+    },
+    scotland: {
+      title: 'Plan your identity with our Dundee studio',
+      paragraphs: [
+        'We work remotely with new and established businesses across Scotland. In a 30-minute Google Meet consultation, we can talk through who you want to reach, where they will see your brand and what already exists.',
+        'List the places your logo has to work before choosing a design. A van side, workwear, a shop sign, a menu and a social profile picture ask different things of the same mark: some need it to read from across a street, others at the size of a fingernail. We can agree the versions and file formats around that list. Your chosen printer or signwriter produces the physical items.',
+        'For Ask Appliance Repairs we designed a logo, colours and type, set them out in brand guidelines and carried them through to the website, a business card design and a Google Maps promotion graphic. It is a London business, and the same approach applies to one in Scotland.',
+        'If you aren’t sure what you like yet, compare the logo styles in our gallery and bring two or three that feel right, and one that doesn’t. We agree the concepts, revision rounds and which files you will own in writing before design starts.',
+      ],
+      links: [
+        { href: '/templates/branding/logo/', label: 'Compare logo styles' },
+        {
+          href: `${featuredWork.route}#ask-appliance-brand`,
+          label: 'See the Ask Appliance Repairs identity',
+        },
+        { href: '/pricing/', label: 'See how pricing works' },
+      ],
+      description:
+        'Branding, logo and brand guideline design for businesses across Scotland from our Dundee studio. See our work and book a 30-minute consultation.',
+      indexingReason:
+        'Practical guidance on where a Scottish business logo must work, a published identity project and a logo style gallery, with a consultation.',
     },
   },
 };

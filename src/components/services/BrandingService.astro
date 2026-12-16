@@ -6,7 +6,7 @@ import { brandingService } from '../../content/services';
 import { booking, home } from '../../content/site';
 import '../../styles/home-motion.css';
 
-import type { ServiceLocationPage } from '../../content/service-locations';
+import { scotlandLinks, type ServiceLocationPage } from '../../content/service-locations';
 
 interface Props {
   location?: ServiceLocationPage;
@@ -76,6 +76,13 @@ const questions = [
           'Based in Dundee, Scotland. We work remotely with businesses across the UK.'
       }
     </p>
+    {
+      !location && (
+        <a class="text-link service-contact" href={scotlandLinks.branding.href}>
+          {scotlandLinks.branding.label}
+        </a>
+      )
+    }
     <div class="actions service-hero-actions">
       <a class="button primary" href={booking.route}>{home.contactLabel}</a>
       {

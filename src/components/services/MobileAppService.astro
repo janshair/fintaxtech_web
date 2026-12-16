@@ -6,7 +6,7 @@ import { mobileAppService } from '../../content/services';
 import { booking, home } from '../../content/site';
 import '../../styles/home-motion.css';
 
-import { scotlandMobileAppLink, type ServiceLocationPage } from '../../content/service-locations';
+import { scotlandLinks, type ServiceLocationPage } from '../../content/service-locations';
 
 interface Props {
   location?: ServiceLocationPage;
@@ -90,8 +90,8 @@ const questions = [
     </p>
     {
       !location && (
-        <a class="text-link service-contact" href={scotlandMobileAppLink.href}>
-          {scotlandMobileAppLink.label}
+        <a class="text-link service-contact" href={scotlandLinks['mobile-apps'].href}>
+          {scotlandLinks['mobile-apps'].label}
         </a>
       )
     }

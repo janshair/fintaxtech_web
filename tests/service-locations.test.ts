@@ -70,9 +70,13 @@ describe('service location pages', () => {
     const indexed = serviceLocationPages.filter(({ path }) => indexablePaths.includes(path));
     expect(indexed.map(({ path }) => path)).toEqual([
       '/services/websites/london/',
+      '/services/websites/scotland/',
       '/services/mobile-apps/scotland/',
+      '/services/ai-automation/scotland/',
+      '/services/branding/scotland/',
     ]);
-    const [london, scotland] = indexed;
+    const london = indexed[0];
+    const scotland = indexed[2];
     expect(london.evidence?.paragraphs.join(' ')).toContain('postcode coverage checker');
     expect(scotland.evidence?.paragraphs.join(' ')).toContain(
       'Metoni and Safos are products FinTaxTech built and published.',
