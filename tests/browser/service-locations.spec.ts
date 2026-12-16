@@ -42,6 +42,7 @@ function serviceContent(nodes: DefaultTreeAdapterMap['element'][]) {
     !['header', 'script'].includes(node.tagName) &&
     !hasClass(node, 'breadcrumbs') &&
     !hasClass(node, 'service-area-links') &&
+    !hasClass(node, 'service-areas') &&
     !hasClass(node, 'service-local-evidence')
       ? [serializeOuter(node)]
       : [],
@@ -54,16 +55,10 @@ test('canonical service variants share the parent content in the initial HTML', 
   const sitemap = await (await request.get('/sitemap.xml')).text();
   expect(
     Array.from(
-      sitemap.matchAll(/<loc>(https:\/\/fintaxtech\.co\.uk\/services\/[^/]+\/[^/]+\/)\<\/loc>/g),
+      sitemap.matchAll(/<loc>(https:\/\/fintaxtech\.co\.uk\/services\/[^/]+\/[^/]+\/)<\/loc>/g),
       (match) => match[1],
-    ),
-  ).toEqual([
-    company.url + '/services/websites/london/',
-    company.url + '/services/websites/scotland/',
-    company.url + '/services/mobile-apps/scotland/',
-    company.url + '/services/ai-automation/scotland/',
-    company.url + '/services/branding/scotland/',
-  ]);
+    ).sort(),
+  ).toEqual(serviceLocationPages.map(({ path }) => company.url + path).sort());
 
   for (const path of representatives) {
     const local = serviceLocationFromPath(path)!;
@@ -84,14 +79,10 @@ test('canonical service variants share the parent content in the initial HTML', 
     expect(attr(find('name', 'description')!, 'content')).toBe(local.description);
     expect(attr(find('rel', 'canonical')!, 'href')).toBe(canonical);
     expect(attr(find('property', 'og:url')!, 'content')).toBe(canonical);
-    const robots = find('name', 'robots');
-    if (local.evidence?.indexingReason) {
-      expect(robots).toBeUndefined();
+    expect(find('name', 'robots')).toBeUndefined();
+    expect(sitemap).toContain(`<loc>${canonical}</loc>`);
+    if (local.evidence) {
       expect(text(find('id', 'service-local-evidence')!)).toBe(local.evidence.title);
-      expect(sitemap).toContain(`<loc>${canonical}</loc>`);
-    } else {
-      expect(attr(robots!, 'content')).toBe('noindex,follow');
-      expect(sitemap).not.toContain(`<loc>${canonical}</loc>`);
     }
     expect(text(page.find((node) => hasClass(node, 'lead'))!)).toBe(
       text(general.find((node) => hasClass(node, 'lead'))!),

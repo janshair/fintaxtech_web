@@ -258,9 +258,9 @@ export const seoPages: Record<string, PageSEO> = {
     ]),
   ),
   ...Object.fromEntries(
-    serviceLocationPages.map(({ path, heading, description, evidence }) => [
+    serviceLocationPages.map(({ path, heading, description }) => [
       path,
-      { title: heading, description, noindex: !evidence?.indexingReason },
+      { title: heading, description },
     ]),
   ),
   ...Object.fromEntries(

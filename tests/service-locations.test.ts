@@ -66,25 +66,25 @@ describe('service location pages', () => {
     }
   });
 
-  it('makes only the service variants backed by substantial local evidence indexable', () => {
-    const indexed = serviceLocationPages.filter(({ path }) => indexablePaths.includes(path));
-    expect(indexed.map(({ path }) => path)).toEqual([
+  it('indexes every service variant and keeps local evidence where it has been written', () => {
+    for (const page of serviceLocationPages) {
+      expect(indexablePaths).toContain(page.path);
+      expect(seoPages[page.path].noindex).toBeFalsy();
+    }
+    const evidenced = serviceLocationPages.filter(({ evidence }) => evidence?.indexingReason);
+    expect(evidenced.map(({ path }) => path)).toEqual([
       '/services/websites/london/',
       '/services/websites/scotland/',
       '/services/mobile-apps/scotland/',
       '/services/ai-automation/scotland/',
       '/services/branding/scotland/',
     ]);
-    const london = indexed[0];
-    const scotland = indexed[2];
-    expect(london.evidence?.paragraphs.join(' ')).toContain('postcode coverage checker');
+    const scotland = evidenced[2];
+    expect(evidenced[0].evidence?.paragraphs.join(' ')).toContain('postcode coverage checker');
     expect(scotland.evidence?.paragraphs.join(' ')).toContain(
       'Metoni and Safos are products FinTaxTech built and published.',
     );
     expect(scotland.evidence?.links.map(({ href }) => href)).toEqual(['/metoni/', '/safos/']);
-    for (const page of serviceLocationPages) {
-      expect(seoPages[page.path].noindex).toBe(!indexed.includes(page));
-    }
   });
 
   it('consolidates aliases into the canonical variant for the same service', () => {
