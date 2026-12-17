@@ -5,6 +5,7 @@ import {
   mobileAppService,
   websiteService,
 } from './services';
+import { motionGallery, threeDGallery } from './templates';
 
 export const searchMetadata: Record<string, { title: string; description: string }> = {
   '/': {
@@ -32,15 +33,13 @@ export const searchMetadata: Record<string, { title: string; description: string
     title: brandingService.seoTitle,
     description: brandingService.description,
   },
-  '/templates/website/motion/': {
-    title: 'Animated Website Templates for Small Businesses',
-    description:
-      'Animated, phone-first website designs for barbers, salons, garages, plumbers, gyms and more. Preview any design with your business name.',
+  [motionGallery.route]: {
+    title: motionGallery.seoTitle,
+    description: motionGallery.description,
   },
-  '/templates/website/3d/': {
-    title: '3D Website Templates for Businesses | FinTaxTech',
-    description:
-      'Interactive 3D website designs, built and customised for your business by FinTaxTech. Preview the live templates and ask about yours.',
+  [threeDGallery.route]: {
+    title: threeDGallery.seoTitle,
+    description: threeDGallery.description,
   },
   '/blog/logo-file-formats-explained/': {
     title: 'Logo File Formats Explained: PNG, SVG, JPG & PDF',

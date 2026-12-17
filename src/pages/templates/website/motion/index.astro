@@ -3,6 +3,8 @@ import SiteLayout from '../../../../layouts/SiteLayout.astro';
 import { motionFaqs, motionSteps, motionTrades } from '../../../../content/motion-catalogue';
 import TemplateCard from '../../../../components/templates/TemplateCard.astro';
 import { motionGallery as c, motionTemplates, threeDGallery } from '../../../../content/templates';
+import { motionIndustryPages } from '../../../../content/motion-industries';
+import { booking, ui } from '../../../../content/site';
 ---
 
 <SiteLayout title={c.title} description={c.description}>
@@ -10,12 +12,27 @@ import { motionGallery as c, motionTemplates, threeDGallery } from '../../../../
     <header class="page-head">
       <h1>{c.title}</h1>
       <p class="lead">{c.intro}</p>
+      <div class="actions">
+        <a class="button primary" href={booking.route}>{c.bookingLabel}</a>
+      </div>
     </header>
     <ul class="template-grid" role="list">
       {
         motionTemplates.map((template) => (
           <li>
-            <TemplateCard template={template} />
+            <TemplateCard template={template}>
+              <ul class="industry-guides" role="list">
+                {motionIndustryPages
+                  .filter((industry) => industry.template === template)
+                  .map((industry) => (
+                    <li>
+                      <a class="text-link" href={industry.route}>
+                        {industry.title}
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </TemplateCard>
           </li>
         ))
       }
@@ -70,7 +87,10 @@ import { motionGallery as c, motionTemplates, threeDGallery } from '../../../../
         <a class="button primary" href="/start/">Start your project</a>
       </section>
       <p class="muted">{c.note}</p>
-      <a class="button primary" href="/contact/">{c.contactLabel}</a>
+      <div class="actions">
+        <a class="button primary" href={booking.route}>{c.bookingLabel}</a>
+        <a class="button" href="/contact/">{ui.contact}</a>
+      </div>
     </div>
   </div>
 </SiteLayout>
@@ -89,6 +109,11 @@ import { motionGallery as c, motionTemplates, threeDGallery } from '../../../../
   }
   .gallery-note {
     padding-block: var(--space-7) var(--space-9);
+  }
+  .industry-guides {
+    list-style: none;
+    padding: 0;
+    margin-block: var(--space-3) 0;
   }
   @media (--tablet) {
     .template-grid {

@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { threeDTemplates, threeDGallery } from '../../src/content/templates';
+import { booking } from '../../src/content/site';
+import { threeDIndustryPages } from '../../src/content/three-d-industries';
 const route = threeDTemplates[0].route;
 const letter =
   route + '?name=Jay%27s%20Juice%20%26%20Co&area=Kirkcaldy&phone=07526%20699217&ref=L-TEST';
@@ -8,9 +10,26 @@ const letter =
 test('3D gallery keeps official themes and all registered previews', async ({ page }) => {
   await page.goto(threeDGallery.route);
   await expect(page.locator('h1')).toHaveText(threeDGallery.title);
+  await expect(page).toHaveTitle(threeDGallery.seoTitle);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    'content',
+    threeDGallery.description,
+  );
+  const bookingLinks = page.getByRole('link', { name: threeDGallery.bookingLabel });
+  await expect(bookingLinks).toHaveCount(2);
+  for (const link of await bookingLinks.all()) {
+    await expect(link).toHaveAttribute('href', booking.route);
+  }
+  for (const { question, answer } of threeDGallery.questions) {
+    await expect(page.getByRole('heading', { name: question, exact: true })).toBeVisible();
+    await expect(page.getByText(answer, { exact: true })).toBeVisible();
+  }
   for (const demo of threeDTemplates) {
     await expect(page.locator(`a[href="${demo.route}"]`)).toBeVisible();
     await expect(page.locator(`img[src="${demo.preview.src}"]`)).toBeVisible();
+  }
+  for (const industry of threeDIndustryPages) {
+    await expect(page.locator(`a[href="${industry.route}"]`)).toBeVisible();
   }
   for (const theme of ['light', 'dark']) {
     await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
@@ -21,6 +40,30 @@ test('3D gallery keeps official themes and all registered previews', async ({ pa
       );
     }
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  }
+});
+
+test('each 3D industry guide is indexable and links to its demo and booking', async ({
+  page,
+  request,
+}) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  for (const industry of threeDIndustryPages) {
+    await page.goto(industry.route);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(industry.title);
+    await expect(page.getByRole('heading', { name: industry.question })).toBeVisible();
+    await expect(page.getByText(industry.answer, { exact: true })).toBeVisible();
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      'content',
+      industry.description,
+    );
+    const canonical = `https://fintaxtech.co.uk${industry.route}`;
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
+    expect(sitemap).toContain(`<loc>${canonical}</loc>`);
+    expect(sitemap).not.toContain(`<loc>https://fintaxtech.co.uk${industry.template.route}</loc>`);
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await expect(page.locator(`main a[href="${industry.template.route}"]`)).toHaveCount(2);
+    await expect(page.locator(`main a[href="${booking.route}"]`)).toHaveCount(2);
   }
 });
 

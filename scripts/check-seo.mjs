@@ -106,7 +106,7 @@ for (const file of (await files('dist')).filter((f) => f.endsWith('.html'))) {
     assert.equal(meta(name).length, 1, `${path}: ${name}`);
   assert.equal(meta('og:url')[0], canonical[0]);
   assert.equal(meta('og:title')[0], titles[0]);
-  if (path.startsWith('/templates/website/motion/') && path !== '/templates/website/motion/') {
+  if (/^\/templates\/website\/motion\/[^/]+-\d+\/$/.test(path)) {
     assert.equal(noindex, false, path);
     assert(titles[0].length < 60, path);
     assert.match(titles[0], / Website Template, Animated \| FinTaxTech$/);
@@ -136,7 +136,7 @@ for (const file of (await files('dist')).filter((f) => f.endsWith('.html'))) {
   if (path === '/' || path === '/templates/website/motion/') {
     const faq = graph.find((n) => [n['@type']].flat().includes('FAQPage'));
     const details = elements(doc, 'main').flatMap((n) => elements(n, 'details'));
-    assert.equal(faq?.mainEntity.length, 5);
+    assert.equal(faq?.mainEntity.length, path === '/' ? 5 : 8);
     assert.deepEqual(
       faq.mainEntity.map(({ name }) => name),
       details.map((n) => text(elements(n, 'summary')[0])),

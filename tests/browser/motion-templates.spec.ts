@@ -5,6 +5,8 @@ import {
   motionTemplates,
   barberRedirect,
 } from '../../src/content/templates';
+import { motionIndustryPages } from '../../src/content/motion-industries';
+import { booking } from '../../src/content/site';
 const demo = motionTemplates[0];
 
 test('gallery and demo have correct static metadata, assets and sitemap rules', async ({
@@ -15,9 +17,26 @@ test('gallery and demo have correct static metadata, assets and sitemap rules', 
   const galleryHTML = await galleryResponse.text();
   expect(galleryHTML).not.toContain('noindex');
   expect(galleryHTML).toContain(`rel="canonical" href="https://fintaxtech.co.uk${gallery.route}"`);
+  expect(galleryHTML).toContain(`<title>${gallery.seoTitle}</title>`);
+  expect(galleryHTML).toContain('When is animation useful on a business website?');
+  const bookingLink = new RegExp(`href="${booking.route}"[^>]*>${gallery.bookingLabel}</a>`);
+  expect(galleryHTML).toMatch(bookingLink);
   const sitemap = await (await request.get('/sitemap.xml')).text();
   expect(sitemap.split(`<loc>https://fintaxtech.co.uk${gallery.route}</loc>`)).toHaveLength(2);
   expect(sitemap).not.toContain(barberRedirect.route);
+  for (const industry of motionIndustryPages) {
+    expect(galleryHTML).toContain(`href="${industry.route}"`);
+    const url = `https://fintaxtech.co.uk${industry.route}`;
+    expect(sitemap).toContain(`<loc>${url}</loc>`);
+    const response = await request.get(industry.route);
+    expect(response.status()).toBe(200);
+    const html = await response.text();
+    expect(html).toContain(`rel="canonical" href="${url}"`);
+    expect(html).not.toContain('name="robots"');
+    expect(html).toContain(industry.question);
+    expect(html).toContain(`href="${industry.demoHref}"`);
+    expect(html).toMatch(bookingLink);
+  }
   for (const template of motionTemplates) {
     expect(galleryHTML).toContain(template.name);
     expect(galleryHTML).toContain(template.preview.src);

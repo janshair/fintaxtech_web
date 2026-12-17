@@ -25,10 +25,12 @@ export const templateSocial = (template: MotionTemplate) => ({
 export const motionGallery = {
   route: '/templates/website/motion/',
   title: 'Motion Website Templates',
+  seoTitle: 'Animated Website Design for UK Businesses | FinTaxTech',
   intro:
-    'Choose a design and preview it with your business name. Explore how movement, layout and details could bring your website to life.',
+    'Explore animated websites for small businesses and try a demo with your business name. FinTaxTech can adapt the design and motion to your brand, services and the steps customers take to enquire or book.',
   description:
-    'Explore motion website templates by FinTaxTech. Choose a design, preview it with your business name and discuss how it could work for your business.',
+    'Explore animated website design for UK businesses. Try FinTaxTech motion demos for barbers, salons, garages and more, or book a call to discuss your site.',
+  bookingLabel: 'Discuss your motion website',
   previewLabel: 'Preview template',
   backLabel: 'Browse motion templates',
   note: 'These are demonstrations. Example bookings do not make appointments.',
@@ -225,10 +227,30 @@ export const threeDGallery = {
   ...motionGallery,
   route: '/templates/website/3d/',
   title: '3D Website Templates',
+  seoTitle: 'Interactive 3D Website Design for UK Businesses | FinTaxTech',
   intro:
-    'Interactive 3D website designs, ready to carry your business name. Explore a local business demo and picture what your own website could become.',
+    'Explore interactive 3D website designs and preview them with your business name. FinTaxTech can customise the branding, content and customer journey around what your visitors need to do.',
   description:
-    'Explore personalised, interactive 3D website templates by FinTaxTech, with practical menus, responsive layouts and thoughtful poster fallbacks.',
+    'Explore interactive 3D website design for UK businesses. Try FinTaxTech demos for accountants, gadget repair shops and more, or book a call about your site.',
+  bookingLabel: 'Discuss your 3D website',
+  questionsTitle: 'Planning a 3D website for your business',
+  questions: [
+    {
+      question: 'What kinds of websites can FinTaxTech build?',
+      answer:
+        'FinTaxTech builds business websites, interactive 3D websites and animated websites. The 3D demos show how an accountant could explain services and take consultation enquiries, or how a gadget repair shop could help customers identify a fault and request a drop-off.',
+    },
+    {
+      question: 'When is interactive 3D worth using on a website?',
+      answer:
+        'Use 3D when it helps customers understand a product, see how something works or make a choice. A repair shop might show how a device comes apart, for example. Keep essential information and actions accessible through text and standard controls.',
+    },
+    {
+      question: 'How do I choose a company to build a 3D website?',
+      answer:
+        'Try its working demos on a phone and check whether you can navigate and complete common tasks with a keyboard. Ask how the site will load on slower connections, what visitors see if 3D is unavailable, and who will handle updates after launch.',
+    },
+  ],
   backLabel: 'Browse 3D templates',
   note: 'These are demonstration websites. Example orders do not order, book or pay for anything.',
 };
