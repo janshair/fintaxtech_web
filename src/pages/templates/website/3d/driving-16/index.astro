@@ -14,7 +14,7 @@ import {
   pickups,
   demoCaptions,
 } from '../../../../../content/driving-demo';
-import { threeDTemplates, threeDGallery } from '../../../../../content/templates';
+import { threeDTemplates, threeDGallery, websiteDemoNotice } from '../../../../../content/templates';
 import { seoPages } from '../../../../../content/seo';
 import { absoluteURL, structuredData } from '../../../../../lib/seo';
 const template = threeDTemplates.find((item) => item.id === c.id)!;
@@ -49,7 +49,6 @@ const stillAlt = (id: string) => {
     <meta charset="utf-8" /><meta name="referrer" content="no-referrer" />
     <GoogleTag />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex,nofollow" />
     <meta name="theme-color" content={theme.pageBackground} />
     <title>{title}</title><meta name="description" content={description} />
     <link rel="canonical" href={canonical} /><link rel="icon" href="/mark.svg" />
@@ -690,7 +689,7 @@ const stillAlt = (id: string) => {
             >{c.name}</span
           ></a
         >
-        <p>Website template by FinTaxTech. Fictional business for demonstration.</p>
+        <p>{websiteDemoNotice}</p>
         <a href={threeDGallery.route}>Browse 3D templates ↗</a>
       </div>
     </footer>

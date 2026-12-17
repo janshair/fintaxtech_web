@@ -213,8 +213,6 @@ export const showcase: ShowcaseEntry[] = [
     ],
     llms: [
       '- [Concept growth kit for plumbers and heating engineers](https://fintaxtech.co.uk/work/plumbing/): sample website, brand identity, customer app, missed-call AI automation and SEO/AEO/GEO, made for an invented business (Copperwell Plumbing & Heating).',
-      // The snippet's template line is held back: llms.txt links only to indexable pages
-      // (tests/company-identity.test.ts), and every template demo is noindex,nofollow.
     ],
   },
 ];

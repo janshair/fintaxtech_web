@@ -313,7 +313,7 @@ export const automotiveDemo = {
     ],
   },
   footer:
-    'A demonstration website by FinTaxTech. No real quotes, MOT bookings or reminders are requested here.',
+    'A fictional garage shown as a FinTaxTech website demo. No real quotes, MOT bookings or reminders are requested here.',
   offer: 'Picture your garage here?',
   offerDetail: 'We’ll make it yours.',
   offerAction: 'Talk to FinTaxTech',

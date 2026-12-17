@@ -4,6 +4,7 @@ import ServiceHeroVisual from '../ServiceHeroVisual.astro';
 import WebsiteProjectShowcase from '../WebsiteProjectShowcase.astro';
 import { websiteService } from '../../content/services';
 import { booking, home } from '../../content/site';
+import { motionGallery, threeDGallery } from '../../content/templates';
 import '../../styles/home-motion.css';
 
 import { scotlandLinks, type ServiceLocationPage } from '../../content/service-locations';
@@ -127,9 +128,16 @@ const questions = [
       }
     </ul>
     <p class="actions">
-      <a class="text-link" href="/templates/website/motion/">
+      <a class="text-link" href={motionGallery.route}>
         Browse animated website templates <span aria-hidden="true">→</span>
       </a>
+      {
+        !location && (
+          <a class="text-link" href={threeDGallery.route}>
+            Browse interactive 3D website templates <span aria-hidden="true">→</span>
+          </a>
+        )
+      }
     </p>
   </div>
 </section>

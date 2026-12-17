@@ -7,7 +7,11 @@ import {
   threeDTemplates,
   allTemplates,
   barberRedirect,
+  landingTemplates,
+  placeholderTemplates,
 } from '../src/content/templates';
+import { motionIndustryPages } from '../src/content/motion-industries';
+import { threeDIndustryPages } from '../src/content/three-d-industries';
 import { indexablePaths, seoPages } from '../src/content/seo';
 
 describe('website template registry and discovery', () => {
@@ -32,14 +36,18 @@ describe('website template registry and discovery', () => {
       expect(template.route).toMatch(/^\/templates\/website\/(?:motion|3d)\/[^/]+\/$/);
     }
   });
-  it('indexes the galleries and motion demos while keeping other demo crawl rules', () => {
-    for (const gallery of [motionGallery, threeDGallery])
-      expect(indexablePaths.filter((p) => p === gallery.route)).toHaveLength(1);
-    for (const template of motionTemplates) {
-      expect(indexablePaths).toContain(template.route);
-      expect(seoPages[template.route]?.noindex).not.toBe(true);
+  it('indexes the 3D and motion catalogues, demos and guides', () => {
+    for (const { route } of [
+      motionGallery,
+      threeDGallery,
+      ...allTemplates,
+      ...motionIndustryPages,
+      ...threeDIndustryPages,
+    ]) {
+      expect(indexablePaths.filter((path) => path === route)).toHaveLength(1);
+      expect(seoPages[route]?.canonical ?? route).toBe(route);
     }
-    for (const route of [...threeDTemplates.map((t) => t.route), barberRedirect.route]) {
+    for (const { route } of [...placeholderTemplates, ...landingTemplates, barberRedirect]) {
       expect(indexablePaths).not.toContain(route);
       expect(seoPages[route]).toMatchObject({ noindex: true, nofollow: true });
     }
@@ -309,8 +317,8 @@ describe('3D juice bar demonstration content and budgets', () => {
       expect(page).toContain(`data-anchor="${anchor}"`);
     expect(page).toContain('{c.allergens}');
     expect(page).toContain('Demo: nothing is ordered or paid.');
-    expect(page).toContain('Website template by FinTaxTech. Fictional business for demonstration.');
-    expect(page).toContain('name="robots" content="noindex,nofollow"');
+    expect(page).toContain('<p>{websiteDemoNotice}</p>');
+    expect(page).not.toContain('name="robots"');
     // Every order button opens the one builder.
     expect(page.match(/data-order/g)!.length).toBeGreaterThanOrEqual(3);
     expect(page).not.toMatch(/data-order[^>]*href="#(?!build)/);
@@ -365,8 +373,8 @@ describe('3D pasta shop demonstration content and budgets', () => {
     for (const anchor of ['hero', 'menu', 'layers', 'build', 'collect'])
       expect(page).toContain(`data-anchor="${anchor}"`);
     expect(page).toContain('Demo: nothing is ordered or paid.');
-    expect(page).toContain('Website template by FinTaxTech. Fictional business for demonstration.');
-    expect(page).toContain('name="robots" content="noindex,nofollow"');
+    expect(page).toContain('<p>{websiteDemoNotice}</p>');
+    expect(page).not.toContain('name="robots"');
     expect(page).toContain('3D WEBSITE DEMO · 14');
     expect(page.match(/data-order/g)!.length).toBeGreaterThanOrEqual(4);
     expect(page).not.toMatch(/data-order[^>]*href="#(?!build)/);
@@ -426,8 +434,8 @@ describe('3D gadget repair demonstration content and budgets', () => {
     for (const anchor of ['hero', 'fix', 'layers', 'repair', 'dropoff'])
       expect(page).toContain(`data-anchor="${anchor}"`);
     expect(page).toContain('Demo: nothing is booked or paid.');
-    expect(page).toContain('Website template by FinTaxTech. Fictional business for demonstration.');
-    expect(page).toContain('name="robots" content="noindex,nofollow"');
+    expect(page).toContain('<p>{websiteDemoNotice}</p>');
+    expect(page).not.toContain('name="robots"');
     expect(page).toContain('3D WEBSITE DEMO · 15');
     expect(page.match(/data-book/g)!.length).toBeGreaterThanOrEqual(3);
     const content = page + JSON.stringify([repairsDemo, devices]);
@@ -487,8 +495,8 @@ describe('3D driving school demonstration content and budgets', () => {
     for (const hook of ['hero', 'lessons', 'book', 'contact']) expect(page).toContain(`data-capture="${hook}"`);
     for (const anchor of ['hero', 'lessons', 'inside', 'book']) expect(page).toContain(`data-anchor="${anchor}"`);
     expect(page).toContain('Demo: nothing is booked or paid.');
-    expect(page).toContain('Website template by FinTaxTech. Fictional business for demonstration.');
-    expect(page).toContain('name="robots" content="noindex,nofollow"');
+    expect(page).toContain('<p>{websiteDemoNotice}</p>');
+    expect(page).not.toContain('name="robots"');
     expect(page).toContain('3D WEBSITE DEMO · 16');
     expect(page.match(/data-book/g)!.length).toBeGreaterThanOrEqual(3);
     const content = page + JSON.stringify([drivingDemo, mod]);
@@ -541,8 +549,8 @@ describe('3D kitchen and bathroom fitter demonstration', () => {
     for (const anchor of ['hero', 'styles', 'layers', 'design', 'visit'])
       expect(page).toContain(`data-anchor="${anchor}"`);
     expect(page).toContain('Demo: nothing is ordered, booked or paid.');
-    expect(page).toContain('Website template by FinTaxTech. Fictional business for demonstration.');
-    expect(page).toContain('name="robots" content="noindex,nofollow"');
+    expect(page).toContain('<p>{websiteDemoNotice}</p>');
+    expect(page).not.toContain('name="robots"');
     expect(page).toContain('<DemoStrip number="13">');
     // Every order and booking button opens the one designer.
     expect(page.match(/data-order/g)!.length).toBeGreaterThanOrEqual(3);
@@ -585,8 +593,8 @@ describe('3D business consultant demonstration', () => {
     for (const anchor of ['hero', 'help', 'work', 'sort', 'book'])
       expect(page).toContain(`data-anchor="${anchor}"`);
     expect(page).toContain('Demo: nothing is booked.');
-    expect(page).toContain('Website template by FinTaxTech. Fictional business for demonstration.');
-    expect(page).toContain('name="robots" content="noindex,nofollow"');
+    expect(page).toContain('<p>{websiteDemoNotice}</p>');
+    expect(page).not.toContain('name="robots"');
     expect(page).toContain('<DemoStrip number="17">');
     // Every booking button opens the one flow.
     expect(page.match(/data-book/g)!.length).toBeGreaterThanOrEqual(2);
@@ -652,8 +660,8 @@ describe('3D gardener and landscaper demonstration', () => {
     for (const anchor of ['hero', 'services', 'layers', 'garden', 'visit'])
       expect(page).toContain(`data-anchor="${anchor}"`);
     expect(page).toContain('Demo: nothing is booked.');
-    expect(page).toContain('Website template by FinTaxTech. Fictional business for demonstration.');
-    expect(page).toContain('name="robots" content="noindex,nofollow"');
+    expect(page).toContain('<p>{websiteDemoNotice}</p>');
+    expect(page).not.toContain('name="robots"');
     expect(page).toContain('<DemoStrip number="18">');
     // Every booking button opens the one flow.
     expect(page.match(/data-book/g)!.length).toBeGreaterThanOrEqual(2);
@@ -704,8 +712,8 @@ describe('3D accountant and bookkeeper demonstration', () => {
     for (const anchor of ['hero', 'what', 'layers', 'sort', 'call'])
       expect(page).toContain(`data-anchor="${anchor}"`);
     expect(page).toContain('Demo: nothing is booked or sent.');
-    expect(page).toContain('Website template by FinTaxTech. Fictional business for demonstration.');
-    expect(page).toContain('name="robots" content="noindex,nofollow"');
+    expect(page).toContain('<p>{websiteDemoNotice}</p>');
+    expect(page).not.toContain('name="robots"');
     expect(page).toContain('<DemoStrip number="19">');
     // No document upload of any kind.
     expect(page).not.toMatch(/type="file"|upload/i);
@@ -765,8 +773,8 @@ describe('3D carpenter and joiner demonstration', () => {
       expect(page).toContain(`data-capture="${hook}"`);
     for (const anchor of ['hero', 'work', 'layers', 'make']) expect(page).toContain(`data-anchor="${anchor}"`);
     expect(page).toContain('Demo: nothing is booked.');
-    expect(page).toContain('Website template by FinTaxTech. Fictional business for demonstration.');
-    expect(page).toContain('name="robots" content="noindex,nofollow"');
+    expect(page).toContain('<p>{websiteDemoNotice}</p>');
+    expect(page).not.toContain('name="robots"');
     expect(page).toContain('<DemoStrip number="20">');
     // The demo photo never leaves the device.
     expect(page).toContain('Nothing is uploaded or sent.');
@@ -843,8 +851,8 @@ describe('3D graphic designer and video editor demonstration', () => {
       expect(page).toContain(`data-capture="${hook}"`);
     for (const anchor of ['hero', 'services', 'layers', 'shape']) expect(page).toContain(`data-anchor="${anchor}"`);
     expect(page).toContain('Demo: nothing is booked or sent.');
-    expect(page).toContain('Website template by FinTaxTech. Fictional business for demonstration.');
-    expect(page).toContain('name="robots" content="noindex,nofollow"');
+    expect(page).toContain('<p>{websiteDemoNotice}</p>');
+    expect(page).not.toContain('name="robots"');
     expect(page).toContain('<DemoStrip number="21">');
     expect(page).toContain('and online');
     expect(page).not.toMatch(/<form[^>]*action=|fetch\(|XMLHttpRequest/);

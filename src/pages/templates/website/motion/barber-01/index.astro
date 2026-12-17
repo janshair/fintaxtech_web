@@ -2,17 +2,19 @@
 import GoogleTag from '../../../../../components/GoogleTag.astro';
 import { templateTheme } from '../../../../../lib/template-theme';
 import { motionTrades } from '../../../../../content/motion-catalogue';
+import { motionIndustryPages } from '../../../../../content/motion-industries';
 import { seoPages } from '../../../../../content/seo';
 import { structuredData, absoluteURL } from '../../../../../lib/seo';
 import { THEME, barberDemo as c } from '../../../../../content/barber-demo';
 import BarberCutIllustration from '../../../../../components/templates/BarberCutIllustration.astro';
-import { motionGallery, motionTemplates, templateSocial } from '../../../../../content/templates';
+import { motionGallery, motionTemplates, templateSocial, websiteDemoNotice } from '../../../../../content/templates';
 import { referenceCodes, visitEndpoint } from '../../../../../lib/barber-visits';
 const visitConfig = {
   endpoint: visitEndpoint(import.meta.env.PUBLIC_BARBER_VISIT_ENDPOINT || ''),
   codes: referenceCodes(import.meta.env.PUBLIC_BARBER_REF_CODES || '').join(','),
 };
 const path = '/templates/website/motion/barber-01/';
+const industryGuide = motionIndustryPages.find(({ template }) => template.route === path)!;
 const { title, description } = seoPages[path];
 const canonical = absoluteURL(path);
 // Neutral link preview: crawlers ignore ?name=, so it names no business.
@@ -359,9 +361,10 @@ const theme = templateTheme('barber-01', THEME);
         ><span class="brand-mark" data-monogram aria-hidden="true">B / S</span><span data-business
           >The Brass Standard</span
         ></a
-      ><p>A demonstration website by <a href="/">FinTaxTech ↗</a></p><span
-        ><a href={motionGallery.route}>{motionGallery.backLabel}</a></span
-      >
+      ><p>{websiteDemoNotice}</p><span>
+        <a href={industryGuide.route}>Barbershop website planning guide</a><br />
+        <a href={motionGallery.route}>{motionGallery.backLabel}</a>
+      </span>
       {visitConfig.endpoint && visitConfig.codes && <p class="visit-notice">{c.visitNotice}</p>}
     </footer>
     <aside class="enquiry-strip">

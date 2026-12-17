@@ -1,5 +1,4 @@
 import { motionFaqs } from '../content/motion-catalogue';
-import { motionIndustryPages } from '../content/motion-industries';
 import { pricingCopy, pricingFaqs, pricingGroups } from '../content/pricing';
 import { mobileAppGallery } from '../content/mobile-app-templates';
 import { industryDirectory } from '../content/automation-industries';
@@ -57,7 +56,7 @@ export function breadcrumbs(path: string, title?: string) {
     items.push({ name: websiteGallery.title, url: absoluteURL(websiteGallery.route) });
   if (path.startsWith(threeDGallery.route) && path !== threeDGallery.route)
     items.push({ name: threeDGallery.title, url: absoluteURL(threeDGallery.route) });
-  if (motionIndustryPages.some((industry) => industry.route === path))
+  if (path.startsWith(motionGallery.route) && path !== motionGallery.route)
     items.push({ name: motionGallery.title, url: absoluteURL(motionGallery.route) });
   if (path.startsWith(safos.route) && path !== safos.route)
     items.push({ name: safos.name, url: absoluteURL(safos.route) });

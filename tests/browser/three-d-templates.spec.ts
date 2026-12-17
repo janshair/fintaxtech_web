@@ -60,7 +60,7 @@ test('each 3D industry guide is indexable and links to its demo and booking', as
     const canonical = `https://fintaxtech.co.uk${industry.route}`;
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
     expect(sitemap).toContain(`<loc>${canonical}</loc>`);
-    expect(sitemap).not.toContain(`<loc>https://fintaxtech.co.uk${industry.template.route}</loc>`);
+    expect(sitemap).toContain(`<loc>https://fintaxtech.co.uk${industry.template.route}</loc>`);
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await expect(page.locator(`main a[href="${industry.template.route}"]`)).toHaveCount(2);
     await expect(page.locator(`main a[href="${booking.route}"]`)).toHaveCount(2);

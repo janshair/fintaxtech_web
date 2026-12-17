@@ -14,9 +14,11 @@ import {
   websiteGallery,
   motionGallery,
   threeDGallery,
-  galleryTemplates,
+  allTemplates,
   placeholderGallery,
+  placeholderTemplates,
   landingGallery,
+  landingTemplates,
   barberRedirect,
   placeholderRedirect,
 } from './templates';
@@ -136,14 +138,19 @@ export const seoPages: Record<string, PageSEO> = {
     description: placeholderGallery.description,
   },
   ...Object.fromEntries(
-    galleryTemplates.map((template) => [
+    allTemplates.map(({ route, seoTitle, seoDescription }) => [
+      route,
+      { title: seoTitle, description: seoDescription },
+    ]),
+  ),
+  ...Object.fromEntries(
+    [...placeholderTemplates, ...landingTemplates].map((template) => [
       template.route,
       {
         title: template.seoTitle,
         description: template.seoDescription,
-        ...(template.route.startsWith(motionGallery.route)
-          ? {}
-          : { noindex: true, nofollow: true }),
+        noindex: true,
+        nofollow: true,
       },
     ]),
   ),

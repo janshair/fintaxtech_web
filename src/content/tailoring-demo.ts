@@ -167,7 +167,7 @@ export const tailoringDemo = {
       ],
     ],
   },
-  footer: 'A demonstration website by FinTaxTech. No real appointments are made here.',
+  footer: 'A fictional tailoring business shown as a FinTaxTech website demo. Sample fitting requests do not make appointments.',
   offer: 'Picture your business here?',
   offerDetail: 'We’ll make it yours.',
   offerAction: 'Talk to FinTaxTech',

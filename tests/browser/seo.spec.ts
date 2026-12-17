@@ -1,6 +1,51 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { publicProfiles } from '../../src/content/social';
+import { allTemplates, motionGallery, threeDGallery } from '../../src/content/templates';
+import { motionIndustryPages } from '../../src/content/motion-industries';
+import { threeDIndustryPages } from '../../src/content/three-d-industries';
+import { company } from '../../src/content/site';
+
+test('all 3D and motion template URLs serve their canonical page and consolidate personalisation', async ({
+  request,
+}) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const sitemapURLs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  const checkResponse = async (path: string, route: string) => {
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect(response.status(), path).toBe(200);
+    expect(response.headers()['x-robots-tag'] ?? '', path).not.toMatch(/noindex|nofollow|\bnone\b/i);
+    const html = await response.text();
+    expect(html.match(/<link\b[^>]*\brel="canonical"[^>]*>/gi), path).toEqual([
+      `<link rel="canonical" href="${company.url + route}">`,
+    ]);
+    expect(html, path).not.toMatch(/<meta\b[^>]*(?:name="(?:robots|googlebot)"|http-equiv="refresh")/i);
+    return html;
+  };
+
+  for (const { route } of [
+    motionGallery,
+    threeDGallery,
+    ...allTemplates,
+    ...motionIndustryPages,
+    ...threeDIndustryPages,
+  ]) {
+    await checkResponse(route, route);
+    expect(sitemapURLs.filter((url) => url === company.url + route), route).toHaveLength(1);
+  }
+  for (const { route } of allTemplates) {
+    const variant = route + '?name=Example+Studio';
+    const html = await checkResponse(variant, route);
+    expect(html, route).toMatch(/\bfictional\b/i);
+    expect(sitemapURLs, variant).not.toContain(company.url + variant);
+  }
+  for (const { demoHref, template } of motionIndustryPages) {
+    if (demoHref === template.route) continue;
+    await checkResponse(demoHref, template.route);
+    expect(sitemapURLs, demoHref).not.toContain(company.url + demoHref);
+  }
+});
+
 for (const theme of ['light', 'dark'] as const) {
   test(`social links and app policies remain accessible in ${theme} mode`, async ({
     page,

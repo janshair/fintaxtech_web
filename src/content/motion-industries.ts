@@ -7,7 +7,7 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
       slug: 'barbershops',
       title: 'Animated Website Design for Barbershops',
       description:
-        'Explore a FinTaxTech barbershop website with animated tools and a sample booking. Plan a mobile site with cuts, prices, opening hours and appointments.',
+        'Plan a FinTaxTech website for your barbershop with a cut and price menu, opening hours and an appointment flow. See where animation can guide visitors.',
       intro:
         'FinTaxTech can build a barbershop website where customers can choose a cut, check prices and find your shop or book from their phone.',
       demo: 'The Brass Standard uses animated barber tools to introduce the shop and shows how a visitor can choose a service and try an appointment flow.',
@@ -26,7 +26,7 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
       slug: 'tailors-and-alterations',
       title: 'Animated Website Design for Tailors and Alteration Shops',
       description:
-        'See an animated tailoring website with scroll-driven stitching and a sample fitting journey. Plan your alteration services, timings and fitting enquiries.',
+        'Plan a FinTaxTech tailoring website with alteration services, turnaround times and fitting enquiries. See how motion can show the tailoring process.',
       intro:
         'FinTaxTech can build a tailoring website that shows the garments you work with, explains your alterations and helps customers prepare for a first fitting.',
       demo: 'The Fold Atelier uses a seam that stitches as visitors scroll, with garment illustrations and an example fitting request.',
@@ -45,7 +45,7 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
       slug: 'car-repair-garages',
       title: 'Animated Website Design for Garages and Mechanics',
       description:
-        'Try an animated garage website with a sample quote request. FinTaxTech can build a site for servicing, MOT information and vehicle repair enquiries.',
+        'Plan a FinTaxTech garage website for servicing, MOT information and vehicle repair enquiries. Show the next step to book or request a quote.',
       intro:
         'FinTaxTech can build a garage website that helps drivers find servicing and repair information and describe a problem before calling or requesting a quote.',
       demo: 'Vector Motorworks uses an animated car and a service journey drawn as a road. Visitors can try a sample enquiry for work on their vehicle.',
@@ -64,7 +64,7 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
       slug: 'cleaning-companies',
       title: 'Animated Website Design for Cleaning Companies',
       description:
-        'Preview an animated cleaning company website with illustrated rooms and a sample quote form. Plan a site for services, coverage and property enquiries.',
+        'Plan a FinTaxTech website for your cleaning company. Explain services, show the areas you cover and gather property details for quotes.',
       intro:
         'FinTaxTech can build a cleaning website that explains what each service includes and helps customers describe their property before you prepare a quote.',
       demo: 'Fresh Start demonstrates a scroll-driven cleaning pass through an illustrated room and a sample quote process.',
@@ -83,7 +83,7 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
       slug: 'gyms-and-fitness-centres',
       title: 'Animated Website Design for Gyms and Fitness Centres',
       description:
-        'Explore an animated gym website with a class timetable and sample visit booking. Plan a mobile-friendly site for memberships, facilities and first visits.',
+        'Plan a FinTaxTech website for your gym with membership options, facilities, a class timetable and a clear route to enquire about a first visit.',
       intro:
         'FinTaxTech can build a gym website that helps prospective members compare memberships, check classes and see what to expect on their first visit.',
       demo: 'Full Circuit loads a barbell as you scroll, then introduces example memberships, a class timetable and a sample gym visit booking.',
@@ -102,7 +102,7 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
       slug: 'consultants-and-freelancers',
       title: 'Animated Website Design for Consultants and Freelancers',
       description:
-        'Try a motion website for freelancers and consultants with example services, case studies and a discovery call flow. Plan your personal brand website.',
+        'Plan a FinTaxTech personal brand website with service pages, case studies and discovery call enquiries for your consultancy or freelance business.',
       intro:
         'FinTaxTech can build a personal website that shows what you specialise in, backs it up with examples and gives prospective clients a way to discuss their project.',
       demo: 'Signature introduces a fictional consultant with a personal monogram and uses scroll-driven motion to turn a tangle into a plan, followed by a sample discovery-call flow.',
@@ -121,7 +121,7 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
       slug: 'beauty-nail-and-lash-salons',
       title: 'Animated Website Design for Beauty, Nail and Lash Salons',
       description:
-        'Try an animated beauty salon website with treatment information and a sample booking. Plan your nail, lash and brow menu and appointment journey.',
+        'Plan a FinTaxTech salon website with a nail, lash and brow treatment menu, prices, durations and an appointment enquiry flow.',
       intro:
         'FinTaxTech can build a salon website that makes treatments, prices and preparation instructions clear before customers choose an appointment.',
       demo: 'Top Coat paints its name with an animated polish bottle and illustrates manicure, lash and brow treatments before taking visitors through a sample booking.',
@@ -141,7 +141,7 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
       demoType: 'photographer',
       title: 'Animated Website Design for Wedding Photographers',
       description:
-        'Explore an animated wedding photography website with a portfolio, sample packages and a date enquiry. Plan your own photography website with FinTaxTech.',
+        'Plan a FinTaxTech wedding photography website with a portfolio, packages and date enquiries. Decide how to present full galleries and recent work.',
       intro:
         'FinTaxTech can build a wedding photographer website that shows how you cover a whole day, explains your packages and helps couples enquire about their date.',
       demo: 'The photographer version of Save the Date uses an animated camera shutter, with example packages and a sample date checker.',
@@ -159,7 +159,7 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
       demoType: 'florist',
       title: 'Animated Website Design for Wedding Florists',
       description:
-        'Preview an animated wedding florist website with a bouquet that builds as you scroll. Plan galleries, flower packages and venue enquiries with FinTaxTech.',
+        'Plan a FinTaxTech wedding florist website with galleries by style, flower packages and venue enquiries. See how motion can show a bouquet coming together.',
       intro:
         'FinTaxTech can build a wedding florist website that helps couples see your style, explore ceremony and reception flowers and share a brief before the first consultation.',
       demo: 'The florist version of Save the Date builds a bouquet as visitors scroll and offers a sample wedding date enquiry.',
@@ -177,7 +177,7 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
       demoType: 'cakes',
       title: 'Animated Website Design for Wedding Cake Makers',
       description:
-        'Explore an animated wedding cake website with a cake that builds on scroll. Plan your design gallery, flavour information and date enquiries with FinTaxTech.',
+        'Plan a FinTaxTech wedding cake website with design galleries, flavour choices and enquiries that capture dates, venue details and dietary needs.',
       intro:
         'FinTaxTech can build a wedding cake website that helps couples explore your designs and flavours and send the details needed for an initial quote.',
       demo: 'The cake maker version of Save the Date builds a cake as visitors scroll and lets couples try a sample date enquiry.',
@@ -196,7 +196,7 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
       slug: 'plumbers-and-heating-engineers',
       title: 'Animated Web Design for Plumbers and Heating Engineers',
       description:
-        'Try an animated plumbing website with a photo quote demo and boiler service reminder. Plan a site for service areas, calls and job enquiries.',
+        'Plan a FinTaxTech website for your plumbing and heating business. Guide visitors to calls, photo quotes and routine boiler service enquiries.',
       intro:
         'FinTaxTech can build a plumbing and heating website that puts your phone number and service area within easy reach and helps customers describe routine jobs clearly.',
       demo: 'Copperwell uses falling water drops and a flickering flame, with a sample photo quote request and boiler service reminder.',

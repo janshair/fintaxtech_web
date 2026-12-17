@@ -11,6 +11,9 @@ export interface MotionTemplate {
   trade?: string;
 }
 
+export const websiteDemoNotice =
+  'Fictional business shown in a FinTaxTech website demo. Sample forms do not send enquiries, make bookings or take payments.';
+
 // Link previews (Open Graph and Twitter) for the motion templates. Crawlers do not
 // run the page script, so ?name= cannot change them: they name no business at all.
 // Regenerate the images with pnpm og-images after changing a template's THEME.
@@ -33,7 +36,7 @@ export const motionGallery = {
   bookingLabel: 'Discuss your motion website',
   previewLabel: 'Preview template',
   backLabel: 'Browse motion templates',
-  note: 'These are demonstrations. Example bookings do not make appointments.',
+  note: 'These demos feature fictional businesses. Sample forms do not send enquiries or make bookings.',
   contactLabel: 'Discuss your website',
 };
 
@@ -57,7 +60,7 @@ export const motionTemplates: readonly MotionTemplate[] = [
     // No demo business name: link previews are read before ?name= applies.
     seoTitle: 'Barber Website Template, Animated | FinTaxTech',
     seoDescription:
-      'Explore a personalised barber website demonstration by FinTaxTech, with responsive design and scroll-driven motion.',
+      'Preview a fictional barbershop website by FinTaxTech. Try animated tools, browse example services and test a sample booking.',
   },
   {
     id: 'tailoring-02',
@@ -76,7 +79,7 @@ export const motionTemplates: readonly MotionTemplate[] = [
     // No demo business name: link previews are read before ?name= applies.
     seoTitle: 'Tailoring Website Template, Animated | FinTaxTech',
     seoDescription:
-      'Preview a personalised tailoring and alterations website demonstration by FinTaxTech, with scroll-driven stitching and an illustrative fitting journey.',
+      'Preview a fictional tailoring website by FinTaxTech with garment illustrations, scroll-driven stitching and a sample fitting request.',
   },
   {
     id: 'automotive-03',
@@ -95,7 +98,7 @@ export const motionTemplates: readonly MotionTemplate[] = [
     // No demo business name: link previews are read before ?name= applies.
     seoTitle: 'Garage Website Template, Animated | FinTaxTech',
     seoDescription:
-      'Preview a personalised garage and mechanic website by FinTaxTech, with servicing, repairs, scroll-driven motion and a sample quote journey.',
+      'Preview a fictional garage website by FinTaxTech with an animated car, example repair services and a sample quote request.',
   },
   {
     id: 'cleaning-04',
@@ -114,7 +117,7 @@ export const motionTemplates: readonly MotionTemplate[] = [
     // No demo business name: link previews are read before ?name= applies.
     seoTitle: 'Cleaning Website Template, Animated | FinTaxTech',
     seoDescription:
-      'Explore a personalised cleaning company website demonstration by FinTaxTech, with example services, scroll-driven cleaning and a sample quote journey.',
+      'Preview a fictional cleaning company website by FinTaxTech. Scroll through an animated clean and try an example quote request.',
   },
   {
     id: 'gym-06',
@@ -133,7 +136,7 @@ export const motionTemplates: readonly MotionTemplate[] = [
     // No demo business name: link previews are read before ?name= applies.
     seoTitle: 'Gym Website Template, Animated | FinTaxTech',
     seoDescription:
-      'Explore a personalised gym and fitness centre website demonstration by FinTaxTech, with example memberships, a class timetable, scroll-driven motion and a sample visit booking.',
+      'Preview a fictional gym website by FinTaxTech with a scroll-driven barbell, example class timetable and sample visit booking.',
   },
   {
     id: 'consultant-07',
@@ -152,7 +155,7 @@ export const motionTemplates: readonly MotionTemplate[] = [
     // No demo business name: link previews are read before ?name= applies.
     seoTitle: 'Consultant Website Template, Animated | FinTaxTech',
     seoDescription:
-      'Explore a personalised website demonstration for freelancers and consultants by FinTaxTech, with example services, case studies, scroll-driven motion and a sample discovery-call booking.',
+      'Preview a fictional consultant website by FinTaxTech. Explore the animated personal brand, sample case studies and discovery call flow.',
   },
   {
     id: 'beauty-08',
@@ -171,7 +174,7 @@ export const motionTemplates: readonly MotionTemplate[] = [
     // No demo business name: link previews are read before ?name= applies.
     seoTitle: 'Beauty salon Website Template, Animated | FinTaxTech',
     seoDescription:
-      'Explore a personalised nail, lash and brow salon website demonstration by FinTaxTech, with example treatments and prices, scroll-driven motion and a sample appointment booking.',
+      'Preview a fictional beauty salon website by FinTaxTech with animated nail, lash and brow treatments and a sample appointment form.',
   },
   {
     id: 'wedding-09',
@@ -190,7 +193,7 @@ export const motionTemplates: readonly MotionTemplate[] = [
     // No demo business name: link previews are read before ?name= applies.
     seoTitle: 'Wedding supplier Website Template, Animated | FinTaxTech',
     seoDescription:
-      'Explore a personalised website demonstration for wedding photographers, florists and cake makers by FinTaxTech, with example packages, scroll-driven motion and a sample date checker.',
+      'Preview a fictional wedding supplier website by FinTaxTech. Explore the animated photography, floristry or cake design and try a sample date check.',
   },
   {
     id: 'plumbing-10',
@@ -209,7 +212,7 @@ export const motionTemplates: readonly MotionTemplate[] = [
     // No demo business name: link previews are read before ?name= applies.
     seoTitle: 'Plumbing Website Template, Animated | FinTaxTech',
     seoDescription:
-      'Explore a personalised plumbing and heating website demo by FinTaxTech, with a photo quote demo, boiler service reminders and answers to common questions.',
+      'Preview a fictional plumbing and heating website by FinTaxTech with an animated hero, a sample photo quote and a boiler reminder demo.',
   },
 ];
 
@@ -252,7 +255,7 @@ export const threeDGallery = {
     },
   ],
   backLabel: 'Browse 3D templates',
-  note: 'These are demonstration websites. Example orders do not order, book or pay for anything.',
+  note: 'These demos feature fictional businesses. Sample forms do not place orders, make bookings or take payments.',
 };
 export const threeDTemplates: readonly MotionTemplate[] = [
   {
@@ -270,7 +273,7 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     },
     seoTitle: 'Tumble Cup — Juice bar website demo by FinTaxTech',
     seoDescription:
-      'Explore a personalised 3D juice and smoothie bar website demo with a drink builder and order-ahead ticket. Nothing is ordered or paid.',
+      'Preview a 3D website demo for a fictional juice bar. Spin a smoothie cup, build a drink and try a sample collection order.',
   },
   {
     id: 'kitchens-13',
@@ -287,7 +290,7 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     },
     seoTitle: 'Plinth & Plumb — Kitchen and bathroom website demo by FinTaxTech',
     seoDescription:
-      'Explore a personalised 3D kitchen and bathroom fitter website demo with a live kitchen designer and design visit booking. Nothing is ordered, booked or paid.',
+      'Preview a 3D website demo for a fictional kitchen and bathroom fitter. Compare materials in a kitchen visualiser and try a sample design visit request.',
   },
   {
     id: 'pasta-14',
@@ -304,7 +307,7 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     },
     seoTitle: 'Saucy Shapes — Pasta shop website demo by FinTaxTech',
     seoDescription:
-      'Explore a personalised 3D pasta shop website demo with a build-your-own bowl and an order-ahead ticket. Nothing is ordered or paid.',
+      'Preview a 3D website demo for a fictional pasta shop. Spin the bowl, choose ingredients and try a sample order-ahead ticket.',
   },  {
     id: 'repairs-15',
     name: 'Spudger & Co',
@@ -320,7 +323,7 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     },
     seoTitle: 'Spudger & Co — Gadget repair website demo by FinTaxTech',
     seoDescription:
-      'Explore a personalised 3D gadget repair shop website demo: pick a device and a fault, watch the fix and book a drop-off. Nothing is booked or paid.',
+      'Preview a 3D website demo for a fictional gadget repair shop. Pick a device and fault, explore the repair sequence and try a sample drop-off request.',
   },
   {
     id: 'driving-16',
@@ -337,7 +340,7 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     },
     seoTitle: 'Steady On — Driving school website demo by FinTaxTech',
     seoDescription:
-      'Explore a personalised 3D driving school website demo: watch a learner car practise on a road island, then book a lesson in four steps. Nothing is booked or paid.',
+      'Preview a 3D website demo for a fictional driving school. Explore parking, roundabouts and hill starts, then try a sample lesson request.',
   },
   {
     id: 'consulting-17',
@@ -354,7 +357,7 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     },
     seoTitle: 'Hartley & Lane — Business consultant website demo by FinTaxTech',
     seoDescription:
-      'Explore a personalised 3D business consultant website demo: pick what’s stuck, watch five blocks settle into order and book a discovery call. Nothing is booked.',
+      'Preview a 3D website demo for a fictional consultancy. Pick a business challenge, watch five blocks settle and try a sample discovery call request.',
   },
   {
     id: 'garden-18',
@@ -371,7 +374,7 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     },
     seoTitle: 'Bramble & Edge — Gardener and landscaper website demo by FinTaxTech',
     seoDescription:
-      'Explore a personalised 3D gardener and landscaper website demo: tidy an overgrown garden, add a patio, decking or planting and book a garden visit. Nothing is booked.',
+      'Preview a 3D website demo for a fictional landscaping firm. Compare patio, decking and planting options and try a sample garden visit request.',
   },
   {
     id: 'accounts-19',
@@ -388,7 +391,7 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     },
     seoTitle: 'Kettle & Ledger — Accountant and bookkeeper website demo by FinTaxTech',
     seoDescription:
-      'Explore a personalised 3D accountant and bookkeeper website demo: watch the paperwork file itself into a binder, pick the help you need and book a call. Nothing is booked.',
+      'Preview a 3D website demo for a fictional accountancy firm. Watch receipts organise into a binder and try a sample consultation request.',
   },
   {
     id: 'joinery-20',
@@ -405,7 +408,7 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     },
     seoTitle: 'Scribe & Shaving — Carpenter and joiner website demo by FinTaxTech',
     seoDescription:
-      'Explore a personalised 3D carpenter and joiner website demo: watch furniture go together joint by joint, choose the wood and size and book a measuring visit. Nothing is booked.',
+      'Preview a 3D website demo for a fictional joinery business. Watch furniture assemble, choose the timber and try a sample measuring visit request.',
   },
   {
     id: 'design-21',
@@ -422,7 +425,7 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     },
     seoTitle: 'Kern & Cut — Graphic designer and video editor website demo by FinTaxTech',
     seoDescription:
-      'Explore a personalised 3D graphic design and video editing website demo: shape a brand on a live block, watch a short branded clip cut on the beat and book a creative chat. Nothing is booked.',
+      'Preview a 3D website demo for a fictional design studio. Try the interactive brand block, watch a short edit and explore the sample project brief.',
   },
 ];
 export const allTemplates = [...motionTemplates, ...threeDTemplates];
@@ -501,7 +504,7 @@ export const placeholderRedirect = {
     'Continue to Lights On at its new address. Use the link below if you are not redirected automatically.',
   label: 'Preview Lights On',
 };
-// Every demo with a gallery card and a noindex page.
+// Every demo with a gallery card, including the placement and landing page previews.
 export const galleryTemplates = [...allTemplates, ...placeholderTemplates, ...landingTemplates];
 
 export const websiteGallery = {
