@@ -137,27 +137,71 @@ function describe() {
 describe();
 
 // ------------------------------------------------------------ What I do
+// The service at the reading line is the one on the block: scrolling down the
+// list turns the block to each in turn, and a tap picks one straight away.
+// Video services change the clip only while this section is on screen; the
+// visitor's own video choices come back when they leave it.
 const nowName = $('[data-now]');
+const servicesSection = $('.services');
+const servicesSide = $('.services-side');
+const serviceButtons = $$<HTMLButtonElement>('[data-service]');
 const allServices = [...services.design, ...services.video];
-$$<HTMLButtonElement>('[data-service]').forEach((button) =>
+let activeService = serviceButtons[0];
+let ownVideo: Brand['video'] | null = null;
+let tappedAt = 0;
+function showService(button: HTMLButtonElement, again = false) {
+  if (button === activeService && !again) return;
+  activeService = button;
+  const s = allServices.find((x) => x.id === button.dataset.service)!;
+  serviceButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+  nowName.textContent = s.label;
+  if (s.video) {
+    ownVideo ??= { ...studio.brand.video };
+    studio.set({ video: { ...ownVideo, ...s.video } });
+  } else if (ownVideo) studio.set({ video: ownVideo });
+  stage.turnTo('services', s.face);
+  flat.focus(s.face, 'services');
+}
+function restoreOwnVideo() {
+  if (!ownVideo) return;
+  studio.set({ video: ownVideo });
+  ownVideo = null;
+}
+serviceButtons.forEach((button) =>
   button.addEventListener('click', () => {
-    const s = allServices.find((x) => x.id === button.dataset.service)!;
-    $$('[data-service]').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-    nowName.textContent = s.label;
-    if (s.video) {
-      studio.set({ video: s.video });
-      skipped = false;
-    }
-    stage.turnTo('services', s.face);
-    flat.focus(s.face, 'services');
-    // On a phone the block sits above the list; bring it into view.
-    if (phone.matches && !stage.live())
-      $('.services-side').scrollIntoView({
-        block: 'nearest',
-        behavior: reducedMotion.matches ? 'auto' : 'smooth',
-      });
+    tappedAt = performance.now();
+    showService(button, true);
   }),
 );
+// The reading line: a little above the middle of the screen, or just under
+// the block where it is pinned to the top (phones and tablets).
+function readingLine() {
+  const side = servicesSide.getBoundingClientRect();
+  const pinned = getComputedStyle(servicesSide).order === '-1';
+  return pinned
+    ? side.bottom + Math.min(140, (innerHeight - side.bottom) * 0.3)
+    : innerHeight * 0.42;
+}
+let servicesSeen = false,
+  scrollFrame = 0;
+function followScroll() {
+  scrollFrame = 0;
+  // A tap wins over the scroll that follows it for a moment.
+  if (!servicesSeen || performance.now() - tappedAt < 900) return;
+  const line = readingLine();
+  let best = serviceButtons[0];
+  for (const button of serviceButtons)
+    if (button.getBoundingClientRect().top <= line) best = button;
+  showService(best);
+}
+addEventListener('scroll', () => (scrollFrame ||= requestAnimationFrame(followScroll)), {
+  passive: true,
+});
+new IntersectionObserver(([entry]) => {
+  servicesSeen = entry.isIntersecting;
+  if (servicesSeen) followScroll();
+  else restoreOwnVideo();
+}).observe(servicesSection);
 
 // ------------------------------------------------------------ Shape your brand
 const form = $<HTMLFormElement>('[data-shaper]');
@@ -266,15 +310,18 @@ form.addEventListener('input', (event) => {
     case 'kind':
     case 'ratio':
     case 'mood':
+      ownVideo = null;
       skipped = false;
       studio.set({ video: { [el.name]: el.value } as Partial<Brand['video']> });
       break;
     case 'pace':
+      ownVideo = null;
       skipped = false;
       setValueText(el);
       studio.set({ video: { pace: slider('pace') } });
       break;
     case 'captions':
+      ownVideo = null;
       skipped = false;
       studio.set({ video: { captions: el.checked } });
       $('span', el.parentElement!).textContent = el.checked ? 'Captions on' : 'Captions off';
