@@ -633,6 +633,25 @@ const fixtures: Record<
     },
     files: ['Photos of pieces you’ve made (up to 6)', 'Photos of you, your team or the workshop'],
   },
+  'design-21': {
+    name: 'Fold & Frame',
+    answers: {
+      designOffer: 'Design and video',
+      designServicesSource: ownWords,
+      designVideoServicesSource: useSample,
+    },
+    rows: {
+      designServices: [
+        { label: 'Logos', line: 'Simple marks  that work small.' },
+        { label: 'Guidelines', line: 'One page, not fifty.' },
+        { label: 'Social graphics', line: 'Templates you can fill in.' },
+        { label: 'Packaging', line: 'Labels and sleeves.' },
+        { label: 'Signs', line: 'Fascias and van sides.' },
+        { label: 'Digital', line: 'Banners and icons.' },
+      ],
+    },
+    files: ['Finished work you have permission to show (up to 8)', 'A photo of you or your studio'],
+  },
 
 };
 export const templateIds = Object.keys(fixtures);
