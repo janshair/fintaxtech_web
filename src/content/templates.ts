@@ -385,6 +385,23 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     seoDescription:
       'Explore a personalised 3D carpenter and joiner website demo: watch furniture go together joint by joint, choose the wood and size and book a measuring visit. Nothing is booked.',
   },
+  {
+    id: 'design-21',
+    name: 'Kern & Cut',
+    industry: 'Graphic designers and video editors',
+    description:
+      'Paper white, ink and playhead red. One brand block whose six faces redraw live: shape a logo, palette, type and a short branded video, then book a creative chat.',
+    route: '/templates/website/3d/design-21/',
+    preview: {
+      src: '/templates/website/3d/design-21/preview.webp',
+      alt: 'Kern & Cut design and video demo: “Make it look like you meant it.” beside a 3D brand block showing a logo face and a vertical video playing, with an editing timeline underneath.',
+      width: 1200,
+      height: 900,
+    },
+    seoTitle: 'Kern & Cut — Graphic designer and video editor website demo by FinTaxTech',
+    seoDescription:
+      'Explore a personalised 3D graphic design and video editing website demo: shape a brand on a live block, watch a short branded clip cut on the beat and book a creative chat. Nothing is booked.',
+  },
 ];
 export const allTemplates = [...motionTemplates, ...threeDTemplates];
 

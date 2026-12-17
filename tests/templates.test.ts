@@ -800,6 +800,81 @@ describe('3D carpenter and joiner demonstration', () => {
   });
 });
 
+describe('3D graphic designer and video editor demonstration', () => {
+  const design = threeDTemplates.find((t) => t.id === 'design-21')!;
+  const route = design.route;
+  const runtimeFiles = ['page', 'controller', 'scene', 'flat', 'studio', 'paint', 'reel', 'brand', 'brief', 'timeline', 'fonts'];
+  const runtime = () =>
+    runtimeFiles.map((f) => readFileSync(`src/pages${route}_runtime/${f}.ts`, 'utf8')).join('\n');
+  it('takes the next globally unique number and joins the 3D gallery', () => {
+    expect(Number(design.id.split('-').at(-1))).toBe(21);
+    expect(route).toBe('/templates/website/3d/design-21/');
+  });
+  it('ships a light poster, licensed fonts and no video or audio files', () => {
+    for (const file of ['preview', 'hero']) {
+      expect(statSync(`public${route}${file}.webp`).size).toBeGreaterThan(1000);
+      expect(statSync(`public${route}${file}.webp`).size).toBeLessThanOrEqual(120_000);
+    }
+    for (const font of ['syne', 'geist', 'fredoka', 'space-grotesk', 'dm-serif-display', 'caveat'])
+      expect(existsSync(`public${route}fonts/OFL-${font}.txt`)).toBe(true);
+    expect(existsSync(`public${route}three-LICENSE.txt`)).toBe(true);
+    // The clip on the block is drawn on a canvas: nothing to download, nothing to hear.
+    expect(runtime()).not.toMatch(/<video|<audio|new Audio|AudioContext|\.mp4|\.webm|\.mp3/);
+  });
+  it('has honest demo content: no prices, timelines, claims, clients, reviews or reach', async () => {
+    const mod = await import('../src/content/design-demo');
+    const brand = await import("../src/pages/templates/website/3d/design-21/_runtime/brand");
+    const { designDemo, services, layers } = mod;
+    expect(services.design).toHaveLength(6);
+    expect(services.video).toHaveLength(7);
+    expect(layers.map(([name]) => name)).toEqual(['Idea', 'Mark', 'Type', 'Colour', 'Motion', 'How it’s used']);
+    expect(brand.palettes).toHaveLength(6);
+    expect(Object.keys(brand.typeStyles)).toHaveLength(4);
+    // Every palette pairs ink and ground, and every fill with its text, at AA.
+    for (const p of brand.palettes) {
+      expect(brand.contrast(p.ink.hex, p.bg.hex)).toBeGreaterThanOrEqual(7);
+      for (const fill of [p.main, p.second, p.pop])
+        expect(brand.contrast(fill.hex, brand.onColour(fill.hex, p))).toBeGreaterThanOrEqual(4.5);
+    }
+    // A number from Ofcom's drama range, as the brief asks.
+    expect(designDemo.phone.tel).toBe('01632960123');
+    const page = readFileSync(`src/pages${route}index.astro`, 'utf8');
+    for (const hook of ['hero', 'services', 'layers', 'shape', 'contact'])
+      expect(page).toContain(`data-capture="${hook}"`);
+    for (const anchor of ['hero', 'services', 'layers', 'shape']) expect(page).toContain(`data-anchor="${anchor}"`);
+    expect(page).toContain('Demo: nothing is booked or sent.');
+    expect(page).toContain('Website template by FinTaxTech. Fictional business for demonstration.');
+    expect(page).toContain('name="robots" content="noindex,nofollow"');
+    expect(page).toContain('<DemoStrip number="21">');
+    expect(page).toContain('and online');
+    expect(page).not.toMatch(/<form[^>]*action=|fetch\(|XMLHttpRequest/);
+    expect(page.match(/data-book/g)!.length).toBeGreaterThanOrEqual(4);
+    expect(page).not.toMatch(/data-book[^>]*href="#(?!shape)/);
+    expect(runtime()).not.toMatch(/fetch\(|XMLHttpRequest|sendBeacon|FormData/);
+    // Words people read: the page (without link targets), the content file and
+    // everything drawn on the block's faces.
+    const names = brand.palettes.flatMap((p: { name: string; bg: { name: string }; ink: { name: string }; main: { name: string }; second: { name: string }; pop: { name: string } }) => [p.name, p.bg.name, p.ink.name, p.main.name, p.second.name, p.pop.name]);
+    const words = JSON.stringify(mod) + JSON.stringify(brand.bizInfo) + JSON.stringify(names);
+    const content = page.replace(/href="[^"]*"/g, '') + words;
+    expect(content).not.toMatch(
+      /£|\$\d|\bprices?\b|\bquote|turnaround|\d+\s*(hours?|days?|weeks?)\b|guarantee|\bawards?\b|testimonial|\breviews?\b|\bclients?\b|portfolio|case stud|\bviews\b|followers|engagement|go viral|subscribers|\d+ years|since \d{4}|\bprint|\bexample/i,
+    );
+    expect(words).not.toMatch(/\bpop\b/i);
+    expect(content).not.toMatch(
+      /elevate|unleash|seamless|journey|crafted with passion|bring your vision|next level|stand out from the crowd|in today's|cutting-edge|tiktok|instagram|facebook/i,
+    );
+  });
+  it('never opens the name dialog by itself and personalises the hero and brief', () => {
+    const page = readFileSync(`src/pages${route}index.astro`, 'utf8');
+    expect(page).toContain('src="/templates/website/3d/_shared/name-dialog.js"');
+    expect(page).toMatch(/class="lead">\s*<strong data-business>/);
+    expect(page).toMatch(/data-brief [\s\S]*data-business/);
+    expect(runtime()).not.toMatch(/name-dialog|showModal|#change-name/);
+    // The visitor's own block starts as "Your Business", apart from the studio's name.
+    expect(runtime()).toMatch(/name: 'Your Business'/);
+  });
+});
+
 describe('wedding supplier demonstration content', () => {
   const wedding = motionTemplates.find((t) => t.id === 'wedding-09')!;
   it('keeps its globally unique suffix and ships its own scripts', () => {

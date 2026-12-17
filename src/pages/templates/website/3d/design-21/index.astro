@@ -1,0 +1,745 @@
+---
+import GoogleTag from '../../../../../components/GoogleTag.astro';
+import AgencyContact from '../../../../../components/AgencyContact.astro';
+import Icons from './_parts/Icons.astro';
+import DemoStrip from '../../../../../components/templates/three/DemoStrip.astro';
+import NameDialog from '../../../../../components/templates/three/NameDialog.astro';
+import { templateTheme } from '../../../../../lib/template-theme';
+import {
+  THEME,
+  days,
+  designDemo as c,
+  layers,
+  needs,
+  services,
+  times,
+  ways,
+} from '../../../../../content/design-demo';
+import { bizInfo, palettes, typeStyles } from './_runtime/brand';
+import { threeDTemplates, threeDGallery } from '../../../../../content/templates';
+import { seoPages } from '../../../../../content/seo';
+import { absoluteURL, structuredData } from '../../../../../lib/seo';
+const template = threeDTemplates.find((item) => item.id === c.id)!;
+const { title, description } = seoPages[c.route];
+const canonical = absoluteURL(c.route);
+const image = absoluteURL(template.preview.src);
+const assets = c.route;
+const theme = templateTheme('design-21', THEME);
+const bizList = Object.entries(bizInfo) as [
+  keyof typeof bizInfo,
+  (typeof bizInfo)[keyof typeof bizInfo],
+][];
+const typeList = Object.values(typeStyles);
+const videoKinds = [
+  ['reel', 'Social reel'],
+  ['youtube', 'Long-form video'],
+  ['promo', 'Advert or promo'],
+  ['logo', 'Logo animation'],
+  ['event', 'Event highlights'],
+];
+const ratios = [
+  ['9:16', '9:16', 'Vertical'],
+  ['1:1', '1:1', 'Square'],
+  ['16:9', '16:9', 'Widescreen'],
+];
+const moods = [
+  ['chilled', 'Chilled'],
+  ['upbeat', 'Upbeat'],
+  ['cinematic', 'Cinematic'],
+];
+const steps = ['Business', 'Personality', 'Colour', 'Type', 'Video', 'Chat'];
+const sliders = [
+  ['serious', 'Playful', 'Serious', 30],
+  ['calm', 'Bold', 'Calm', 35],
+  ['modern', 'Classic', 'Modern', 60],
+] as const;
+---
+
+<!doctype html>
+<html lang="en" style={theme.style} data-custom-theme={theme.custom || undefined}>
+  <head>
+    <!-- Charset and referrer policy come first, so no request (analytics
+         included) can carry the personalised preview URL as its referrer. -->
+    <meta charset="utf-8" /><meta name="referrer" content="no-referrer" />
+    <GoogleTag />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content={theme.pageBackground} />
+    <title>{title}</title><meta name="description" content={description} />
+    <link rel="canonical" href={canonical} /><link rel="icon" href="/mark.svg" />
+    <meta property="og:title" content={title} /><meta
+      property="og:description"
+      content={description}
+    />
+    <meta property="og:type" content="website" /><meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} /><meta
+      property="og:image:alt"
+      content={template.preview.alt}
+    />
+    <meta property="og:image:width" content={String(template.preview.width)} /><meta
+      property="og:image:height"
+      content={String(template.preview.height)}
+    />
+    <meta name="twitter:card" content="summary_large_image" /><meta
+      name="twitter:title"
+      content={title}
+    />
+    <meta name="twitter:description" content={description} /><meta
+      name="twitter:image"
+      content={image}
+    /><meta name="twitter:image:alt" content={template.preview.alt} />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(
+        structuredData(c.route, title, description, undefined, image),
+      ).replace(/</g, '\\u003c')}
+    />
+    <link
+      rel="preload"
+      href={assets + 'fonts/syne-800.woff2'}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={assets + 'fonts/geist-400.woff2'}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href={assets + 'styles.css'} />
+    <!-- The blocking script observes streamed identity nodes before their first paint.
+         Values are assigned only as text. No query data enters requests or storage. -->
+    <script
+      is:inline
+      src="/templates/website/3d/_shared/identity.js"
+      data-sample-name={c.name}
+      data-sample-area={c.area}
+      data-sample-initials={c.monogram}
+      data-template-id={c.id}
+      data-title-suffix="Graphic design and video website demo by FinTaxTech"
+      data-sample-phone={c.phone.display}
+      data-sample-tel={c.phone.tel}
+      data-sample-intl={c.phone.international}
+      data-loader-key="kern-cut-loader"></script>
+  </head>
+  <body>
+    <Icons />
+    <div class="loader" data-loader>
+      <div class="loader-lockup" aria-hidden="true">
+        <span class="snap">
+          <i class="sq"></i><i class="qt"></i><i class="ci"></i><i class="tr"></i>
+        </span>
+        <p class="loader-word" data-business>{c.name}</p>
+      </div>
+      <button class="loader-skip" type="button" data-loader-skip>Skip</button>
+    </div>
+    <a class="skip" href="#main">Skip to content</a>
+    <DemoStrip number="21">
+      <AgencyContact template="design-21" variant="strip" />
+    </DemoStrip>
+    <header class="bar">
+      <a class="brand" href="#work" data-wipe
+        ><svg aria-hidden="true"><use href="#i-mark"></use></svg><span data-business>{c.name}</span
+        ></a
+      >
+      <nav aria-label="Studio">
+        <a href="#work" data-wipe>Work</a><a href="#shape" data-wipe>Shape your brand</a><a
+          href="#talk"
+          data-wipe>Let’s talk</a
+        >
+      </nav>
+      <a class="button small" href="#shape" data-wipe data-book
+        >Shape my brand <svg aria-hidden="true"><use href="#i-next"></use></svg></a
+      >
+    </header>
+    <div class="stage" data-stage data-assets={assets} aria-hidden="true"></div>
+    <main id="main">
+      <section class="scene" id="work" data-scene-name="work" aria-labelledby="hero-title">
+        <div class="hero wrap" data-capture="hero">
+          <div class="hero-copy">
+            <h1 id="hero-title">
+              <span>{c.hero.title[0]}</span>
+              <span>{c.hero.title[1]}</span>
+              <em>{c.hero.title[2]}</em>
+            </h1>
+            <p class="lead">
+              <strong data-business>{c.name}</strong> is a one-person design and video studio in <span
+                data-area>{c.area}</span
+              >. {c.hero.lead}
+            </p>
+            <a class="button big" href="#shape" data-wipe data-book
+              >Shape my brand <svg aria-hidden="true"><use href="#i-next"></use></svg></a
+            >
+            <dl class="meta">
+              <div><dt>Design</dt><dd>Identity, packaging, signage</dd></div>
+              <div><dt>Video</dt><dd>Short videos, edits, logo animation</dd></div>
+              <div><dt>Where</dt><dd><span data-area>{c.area}</span> and online</dd></div>
+            </dl>
+          </div>
+          <div class="hero-side">
+            <div
+              class="block-slot hero-slot"
+              data-anchor="hero"
+              data-drag
+              tabindex="0"
+              role="img"
+              aria-label="A 3D brand block for Your Business: a logo on the front and a short video playing on the side. Drag, swipe or use the arrow keys to turn it."
+            >
+              <img
+                class="poster"
+                src={assets + 'hero.webp'}
+                width="900"
+                height="900"
+                alt="A 3D brand block with a logo on the front and a short video playing on the side."
+                fetchpriority="high"
+                draggable="false"
+              />
+              <div class="flat" data-flat="hero"></div>
+            </div>
+            <p class="spin" aria-hidden="true">
+              <svg viewBox="0 0 32 12"><use href="#i-drag"></use></svg>Drag to turn it. Every face
+              is drawn on this page.
+            </p>
+            <div class="timeline-wrap">
+              <div class="timeline" data-timeline="hero" aria-hidden="true"></div>
+              <button class="play" type="button" data-play aria-pressed="true"
+                ><svg aria-hidden="true"><use href="#i-pause"></use></svg><span>Pause video</span
+                ></button
+              >
+            </div>
+          </div>
+        </div>
+
+        <section class="services" aria-labelledby="services-title" data-capture="services">
+          <div class="wrap services-layout">
+            <div class="services-copy">
+              <h2 id="services-title">Two jobs.<br />One pair of hands.</h2>
+              <p class="intro">
+                Most small businesses hire a designer, then a video person, then spend a year making
+                them agree. Tap anything here and the block turns to show it.
+              </p>
+              <div class="groups">
+                {
+                  (['design', 'video'] as const).map((group) => (
+                    <div class="group">
+                      <h3>
+                        <svg aria-hidden="true">
+                          <use href={`#i-${group}`} />
+                        </svg>
+                        {group === 'design' ? 'Design' : 'Video'}
+                      </h3>
+                      <ol class="service-list">
+                        {services[group].map((s, i) => (
+                          <li>
+                            <button
+                              type="button"
+                              class="service"
+                              data-service={s.id}
+                              aria-pressed={group === 'design' && i === 0 ? 'true' : 'false'}
+                            >
+                              <span class="s-num" aria-hidden="true">
+                                {(group === 'design' ? 'D' : 'V') + (i + 1)}
+                              </span>
+                              <span class="s-name">{s.label}</span>
+                              <span class="s-line">{s.line}</span>
+                            </button>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  ))
+                }
+              </div>
+              <p class="small">
+                Artwork only: I design signs, packaging and stationery and hand over files your
+                supplier can use. I don’t make them.
+              </p>
+            </div>
+            <div class="services-side">
+              <div class="block-slot" data-anchor="services">
+                <div class="flat" data-flat="services"></div>
+              </div>
+              <p class="now" aria-live="polite">
+                On the block: <strong data-now>Logos and brand identities</strong>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="layers" aria-labelledby="layers-title" data-layers data-capture="layers">
+          <div class="layers-pin">
+            <h2 id="layers-title">How a brand comes together</h2>
+            <div class="block-slot layers-slot" data-anchor="layers">
+              <div class="flat" data-flat="layers"></div>
+            </div>
+            <svg class="leaders" data-leaders aria-hidden="true"></svg>
+            <ol class="layer-labels">
+              {
+                layers.map(([name, text], i) => (
+                  <li data-layer={i}>
+                    <strong>{name}</strong>
+                    <span>{text}</span>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </section>
+      </section>
+
+      <section class="scene shape" id="shape" data-scene-name="shape" aria-labelledby="shape-title">
+        <div class="wrap shape-layout" data-capture="shape">
+          <div class="shape-stage">
+            <div class="shape-pin">
+              <div
+                class="block-slot shape-slot"
+                data-anchor="shape"
+                data-drag
+                tabindex="0"
+                role="img"
+                aria-label="Your brand block."
+                data-block-alt
+              >
+                <div class="flat" data-flat="shape"></div>
+              </div>
+            </div>
+            <div class="timeline-wrap wide-only">
+              <div class="timeline" data-timeline="shape" aria-hidden="true"></div>
+            </div>
+            <p class="brand-line" data-brand-line></p>
+          </div>
+          <form class="shaper" data-shaper novalidate>
+            <h2 id="shape-title" tabindex="-1">Shape your brand</h2>
+            <p class="panel-intro">
+              Six quick steps. Every change redraws the block straight away.
+            </p>
+            <ol class="stepbar" aria-label="Steps">
+              {
+                steps.map((label, i) => (
+                  <li>
+                    <button
+                      type="button"
+                      data-goto={i + 1}
+                      aria-current={i === 0 ? 'step' : undefined}
+                    >
+                      <span aria-hidden="true">{i + 1}</span> {label}
+                    </button>
+                  </li>
+                ))
+              }
+            </ol>
+
+            <fieldset class="step" data-step="1">
+              <legend>What kind of business is it?</legend>
+              <div class="chips">
+                {
+                  bizList.map(([id, info], i) => (
+                    <label>
+                      <input type="radio" name="biz" value={id} checked={i === 0} />
+                      <span>{info.label}</span>
+                    </label>
+                  ))
+                }
+              </div>
+              <label class="field" for="visitor-name"
+                >Your business name <span class="optional">(optional)</span></label
+              >
+              <input
+                id="visitor-name"
+                name="visitorName"
+                maxlength="40"
+                autocomplete="organization"
+                placeholder="Leave blank to see “Your Business”"
+              />
+              <p class="hint" data-biz-hint>Faces 5 and 6 show a shop fascia and a cup sleeve.</p>
+            </fieldset>
+
+            <fieldset class="step" data-step="2" hidden>
+              <legend>What’s it like?</legend>
+              <p class="hint">
+                Three sliders. They decide the shapes, their weight and the spacing.
+              </p>
+              {
+                sliders.map(([name, lo, hi, value]) => (
+                  <div class="slider">
+                    <label for={`s-${name}`} class="sr-only">{`${lo} to ${hi}`}</label>
+                    <span aria-hidden="true">{lo}</span>
+                    <input
+                      id={`s-${name}`}
+                      type="range"
+                      name={name}
+                      min="0"
+                      max="100"
+                      step="1"
+                      value={value}
+                      aria-valuetext=""
+                    />
+                    <span aria-hidden="true">{hi}</span>
+                  </div>
+                ))
+              }
+            </fieldset>
+
+            <fieldset class="step" data-step="3" hidden>
+              <legend>Pick a palette</legend>
+              <div class="palettes">
+                {
+                  palettes.map((p, i) => (
+                    <label class="palette">
+                      <input type="radio" name="palette" value={i} checked={i === 0} />
+                      <span class="swatches" aria-hidden="true">
+                        {[p.main, p.second, p.pop, p.ink, p.bg].map((s) => (
+                          <i style={`background:${s.hex}`} />
+                        ))}
+                      </span>
+                      <span class="p-name">{p.name}</span>
+                    </label>
+                  ))
+                }
+              </div>
+              <button class="text-button" type="button" data-surprise
+                ><svg aria-hidden="true"><use href="#i-shuffle"></use></svg>Surprise me</button
+              >
+            </fieldset>
+
+            <fieldset class="step" data-step="4" hidden>
+              <legend>Choose a type style</legend>
+              <div class="types">
+                {
+                  typeList.map((t, i) => (
+                    <label class="type-option">
+                      <input type="radio" name="type" value={t.id} checked={i === 0} />
+                      <span class="t-sample" data-type-sample={t.id} aria-hidden="true">
+                        Aa
+                      </span>
+                      <span class="t-name">{t.label}</span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+
+            <fieldset class="step" data-step="5" hidden>
+              <legend>Now make it move</legend>
+              <p class="hint">
+                The block turns to the video face and stays there. No sound plays, ever.
+              </p>
+              <fieldset class="sub">
+                <legend>Video type</legend>
+                <div class="chips">
+                  {
+                    videoKinds.map(([value, label], i) => (
+                      <label>
+                        <input type="radio" name="kind" value={value} checked={i === 0} />
+                        <span>{label}</span>
+                      </label>
+                    ))
+                  }
+                </div>
+              </fieldset>
+              <fieldset class="sub">
+                <legend>Shape</legend>
+                <div class="chips">
+                  {
+                    ratios.map(([value, label, word], i) => (
+                      <label>
+                        <input type="radio" name="ratio" value={value} checked={i === 0} />
+                        <span>
+                          <b>{label}</b> {word}
+                        </span>
+                      </label>
+                    ))
+                  }
+                </div>
+              </fieldset>
+              <div class="slider">
+                <label for="s-pace" class="sr-only">Pace, calm to punchy</label>
+                <span aria-hidden="true">Calm</span>
+                <input id="s-pace" type="range" name="pace" min="0" max="100" value="55" />
+                <span aria-hidden="true">Punchy</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" name="captions" checked />
+                <span>Captions on</span>
+              </label>
+              <fieldset class="sub">
+                <legend>Music mood <span class="optional">(picture only, no sound)</span></legend>
+                <div class="chips">
+                  {
+                    moods.map(([value, label], i) => (
+                      <label>
+                        <input type="radio" name="mood" value={value} checked={i === 1} />
+                        <span>{label}</span>
+                      </label>
+                    ))
+                  }
+                </div>
+              </fieldset>
+              <div class="timeline-wrap narrow-only">
+                <div class="timeline" data-timeline="step" aria-hidden="true"></div>
+              </div>
+              <button class="text-button" type="button" data-skip-video
+                >Skip video, I only need design</button
+              >
+            </fieldset>
+
+            <fieldset class="step" data-step="6" hidden>
+              <legend>Book a creative chat</legend>
+              <fieldset class="sub">
+                <legend>What do you need first?</legend>
+                <div class="chips">
+                  {
+                    needs.map((need, i) => (
+                      <label>
+                        <input
+                          type="radio"
+                          name="need"
+                          value={need}
+                          checked={i === needs.length - 1}
+                        />
+                        <span>{need}</span>
+                      </label>
+                    ))
+                  }
+                </div>
+              </fieldset>
+              <fieldset class="sub">
+                <legend>Day</legend>
+                <div class="chips">
+                  {
+                    days.map((day, i) => (
+                      <label>
+                        <input type="radio" name="day" value={day} checked={i === 1} />
+                        <span>{day}</span>
+                      </label>
+                    ))
+                  }
+                </div>
+              </fieldset>
+              <fieldset class="sub">
+                <legend>Time</legend>
+                <div class="chips">
+                  {
+                    times.map((time, i) => (
+                      <label>
+                        <input type="radio" name="time" value={time} checked={i === 1} />
+                        <span>{time}</span>
+                      </label>
+                    ))
+                  }
+                </div>
+              </fieldset>
+              <fieldset class="sub">
+                <legend>How</legend>
+                <div class="chips">
+                  {
+                    ways.map((way, i) => (
+                      <label>
+                        <input type="radio" name="way" value={way} checked={i === 0} />
+                        <span>{way}</span>
+                      </label>
+                    ))
+                  }
+                </div>
+              </fieldset>
+              <label class="field" for="note"
+                >Anything I should know? <span class="optional">(optional, one line)</span></label
+              >
+              <input
+                id="note"
+                name="note"
+                maxlength="120"
+                autocomplete="off"
+                placeholder="We’re opening in March and need launch videos"
+              />
+            </fieldset>
+
+            <div class="step-nav">
+              <button class="button ghost" type="button" data-prev
+                ><svg aria-hidden="true"><use href="#i-back"></use></svg>Back</button
+              >
+              <button class="button" type="button" data-next
+                >Next <svg aria-hidden="true"><use href="#i-next"></use></svg></button
+              >
+              <button class="button" type="submit" data-finish hidden
+                >See my brief <svg aria-hidden="true"><use href="#i-next"></use></svg></button
+              >
+              <button class="text-button" type="button" data-restart
+                ><svg aria-hidden="true"><use href="#i-restart"></use></svg>Start again</button
+              >
+            </div>
+            <p class="small">Demo: nothing is booked or sent.</p>
+            <p class="sr-only" role="status" aria-live="polite" data-status></p>
+          </form>
+        </div>
+
+        <div class="wrap brief-wrap">
+          <article class="brief" data-brief hidden tabindex="-1" aria-labelledby="brief-title">
+            <div class="brief-mark">
+              <canvas data-brief-logo width="480" height="480" role="img" aria-label=""></canvas>
+              <p class="brief-for">Mini brief for</p>
+              <h3 id="brief-title" data-brief-name>Your Business</h3>
+              <p class="brief-by">
+                Prepared by <span data-business>{c.name}</span>
+              </p>
+            </div>
+            <dl class="brief-body">
+              <div><dt>Business</dt><dd data-brief-biz></dd></div>
+              <div><dt>What you need first</dt><dd data-brief-need></dd></div>
+              <div class="wide"><dt>Personality</dt><dd class="dials" data-brief-dials></dd></div>
+              <div>
+                <dt>Colour</dt><dd>
+                  <span class="sw" data-brief-swatches></span><span data-brief-palette></span>
+                </dd>
+              </div>
+              <div><dt>Type style</dt><dd data-brief-type></dd></div>
+              <div class="wide">
+                <dt>Video</dt>
+                <dd class="still">
+                  <canvas data-brief-still width="216" height="216" role="img" aria-label=""
+                  ></canvas>
+                  <span data-brief-video></span>
+                </dd>
+              </div>
+              <div><dt>Creative chat</dt><dd data-brief-chat></dd></div>
+              <div><dt>Note</dt><dd data-brief-note></dd></div>
+            </dl>
+            <div class="brief-foot">
+              <p class="brief-demo">
+                <strong
+                  >Demo: nothing is booked or sent. The mark and clip are samples, not finished
+                  work.</strong
+                >
+              </p>
+              <button class="button" type="button" data-download
+                ><svg aria-hidden="true"><use href="#i-download"></use></svg>Download this brief</button
+              >
+            </div>
+          </article>
+          <p class="brief-actions" data-brief-actions hidden>
+            <a class="text-link" href="#shape" data-wipe data-book data-step="1"
+              >Shape another brand</a
+            >
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="scene talk"
+        id="talk"
+        data-scene-name="talk"
+        aria-labelledby="talk-title"
+        data-capture="contact"
+      >
+        <div class="wrap talk-layout">
+          <div class="about">
+            <h2 id="talk-title">Hello. I’m the whole studio.</h2>
+            {c.about.map((para) => <p>{para}</p>)}
+            <p class="areas">
+              Working with businesses in <span data-area>{c.area}</span> and online.
+            </p>
+          </div>
+          <div class="contact">
+            <a class="button big" href="#shape" data-wipe data-book data-step="6"
+              >Book a creative chat <svg aria-hidden="true"><use href="#i-next"></use></svg></a
+            >
+            <ul class="contact-list">
+              <li>
+                <a href={'tel:' + c.phone.tel} data-call
+                  ><svg aria-hidden="true"><use href="#i-phone"></use></svg>Call <span data-phone
+                    >{c.phone.display}</span
+                  ></a
+                >
+              </li>
+              <li>
+                <a href={'https://wa.me/' + c.phone.international} data-whatsapp rel="noopener"
+                  ><svg aria-hidden="true"><use href="#i-chat"></use></svg>WhatsApp</a
+                >
+              </li>
+              <li>
+                <a href={'mailto:' + c.email}
+                  ><svg aria-hidden="true"><use href="#i-mail"></use></svg>{c.email}</a
+                >
+              </li>
+            </ul>
+            <figure class="studio-card">
+              <svg
+                viewBox="0 0 320 180"
+                role="img"
+                aria-label="A simple map of the studio: a red square on a street grid beside the canal."
+              >
+                <rect width="320" height="180" fill="var(--panel)"></rect>
+                <path d="M0 132c60-18 120-18 180-4s100 14 140-2v54H0z" fill="var(--rule)"></path>
+                <rect x="0" y="60" width="320" height="10" fill="var(--paper)"></rect>
+                <rect x="110" y="0" width="10" height="180" fill="var(--paper)"></rect>
+                <rect x="230" y="0" width="10" height="132" fill="var(--paper)"></rect>
+                <rect x="20" y="16" width="70" height="30" fill="var(--rule)"></rect>
+                <rect x="136" y="84" width="80" height="34" fill="var(--rule)"></rect>
+                <rect x="250" y="16" width="56" height="30" fill="var(--rule)"></rect>
+                <rect x="160" y="22" width="22" height="22" fill="var(--red)"></rect>
+                <circle cx="171" cy="33" r="4" fill="var(--paper)"></circle>
+              </svg>
+              <figcaption>
+                <strong>The studio</strong>
+                <span>{c.studio.line}, <span data-area>{c.area}</span></span>
+                <span>{c.studio.note}</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="agency" aria-labelledby="agency-title">
+        <div class="wrap">
+          <p class="agency-kicker">Kern &amp; Cut · design-21 · by FinTaxTech</p>
+          <h2 id="agency-title">Want this for <span data-business>{c.name}</span>?</h2>
+          <p>Your name, your services and your own work, on a website people actually play with.</p>
+          <div class="agency-actions">
+            <a
+              class="button"
+              href="/client/website-brief/templates/?template=design-21"
+              data-brief-link>Talk to FinTaxTech</a
+            ><a class="text-link" href="/contact/" data-agency-link>Ask a question first</a>
+          </div>
+          <AgencyContact template="design-21" variant="agency" />
+        </div>
+      </section>
+      <noscript
+        ><p class="wrap noscript">
+          The brand shaper needs JavaScript. Everything else on this page works without it. <a
+            href="/contact/">Discuss your website with FinTaxTech.</a
+          >
+        </p></noscript
+      >
+    </main>
+    <footer class="footer" data-footer>
+      <div class="footer-reel" aria-hidden="true">
+        <div class="f-track"><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="f-head"></span>
+        <span class="f-grid"><b></b><b></b><b></b><b class="f-snap"></b></span>
+      </div>
+      <div class="wrap footer-inner">
+        <a class="brand" href="#work"
+          ><svg aria-hidden="true"><use href="#i-mark"></use></svg><span data-business
+            >{c.name}</span
+          ></a
+        >
+        <p>Website template by FinTaxTech. Fictional business for demonstration.</p>
+        <a href={threeDGallery.route}>Browse 3D templates ↗</a>
+      </div>
+    </footer>
+    <div class="wipe" data-wipe-layer aria-hidden="true"><i></i></div>
+    <NameDialog
+      title="Put your studio’s name on it"
+      placeholder="e.g. Fold & Frame"
+      restoreLabel="Back to Kern & Cut"
+    />
+    <script is:inline src="/templates/website/3d/_shared/name-dialog.js"></script>
+    <script>
+      import './_runtime/page';
+    </script>
+  </body>
+</html>
