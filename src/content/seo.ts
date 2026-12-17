@@ -21,6 +21,8 @@ import {
   placeholderRedirect,
 } from './templates';
 import { legacyRedirects } from './legacy-redirects';
+import { threeDIndustryPages } from './three-d-industries';
+import { motionIndustryPages } from './motion-industries';
 import { careersCopy } from './careers';
 import { metoni, metoniSupport } from './metoni';
 import { safos, safosSupport } from './safos';
@@ -120,7 +122,11 @@ export const seoPages: Record<string, PageSEO> = {
   },
   [websiteGallery.route]: { title: websiteGallery.title, description: websiteGallery.description },
   [threeDGallery.route]: { title: threeDGallery.title, description: threeDGallery.description },
+  ...Object.fromEntries(threeDIndustryPages.map(({ route, title, description }) => [route, { title, description }])),
   [motionGallery.route]: { title: motionGallery.title, description: motionGallery.description },
+  ...Object.fromEntries(
+    motionIndustryPages.map(({ route, title, description }) => [route, { title, description }]),
+  ),
   [landingGallery.route]: {
     title: landingGallery.title,
     description: landingGallery.description,

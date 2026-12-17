@@ -1,7 +1,9 @@
 ---
 import SiteLayout from '../../../../layouts/SiteLayout.astro';
 import TemplateCard from '../../../../components/templates/TemplateCard.astro';
-import { threeDGallery as c, threeDTemplates, motionGallery } from '../../../../content/templates';
+import { threeDGallery as c, motionGallery } from '../../../../content/templates';
+import { threeDIndustryCopy, threeDIndustryPages } from '../../../../content/three-d-industries';
+import { booking, ui } from '../../../../content/site';
 ---
 
 <SiteLayout title={c.title} description={c.description}>
@@ -9,21 +11,40 @@ import { threeDGallery as c, threeDTemplates, motionGallery } from '../../../../
     <header class="page-head">
       <h1>{c.title}</h1>
       <p class="lead">{c.intro}</p>
+      <div class="actions">
+        <a class="button primary" href={booking.route}>{c.bookingLabel}</a>
+      </div>
     </header>
     <ul class="template-grid" role="list">
       {
-        threeDTemplates.map((template) => (
+        threeDIndustryPages.map(({ template, route }) => (
           <li>
-            <TemplateCard template={template} />
+            <TemplateCard template={template}>
+              <a class="text-link industry-guide" href={route}>
+                {template.industry} {threeDIndustryCopy.linkSuffix}
+              </a>
+            </TemplateCard>
           </li>
         ))
       }
     </ul>
-    <div class="gallery-note">
-      <p class="muted">{c.note}</p>
+    <p class="muted gallery-note">{c.note}</p>
+    <section class="gallery-guide" aria-labelledby="gallery-guide-title">
+      <h2 id="gallery-guide-title">{c.questionsTitle}</h2>
+      {
+        c.questions.map(({ question, answer }) => (
+          <div>
+            <h3>{question}</h3>
+            <p>{answer}</p>
+          </div>
+        ))
+      }
       <p><a href={motionGallery.route}>Explore motion website templates ↗</a></p>
-      <a class="button primary" href="/contact/">{c.contactLabel}</a>
-    </div>
+      <div class="actions">
+        <a class="button primary" href={booking.route}>{c.bookingLabel}</a>
+        <a class="button" href="/contact/">{ui.contact}</a>
+      </div>
+    </section>
   </div>
 </SiteLayout>
 
@@ -39,7 +60,15 @@ import { threeDGallery as c, threeDTemplates, motionGallery } from '../../../../
     min-width: 0;
     margin: 0;
   }
+  .industry-guide {
+    display: block;
+    margin-block-start: var(--space-3);
+  }
   .gallery-note {
+    margin-block-start: var(--space-4);
+  }
+  .gallery-guide {
+    max-width: var(--reading);
     padding-block: var(--space-7) var(--space-9);
   }
   @media (--tablet) {

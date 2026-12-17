@@ -23,6 +23,8 @@ import AssistantPanel from '../components/project-assistant/AssistantPanel.astro
 import { booking, company } from '../content/site';
 import { logoGallery } from '../content/branding-gallery';
 import { templateCategories, templateDirectory, websiteCategories } from '../content/templates';
+import { threeDIndustryPages } from '../content/three-d-industries';
+import { motionIndustryPages } from '../content/motion-industries';
 import { searchTitle } from '../lib/blog-posts';
 import '@fontsource/archivo/latin-600.css';
 import headingFont from '@fontsource/archivo/files/archivo-latin-600-normal.woff2?url';
@@ -68,6 +70,8 @@ const catalogueRoutes = new Set([
   logoGallery.route,
   ...templateCategories.map(({ route }) => route),
   ...websiteCategories.map(({ route }) => route),
+  ...threeDIndustryPages.map(({ route }) => route),
+  ...motionIndustryPages.map(({ route }) => route),
 ]);
 const isTemplateDetail =
   pathname.startsWith(templateDirectory.route) &&

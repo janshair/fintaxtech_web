@@ -63,6 +63,21 @@ export const motionSteps = [
 
 export const motionFaqs = [
   {
+    question: 'What kinds of animated websites can FinTaxTech build?',
+    answer:
+      'FinTaxTech builds animated business websites with interactions such as scroll-driven illustrations, service previews and guided enquiries. The catalogue includes examples for local businesses, independent professionals and wedding suppliers.',
+  },
+  {
+    question: 'When is animation useful on a business website?',
+    answer:
+      'Use animation to show a process, demonstrate a service or guide a visitor through a decision. Keep prices, opening hours, contact details and booking controls easy to find with motion turned off.',
+  },
+  {
+    question: 'How do I choose a company to build an animated website?',
+    answer:
+      'Try its demos on a phone, with a keyboard and with reduced motion enabled. Ask which interactions suit your customers, how the company will keep pages responsive, and who will update your site after launch.',
+  },
+  {
     question: 'Can I use my own booking tool?',
     answer:
       'Yes. The booking flows on these pages are demos. For a real website, we connect your own booking tool, such as Fresha, Booksy, Square or Calendly, where your account and the tool support the integration you need.',

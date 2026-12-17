@@ -1,0 +1,16 @@
+---
+import IndustryGuide from '../../../../components/templates/IndustryGuide.astro';
+import { motionGallery } from '../../../../content/templates';
+import { motionIndustryPages } from '../../../../content/motion-industries';
+
+export function getStaticPaths() {
+  return motionIndustryPages.map((industry) => ({
+    params: { industry: industry.slug },
+    props: { industry },
+  }));
+}
+
+const { industry } = Astro.props;
+---
+
+<IndustryGuide {industry} gallery={motionGallery} />

@@ -1,4 +1,5 @@
 import { motionFaqs } from '../content/motion-catalogue';
+import { motionIndustryPages } from '../content/motion-industries';
 import { pricingCopy, pricingFaqs, pricingGroups } from '../content/pricing';
 import { mobileAppGallery } from '../content/mobile-app-templates';
 import { industryDirectory } from '../content/automation-industries';
@@ -13,7 +14,7 @@ import { blogCopy } from '../content/blog';
 import { metoni } from '../content/metoni';
 import { safos } from '../content/safos';
 import { careersCopy } from '../content/careers';
-import { motionGallery, templateDirectory, websiteGallery } from '../content/templates';
+import { motionGallery, templateDirectory, threeDGallery, websiteGallery } from '../content/templates';
 import { jobStructuredData, type JobSEO } from './job-seo';
 import { listedShowcase, showcase, showcaseIndex } from '../data/showcase';
 import { featuredWork, publishedApps } from '../content/work';
@@ -54,6 +55,10 @@ export function breadcrumbs(path: string, title?: string) {
   }
   if (path.startsWith(websiteGallery.route) && path !== websiteGallery.route)
     items.push({ name: websiteGallery.title, url: absoluteURL(websiteGallery.route) });
+  if (path.startsWith(threeDGallery.route) && path !== threeDGallery.route)
+    items.push({ name: threeDGallery.title, url: absoluteURL(threeDGallery.route) });
+  if (motionIndustryPages.some((industry) => industry.route === path))
+    items.push({ name: motionGallery.title, url: absoluteURL(motionGallery.route) });
   if (path.startsWith(safos.route) && path !== safos.route)
     items.push({ name: safos.name, url: absoluteURL(safos.route) });
   if (path.startsWith(metoni.route) && path !== metoni.route)
