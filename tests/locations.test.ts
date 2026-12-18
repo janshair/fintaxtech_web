@@ -76,7 +76,7 @@ describe('static location pages', () => {
   it('keeps the location pages with search visibility and excludes generic variants without it', () => {
     for (const slug of ['aberdeen', 'dundee', 'scotland', 'stirling', 'northern-ireland'])
       expect(indexablePaths).toContain(`/locations/${slug}/`);
-    for (const slug of ['belfast', 'london', 'wales', 'wrexham']) {
+    for (const slug of ['belfast', 'london', 'wales', 'perth']) {
       expect(indexablePaths).not.toContain(`/locations/${slug}/`);
       expect(seoPages[`/locations/${slug}/`].canonical).toBe(
         `https://fintaxtech.co.uk/locations/${slug}/`,
