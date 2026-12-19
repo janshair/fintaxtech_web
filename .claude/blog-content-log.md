@@ -5,7 +5,7 @@ working record for the daily article task.
 
 ## Published (as at 2026-12-08)
 
-Mobile App Development (17): fixed-price-or-time-and-materials, vibe-coded-app-when-to-rebuild, how-to-test-an-app-or-website-before-launch, how-to-choose-an-app-development-agency, app-wireframes-before-you-build, does-your-app-need-an-admin-panel, mobile-app-requirements-checklist,
+Mobile App Development (18): can-ai-build-your-app, fixed-price-or-time-and-materials, vibe-coded-app-when-to-rebuild, how-to-test-an-app-or-website-before-launch, how-to-choose-an-app-development-agency, app-wireframes-before-you-build, does-your-app-need-an-admin-panel, mobile-app-requirements-checklist,
 native-vs-flutter-vs-kotlin-multiplatform, mvp-vs-full-mobile-app,
 mobile-app-or-mobile-friendly-website, why-mobile-app-quotes-vary,
 mobile-app-maintenance-after-launch, app-store-and-google-play-submission-checklist,
@@ -74,6 +74,7 @@ repeatable-ai-workflows-for-your-business, who-owns-an-ai-tool-after-it-is-built
 - 2026-12-16: website-and-automation-security-checks — pushed to main, awaiting owner review (queue item 42; no social files; items 43-45 are next)
 - 2026-12-17: ai-receptionists-for-small-businesses — pushed to main, awaiting owner review (queue item 43; no social files; items 44-45 are next)
 - 2026-12-18: three-d-and-interactive-websites — pushed to main, awaiting owner review
+- 2026-12-19: can-ai-build-your-app — pushed to main, awaiting owner review (queue item 45; no social files; item 46 is next)
 
 ## Drafted, not yet published
 
@@ -130,7 +131,7 @@ Daily batch 1 — researched 2026-12-02 by the owner with Claude (Search Console
 42. ~~Sun 13 Dec — Trend: Website and Automation Tool Security: What to Check Before You Connect Business Data (Website Design and Development; websites).~~ published 2026-12-16. Evidence: Google Trends UK breakout "n8n vulnerability"; National Cyber Security Centre AI story trending in UK Technology this week; steady UK interest in "cyber essentials". Link the NCSC and Cyber Essentials official pages; name no vulnerability that cannot be verified on an official source. Slug: `website-and-automation-security-checks`. Hero photo (already in the repo): `src/assets/blog/website-and-automation-security-checks/website-and-automation-security-checks-hero.jpg`; imageAlt: A hand holding a small brass padlock against a dark brown background.
 43. ~~Mon 14 Dec — AI Receptionists for Small Businesses: What They Can and Cannot Handle (AI Automation; ai-automation). Evidence: Google Trends UK "ai receptionist" growing since August 2026, with a breakout for "nhs england ai receptionist advice". Angle: calls, bookings, handover to a person, privacy and consent. Slug: `ai-receptionists-for-small-businesses`. Hero photo (already in the repo): `src/assets/blog/ai-receptionists-for-small-businesses/ai-receptionists-for-small-businesses-hero.jpg`; imageAlt: A smiling woman wearing a headset takes notes at her desk while a colleague works behind her.~~ published 2026-12-17
 44. ~~Tue 15 Dec — 3D and Interactive Websites: When They Help and When They Get in the Way (Website Design and Development; websites). Evidence: Search Console "3d website templates" is the site's top click query (8 clicks, position 8.6), plus "spatial ui" position 9. Cover speed, accessibility and mobile. Link the templates gallery at /templates/ if relevant. Slug: `three-d-and-interactive-websites`. Hero photo (already in the repo): `src/assets/blog/three-d-and-interactive-websites/three-d-and-interactive-websites-hero.jpg`; imageAlt: A woman working on a detailed 3D model on a desktop monitor.~~ published 2026-12-18
-45. Wed 16 Dec — Can AI Build Your App? What AI App Builders Do Well and Where They Stop (Mobile App Development; mobile-apps). Evidence: Google Trends UK breakouts "base44" and "emergent ai website builder"; "vibe coding" steady. Angle: prototypes vs store-ready apps, accounts, data, App Store review. Must not repeat item 38. Slug: `can-ai-build-your-app`. Hero photo (already in the repo): `src/assets/blog/can-ai-build-your-app/can-ai-build-your-app-hero.jpg`; imageAlt: A hand holding a smartphone showing an app screen over hand-drawn app sketches on paper.
+45. ~~Wed 16 Dec — Can AI Build Your App? What AI App Builders Do Well and Where They Stop (Mobile App Development; mobile-apps).~~ published 2026-12-19. Evidence: Google Trends UK breakouts "base44" and "emergent ai website builder"; "vibe coding" steady. Angle: prototypes vs store-ready apps, accounts, data, App Store review. Must not repeat item 38. Slug: `can-ai-build-your-app`. Hero photo (already in the repo): `src/assets/blog/can-ai-build-your-app/can-ai-build-your-app-hero.jpg`; imageAlt: A hand holding a smartphone showing an app screen over hand-drawn app sketches on paper.
 
 Daily batch 2 — researched 2026-12-14 by the owner with Claude (Search Console, last 28 days to 12 Dec 2026, and Google Trends UK, past 3 and 12 months). Dates are the planned order only; always publish with the run's own date. Refresh the queue at least four days before it runs out (next refresh due by 29 Dec 2026).
 
