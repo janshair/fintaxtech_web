@@ -40,12 +40,16 @@ describe('website template registry and discovery', () => {
     for (const { route } of [
       motionGallery,
       threeDGallery,
-      ...allTemplates,
+      ...allTemplates.filter((t) => !t.noindex),
       ...motionIndustryPages,
       ...threeDIndustryPages,
     ]) {
       expect(indexablePaths.filter((path) => path === route)).toHaveLength(1);
       expect(seoPages[route]?.canonical ?? route).toBe(route);
+    }
+    for (const { route } of allTemplates.filter((t) => t.noindex)) {
+      expect(indexablePaths).not.toContain(route);
+      expect(seoPages[route].noindex).toBe(true);
     }
     for (const { route } of [...placeholderTemplates, ...landingTemplates, barberRedirect]) {
       expect(indexablePaths).not.toContain(route);
@@ -1125,5 +1129,71 @@ describe('landing page website template', () => {
     );
     const identity = readFileSync(`public${c.route}identity.js`, 'utf8');
     expect(identity).not.toMatch(/innerHTML|localStorage|sessionStorage|fetch\(/);
+  });
+});
+
+describe('3D roofer demonstration', () => {
+  const roofing = threeDTemplates.find((t) => t.id === 'roofing-22')!;
+  const route = roofing.route;
+  const page = readFileSync(`src/pages${route}index.astro`, 'utf8');
+  const runtime = ['page', 'controller', 'scene', 'sketch', 'views', 'faults', 'rain']
+    .map((f) => readFileSync(`src/pages${route}_runtime/${f}.ts`, 'utf8'))
+    .join('\n');
+  it('takes the next globally unique number, joins the 3D gallery and stays out of search', () => {
+    expect(Number(roofing.id.split('-').at(-1))).toBe(22);
+    expect(route).toBe('/templates/website/3d/roofing-22/');
+    expect(roofing.noindex).toBe(true);
+    expect(indexablePaths).not.toContain(route);
+    expect(page).toContain('name="robots" content="noindex,follow"');
+  });
+  it('ships a light still for every roof, fault and layer view, and licensed fonts', () => {
+    const files = ['preview', 'hero', 'hero-s', 'card', 'window'];
+    for (const kind of ['slate', 'tile', 'flat']) files.push(`${kind}-rain`, `${kind}-sun`, `layers-${kind}`);
+    for (const fault of ['slip', 'gutter', 'flashing', 'moss']) files.push(`${fault}-before`, `${fault}-after`);
+    for (const file of files) {
+      expect(statSync(`public${route}${file}.webp`).size).toBeGreaterThan(1000);
+      expect(statSync(`public${route}${file}.webp`).size).toBeLessThanOrEqual(135_000);
+    }
+    for (const font of ['dela-gothic-one', 'work-sans', 'covered-by-your-grace'])
+      expect(existsSync(`public${route}fonts/OFL-${font}.txt`), font).toBe(true);
+    expect(existsSync(`public${route}three-LICENSE.txt`)).toBe(true);
+  });
+  it('has honest demo content: no prices, promises, claims, schemes or brands', async () => {
+    const mod = await import('../src/content/roofing-demo');
+    expect(mod.services).toHaveLength(7);
+    expect(mod.areas).toHaveLength(7);
+    expect(mod.faults.map((f) => f.id)).toEqual(['slip', 'gutter', 'flashing', 'moss']);
+    expect(mod.layers.flat.map((l) => l.id)).toEqual(['membrane', 'insulation', 'vapour', 'deck', 'joists']);
+    // A number from Ofcom's drama range, as the brief asks.
+    expect(mod.roofingDemo.phone.tel).toBe('01632960123');
+    for (const hook of ['hero', 'services', 'layers', 'book', 'card', 'contact'])
+      expect(page).toContain(`data-capture="${hook}"`);
+    for (const anchor of ['hero', 'services', 'layers', 'book']) expect(page).toContain(`data-anchor="${anchor}"`);
+    expect(page).toContain('Demo: nothing is booked.');
+    expect(page).toContain('Nothing is uploaded.');
+    expect(page).toContain('<p>{websiteDemoNotice}</p>');
+    expect(page).toContain('<DemoStrip number="22">');
+    expect(page).not.toMatch(/<form[^>]*action=/);
+    expect(page + runtime).not.toMatch(/fetch\(|XMLHttpRequest|sendBeacon|FormData/);
+    // Every booking button opens the one flow.
+    expect(page.match(/data-book/g)!.length).toBeGreaterThanOrEqual(3);
+    expect(page).not.toMatch(/data-book[^>]*href="#(?!book)/);
+    const content = page + JSON.stringify(mod);
+    expect(content).not.toMatch(
+      /£|\$\d|\bprices?\b|free (quote|survey)|24\/7|same day|\bhours\b|guarantee|warrant|insur(ed|ance)|accredited|approved|\bawards?\b|\breviews?\b|\d+ years|since \d{4}|storm-proof|never leak|your \w+ here|\bexample/i,
+    );
+    expect(content).not.toMatch(
+      /NFRC|CompetentRoofer|TrustMark|Which\?|Checkatrade|Velux|Marley|Redland|Sandtoft|Firestone/i,
+    );
+    expect(content).not.toMatch(
+      /elevate|unleash|seamless|journey|trusted experts|solutions|peace of mind|no job too small|second to none|next level|look no further/i,
+    );
+  });
+  it('never opens the name dialog by itself and personalises the hero, sign and slate', () => {
+    expect(page).toContain('src="/templates/website/3d/_shared/name-dialog.js"');
+    expect(page).toMatch(/class="lead">\s*<strong data-business>/);
+    expect(page).toMatch(/data-card[^>]*>[\s\S]*data-business/);
+    expect(runtime).not.toMatch(/name-dialog|showModal|#change-name/);
+    expect(runtime).toMatch(/setName\(/);
   });
 });

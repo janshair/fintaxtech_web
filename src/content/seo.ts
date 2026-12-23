@@ -138,9 +138,9 @@ export const seoPages: Record<string, PageSEO> = {
     description: placeholderGallery.description,
   },
   ...Object.fromEntries(
-    allTemplates.map(({ route, seoTitle, seoDescription }) => [
+    allTemplates.map(({ route, seoTitle, seoDescription, noindex }) => [
       route,
-      { title: seoTitle, description: seoDescription },
+      { title: seoTitle, description: seoDescription, noindex },
     ]),
   ),
   ...Object.fromEntries(

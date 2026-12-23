@@ -182,6 +182,23 @@ const industries: Record<string, IndustryCopy> = {
       'A brief that captures deliverables, intended channels and timing',
     ],
   },
+  'roofing-22': {
+    slug: 'roofers',
+    title: '3D Website Design for Roofers',
+    description:
+      'Plan a FinTaxTech roofing website with a 3D roof that explains common problems, a clear list of the work you take on and a roof inspection enquiry.',
+    intro:
+      'FinTaxTech can build a roofing website that shows customers what goes wrong with a roof, explains the work in plain words and helps them tell you where the problem is.',
+    demo: 'Tingle & Batten shows a cut-away roof in the rain. Visitors mend a slipped slate, pull the roof apart layer by layer, then mark where they think the problem is and request a sample inspection visit.',
+    question: 'How can a roofing website help customers describe a leak?',
+    answer:
+      'Let them point at a picture of a roof and say what they have noticed. That gives you the area, the roof type and the urgency before you call. Confirm the cause with an inspection, because water often shows up away from where it gets in.',
+    scope: [
+      'Pages for repairs, new roofs, flat roofs, gutters and chimney work',
+      'An interactive roof that explains the layers and common faults',
+      'An inspection enquiry with the roof type, problem area and urgency',
+    ],
+  },
 };
 
 export const threeDIndustryPages = threeDTemplates.map((template) => {

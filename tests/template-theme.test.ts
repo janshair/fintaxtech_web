@@ -26,6 +26,7 @@ import { THEME as garden } from '../src/content/garden-demo';
 import { THEME as accounts } from '../src/content/accounts-demo';
 import { THEME as joinery } from '../src/content/joinery-demo';
 import { THEME as design } from '../src/content/design-demo';
+import { THEME as roofing } from '../src/content/roofing-demo';
 const themes = {
   'barber-01': barber,
   'tailoring-02': tailoring,
@@ -45,6 +46,7 @@ const themes = {
   'accounts-19': accounts,
   'joinery-20': joinery,
   'design-21': design,
+  'roofing-22': roofing,
 };
 
 describe('build-time template colours', () => {
@@ -55,7 +57,7 @@ describe('build-time template colours', () => {
       expect(result.accent).toBe(templatePalettes[id as TemplateID].accent);
       for (const original of Object.keys(templatePalettes[id as TemplateID].tones))
         expect(result.variables['--tone-' + original.slice(1)]).toBe(original);
-      const route = ['juice-bar-05', 'kitchens-13', 'pasta-14', 'repairs-15', 'driving-16', 'consulting-17', 'garden-18', 'accounts-19', 'joinery-20', 'design-21'].includes(id) ? '3d' : 'motion';
+      const route = ['juice-bar-05', 'kitchens-13', 'pasta-14', 'repairs-15', 'driving-16', 'consulting-17', 'garden-18', 'accounts-19', 'joinery-20', 'design-21', 'roofing-22'].includes(id) ? '3d' : 'motion';
       const page = readFileSync(`src/pages/templates/website/${route}/${id}/index.astro`, 'utf8');
       expect(page).toContain(`templateTheme('${id}', THEME)`);
       expect(page).toContain('style={theme.style}');

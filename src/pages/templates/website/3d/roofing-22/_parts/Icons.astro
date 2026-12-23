@@ -1,0 +1,83 @@
+---
+// Line drawings for Tingle & Batten, drawn for this template.
+---
+
+<svg class="sprite" width="0" height="0" aria-hidden="true">
+  <defs>
+    <!-- Chalk on a rough face: edges wander and the grain shows through. -->
+    <filter id="chalk" x="-2%" y="-10%" width="104%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="4" result="grain"></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.4" result="rough"></feDisplacementMap>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 -5.5 0 0 3.75" result="holes"></feColorMatrix>
+      <feComposite in="rough" in2="holes" operator="in"></feComposite>
+    </filter>
+    <filter id="chalk-fine" x="-2%" y="-4%" width="104%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="9" result="grain"></feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.3" result="rough"></feDisplacementMap>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 -3.6 0 0 2.9" result="holes"></feColorMatrix>
+      <feComposite in="rough" in2="holes" operator="in"></feComposite>
+    </filter>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"></path></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"></path></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M5 9a8 8 0 1 1-1 5M5 4v5h5"></path></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"></path></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8.3 18.8z"></path><path d="M9 10h6M9 13.5h4"></path></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"></path></symbol>
+    <symbol id="i-turn" viewBox="0 0 44 20"><path d="M8 4c-10 5-4 12 14 12s24-7 14-12M8 4l-5-1M8 4L6 9M36 4l5-1M36 4l2 5"></path></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"></path><circle cx="12" cy="13" r="3.5"></circle></symbol>
+    <symbol id="w-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"></path></symbol>
+    <symbol id="w-rain" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1 .4-8 5.5 5.5 0 0 1 10.4 1.6A3.3 3.3 0 0 1 17.5 14"></path><path d="M9 13l-1.5 4M13 13l-2.5 7M17 15l-1.2 3"></path></symbol>
+    <symbol id="w-wind" viewBox="0 0 24 24"><path d="M3 9h11a2.7 2.7 0 1 0-2.5-3.7M3 13h15.5a2.6 2.6 0 1 1-2.4 3.6M3 17h8"></path></symbol>
+
+    <!-- Repairs and leaks: a slate out of line, and the drip it lets in. -->
+    <symbol id="s-repairs" viewBox="0 0 96 64">
+      <path d="M6 14h84M6 14v18M27 14v18M48 14v18M69 14v18M90 14v18"></path>
+      <path d="M6 32h31M66 32h24M16 32v18M80 32v18M6 50h30M66 50h24"></path>
+      <path d="M40 27l22 4-3 25-22-4z"></path>
+      <path d="M50 58.5c-2 2.6-2 5 0 5s2-2.4 0-5" class="fill"></path>
+    </symbol>
+    <!-- New roofs: courses going on over bare battens. -->
+    <symbol id="s-new" viewBox="0 0 96 64">
+      <path d="M22 8h70L74 56H4z"></path>
+      <path d="M18 18h70M13.5 28h70M9 40h26M46 40h34M41 28l-6 12-5 16M58 28l-4.5 12M75 28l-4 12M30 18l-4 10M48 18l-4 10M66 18l-4 10M53 40l-6 16M66 40l-6 16"></path>
+      <path d="M8 45h22M6 50h22"></path>
+    </symbol>
+    <!-- Flat roofs: an extension with its slight fall, and the water leaving. -->
+    <symbol id="s-flat" viewBox="0 0 96 64">
+      <path d="M8 6v54M16 6v13M8 6h8M8 22l76 6v7L8 30M84 35v25M8 60h80M28 60V42h16v18M56 42h16v10H56z"></path>
+      <path d="M28 15l24 3M46 13l6 5-7 3"></path>
+    </symbol>
+    <!-- Gutters: the section through the eaves. -->
+    <symbol id="s-gutters" viewBox="0 0 96 64">
+      <path d="M4 6l44 25M4 14l40 23M44 31v18M50 31v18M44 49H20v5h30v-5"></path>
+      <path d="M54 34a14 14 0 0 0 28 0M54 34h-4M82 34v-2.5M66 48v14M72 48v14"></path>
+      <path d="M57 37c7-3 14 3 22 0"></path>
+    </symbol>
+    <!-- Chimneys: brick, with the lead stepped up the side. -->
+    <symbol id="s-chimneys" viewBox="0 0 96 64">
+      <path d="M6 60L90 24M34 48V10h32v24M30 10h40V4H30z"></path>
+      <path d="M34 19h32M34 28h32M50 10v9M42 19v9M58 19v9M50 28v13"></path>
+      <path d="M34 48V38h8v-4h8v-4h8v-4h8v8M26 52l8-14M74 31l-8-5"></path>
+    </symbol>
+    <!-- Roof windows: open a little, in its flashing. -->
+    <symbol id="s-windows" viewBox="0 0 96 64">
+      <path d="M4 56L30 8h62L70 56z"></path>
+      <path d="M38 18h26L52 46H25z"></path>
+      <path d="M38 18l30-6-12 26-4 8M42 23h15l-7 17H33"></path>
+      <path d="M20 26h8M16 34h9M12 42h9M68 34h12M65 42h12"></path>
+    </symbol>
+    <!-- Moss: clumps on the courses and a stiff brush. -->
+    <symbol id="s-moss" viewBox="0 0 96 64">
+      <path d="M4 22h50M4 38h44M4 54h88M20 22v16M38 22v16M12 38v16M29 38v16M46 38v16M64 46v8M80 46v8"></path>
+      <path d="M7 38c0-5 5-7 8-4 2-4 8-3 8 1 3-2 6 0 6 3M15 54c0-4 4-6 7-3 2-4 8-3 8 3" class="fill"></path>
+      <path d="M58 33l24-13 4 7-24 13zM66 28L88 4M60 36l-4 8M65 39l-3 8M71 36l-2 8M77 33l-2 8M83 29l-1 8"></path>
+    </symbol>
+
+    <symbol id="p-terraced" viewBox="0 0 64 40"><path d="M2 38V16h60v22zM2 16L6 7h52l4 9M22 16v22M42 16v22M9 38v-9h5v9M29 38v-9h5v9M49 38v-9h5v9M20 7V3h5v4M40 7V3h5v4"></path></symbol>
+    <symbol id="p-semi" viewBox="0 0 64 40"><path d="M8 38V18h48v20zM4 18L16 5h32l12 13zM32 18v20M14 38v-9h6v9M44 38v-9h6v9M29 5V2h6v3M24 23h4v5h-4zM36 23h4v5h-4z"></path></symbol>
+    <symbol id="p-detached" viewBox="0 0 64 40"><path d="M14 38V19h36v19zM10 19L32 4l22 15M28 38V28h8v10M19 24h6v5h-6zM39 24h6v5h-6zM42 11V5h5v9"></path></symbol>
+    <symbol id="p-bungalow" viewBox="0 0 64 40"><path d="M8 38V25h48v13zM3 25l11-11h36l11 11zM28 38v-9h7v9M14 29h8v5h-8zM42 29h8v5h-8z"></path></symbol>
+    <symbol id="p-extension" viewBox="0 0 64 40"><path d="M6 38V16h26v22zM2 16L19 4l17 12M32 26l28 2v3l-28-2M58 31v7H32M39 38v-5h12v5M12 21h6v6h-6zM21 21h6v6h-6z"></path></symbol>
+    <symbol id="p-garage" viewBox="0 0 64 40"><path d="M12 38V18h40v20zM8 18v-5h48v5zM18 38V24h28v14M18 29h28M18 33.5h28"></path></symbol>
+  </defs>
+</svg>

@@ -331,6 +331,21 @@ export const templatePalettes = {
       '--on-accent-121212': ['accent', '#121212'],
     },
   },
+  'roofing-22': {
+    brand: '#1e272b',
+    accent: '#c9d64a',
+    paper: '#f4f3ea',
+    dark: false,
+    // Tints are mixed in CSS with color-mix(), so only the primaries are authored.
+    tones: {
+      '#1e272b': 'brand',
+      '#c9d64a': 'accent',
+    },
+    foregrounds: {
+      '--on-brand-f4f3ea': ['brand', '#f4f3ea'],
+      '--on-accent-1e272b': ['accent', '#1e272b'],
+    },
+  },
   'joinery-20': {
     brand: '#26231f',
     accent: '#8c2a21',

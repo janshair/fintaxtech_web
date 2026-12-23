@@ -1,0 +1,22 @@
+---
+// The weather switch. It appears beside two views of the same roof; both stay
+// in step.
+const kinds = [
+  ['sun', 'Sun'],
+  ['rain', 'Rain'],
+  ['wind', 'Wind'],
+];
+---
+
+<div class="weather" role="group" aria-label="Weather">
+  {
+    kinds.map(([id, label]) => (
+      <button type="button" data-weather={id} aria-pressed={id === 'rain' ? 'true' : 'false'}>
+        <svg aria-hidden="true">
+          <use href={`#w-${id}`} />
+        </svg>
+        {label}
+      </button>
+    ))
+  }
+</div>

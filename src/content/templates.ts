@@ -7,6 +7,8 @@ export interface MotionTemplate {
   preview: { src: string; alt: string; width: number; height: number };
   seoTitle: string;
   seoDescription: string;
+  // Keep this demo out of search results; the gallery still links to it.
+  noindex?: boolean;
   // Motion templates: the trade named in their neutral link preview.
   trade?: string;
 }
@@ -395,6 +397,24 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     seoTitle: 'Kern & Cut — Graphic designer and video editor website demo by FinTaxTech',
     seoDescription:
       'Preview a 3D website demo for a fictional design studio. Try the interactive brand block, watch a short edit and explore the sample project brief.',
+  },
+  {
+    id: 'roofing-22',
+    name: 'Tingle & Batten',
+    industry: 'Roofers',
+    description:
+      'Wet slate, chalk and lichen. One cut-away roof in the rain: mend the slipped slate, pull it apart layer by layer, then chalk a cross where it leaks and book a look.',
+    route: '/templates/website/3d/roofing-22/',
+    preview: {
+      src: '/templates/website/3d/roofing-22/preview.webp',
+      alt: 'Tingle & Batten roofing demo: “Drips here. Leaks up there.” beside a 3D cut-away slate roof in the rain, with one slipped slate and a drip into a bucket.',
+      width: 1200,
+      height: 900,
+    },
+    seoTitle: 'Tingle & Batten — Roofer website demo by FinTaxTech',
+    seoDescription:
+      'Preview a 3D website demo for a fictional roofer. Mend a slipped slate, pull the roof apart layer by layer and try a sample roof inspection booking.',
+    noindex: true,
   },
 ];
 // Use the same descriptive heading on catalogue cards and their structured data.

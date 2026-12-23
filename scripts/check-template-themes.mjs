@@ -26,6 +26,7 @@ const files = {
   'accounts-19': 'accounts',
   'joinery-20': 'joinery',
   'design-21': 'design',
+  'roofing-22': 'roofing',
 };
 const originals = new Map();
 await mkdir(out, { recursive: true });
@@ -70,7 +71,7 @@ try {
       await page.goto(
         origin +
           '/templates/website/' +
-          ({ 'juice-bar-05': '3d', 'kitchens-13': '3d', 'pasta-14': '3d', 'repairs-15': '3d', 'driving-16': '3d', 'consulting-17': '3d', 'garden-18': '3d', 'accounts-19': '3d', 'joinery-20': '3d', 'design-21': '3d', 'placeholder-11': 'placeholder', 'landing-12': 'landing' }[id] ??
+          ({ 'juice-bar-05': '3d', 'kitchens-13': '3d', 'pasta-14': '3d', 'repairs-15': '3d', 'driving-16': '3d', 'consulting-17': '3d', 'garden-18': '3d', 'accounts-19': '3d', 'joinery-20': '3d', 'design-21': '3d', 'roofing-22': '3d', 'placeholder-11': 'placeholder', 'landing-12': 'landing' }[id] ??
             'motion') +
           '/' +
           id +

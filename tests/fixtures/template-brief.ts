@@ -652,6 +652,25 @@ const fixtures: Record<
     },
     files: ['Finished work you have permission to show (up to 8)', 'A photo of you or your studio'],
   },
+  'roofing-22': {
+    name: 'Up & Over Roofing',
+    answers: {
+      roofingServicesSource: ownWords,
+      roofingVisits: 'We come and look, then write down what we found',
+    },
+    rows: {
+      roofingServices: [
+        { label: 'Leaks', line: 'We find where it  gets in.' },
+        { label: 'New roofs', line: 'Stripped back and done again.' },
+        { label: 'Flat roofs', line: 'Extensions, garages and dormers.' },
+        { label: 'Gutters', line: 'Cleared, mended or replaced.' },
+        { label: 'Chimneys', line: 'Lead, pointing and pots.' },
+        { label: 'Roof windows', line: 'Fitted and flashed in.' },
+        { label: 'Moss', line: 'Brushed off by hand.' },
+      ],
+    },
+    files: ['Photos of roofs you’ve worked on (up to 8)', 'Photos of you, your team or the van'],
+  },
 
 };
 export const templateIds = Object.keys(fixtures);
