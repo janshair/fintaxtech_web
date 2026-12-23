@@ -37,6 +37,14 @@ export const customSoftwareService = {
     'FinTaxTech is a software company in Dundee. We build tools around the way your team works, so records, approvals and reporting sit in one place instead of across spreadsheets, inboxes and separate apps.',
 };
 
+export const fintechSoftware = {
+  title: 'Financial technology (fintech) in Dundee',
+  description:
+    'FinTaxTech develops software for financial workflows from Dundee, including Safos, our published invoice and receipt app. We can also design custom document workflows, reporting tools and integrations for businesses.',
+  href: '/services/#offering-custom-software',
+  linkLabel: 'Explore fintech software development',
+};
+
 export const mobileAppService = {
   route: '/services/mobile-apps/',
   name: 'Mobile App Development',

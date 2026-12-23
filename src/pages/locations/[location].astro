@@ -87,10 +87,10 @@ const localServices = serviceLocationPages.filter((page) => page.location === lo
               </p>
               <h3>Explore services in {location.name}</h3>
               <ul class="location-services">
-                {localServices.map(({ service, path }) => (
+                {localServices.map(({ service, path, evidence }) => (
                   <li>
                     <a class="text-link" href={path}>
-                      {servicePages[service].name}
+                      {evidence?.pageHeading ?? servicePages[service].name}
                     </a>
                   </li>
                 ))}

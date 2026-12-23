@@ -19,6 +19,12 @@ const subjects: Record<ServiceId, string> = {
   'ai-automation': 'AI Automation',
   branding: 'Branding Agency',
 };
+const targetHeadings: Record<string, string> = {
+  '/services/websites/dundee/': 'Web Design and Development in Dundee',
+  '/services/branding/dundee/': 'Logo Design and Branding in Dundee',
+  '/services/mobile-apps/wolverhampton/': 'Mobile App Development in Wolverhampton',
+  '/services/mobile-apps/scotland/': 'Mobile App Development in Scotland',
+};
 
 describe('service location pages', () => {
   it('uses the four existing canonical service routes and a variant for each canonical location', () => {
@@ -44,9 +50,7 @@ describe('service location pages', () => {
             ? `${location.name} Businesses`
             : `Businesses Across ${location.name}`;
         expect(page.heading).toBe(
-          service === 'mobile-apps' && location.slug === 'scotland'
-            ? 'Mobile App Development in Scotland'
-            : `${subjects[service]} for ${audience}`,
+          targetHeadings[path] ?? `${subjects[service]} for ${audience}`,
         );
         expect(page.intro).toMatch(/deliver projects remotely/);
         expect(page.description).toContain(location.name);
@@ -78,12 +82,15 @@ describe('service location pages', () => {
     const evidenced = serviceLocationPages.filter(({ evidence }) => evidence?.indexingReason);
     expect(evidenced.map(({ path }) => path)).toEqual([
       '/services/websites/london/',
+      '/services/websites/dundee/',
       '/services/websites/scotland/',
+      '/services/mobile-apps/wolverhampton/',
       '/services/mobile-apps/scotland/',
       '/services/ai-automation/scotland/',
+      '/services/branding/dundee/',
       '/services/branding/scotland/',
     ]);
-    const scotland = evidenced[2];
+    const scotland = serviceLocationFromPath('/services/mobile-apps/scotland/')!;
     expect(evidenced[0].evidence?.paragraphs.join(' ')).toContain('postcode coverage checker');
     expect(scotland.evidence?.paragraphs.join(' ')).toContain(
       'Metoni and Safos are products FinTaxTech built and published.',

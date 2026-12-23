@@ -4,7 +4,7 @@ import { mobileAppGallery } from '../content/mobile-app-templates';
 import { industryDirectory } from '../content/automation-industries';
 import { brandingGallery, logoGallery } from '../content/branding-gallery';
 import { locationFromPath } from '../content/locations';
-import { scotlandLinks, serviceLocationFromPath, servicePages } from '../content/service-locations';
+import { serviceLocationFromPath, servicePages } from '../content/service-locations';
 import { company, homepageFaqs, ui } from '../content/site';
 import { seoPages } from '../content/seo';
 import { publicProfiles } from '../content/social';
@@ -112,7 +112,15 @@ export function structuredData(
   const clientProject = path === featuredWork.route ? featuredWork : undefined;
   const isShowcaseIndex = path === showcaseIndex.route;
   const isThreeDGallery = path === threeDGallery.route;
-  const isScotlandAppService = path === scotlandLinks['mobile-apps'].href;
+  const evidencePages = new Set<string>([metoni.route, safos.route, featuredWork.route]);
+  const mentionedPages = [
+    ...new Set(
+      (serviceLocation?.evidence?.links ?? [])
+        .map(({ href }) => new URL(href, company.url).pathname)
+        .filter((href) => evidencePages.has(href)),
+    ),
+  ];
+  if (path === '/' || path === '/services/') mentionedPages.push(safos.route);
   const isPricing = path === '/pricing/';
   const pageFaqs =
     path === motionGallery.route
@@ -210,10 +218,10 @@ export function structuredData(
           ? { mainEntity: [{ '@id': url + '#client-projects' }, { '@id': url + '#kits' }] }
           : {}),
         ...(isThreeDGallery ? { mainEntity: { '@id': url + '#templates' } } : {}),
-        ...(isScotlandAppService
+        ...(mentionedPages.length
           ? {
-              mentions: [metoni, safos].map((app) => ({
-                '@id': absoluteURL(app.route + '#webpage'),
+              mentions: mentionedPages.map((route) => ({
+                '@id': absoluteURL(route + '#webpage'),
               })),
             }
           : {}),

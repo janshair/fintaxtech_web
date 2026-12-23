@@ -31,6 +31,21 @@ export const scotlandLinks: Record<ServiceId, { href: string; label: string }> =
   branding: scotlandLink(brandingService.route, 'branding and design'),
 };
 
+export const localServiceLinks = {
+  dundeeWebsite: {
+    href: `${websiteService.route}dundee/`,
+    label: 'Web design and development in Dundee',
+  },
+  dundeeLogo: {
+    href: `${brandingService.route}dundee/`,
+    label: 'Logo design and branding in Dundee',
+  },
+  wolverhamptonApp: {
+    href: `${mobileAppService.route}wolverhampton/`,
+    label: 'App development in Wolverhampton',
+  },
+};
+
 interface LocalEvidence {
   title: string;
   pageHeading?: string;
@@ -43,6 +58,41 @@ interface LocalEvidence {
 
 const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvidence>>>> = {
   websites: {
+    dundee: {
+      pageHeading: 'Web Design and Development in Dundee',
+      title: 'Websites built around how Dundee businesses get enquiries',
+      paragraphs: [
+        'FinTaxTech is a web design and web development company based in Dundee. We build responsive websites for local businesses, from service pages and booking enquiries to ecommerce, content management and custom web applications. Projects are designed and delivered remotely from our Dundee base.',
+        'See how we brought branding, postcode coverage and a guided WhatsApp enquiry together for Ask Appliance Repairs, a client serving London and Surrey. A Dundee trades business can apply the same principles to its own areas of coverage and enquiry process. Our interactive website templates also let businesses try sample designs with their own name.',
+      ],
+      links: [
+        { href: featuredWork.route, label: 'See the Ask Appliance Repairs website project' },
+        { href: '/templates/website/motion/', label: 'Try animated websites for service businesses' },
+        { href: '/templates/website/3d/', label: 'Explore interactive 3D website templates' },
+        { href: '/estimate/website/', label: 'Get an indicative website estimate' },
+      ],
+      questions: [
+        {
+          question: 'How much does web design and development cost in Dundee?',
+          answer:
+            'The price depends on pages, design, content, booking or ecommerce features, and any integrations. Our website estimate calculator helps you define the scope. We agree the final deliverables, price and timing in a written proposal.',
+        },
+        {
+          question: 'Can you build a website that helps customers find my Dundee business?',
+          answer:
+            'Yes. We plan clear service pages, areas served, mobile-friendly layouts and search-friendly titles and headings around your actual business. We can include enquiry forms, appointment requests or postcode checks and help you connect your website to the tools you use.',
+        },
+        {
+          question: 'Can you redesign an existing website and preserve its search visibility?',
+          answer:
+            'Yes. We review the existing pages and agree which URLs and content to retain, where redirects are needed and how the redesigned site will be tested. We also agree hosting, handover and any ongoing maintenance before the work starts.',
+        },
+      ],
+      description:
+        'Web design and web development in Dundee. Explore our published website project, interactive templates and indicative estimates for your business.',
+      indexingReason:
+        'The Dundee website page connects a published client project with local service-area planning, interactive demos and website estimates.',
+    },
     london: {
       title: 'Help London customers check where you work',
       paragraphs: [
@@ -80,6 +130,41 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
     },
   },
   'mobile-apps': {
+    wolverhampton: {
+      pageHeading: 'Mobile App Development in Wolverhampton',
+      title: 'Custom apps for Wolverhampton businesses and founders',
+      paragraphs: [
+        'FinTaxTech develops custom iOS and Android apps for businesses in Wolverhampton, working remotely from Dundee. A trade or field service business might need job records and photographs on site, while a retailer or service provider might need a customer app for repeat orders or appointment requests. We agree the essential workflow and any existing systems the app needs to connect to.',
+        'Try our published apps, Metoni and Safos, to see examples of the software we build. Metoni records workouts on the device and works offline. Safos manages client details and creates branded invoice PDFs. Both are available on the App Store and Google Play.',
+      ],
+      links: [
+        { href: metoni.route, label: 'Explore Metoni and its offline workflow' },
+        { href: safos.route, label: 'Explore Safos and its invoice workflow' },
+        { href: '/estimate/mobile/', label: 'Get an indicative mobile app development estimate' },
+        { href: '/blog/mobile-app-requirements-checklist/', label: 'Prepare your app development requirements' },
+      ],
+      questions: [
+        {
+          question: 'Can I work with FinTaxTech on an app in Wolverhampton?',
+          answer:
+            'Yes. We deliver projects remotely from our Dundee base, with a 30-minute Google Meet consultation to discuss your app requirements. We agree the scope, review milestones, testing and handover arrangements before development starts.',
+        },
+        {
+          question: 'How much does app development cost in Wolverhampton?',
+          answer:
+            'Our estimate calculator provides an indicative breakdown by platform, screens, features and integrations. We assess backend work, accounts, data handling and testing before preparing a written proposal with an agreed price and timeline.',
+        },
+        {
+          question: 'Can you develop an app for engineers, drivers or staff who work offline?',
+          answer:
+            'Yes. We can plan on-device storage and an offline workflow around the tasks your staff need to complete. If multiple users share data, we agree what synchronises when a connection returns and how changes are handled.',
+        },
+      ],
+      description:
+        'Mobile app development in Wolverhampton for iOS and Android, delivered remotely by Dundee-based FinTaxTech. Explore our apps and get an estimate.',
+      indexingReason:
+        'The Wolverhampton app page explains remote delivery, field and customer workflows, published product evidence and indicative development estimates.',
+    },
     scotland: {
       pageHeading: 'Mobile App Development in Scotland',
       title: 'Scottish app developers with published iOS and Android apps',
@@ -165,6 +250,41 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
     },
   },
   branding: {
+    dundee: {
+      pageHeading: 'Logo Design and Branding in Dundee',
+      title: 'Custom logo design for Dundee businesses',
+      paragraphs: [
+        'FinTaxTech designs logos and visual identities from its base in Dundee. We help new and established businesses decide how their logo needs to work across websites, van graphics, signs, invoices, workwear and social media. We agree the brand direction, concepts and revision rounds before design begins.',
+        'Explore the logo and brand guidelines we created for Ask Appliance Repairs, a client working in London and Surrey. The identity uses consistent colours and typography across business materials and its website. Dundee businesses can compare logo styles in our gallery and prepare a brief around their own audience, message and practical requirements.',
+      ],
+      links: [
+        { href: `${featuredWork.route}#ask-appliance-brand`, label: 'See a published logo and brand identity project' },
+        { href: '/templates/branding/logo/', label: 'Compare logo design styles' },
+        { href: '/estimate/branding/', label: 'Get an indicative logo and branding estimate' },
+        { href: '/blog/how-to-write-a-logo-design-brief/', label: 'Prepare your logo design brief' },
+      ],
+      questions: [
+        {
+          question: 'Can I commission a logo design for my Dundee business?',
+          answer:
+            'Yes. FinTaxTech offers logo design and broader brand identity projects. We discuss your business name, audience, intended uses and preferred styles, then agree concepts, revision rounds and deliverables in a proposal.',
+        },
+        {
+          question: 'How much does logo design cost in Dundee?',
+          answer:
+            'The cost depends on whether you need a logo, a visual identity or a wider set of brand guidelines and graphics. Use our branding estimate calculator to explore the options. The final price depends on the agreed scope.',
+        },
+        {
+          question: 'Which logo files will I receive?',
+          answer:
+            'We agree the file formats and logo variants your business needs. Typical uses include vector artwork for scaling, transparent PNG files for digital use and suitable PDF files for suppliers. We confirm the final deliverables and ownership terms before work begins.',
+        },
+      ],
+      description:
+        'Logo design and branding in Dundee. Explore a published brand identity project, compare logo styles and get an indicative estimate from FinTaxTech.',
+      indexingReason:
+        'The Dundee logo page demonstrates real identity work, compares practical logo applications and guides businesses to the design brief and estimate.',
+    },
     london: {
       title: 'A recognisable identity across local search and customer materials',
       paragraphs: [

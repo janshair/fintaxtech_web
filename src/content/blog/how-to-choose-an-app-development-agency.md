@@ -139,6 +139,6 @@ We design and build new mobile apps and complete rebuilds for iOS and Android, i
 
 If you are comparing agencies and would like to talk through your brief, we are happy to help, and to tell you honestly whether we are the right fit.
 
-For businesses and founders in Scotland, our [mobile app development in Scotland](/services/mobile-apps/scotland/) page sets out how we work from Dundee, with published iOS and Android apps you can try.
+Explore our [mobile app development in Scotland](/services/mobile-apps/scotland/) and [app development in Wolverhampton](/services/mobile-apps/wolverhampton/) pages for examples of published iOS and Android apps and how we work remotely from Dundee.
 
 **[Discuss your app project →](/enquiry/?service=mobile-apps)**

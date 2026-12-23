@@ -13,6 +13,8 @@ import { company } from '../../src/content/site';
 
 const representatives = [
   '/services/websites/dundee/',
+  '/services/branding/dundee/',
+  '/services/mobile-apps/wolverhampton/',
   '/services/websites/london/',
   '/services/websites/perth/',
   '/services/mobile-apps/scotland/',
@@ -169,6 +171,38 @@ test('Scotland app development has product evidence and links from both parent p
   ]) {
     const linked = [...elements(parse(await (await request.get(route)).text()))];
     expect(linked.some((node) => node.tagName === 'a' && attr(node, 'href') === path), route).toBe(true);
+  }
+});
+
+test('the three priority local services publish useful answers and linked evidence', async ({
+  request,
+}) => {
+  for (const [path, guide, estimate, references] of [
+    ['/services/websites/dundee/', '/blog/small-business-website-quotes-vary/', '/estimate/website/', ['/work/client-01/']],
+    ['/services/branding/dundee/', '/blog/how-to-write-a-logo-design-brief/', '/estimate/branding/', ['/work/client-01/']],
+    ['/services/mobile-apps/wolverhampton/', '/blog/how-to-choose-an-app-development-agency/', '/estimate/mobile/', ['/metoni/', '/safos/']],
+  ] as const) {
+    const local = serviceLocationFromPath(path)!;
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect(response.status()).toBe(200);
+    const page = [...elements(parse(await response.text()))];
+    const evidence = page.find((node) => hasClass(node, 'service-local-evidence'))!;
+    expect(text(evidence)).toContain(local.evidence!.paragraphs[0]);
+    for (const { question, answer } of local.evidence!.questions!) {
+      expect(text(evidence)).toContain(question);
+      expect(text(evidence)).toContain(answer);
+    }
+    expect([...elements(evidence)].some((node) => attr(node, 'href') === estimate)).toBe(true);
+    const graph = JSON.parse(
+      text(page.find((node) => attr(node, 'type') === 'application/ld+json')!),
+    )['@graph'];
+    expect(graph.find((node) => node['@type'] === 'WebPage').mentions).toEqual(
+      references.map((route) => ({ '@id': company.url + route + '#webpage' })),
+    );
+    for (const source of ['/services/', guide, `/locations/${local.location.slug}/`]) {
+      const incoming = [...elements(parse(await (await request.get(source)).text()))];
+      expect(incoming.some((node) => node.tagName === 'a' && attr(node, 'href') === path), source).toBe(true);
+    }
   }
 });
 

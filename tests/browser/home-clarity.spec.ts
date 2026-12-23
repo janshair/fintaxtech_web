@@ -191,6 +191,10 @@ test('homepage explains all services, links to booking and presents genuine work
     await expect(card.locator('.card-outcome')).not.toBeEmpty();
   }
   await expect(services.locator('a[href="/templates/website/motion/"]')).toBeVisible();
+  await expect(services.locator('a[href="/services/websites/dundee/"]')).toBeVisible();
+  await expect(services.locator('a[href="/services/branding/dundee/"]')).toBeVisible();
+  await expect(services.locator('a[href="/services/#offering-custom-software"]')).toBeVisible();
+  await expect(services.locator('.fintech-context')).toContainText('Safos, our published invoice and receipt app');
   await expect(services.getByRole('link', { name: ui.notSure, exact: true })).toHaveAttribute(
     'href',
     '/enquiry/?route=help',

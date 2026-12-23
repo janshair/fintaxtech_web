@@ -11,8 +11,8 @@ const headlines = [
   'Branding & Graphic Design',
 ];
 const destinationGroups = [
-  ['/services/mobile-apps/', '/metoni/', '/safos/'],
-  ['/services/websites/', '/work/client-01/'],
+  ['/services/mobile-apps/', '/services/mobile-apps/wolverhampton/', '/metoni/', '/safos/'],
+  ['/services/websites/', '/services/websites/dundee/', '/work/client-01/'],
   [
     '/services/ai-automation/',
     '/work/client-01/#ask-appliance-automation',
@@ -21,8 +21,9 @@ const destinationGroups = [
   [
     '/services/custom-software/',
     '/services/ai-automation/#automation-capabilities',
+    '/safos/',
   ],
-  ['/services/branding/', '/work/client-01/#ask-appliance-brand'],
+  ['/services/branding/', '/services/branding/dundee/', '/work/client-01/#ask-appliance-brand'],
 ];
 
 function* elements(
@@ -74,6 +75,8 @@ test('services overview publishes the ordered offerings, evidence and metadata i
   );
   expect(text(cards[2])).toContain('Illustrative workflows');
   expect(text(cards[3])).not.toContain('Client project');
+  expect(text(cards[3])).toContain('Financial technology (fintech) in Dundee');
+  expect(text(cards[3])).toContain('Safos, our published invoice and receipt app');
   expect(text(cards[4])).toContain('Client project');
 
   const primary = content.filter(
@@ -150,10 +153,10 @@ for (const width of [320, 768, 1440]) {
     }
 
     const software = main.getByRole('article', { name: 'Custom Software & Integrations' });
-    const details = software.getByRole('link');
-    await details.first().press('Tab');
-    await expect(details.last()).toBeFocused();
-    await details.last().press('Enter');
+    const integrations = software.getByRole('link', { name: 'Explore business integrations' });
+    await integrations.focus();
+    await expect(integrations).toBeFocused();
+    await integrations.press('Enter');
     await expect(page).toHaveURL('/services/ai-automation/#automation-capabilities');
 
     await page.goto(overview);

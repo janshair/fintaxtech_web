@@ -1,3 +1,5 @@
+import { company } from './site';
+
 // Change these hex codes and the whole template recolours.
 export const THEME = {
   brand: '#1e272b', // main colour: text, top bar, footer (Wet slate)
@@ -201,10 +203,13 @@ export const roofingDemo = {
   name: 'Tingle & Batten',
   monogram: 'TB',
   area: 'Halifax',
-  // A number from Ofcom's drama range: it reaches nobody.
-  phone: { display: '01632 960123', tel: '01632960123', international: '441632960123' },
-  // No business name in it, so nothing is left over when the name changes.
-  email: 'hello@roofer.test',
+  // FinTaxTech's own number and email, so anyone trying the demo reaches us.
+  phone: {
+    display: company.phone,
+    tel: '+' + company.whatsapp,
+    international: company.whatsapp,
+  },
+  email: company.email,
   hero: {
     title: ['Drips here.', 'Leaks up there.'],
     // The business name goes before the first part, and the area between the two.

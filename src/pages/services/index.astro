@@ -12,7 +12,9 @@ import {
   mobileAppService,
   websiteService,
   customSoftwareService,
+  fintechSoftware,
 } from '../../content/services';
+import { localServiceLinks } from '../../content/service-locations';
 import { booking, home, ui } from '../../content/site';
 import { featuredWork as work } from '../../content/work';
 
@@ -41,7 +43,10 @@ const offerings: Offering[] = [
       'Flutter and Kotlin Multiplatform',
       'Backend integrations, testing and app store releases',
     ],
-    details: [{ href: mobileAppService.route, label: 'Explore mobile app development' }],
+    details: [
+      { href: mobileAppService.route, label: 'Explore mobile app development' },
+      localServiceLinks.wolverhamptonApp,
+    ],
     examples: [
       {
         kind: 'FinTaxTech products',
@@ -62,7 +67,10 @@ const offerings: Offering[] = [
       'Booking and ecommerce experiences',
       'Search-friendly structure and content',
     ],
-    details: [{ href: websiteService.route, label: 'Explore website development' }],
+    details: [
+      { href: websiteService.route, label: 'Explore website development' },
+      localServiceLinks.dundeeWebsite,
+    ],
     examples: [{ kind: 'Client project', links: [{ href: work.route, label: work.name }] }],
   },
   {
@@ -118,6 +126,13 @@ const offerings: Offering[] = [
         label: 'Explore business integrations',
       },
     ],
+    examples: [
+      {
+        kind: fintechSoftware.title,
+        description: fintechSoftware.description,
+        links: [{ href: safos.route, label: 'See Safos, our published invoice and receipt app' }],
+      },
+    ],
   },
   {
     id: 'branding',
@@ -129,7 +144,10 @@ const offerings: Offering[] = [
       'Brand guidelines and refreshes',
       'Stationery and digital graphics',
     ],
-    details: [{ href: brandingService.route, label: 'Explore branding and graphic design' }],
+    details: [
+      { href: brandingService.route, label: 'Explore branding and graphic design' },
+      localServiceLinks.dundeeLogo,
+    ],
     examples: [
       {
         kind: 'Client project',

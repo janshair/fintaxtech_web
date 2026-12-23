@@ -17,6 +17,12 @@ const attr = (node: DefaultTreeAdapterMap['element'], name: string) =>
 
 const sharedSections = (html: string) => {
   const main = [...elements(parse(html))].find((node) => node.tagName === 'main')!;
+  // Local discovery links on the canonical homepage are outside the shared service copy.
+  for (const node of elements(main)) {
+    node.childNodes = node.childNodes.filter(
+      (child) => !('tagName' in child && attr(child, 'data-home-local-discovery') !== undefined),
+    );
+  }
   return main.childNodes.flatMap((node) =>
     'tagName' in node &&
     node.tagName === 'section' &&

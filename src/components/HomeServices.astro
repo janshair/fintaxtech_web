@@ -1,7 +1,10 @@
 ---
 import ServiceHelp from './ServiceHelp.astro';
 import { threeDGallery } from '../content/templates';
+import { localServiceLinks } from '../content/service-locations';
+import { fintechSoftware } from '../content/services';
 
+const isHomepage = Astro.url.pathname === '/';
 const capabilities = [
   {
     name: 'Mobile Apps',
@@ -111,7 +114,19 @@ const capabilities = [
       <a href={threeDGallery.route}
         >Browse interactive 3D website templates <span aria-hidden="true">→</span></a
       >
+      {isHomepage && (
+        <>
+          <a data-home-local-discovery href={localServiceLinks.dundeeWebsite.href}>{localServiceLinks.dundeeWebsite.label}</a>
+          <a data-home-local-discovery href={localServiceLinks.dundeeLogo.href}>{localServiceLinks.dundeeLogo.label}</a>
+        </>
+      )}
     </div>
+    {isHomepage && (
+      <p class="fintech-context" data-home-local-discovery>
+        {fintechSoftware.description}
+        <a href={fintechSoftware.href}>{fintechSoftware.linkLabel}</a>
+      </p>
+    )}
   </div>
 </section>
 
@@ -208,6 +223,12 @@ const capabilities = [
   .service-next a,
   .service-next :global(.unsure a) {
     font-weight: var(--weight-strong);
+  }
+  .fintech-context {
+    max-width: var(--reading);
+    margin-block: var(--space-4) 0;
+    font-size: var(--small);
+    color: var(--muted);
   }
   @media (--tablet) {
     .services-intro {

@@ -11,7 +11,7 @@ export const searchMetadata: Record<string, { title: string; description: string
   '/': {
     title: 'Software Company in Dundee serving global clients | Branding, Automation, Websites & Apps | FinTaxTech',
     description:
-      'FinTaxTech is a software company in Dundee building websites, mobile apps, custom software and business automation, plus branding, for UK and global clients.',
+      'FinTaxTech in Dundee builds websites, mobile apps, custom software, fintech tools like Safos, business automation and branding for UK and global clients.',
   },
   [customSoftwareService.route]: {
     title: customSoftwareService.seoTitle,
@@ -52,8 +52,8 @@ export const searchMetadata: Record<string, { title: string; description: string
       'A plain checklist of what brand guidelines should include: logo use, colours, fonts, imagery and tone of voice, with examples.',
   },
   '/locations/dundee/': {
-    title: 'Web Developer & Designer in Dundee | FinTaxTech',
+    title: 'Digital Services for Dundee Businesses | FinTaxTech',
     description:
-      'Dundee web developer for local businesses: websites, branding, mobile apps and AI automation. Talk to FinTaxTech on Google Meet or WhatsApp.',
+      'Explore FinTaxTech services for Dundee businesses, including web design, logo design, mobile apps and AI automation. Based in Dundee, Scotland.',
   },
 };

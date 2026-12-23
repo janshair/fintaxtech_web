@@ -1164,8 +1164,13 @@ describe('3D roofer demonstration', () => {
     expect(mod.areas).toHaveLength(7);
     expect(mod.faults.map((f) => f.id)).toEqual(['slip', 'gutter', 'flashing', 'moss']);
     expect(mod.layers.flat.map((l) => l.id)).toEqual(['membrane', 'insulation', 'vapour', 'deck', 'joists']);
-    // A number from Ofcom's drama range, as the brief asks.
-    expect(mod.roofingDemo.phone.tel).toBe('01632960123');
+    // Calls, WhatsApp and email reach FinTaxTech.
+    expect(mod.roofingDemo.phone).toEqual({
+      display: '+44 7442 906018',
+      tel: '+447442906018',
+      international: '447442906018',
+    });
+    expect(mod.roofingDemo.email).toBe('ask@fintaxtech.co.uk');
     for (const hook of ['hero', 'services', 'layers', 'book', 'card', 'contact'])
       expect(page).toContain(`data-capture="${hook}"`);
     for (const anchor of ['hero', 'services', 'layers', 'book']) expect(page).toContain(`data-anchor="${anchor}"`);

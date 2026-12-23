@@ -206,4 +206,6 @@ You won't have perfect answers to all of these, and you don't need them. A brief
 
 If you're preparing to commission a logo or a full identity, tell us what your business does, where the mark needs to work, and who it needs to convince. We'll tell you what we'd need to get started — and whether a logo alone is enough for where you are.
 
+If your business is in Dundee, you can explore our [logo design and branding services in Dundee](/services/branding/dundee/), including examples of our work and an estimate calculator.
+
 **[Describe your project →](https://fintaxtech.co.uk/start)**

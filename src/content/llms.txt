@@ -21,6 +21,7 @@
 - [Website Design and Development](https://fintaxtech.co.uk/services/websites/): new websites and complete redesigns, built to explain what you do and bring in enquiries.
 - [3D Website Templates](https://fintaxtech.co.uk/templates/website/3d/): interactive live demos for fictional businesses, with business-name personalisation and sample customer journeys. FinTaxTech can adapt the branding, 3D design, features and integrations to an agreed custom website project. Sample forms do not place orders or make bookings.
 - [Custom Software Development](https://fintaxtech.co.uk/services/custom-software/): dashboards, internal tools, web applications and integrations.
+- [Financial technology software in Dundee](https://fintaxtech.co.uk/services/#offering-custom-software): FinTaxTech develops software for financial workflows. Its own published product Safos creates invoices, receipts and branded PDFs, and manages client details and document status.
 - [Mobile App Development](https://fintaxtech.co.uk/services/mobile-apps/): iOS and Android apps for customers or internal teams.
 - [Branding and Graphic Design](https://fintaxtech.co.uk/services/branding/): logos and visual identity you can use across everything you publish.
 - [AI Automation](https://fintaxtech.co.uk/services/ai-automation/): reduce manual work by organising enquiries, processing documents and connecting business systems. Suitability depends on source quality, system access, privacy and risk.
