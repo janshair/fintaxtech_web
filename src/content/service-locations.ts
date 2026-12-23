@@ -33,8 +33,10 @@ export const scotlandLinks: Record<ServiceId, { href: string; label: string }> =
 
 interface LocalEvidence {
   title: string;
+  pageHeading?: string;
   paragraphs: string[];
   links: { href: string; label: string }[];
+  questions?: { question: string; answer: string }[];
   description: string;
   indexingReason?: string;
 }
@@ -79,19 +81,43 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
   },
   'mobile-apps': {
     scotland: {
-      title: 'Plan your app with our Dundee studio',
+      pageHeading: 'Mobile App Development in Scotland',
+      title: 'Scottish app developers with published iOS and Android apps',
       paragraphs: [
-        'We work remotely with businesses and founders across Scotland. In a 30-minute Google Meet consultation, we can talk through one task your customers or staff need to do on a phone and what the first release would need to support.',
-        'Metoni and Safos are products FinTaxTech built and published. Metoni lets people log workout sets and review their records on the device, even without a signal. If you need an app for staff who work on the move, bring an example of what they should be able to record offline and who needs to see it later.',
-        'Safos takes users from a saved client and line items to a branded PDF invoice. If your app needs to turn information into a document, bring an example of the finished document. We can discuss where the details come from and what the user needs to check before sharing.',
-        'For the first conversation, bring the task you want to improve, the devices your users already have and the tools the app needs to connect to. We can use those details to discuss which features people need at launch and what they should be able to test before release.',
+        'FinTaxTech is an engineering-led technology company based in Dundee. We design, build and test custom mobile apps for Scottish businesses and start-ups, working remotely with clients across Scotland. A customer app can make repeat bookings easier, while a staff app can help reduce manual data entry and duplicated work.',
+        'Metoni and Safos are products FinTaxTech built and published. Metoni demonstrates on-device workout tracking that works offline. Safos demonstrates client records, invoice creation and branded PDF export. Both are available on the App Store and Google Play.',
       ],
       links: [
         { href: metoni.route, label: 'See how Metoni logs workouts offline' },
         { href: safos.route, label: 'See how Safos creates branded invoices' },
+        { href: '/estimate/mobile/', label: 'Get an indicative mobile app development estimate' },
+        { href: '/blog/why-mobile-app-quotes-vary/', label: 'What affects mobile app development costs?' },
+        { href: '/blog/how-to-choose-an-app-development-agency/', label: 'How to choose an app developer' },
+      ],
+      questions: [
+        {
+          question: 'How much does app development cost in Scotland?',
+          answer:
+            'FinTaxTech scopes mobile app development by platforms, screens, features, backend, integrations and testing. Our estimate calculator gives an indicative breakdown. We agree the final project scope and price in a written proposal, including any ongoing costs.',
+        },
+        {
+          question: 'How long does it take to develop a mobile app?',
+          answer:
+            'Timing depends on the size and complexity of the first release, integrations, design review and testing. We agree milestones for the requirements, design, implementation and release. App store review times also affect the launch date.',
+        },
+        {
+          question: 'Can FinTaxTech support my app after launch?',
+          answer:
+            'Yes. We can agree ongoing maintenance, platform updates, fixes and new features. Your app store and infrastructure accounts remain in your business name. We discuss handover, recurring services and support arrangements before development begins.',
+        },
+        {
+          question: 'How do I work with an app developer based in Scotland?',
+          answer:
+            'Book a 30-minute Google Meet consultation with our Dundee studio. Bring the business problem, the people who will use the app, their devices and the systems it needs to connect to. We will discuss the first release and prepare an agreed scope.',
+        },
       ],
       description:
-        'Custom iOS and Android app development for businesses across Scotland. Explore Metoni and Safos from our Dundee studio and book a 30-minute consultation.',
+        'Custom mobile app development in Scotland from Dundee. Explore Metoni and Safos, our published iOS and Android apps, and discuss your project.',
       indexingReason:
         'The Dundee studio’s published products illustrate offline workflows and document generation, with practical scoping advice and a consultation for businesses across Scotland.',
     },
@@ -201,8 +227,8 @@ export const serviceLocationPages = serviceIds.flatMap((service) =>
       location.areaType === 'City'
         ? `${location.name} Businesses`
         : `Businesses Across ${location.name}`;
-    const heading = servicePages[service].headingFor(audience);
     const evidence = localEvidence[service]?.[location.slug];
+    const heading = evidence?.pageHeading ?? servicePages[service].headingFor(audience);
     return {
       service,
       location,

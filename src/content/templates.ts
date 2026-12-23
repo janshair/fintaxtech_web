@@ -226,37 +226,6 @@ export const barberRedirect = {
 };
 
 // Parallel categories share one card contract; allTemplates is the SEO/uniqueness source.
-export const threeDGallery = {
-  ...motionGallery,
-  route: '/templates/website/3d/',
-  title: '3D Website Templates',
-  seoTitle: 'Interactive 3D Website Design for UK Businesses | FinTaxTech',
-  intro:
-    'Explore interactive 3D website designs and preview them with your business name. FinTaxTech can customise the branding, content and customer journey around what your visitors need to do.',
-  description:
-    'Explore interactive 3D website design for UK businesses. Try FinTaxTech demos for accountants, gadget repair shops and more, or book a call about your site.',
-  bookingLabel: 'Discuss your 3D website',
-  questionsTitle: 'Planning a 3D website for your business',
-  questions: [
-    {
-      question: 'What kinds of websites can FinTaxTech build?',
-      answer:
-        'FinTaxTech builds business websites, interactive 3D websites and animated websites. The 3D demos show how an accountant could explain services and take consultation enquiries, or how a gadget repair shop could help customers identify a fault and request a drop-off.',
-    },
-    {
-      question: 'When is interactive 3D worth using on a website?',
-      answer:
-        'Use 3D when it helps customers understand a product, see how something works or make a choice. A repair shop might show how a device comes apart, for example. Keep essential information and actions accessible through text and standard controls.',
-    },
-    {
-      question: 'How do I choose a company to build a 3D website?',
-      answer:
-        'Try its working demos on a phone and check whether you can navigate and complete common tasks with a keyboard. Ask how the site will load on slower connections, what visitors see if 3D is unavailable, and who will handle updates after launch.',
-    },
-  ],
-  backLabel: 'Browse 3D templates',
-  note: 'These demos feature fictional businesses. Sample forms do not place orders, make bookings or take payments.',
-};
 export const threeDTemplates: readonly MotionTemplate[] = [
   {
     id: 'juice-bar-05',
@@ -428,6 +397,64 @@ export const threeDTemplates: readonly MotionTemplate[] = [
       'Preview a 3D website demo for a fictional design studio. Try the interactive brand block, watch a short edit and explore the sample project brief.',
   },
 ];
+// Use the same descriptive heading on catalogue cards and their structured data.
+export const threeDTemplateHeading = (template: MotionTemplate) =>
+  `3D website template for ${template.industry.toLowerCase()}`;
+
+export const threeDGallery = {
+  ...motionGallery,
+  route: '/templates/website/3d/',
+  title: '3D Website Templates',
+  seoTitle: '3D Website Templates – Interactive Live Demos | FinTaxTech',
+  intro:
+    'Browse interactive 3D website templates by FinTaxTech, built for businesses such as repair shops, accountants and creative studios. Try the live demos with your business name and see how we can tailor the design, services and enquiry journey.',
+  description:
+    `Explore interactive 3D website templates for businesses. Try ${threeDTemplates.length} live demos, personalise them with your business name and discuss a custom website.`,
+  bookingLabel: 'Discuss your 3D website',
+  questionsTitle: 'Planning a 3D website for your business',
+  costGuide: {
+    href: '/blog/how-much-does-a-3d-website-cost/',
+    label: 'How much does a 3D website cost?',
+  },
+  planningGuide: {
+    href: '/blog/three-d-and-interactive-websites/',
+    label: 'When is a 3D or interactive website worth building?',
+  },
+  questions: [
+    {
+      question: 'Can I try a 3D website template for free?',
+      answer:
+        'Yes. Open a live demo and try it with your own business name. Explore the interactive scenes and sample enquiry or order forms in your browser. FinTaxTech can adapt your preferred design as a custom website under an agreed project scope.',
+    },
+    {
+      question: 'How much does a 3D website cost?',
+      answer:
+        'The cost depends on the pages, complexity and number of 3D models, custom artwork, customer journeys and business integrations. Choose a demo you like and share your requirements. FinTaxTech agrees the design, functionality, price and delivery plan in a written proposal.',
+    },
+    {
+      question: 'Can a 3D website work well on a mobile phone?',
+      answer:
+        'Yes. Use responsive layouts, optimise models and textures, and give essential tasks accessible alternatives when 3D or animations are unavailable. Test the experience on real phones and agree performance requirements before launch.',
+    },
+    {
+      question: 'What kinds of websites can FinTaxTech build?',
+      answer:
+        'FinTaxTech builds business websites, interactive 3D websites and animated websites. The 3D demos show how an accountant could explain services and take consultation enquiries, or how a gadget repair shop could help customers identify a fault and request a drop-off.',
+    },
+    {
+      question: 'When is interactive 3D worth using on a website?',
+      answer:
+        'Use 3D when it helps customers understand a product, see how something works or make a choice. A repair shop might show how a device comes apart, for example. Keep essential information and actions accessible through text and standard controls.',
+    },
+    {
+      question: 'How do I choose a company to build a 3D website?',
+      answer:
+        'Try its working demos on a phone and check whether you can navigate and complete common tasks with a keyboard. Ask how the site will load on slower connections, what visitors see if 3D is unavailable, and who will handle updates after launch.',
+    },
+  ],
+  backLabel: 'Browse 3D templates',
+  note: 'These demos feature fictional businesses. Sample forms do not place orders, make bookings or take payments.',
+};
 export const allTemplates = [...motionTemplates, ...threeDTemplates];
 
 // Single-screen placeholder sites: the fixed-scope Placeholder Website package.

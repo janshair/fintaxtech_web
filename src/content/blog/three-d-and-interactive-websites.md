@@ -40,7 +40,7 @@ The terms cover a range, from modest to ambitious:
 
 The further down that list you go, the more design, development and testing time the feature needs, and the more can go wrong on devices you do not own. That is not a reason to avoid them. It is a reason to ask what each one is for.
 
-If you want to see what these ideas look like in practice before you commit to anything, our [3D and motion template gallery](/templates/) shows examples you can try on your own phone and laptop.
+If you want to see what these ideas look like in practice before you commit to anything, explore our [interactive 3D website templates](/templates/website/3d/) and [motion website templates](/templates/website/motion/) on your own phone and laptop. The [3D website cost guide](/blog/how-much-does-a-3d-website-cost/) explains what affects the price of a custom build.
 
 ## When do 3D and interactive features help?
 

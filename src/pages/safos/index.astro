@@ -10,6 +10,7 @@ import invoiceSheet from '../../assets/safos/invoice-sheet.webp';
 import poster from '../../assets/safos/walkthrough.webp';
 import '../../styles/safos.css';
 import { safos } from '../../content/safos';
+import { scotlandLinks } from '../../content/service-locations';
 import icon from '../../assets/safos/icon.webp';
 import dashboard from '../../assets/safos/01-dashboard.webp';
 import editor from '../../assets/safos/02-editor.webp';
@@ -215,6 +216,7 @@ const screenshots = [
     <div class="s-wrap">
       <p>Safos by <a href="/">FinTaxTech</a></p>
       <nav aria-label="Safos information">
+        <a href={scotlandLinks['mobile-apps'].href}>App development in Scotland</a>
         <a href={safos.supportRoute}>Support</a><a href={safos.privacyRoute}>Privacy</a><button
           data-consent-manage>Cookie settings</button
         >

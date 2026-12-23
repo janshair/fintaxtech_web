@@ -133,7 +133,25 @@ test('Scotland app development has product evidence and links from both parent p
     [...elements(evidence)]
       .filter(({ tagName }) => tagName === 'a')
       .map((node) => attr(node, 'href')),
-  ).toEqual(['/metoni/', '/safos/']);
+  ).toEqual([
+    '/metoni/',
+    '/safos/',
+    '/estimate/mobile/',
+    '/blog/why-mobile-app-quotes-vary/',
+    '/blog/how-to-choose-an-app-development-agency/',
+  ]);
+  const local = serviceLocationFromPath(path)!;
+  for (const { question, answer } of local.evidence!.questions!) {
+    expect(text(evidence)).toContain(question);
+    expect(text(evidence)).toContain(answer);
+  }
+  const graph = JSON.parse(
+    text(page.find((node) => attr(node, 'type') === 'application/ld+json')!),
+  )['@graph'];
+  expect(graph.find((node) => node['@type'] === 'WebPage').mentions).toEqual([
+    { '@id': company.url + '/metoni/#webpage' },
+    { '@id': company.url + '/safos/#webpage' },
+  ]);
   for (const parent of ['/services/mobile-apps/', '/locations/scotland/']) {
     const html = await (await request.get(parent)).text();
     const link = [...elements(parse(html))].find(
@@ -141,6 +159,16 @@ test('Scotland app development has product evidence and links from both parent p
         node.tagName === 'a' && text(node).trim() === 'Explore mobile app development in Scotland',
     );
     expect(attr(link!, 'href')).toBe(path);
+  }
+  for (const route of [
+    '/metoni/',
+    '/safos/',
+    '/blog/why-mobile-app-quotes-vary/',
+    '/blog/how-to-choose-an-app-development-agency/',
+    '/blog/mobile-app-requirements-checklist/',
+  ]) {
+    const linked = [...elements(parse(await (await request.get(route)).text()))];
+    expect(linked.some((node) => node.tagName === 'a' && attr(node, 'href') === path), route).toBe(true);
   }
 });
 

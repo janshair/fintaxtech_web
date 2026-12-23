@@ -1,5 +1,6 @@
 ---
 import ServiceHelp from './ServiceHelp.astro';
+import { threeDGallery } from '../content/templates';
 
 const capabilities = [
   {
@@ -106,6 +107,9 @@ const capabilities = [
       <ServiceHelp />
       <a href="/templates/website/motion/"
         >Browse animated website templates <span aria-hidden="true">→</span></a
+      >
+      <a href={threeDGallery.route}
+        >Browse interactive 3D website templates <span aria-hidden="true">→</span></a
       >
     </div>
   </div>

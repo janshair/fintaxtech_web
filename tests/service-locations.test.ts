@@ -43,7 +43,11 @@ describe('service location pages', () => {
           location.areaType === 'City'
             ? `${location.name} Businesses`
             : `Businesses Across ${location.name}`;
-        expect(page.heading).toBe(`${subjects[service]} for ${audience}`);
+        expect(page.heading).toBe(
+          service === 'mobile-apps' && location.slug === 'scotland'
+            ? 'Mobile App Development in Scotland'
+            : `${subjects[service]} for ${audience}`,
+        );
         expect(page.intro).toMatch(/deliver projects remotely/);
         expect(page.description).toContain(location.name);
         expect(seoPages[path].title).toBe(page.heading);
@@ -84,7 +88,13 @@ describe('service location pages', () => {
     expect(scotland.evidence?.paragraphs.join(' ')).toContain(
       'Metoni and Safos are products FinTaxTech built and published.',
     );
-    expect(scotland.evidence?.links.map(({ href }) => href)).toEqual(['/metoni/', '/safos/']);
+    expect(scotland.evidence?.links.map(({ href }) => href)).toEqual([
+      '/metoni/',
+      '/safos/',
+      '/estimate/mobile/',
+      '/blog/why-mobile-app-quotes-vary/',
+      '/blog/how-to-choose-an-app-development-agency/',
+    ]);
   });
 
   it('consolidates aliases into the canonical variant for the same service', () => {

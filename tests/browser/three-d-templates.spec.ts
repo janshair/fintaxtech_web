@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { threeDTemplates, threeDGallery } from '../../src/content/templates';
-import { booking } from '../../src/content/site';
+import { threeDTemplates, threeDGallery, threeDTemplateHeading } from '../../src/content/templates';
+import { booking, company } from '../../src/content/site';
 import { threeDIndustryPages } from '../../src/content/three-d-industries';
 const route = threeDTemplates[0].route;
 const letter =
@@ -27,10 +27,25 @@ test('3D gallery keeps official themes and all registered previews', async ({ pa
   for (const demo of threeDTemplates) {
     await expect(page.locator(`a[href="${demo.route}"]`)).toBeVisible();
     await expect(page.locator(`img[src="${demo.preview.src}"]`)).toBeVisible();
+    await expect(page.getByRole('heading', { name: threeDTemplateHeading(demo), exact: true })).toBeVisible();
   }
   for (const industry of threeDIndustryPages) {
     await expect(page.locator(`a[href="${industry.route}"]`)).toBeVisible();
   }
+  const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? '')['@graph'];
+  const list = graph.find((node) => node['@type'] === 'ItemList');
+  expect(graph.find((node) => node['@type'] === 'CollectionPage').mainEntity).toEqual({
+    '@id': company.url + threeDGallery.route + '#templates',
+  });
+  expect(list.itemListElement).toEqual(threeDTemplates.map((demo, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: threeDTemplateHeading(demo),
+    url: company.url + demo.route,
+    image: company.url + demo.preview.src,
+  })));
+  await expect(page.getByRole('link', { name: 'Get a website estimate' })).toHaveAttribute('href', '/estimate/website/');
+  await expect(page.getByRole('link', { name: threeDGallery.costGuide.label })).toHaveAttribute('href', threeDGallery.costGuide.href);
   for (const theme of ['light', 'dark']) {
     await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
     for (const width of [320, 390, 768, 1440]) {

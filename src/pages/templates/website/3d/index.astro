@@ -1,9 +1,11 @@
 ---
 import SiteLayout from '../../../../layouts/SiteLayout.astro';
 import TemplateCard from '../../../../components/templates/TemplateCard.astro';
-import { threeDGallery as c, motionGallery } from '../../../../content/templates';
+import { threeDGallery as c, motionGallery, threeDTemplateHeading } from '../../../../content/templates';
+import { websiteService } from '../../../../content/services';
 import { threeDIndustryCopy, threeDIndustryPages } from '../../../../content/three-d-industries';
 import { booking, ui } from '../../../../content/site';
+import { websiteEstimateCopy } from '../../../../content/website-estimate';
 ---
 
 <SiteLayout title={c.title} description={c.description}>
@@ -17,9 +19,13 @@ import { booking, ui } from '../../../../content/site';
     </header>
     <ul class="template-grid" role="list">
       {
-        threeDIndustryPages.map(({ template, route }) => (
+        threeDIndustryPages.map(({ template, route }, index) => (
           <li>
-            <TemplateCard template={template}>
+            <TemplateCard
+              template={template}
+              heading={threeDTemplateHeading(template)}
+              loading={index < 2 ? 'eager' : 'lazy'}
+            >
               <a class="text-link industry-guide" href={route}>
                 {template.industry} {threeDIndustryCopy.linkSuffix}
               </a>
@@ -39,9 +45,15 @@ import { booking, ui } from '../../../../content/site';
           </div>
         ))
       }
-      <p><a href={motionGallery.route}>Explore motion website templates ↗</a></p>
+      <ul>
+        <li><a href={c.costGuide.href}>{c.costGuide.label}</a></li>
+        <li><a href={c.planningGuide.href}>{c.planningGuide.label}</a></li>
+        <li><a href={websiteService.route}>Website design and development services</a></li>
+        <li><a href={motionGallery.route}>Explore motion website templates</a></li>
+      </ul>
       <div class="actions">
         <a class="button primary" href={booking.route}>{c.bookingLabel}</a>
+        <a class="button" href={websiteEstimateCopy.route}>Get a website estimate</a>
         <a class="button" href="/contact/">{ui.contact}</a>
       </div>
     </section>

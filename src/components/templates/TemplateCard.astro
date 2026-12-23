@@ -2,8 +2,10 @@
 import { motionGallery, type MotionTemplate } from '../../content/templates';
 interface Props {
   template: MotionTemplate;
+  heading?: string;
+  loading?: 'eager' | 'lazy';
 }
-const { template } = Astro.props;
+const { template, heading, loading } = Astro.props;
 ---
 
 <article class="template-card">
@@ -12,11 +14,12 @@ const { template } = Astro.props;
     alt={template.preview.alt}
     width={template.preview.width}
     height={template.preview.height}
+    loading={loading}
     decoding="async"
   />
   <div class="template-details">
-    <p class="eyebrow">{template.industry}</p>
-    <h2 id={`template-${template.id}`}>{template.name}</h2>
+    <p class="eyebrow">{heading ? template.name : template.industry}</p>
+    <h2 id={`template-${template.id}`}>{heading ?? template.name}</h2>
     <p class="muted">{template.description}</p>
     <a
       class="button"

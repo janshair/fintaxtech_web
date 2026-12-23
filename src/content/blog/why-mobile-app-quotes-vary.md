@@ -144,7 +144,7 @@ Send the same information to every supplier you approach. The quotes become comp
 
 We review your requirements and produce a written proposal for that specific project. It sets out the scope, the deliverables, the exclusions, the timing, what you own at the end, which third-party costs apply and the price.
 
-We don't publish a rate card, because a figure without a scope isn't information. And if the requirements aren't defined enough to quote from, we'll say so and tell you what's missing rather than quoting a number we'd have to revise later.
+Our [mobile app estimate calculator](/estimate/mobile/) gives an indicative breakdown based on platforms, screens and features. If the requirements need more detail, we discuss them before issuing a written proposal. Businesses and founders can learn about [mobile app development in Scotland](/services/mobile-apps/scotland/), including our published apps and how we work from Dundee.
 
 One thing worth stating plainly: we build new apps and complete rebuilds. We don't take on isolated repairs to someone else's legacy codebase — that work needs a different kind of engagement than we offer, and we'd rather say so upfront than take it on badly.
 

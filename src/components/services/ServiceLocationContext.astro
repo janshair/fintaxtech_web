@@ -24,6 +24,18 @@ const main = servicePages[service];
             </a>
           ))}
         </div>
+        {
+          evidence.questions && (
+            <div class="service-evidence-questions">
+              {evidence.questions.map(({ question, answer }) => (
+                <details>
+                  <summary>{question}</summary>
+                  <p>{answer}</p>
+                </details>
+              ))}
+            </div>
+          )
+        }
       </div>
     </section>
   )
@@ -51,6 +63,19 @@ const main = servicePages[service];
     display: flex;
     flex-wrap: wrap;
     gap: 0 var(--space-5);
+  }
+  .service-evidence-questions {
+    max-width: 68ch;
+    margin-top: var(--space-4);
+  }
+  .service-evidence-questions details {
+    border-bottom: 1px solid var(--border);
+  }
+  .service-evidence-questions summary {
+    padding-block: var(--space-3);
+    min-block-size: 44px;
+    cursor: pointer;
+    font-weight: var(--weight-strong);
   }
   .service-area-links {
     padding-block-end: var(--space-4);

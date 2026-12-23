@@ -4,7 +4,7 @@ import { mobileAppGallery } from '../content/mobile-app-templates';
 import { industryDirectory } from '../content/automation-industries';
 import { brandingGallery, logoGallery } from '../content/branding-gallery';
 import { locationFromPath } from '../content/locations';
-import { serviceLocationFromPath, servicePages } from '../content/service-locations';
+import { scotlandLinks, serviceLocationFromPath, servicePages } from '../content/service-locations';
 import { company, homepageFaqs, ui } from '../content/site';
 import { seoPages } from '../content/seo';
 import { publicProfiles } from '../content/social';
@@ -13,7 +13,14 @@ import { blogCopy } from '../content/blog';
 import { metoni } from '../content/metoni';
 import { safos } from '../content/safos';
 import { careersCopy } from '../content/careers';
-import { motionGallery, templateDirectory, threeDGallery, websiteGallery } from '../content/templates';
+import {
+  motionGallery,
+  templateDirectory,
+  threeDGallery,
+  threeDTemplateHeading,
+  threeDTemplates,
+  websiteGallery,
+} from '../content/templates';
 import { jobStructuredData, type JobSEO } from './job-seo';
 import { listedShowcase, showcase, showcaseIndex } from '../data/showcase';
 import { featuredWork, publishedApps } from '../content/work';
@@ -104,6 +111,8 @@ export function structuredData(
   const kit = showcase.find((entry) => entry.url === path);
   const clientProject = path === featuredWork.route ? featuredWork : undefined;
   const isShowcaseIndex = path === showcaseIndex.route;
+  const isThreeDGallery = path === threeDGallery.route;
+  const isScotlandAppService = path === scotlandLinks['mobile-apps'].href;
   const isPricing = path === '/pricing/';
   const pageFaqs =
     path === motionGallery.route
@@ -173,7 +182,7 @@ export function structuredData(
         '@type':
           path === '/about/'
             ? 'AboutPage'
-            : isShowcaseIndex
+            : isShowcaseIndex || isThreeDGallery
               ? 'CollectionPage'
               : pageFaqs
                 ? ['WebPage', 'FAQPage']
@@ -200,6 +209,14 @@ export function structuredData(
         ...(isShowcaseIndex
           ? { mainEntity: [{ '@id': url + '#client-projects' }, { '@id': url + '#kits' }] }
           : {}),
+        ...(isThreeDGallery ? { mainEntity: { '@id': url + '#templates' } } : {}),
+        ...(isScotlandAppService
+          ? {
+              mentions: [metoni, safos].map((app) => ({
+                '@id': absoluteURL(app.route + '#webpage'),
+              })),
+            }
+          : {}),
         ...(isPricing ? { about: { '@id': url + '#packages' } } : {}),
         ...(pageFaqs
           ? {
@@ -211,6 +228,22 @@ export function structuredData(
             }
           : {}),
       },
+      ...(isThreeDGallery
+        ? [
+            {
+              '@type': 'ItemList',
+              '@id': url + '#templates',
+              name: threeDGallery.title,
+              itemListElement: threeDTemplates.map((template, index) => ({
+                '@type': 'ListItem',
+                position: index + 1,
+                name: threeDTemplateHeading(template),
+                url: absoluteURL(template.route),
+                image: absoluteURL(template.preview.src),
+              })),
+            },
+          ]
+        : []),
       ...(clientProject
         ? [
             {

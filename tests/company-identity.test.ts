@@ -70,6 +70,7 @@ describe('company identity and discovery', () => {
       '/services/',
       '/services/websites/london/',
       '/services/mobile-apps/scotland/',
+      '/templates/website/3d/',
       '/work/client-01/',
       '/ai-content-policy/',
     ])
