@@ -1202,3 +1202,78 @@ describe('3D roofer demonstration', () => {
     expect(runtime).toMatch(/setName\(/);
   });
 });
+
+describe('3D dog groomer demonstration', () => {
+  const grooming = threeDTemplates.find((t) => t.id === 'grooming-23')!;
+  const route = grooming.route;
+  const page = readFileSync(`src/pages${route}index.astro`, 'utf8');
+  const runtime = ['page', 'grooms', 'controller', 'scene', 'fur', 'dog', 'volumes', 'worker', 'workshop', 'views', 'sketch', 'memory']
+    .map((f) => readFileSync(`src/pages${route}_runtime/${f}.ts`, 'utf8'))
+    .join('\n');
+  it('takes the next globally unique number, joins the 3D gallery and stays out of search', () => {
+    expect(Number(grooming.id.split('-').at(-1))).toBe(23);
+    expect(route).toBe('/templates/website/3d/grooming-23/');
+    expect(grooming.noindex).toBe(true);
+    expect(indexablePaths).not.toContain(route);
+    expect(page).toContain('name="robots" content="noindex,follow"');
+  });
+  it('ships a light still for every coat and groom, and licensed fonts', () => {
+    const files = ['preview', 'hero-s', 'knotted', 'bath', 'dry', 'trim', 'nails', 'ears', 'tidy', 'shed', 'puppy', 'strip', 'peek'];
+    for (const coat of ['smooth', 'double', 'curly', 'wiry']) files.push(`${coat}-scruffy`, `${coat}-groomed`);
+    for (const file of files) {
+      expect(statSync(`public${route}${file}.webp`).size).toBeGreaterThan(1000);
+      expect(statSync(`public${route}${file}.webp`).size).toBeLessThanOrEqual(135_000);
+    }
+    for (const font of ['sour-gummy', 'wix-madefor-text', 'gochi-hand'])
+      expect(existsSync(`public${route}fonts/OFL-${font}.txt`), font).toBe(true);
+    expect(existsSync(`public${route}three-LICENSE.txt`)).toBe(true);
+  });
+  it('has honest demo content: no prices, promises, health claims, breeds or stock phrases', async () => {
+    const mod = await import('../src/content/grooming-demo');
+    expect(mod.services).toHaveLength(7);
+    expect(mod.stages.map((s) => s.id)).toEqual(['bath', 'dry', 'trim', 'nails', 'ears', 'finish']);
+    expect(mod.coats.map((c) => c.id)).toEqual(['smooth', 'double', 'curly', 'wiry']);
+    expect(mod.colours).toHaveLength(6);
+    // Calls, WhatsApp and email reach FinTaxTech.
+    expect(mod.groomingDemo.phone).toEqual({
+      display: '07442 906018',
+      tel: '07442906018',
+      international: '447442906018',
+    });
+    expect(mod.groomingDemo.email).toBe('ask@fintaxtech.co.uk');
+    for (const hook of ['hero', 'grooms', 'layers', 'book', 'tag', 'contact'])
+      expect(page).toContain(`data-capture="${hook}"`);
+    for (const anchor of ['hero', 'grooms', 'included', 'book', 'peek'])
+      expect(page).toContain(`data-anchor="${anchor}"`);
+    expect(page).toContain('Demo: nothing is booked.');
+    expect(page).toContain('<p>{websiteDemoNotice}</p>');
+    expect(page).toContain('<DemoStrip number="23">');
+    expect(page).not.toMatch(/<form[^>]*action=/);
+    expect(page.match(/data-book/g)!.length).toBeGreaterThanOrEqual(3);
+    expect(page).not.toMatch(/data-book[^>]*href="#(?!book)/);
+    const content = page + JSON.stringify(mod);
+    expect(content).not.toMatch(
+      /£|\$\d|\bprices?\b|\bfree\b|same day|\bminutes\b|\bhours\b|guarantee|insur(ed|ance)|accredited|qualified|certified|\bawards?\b|\breviews?\b|\d+ years|since \d{4}|your \w+ here|\bexample|01632/i,
+    );
+    expect(content).not.toMatch(
+      /stress-free|fear-free|cage-free|calming|natural|organic|medicated|\bvets?\b|allerg|\bskin\b|\bteeth\b|\bflea|gland/i,
+    );
+    expect(content).not.toMatch(
+      /elevate|unleash|seamless|journey|pamper|fur baby|like family|home from home|second to none|next level|look no further/i,
+    );
+  });
+  it('keeps the last booking on this device only', () => {
+    expect(page + runtime).not.toMatch(/XMLHttpRequest|sendBeacon|FormData/);
+    // The one request is the studio light picture.
+    expect((page + runtime).match(/fetch\(/g)).toHaveLength(1);
+    const memory = readFileSync(`src/pages${route}_runtime/memory.ts`, 'utf8');
+    expect(memory.match(/localStorage/g)!.length).toBeLessThanOrEqual(memory.match(/try \{/g)!.length);
+    expect(page).toContain('We only remember it on this device.');
+  });
+  it('never opens the name dialog by itself and personalises the tag and bandana', () => {
+    expect(page).toContain('src="/templates/website/3d/_shared/name-dialog.js"');
+    expect(page).toMatch(/data-tag[^>]*>[\s\S]*data-business/);
+    expect(runtime).not.toMatch(/name-dialog|showModal|#change-name/);
+    expect(runtime).toMatch(/setWords\(/);
+  });
+});

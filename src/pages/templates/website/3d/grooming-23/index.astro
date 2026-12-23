@@ -1,0 +1,769 @@
+---
+import GoogleTag from '../../../../../components/GoogleTag.astro';
+import AgencyContact from '../../../../../components/AgencyContact.astro';
+import Icons from './_parts/Icons.astro';
+import DemoStrip from '../../../../../components/templates/three/DemoStrip.astro';
+import NameDialog from '../../../../../components/templates/three/NameDialog.astro';
+import { templateTheme } from '../../../../../lib/template-theme';
+import {
+  THEME,
+  coats,
+  colours,
+  conditions,
+  groomingDemo as c,
+  ribbons,
+  services,
+  sizes,
+  stages,
+  visits,
+  wears,
+} from '../../../../../content/grooming-demo';
+import {
+  threeDTemplates,
+  threeDGallery,
+  websiteDemoNotice,
+} from '../../../../../content/templates';
+import { seoPages } from '../../../../../content/seo';
+import { absoluteURL, structuredData } from '../../../../../lib/seo';
+import { KEY } from './_runtime/memory';
+const template = threeDTemplates.find((item) => item.id === c.id)!;
+const { title, description, noindex } = seoPages[c.route];
+const canonical = absoluteURL(c.route);
+const image = absoluteURL(template.preview.src);
+const assets = c.route;
+const theme = templateTheme('grooming-23', THEME);
+const steps = ['Dog', 'Coat', 'Groom', 'Extras', 'Drop-off'];
+// Seen when 3D is off and each stage has its own picture.
+const STAGE_ALT = {
+  bath: 'A dog covered in suds and bubbles.',
+  dry: 'The dog dried and fluffed up to twice its size.',
+  trim: 'The dog part way through a trim, clippers along its back.',
+  nails: 'Nail clippers at one claw of a front paw.',
+  ears: 'A close look at a brushed-out ear.',
+  finish: 'The groomed dog in a tomato red bandana.',
+};
+---
+
+<!doctype html>
+<html lang="en" style={theme.style} data-custom-theme={theme.custom || undefined}>
+  <head>
+    <!-- Charset and referrer policy come first, so no request (analytics
+         included) can carry the personalised preview URL as its referrer. -->
+    <meta charset="utf-8" /><meta name="referrer" content="no-referrer" />
+    <GoogleTag />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={theme.brand} />
+    {noindex && <meta name="robots" content="noindex,follow" />}
+    <title>{title}</title><meta name="description" content={description} />
+    <link rel="canonical" href={canonical} /><link rel="icon" href="/mark.svg" />
+    <meta property="og:title" content={title} /><meta
+      property="og:description"
+      content={description}
+    />
+    <meta property="og:type" content="website" /><meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} /><meta
+      property="og:image:alt"
+      content={template.preview.alt}
+    />
+    <meta property="og:image:width" content={String(template.preview.width)} /><meta
+      property="og:image:height"
+      content={String(template.preview.height)}
+    />
+    <meta name="twitter:card" content="summary_large_image" /><meta
+      name="twitter:title"
+      content={title}
+    />
+    <meta name="twitter:description" content={description} /><meta
+      name="twitter:image"
+      content={image}
+    /><meta name="twitter:image:alt" content={template.preview.alt} />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(
+        structuredData(c.route, title, description, undefined, image),
+      ).replace(/</g, '\\u003c')}
+    />
+    <link
+      rel="preload"
+      href={assets + 'fonts/sour-gummy-800.woff2'}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={assets + 'fonts/wix-madefor-text-400.woff2'}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href={assets + 'styles.css'} />
+    <!-- The blocking script observes streamed identity nodes before their first paint.
+         Values are assigned only as text. No query data enters requests or storage. -->
+    <script
+      is:inline
+      src="/templates/website/3d/_shared/identity.js"
+      data-sample-name={c.name}
+      data-sample-area={c.area}
+      data-sample-initials={c.monogram}
+      data-template-id={c.id}
+      data-title-suffix="Dog groomer website demo by FinTaxTech"
+      data-sample-phone={c.phone.display}
+      data-sample-tel={c.phone.tel}
+      data-sample-intl={c.phone.international}
+      data-loader-key="grooming-23-loader"></script>
+  </head>
+  <body>
+    <Icons />
+    <div class="loader" data-loader>
+      <p class="loader-word" aria-hidden="true"><span data-business>{c.name}</span></p>
+      <span class="loader-bubble" aria-hidden="true"><i></i></span>
+      <span class="loader-pop" aria-hidden="true"
+        ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span
+      >
+      <button class="loader-skip" type="button" data-loader-skip>Skip</button>
+    </div>
+    <a class="skip" href="#main">Skip to content</a>
+    <DemoStrip number="23">
+      <AgencyContact template="grooming-23" variant="strip" />
+    </DemoStrip>
+    <header class="bar">
+      <a class="brand" href="#top" data-wipe><span data-business>{c.name}</span></a>
+      <nav aria-label="Main">
+        <a href="#grooms">Choose a groom</a><a href="#included">What’s included</a><a
+          href="#contact">Find us</a
+        >
+      </nav>
+      <a class="button small" href="#book" data-wipe data-book>Book a groom</a>
+    </header>
+    <aside class="welcome" data-welcome aria-labelledby="welcome-title" hidden>
+      <div class="welcome-dog" data-welcome-dog></div>
+      <div class="welcome-copy">
+        <p class="welcome-title" id="welcome-title">Welcome back. Same again for <span data-welcome-name></span>?</p>
+        <p data-welcome-line></p>
+      </div>
+      <div class="welcome-actions">
+        <button class="button small" type="button" data-same>Same again</button>
+        <button class="text-link" type="button" data-change>Change something</button>
+        <button class="text-link quiet" type="button" data-forget>Forget us</button>
+      </div>
+    </aside>
+    <!-- Shown before the first paint, so nothing jumps. It reads this browser's
+         own storage and never sends it anywhere. -->
+    <script is:inline define:vars={{ KEY }}>
+      try {
+        const last = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (last && typeof last.dog === 'string' && last.dog.trim()) {
+          document.querySelector('[data-welcome-name]').textContent = last.dog.trim().slice(0, 24);
+          document.querySelector('[data-welcome]').hidden = false;
+        }
+      } catch {
+        /* Storage blocked: no card. */
+      }
+    </script>
+    <div class="stage" data-stage data-assets={assets} aria-hidden="true"></div>
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title" data-hero data-capture="hero">
+        <div class="hero-pin">
+          <div class="wrap hero-grid">
+            <h1 id="hero-title" tabindex="-1">
+              <span>{c.hero.title[0]}</span>{' '}<span>{c.hero.title[1]}</span>
+            </h1>
+            <div class="hero-copy">
+              <p class="lead">
+                {c.hero.lead[0]}{' '}<strong data-area>{c.area}</strong>, {c.hero.lead[1]}
+              </p>
+              <a class="button big" href="#book" data-wipe data-book>Book a groom</a>
+            </div>
+            <div class="hero-model">
+              <div
+                class="slot"
+                data-anchor="hero"
+                data-drag
+                tabindex="0"
+                role="group"
+                aria-label="A scruffy dog on a round grooming table, in 3D. Drag, swipe or use the left and right arrow keys to turn the table. Tap the dog, or press Enter, to say hello."
+              >
+                <img
+                  class="poster"
+                  src={assets + 'double-scruffy.webp'}
+                  srcset={`${assets}hero-s.webp 600w, ${assets}double-scruffy.webp 900w`}
+                  sizes="(max-width: 900px) 80vw, 50vw"
+                  width="900"
+                  height="900"
+                  alt="A scruffy little dog on a round grooming table, long uneven fur everywhere and a leaf stuck behind one ear."
+                  fetchpriority="high"
+                  draggable="false"
+                />
+              </div>
+              <p class="note" data-hero-note aria-hidden="true">{c.hero.note}</p>
+              <button class="play" type="button" data-hero-play
+                ><svg aria-hidden="true"><use href="#i-play"></use></svg><span>Play the groom</span
+                ></button
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grooms" id="grooms" aria-labelledby="grooms-title" data-capture="grooms">
+        <div class="wrap">
+          <h2 id="grooms-title">What are we doing today?</h2>
+          <ul class="rail">
+            {
+              services.map((s) => (
+                <li>
+                  <button
+                    type="button"
+                    data-service={s.id}
+                    aria-pressed={s.id === 'full' ? 'true' : 'false'}
+                  >
+                    <svg aria-hidden="true">
+                      <use href={`#t-${s.id}`} />
+                    </svg>
+                    <span>{s.label}</span>
+                  </button>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="grooms-grid">
+            <div class="grooms-model">
+              <div
+                class="slot"
+                data-anchor="grooms"
+                data-drag
+                tabindex="0"
+                role="group"
+                aria-label="The dog having the groom you picked, in 3D. Drag or use the arrow keys to turn the table."
+              >
+                <img
+                  class="poster"
+                  src={assets + 'double-groomed.webp'}
+                  width="900"
+                  height="900"
+                  alt="The same dog after a groom: short, even coat and a tomato red bandana."
+                  loading="lazy"
+                  draggable="false"
+                />
+              </div>
+            </div>
+            <div class="grooms-say">
+              <p class="service-line" aria-live="polite" data-service-line>{services[0].line}</p>
+              <div class="grooms-actions">
+                <a class="button" href="#book" data-wipe data-book data-book-service
+                  >Book this one <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a
+                >
+                <button class="text-link" type="button" data-replay
+                  ><svg aria-hidden="true"><use href="#i-again"></use></svg><span
+                    >Show me again</span
+                  ></button
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="included" id="included" aria-labelledby="included-title" data-layers>
+        <div class="included-pin" data-capture="layers">
+          <h2 id="included-title">What a full groom includes</h2>
+          <div class="slot included-slot" data-anchor="included">
+            <img
+              class="poster"
+              src={assets + 'trim.webp'}
+              width="900"
+              height="900"
+              alt="The dog on the table part way through a trim, with the clippers at work along its back."
+              loading="lazy"
+              draggable="false"
+            />
+          </div>
+          <ol class="labels">
+            {
+              stages.map((s, i) => (
+                <li data-stage-of={s.id} data-side={s.side}>
+                  <b aria-hidden="true">{i + 1}</b>
+                  <div>
+                    <strong>{s.label}</strong>
+                    <span>{s.line}</span>
+                  </div>
+                  <img
+                    class="stage-still"
+                    src={`${assets}${s.id === 'finish' ? 'double-groomed' : s.id}.webp`}
+                    width="900"
+                    height="900"
+                    alt={STAGE_ALT[s.id]}
+                    loading="lazy"
+                  />
+                </li>
+              ))
+            }
+          </ol>
+          <svg class="leaders" data-leaders aria-hidden="true"></svg>
+        </div>
+      </section>
+
+      <section class="book" id="book" aria-labelledby="book-title">
+        <div class="wrap book-grid" data-capture="book">
+          <div class="book-model">
+            <div
+              class="slot"
+              data-anchor="book"
+              data-drag
+              tabindex="0"
+              role="group"
+              aria-label="Your dog in 3D. It changes as you answer. Drag or use the arrow keys to turn the table."
+            >
+              <img
+                class="poster"
+                src={assets + 'double-scruffy.webp'}
+                width="900"
+                height="900"
+                alt="A scruffy dog on a round grooming table."
+                loading="lazy"
+                draggable="false"
+              />
+              <div class="drawn-card" data-book-drawing aria-hidden="true"></div>
+            </div>
+          </div>
+          <form class="flow" data-flow novalidate>
+            <h2 id="book-title" tabindex="-1">Book a drop-off</h2>
+            <ol class="stepbar" aria-label="Steps">
+              {
+                steps.map((name, i) => (
+                  <li>
+                    <button type="button" data-goto={i + 1}>
+                      <b>{i + 1}</b> <span>{name}</span>
+                    </button>
+                  </li>
+                ))
+              }
+            </ol>
+
+            <fieldset class="step" data-step="1">
+              <legend tabindex="-1">Who’s coming in?</legend>
+              <div class="field">
+                <label for="dog-name">Your dog’s name</label>
+                <input
+                  id="dog-name"
+                  name="dog"
+                  maxlength="24"
+                  autocomplete="off"
+                  placeholder="Biscuit"
+                />
+              </div>
+              <fieldset class="picks sizes">
+                <legend>How big?</legend>
+                {
+                  sizes.map((s) => (
+                    <label class="pick">
+                      <input type="radio" name="size" value={s.id} checked={s.id === 'medium'} />
+                      <span>
+                        <i class="drawn-slot" data-size-drawing={s.id} aria-hidden="true" />
+                        <strong>{s.label}</strong>
+                        <small>{s.line}</small>
+                      </span>
+                    </label>
+                  ))
+                }
+              </fieldset>
+              <fieldset class="chips">
+                <legend>Have we met?</legend>
+                {
+                  visits.map((v) => (
+                    <label class="chip">
+                      <input type="radio" name="visit" value={v.id} />
+                      <span>{v.label}</span>
+                    </label>
+                  ))
+                }
+              </fieldset>
+              <p class="step-error" role="alert"></p>
+            </fieldset>
+
+            <fieldset class="step" data-step="2" hidden>
+              <legend tabindex="-1">What’s the coat like?</legend>
+              <fieldset class="picks coats">
+                <legend>Type</legend>
+                {
+                  coats.map((o) => (
+                    <label class="pick">
+                      <input type="radio" name="coat" value={o.id} checked={o.id === 'double'} />
+                      <span>
+                        <i class="drawn-slot" data-coat-drawing={o.id} aria-hidden="true" />
+                        <strong>{o.label}</strong>
+                        <small>{o.line}</small>
+                      </span>
+                    </label>
+                  ))
+                }
+              </fieldset>
+              <fieldset class="swatches">
+                <legend>Colour</legend>
+                {
+                  colours.map((o) => (
+                    <label class="swatch">
+                      <input type="radio" name="colour" value={o.id} checked={o.id === 'oat'} />
+                      <span style={`--a:${o.swatch[0]};--b:${o.swatch[1]}`}>
+                        <i aria-hidden="true" />
+                        {o.label}
+                      </span>
+                    </label>
+                  ))
+                }
+              </fieldset>
+              <fieldset class="chips">
+                <legend>And today it’s…</legend>
+                {
+                  conditions.map((o) => (
+                    <label class="chip">
+                      <input type="radio" name="condition" value={o.id} />
+                      <span>{o.label}</span>
+                    </label>
+                  ))
+                }
+              </fieldset>
+              <div aria-live="polite">
+                <p class="aside" data-knotted hidden>{c.knotted}</p>
+              </div>
+              <p class="step-error" role="alert"></p>
+            </fieldset>
+
+            <fieldset class="step" data-step="3" hidden>
+              <legend tabindex="-1">Which groom?</legend>
+              <div class="rows">
+                {
+                  services.map((s) => (
+                    <label class="row">
+                      <input type="radio" name="groom" value={s.id} />
+                      <span>
+                        <svg aria-hidden="true">
+                          <use href={`#t-${s.id}`} />
+                        </svg>
+                        {s.label}
+                      </span>
+                    </label>
+                  ))
+                }
+              </div>
+              <div aria-live="polite">
+                <p class="aside" data-groom-note hidden></p>
+              </div>
+              <button class="text-link" type="button" data-book-replay hidden
+                ><svg aria-hidden="true"><use href="#i-again"></use></svg><span>Show me again</span
+                ></button
+              >
+              <p class="step-error" role="alert"></p>
+            </fieldset>
+
+            <fieldset class="step" data-step="4" hidden>
+              <legend tabindex="-1">Any extras?</legend>
+              <fieldset class="chips">
+                <legend>To go home in</legend>
+                {
+                  wears.map((o) => (
+                    <label class="chip">
+                      <input type="radio" name="wear" value={o.id} checked={o.id === 'bandana'} />
+                      <span>{o.label}</span>
+                    </label>
+                  ))
+                }
+              </fieldset>
+              <fieldset class="swatches ribbons" data-ribbons>
+                <legend>In which colour?</legend>
+                {
+                  ribbons.map((o) => (
+                    <label class="swatch">
+                      <input type="radio" name="ribbon" value={o.id} checked={o.id === 'tomato'} />
+                      <span style={`--a:${o.hex};--b:${o.hex}`}>
+                        <i aria-hidden="true" />
+                        {o.label}
+                      </span>
+                    </label>
+                  ))
+                }
+              </fieldset>
+              <fieldset class="chips">
+                <legend>And a bit of fuss</legend>
+                <label class="chip tick">
+                  <input type="checkbox" name="cologne" />
+                  <span>A spritz of dog cologne</span>
+                </label>
+                <label class="chip tick" data-nails-option>
+                  <input type="checkbox" name="nails" />
+                  <span>Nail trim</span>
+                </label>
+              </fieldset>
+              <p class="hint" data-nails-note hidden>Nails are already in this one.</p>
+              <p class="step-error" role="alert"></p>
+            </fieldset>
+
+            <fieldset class="step" data-step="5" hidden>
+              <legend tabindex="-1">When are you dropping off?</legend>
+              <p class="aside again" data-again-line hidden></p>
+              <fieldset class="chips">
+                <legend>Day</legend>
+                {
+                  c.days.map((d) => (
+                    <label class="chip">
+                      <input type="radio" name="day" value={d} />
+                      <span>{d}</span>
+                    </label>
+                  ))
+                }
+              </fieldset>
+              <fieldset class="chips">
+                <legend>Time</legend>
+                {
+                  c.times.map((t) => (
+                    <label class="chip">
+                      <input type="radio" name="time" value={t} />
+                      <span>{t}</span>
+                    </label>
+                  ))
+                }
+              </fieldset>
+              <div class="pair">
+                <div class="field">
+                  <label for="postcode">Postcode</label>
+                  <input
+                    id="postcode"
+                    name="postcode"
+                    maxlength="9"
+                    autocomplete="postal-code"
+                    placeholder="AB1 2CD"
+                  />
+                </div>
+                <div class="field">
+                  <label for="owner">Your first name</label>
+                  <input id="owner" name="owner" maxlength="30" autocomplete="given-name" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="note">Anything we should know? <small>(optional)</small></label>
+                <input
+                  id="note"
+                  name="note"
+                  maxlength="90"
+                  autocomplete="off"
+                  placeholder="Nervous of dryers. Doesn’t like feet touched."
+                />
+              </div>
+              <p class="step-error" role="alert"></p>
+            </fieldset>
+
+            <div class="flow-nav">
+              <button class="button ghost" type="button" data-back hidden
+                ><svg aria-hidden="true"><use href="#i-back"></use></svg>Back</button
+              >
+              <button class="button" type="button" data-next
+                >Next <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button
+              >
+              <button class="button" type="submit" data-finish hidden>Book it in</button>
+              <button class="text-link" type="button" data-restart>Start again</button>
+            </div>
+            <p class="flow-foot">Demo: nothing is booked.</p>
+            <p class="sr-only" role="status" aria-live="polite" data-flow-status></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="tagged" id="tag" aria-labelledby="tag-title" data-tag-scene hidden>
+        <div class="wrap" data-capture="tag">
+          <h2 id="tag-title">That’s <span data-t-dog>your dog</span> in the book.</h2>
+          <div aria-live="polite">
+            <article class="tag" data-tag tabindex="-1" aria-labelledby="tag-name" hidden>
+              <svg
+                class="bone wide"
+                viewBox="0 0 1000 470"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                ><path
+                  d="M154 66H846C858 12 934-6 972 36C1010 80 994 148 946 168C932 190 928 212 928 235C928 258 932 280 946 302C994 322 1010 390 972 434C934 476 858 458 846 404H154C142 458 66 476 28 434C-10 390 6 322 54 302C68 280 72 258 72 235C72 212 68 190 54 168C6 148-10 80 28 36C66-6 142 12 154 66z"
+                ></path></svg
+              >
+              <svg
+                class="bone tall"
+                viewBox="0 0 400 860"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+                ><path
+                  d="M56 118C8 108-6 44 30 16C68-10 128 2 144 36C164 26 182 23 200 23S236 26 256 36C272 2 332-10 370 16C406 44 392 108 344 118V742C392 752 406 816 370 844C332 870 272 858 256 824C236 834 218 837 200 837S164 834 144 824C128 858 68 870 30 844C-6 816 8 752 56 742z"
+                ></path></svg
+              >
+              <div class="tag-face">
+                <div class="tag-top">
+                  <div class="tag-dog" data-t-drawing></div>
+                  <div>
+                    <h3 id="tag-name" data-t-dog></h3>
+                    <p class="tag-from"><span data-business>{c.name}</span></p>
+                    <p class="tag-ref">No. <span data-t-ref></span></p>
+                  </div>
+                </div>
+                <dl>
+                  <div><dt>Groom</dt><dd data-t-groom></dd></div>
+                  <div data-t-extras-row><dt>Extras</dt><dd data-t-extras></dd></div>
+                  <div><dt>Drop-off</dt><dd data-t-when></dd></div>
+                  <div>
+                    <dt>Area</dt><dd>
+                      <span data-area>{c.area}</span>, <span data-t-postcode></span>
+                    </dd>
+                  </div>
+                  <div data-t-note-row><dt>Note</dt><dd data-t-note></dd></div>
+                </dl>
+                <p class="tag-demo">Demo: nothing is booked.</p>
+              </div>
+            </article>
+          </div>
+          <div class="next" data-next-card hidden>
+            <div class="next-dog" data-next-drawing></div>
+            <div>
+              <h3>Next time</h3>
+              <p data-next-line></p>
+              <p class="hint">
+                No phone tag. Same groom, new date, done. We only remember it on this device.
+              </p>
+            </div>
+            <div class="next-actions">
+              <button class="button" type="button" data-same
+                ><span>Book <span data-next-name></span> next groom</span></button
+              >
+              <button class="text-link" type="button" data-restart
+                >Start again with a new dog</button
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <div class="wrap about-grid">
+          <h2 id="about-title">Hello. We’re the ones covered in hair.</h2>
+          <div>{c.about.map((p) => <p>{p}</p>)}</div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact" aria-labelledby="contact-title" data-capture="contact">
+        <div class="wrap contact-grid">
+          <div>
+            <h2 id="contact-title">Come and find us</h2>
+            <p class="lead">Dogs from <strong data-area>{c.area}</strong> {c.coverage}.</p>
+            <div class="reach">
+              <a class="button" href={'tel:' + c.phone.tel} data-call
+                ><svg aria-hidden="true"><use href="#i-phone"></use></svg>Call <span data-phone
+                  >{c.phone.display}</span
+                ></a
+              ><a
+                class="button ghost"
+                href={'https://wa.me/' + c.phone.international}
+                data-whatsapp
+                rel="noopener"
+                ><svg aria-hidden="true"><use href="#i-chat"></use></svg>WhatsApp us</a
+              ><a class="text-link" href={'mailto:' + c.email}
+                ><svg aria-hidden="true"><use href="#i-mail"></use></svg>{c.email}</a
+              >
+            </div>
+          </div>
+          <figure class="map">
+            <svg
+              viewBox="0 0 520 300"
+              role="img"
+              aria-label="A drawn street map. A dog’s lead runs from the park, round the corner and up to our door."
+            >
+              <path
+                class="grass"
+                d="M22 34c40-14 92-16 126-4 12 30 8 72-4 98-34 12-86 12-116 0-14-30-16-66-6-94z"
+              ></path>
+              <path
+                class="road"
+                d="M-10 172C90 156 150 184 236 170s180-50 300-30M196-10c-8 60 6 120 4 180s-18 90-14 150M390-10c-12 50-4 100 2 156 8 60-6 110 4 170"
+              ></path>
+              <path
+                class="trees"
+                d="M58 74a13 13 0 1 1 26 0 13 13 0 0 1-26 0zM71 87v14M98 56a11 11 0 1 1 22 0 11 11 0 0 1-22 0zM109 67v12M40 112h26M44 112v8M62 112v8"
+              ></path>
+              <path
+                class="houses"
+                d="M236 128V96l22-18 22 18v32zM296 122V90l22-18 22 18v32zM232 250v-34l24-20 24 20v34zM432 250v-34l22-18 22 18v34zM440 104V72l22-18 22 18v32zM54 256v-34l24-20 24 20v34zM118 262v-30l20-17 20 17v30z"
+              ></path>
+              <path
+                class="shop"
+                d="M306 254v-52h60v52zM300 202l8-16h56l8 16zM318 254v-26h14v26M342 226h16v14h-16z"
+              ></path>
+              <path class="lead-line" d="M104 104c26 34 52 62 92 62s74-24 110-14 38 40 26 72"
+              ></path>
+              <circle class="clasp" cx="332" cy="228" r="6"></circle>
+            </svg>
+            <figcaption>
+              <strong data-area>{c.area}</strong>
+              {c.coverage}. From the park, follow the wet footprints.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="agency" aria-labelledby="agency-title">
+        <div class="wrap">
+          <h2 id="agency-title">Want this for <span data-business>{c.name}</span>?</h2>
+          <p>
+            Your name, your grooms and your colours, on a website your regulars can rebook from
+            without ringing you mid-bath.
+          </p>
+          <div class="agency-actions">
+            <a
+              class="button big"
+              href="/client/website-brief/templates/?template=grooming-23"
+              data-brief-link>Talk to FinTaxTech</a
+            ><a class="text-link" href="/contact/" data-agency-link>Ask a question first</a>
+          </div>
+          <AgencyContact template="grooming-23" variant="agency" />
+        </div>
+      </section>
+      <noscript
+        ><p class="wrap noscript">
+          Booking a groom needs JavaScript. Everything else on this page works without it. <a
+            href="/contact/">Discuss your website with FinTaxTech.</a
+          >
+        </p></noscript
+      >
+    </main>
+    <footer class="footer" data-footer>
+      <div class="peek" data-peek>
+        <div class="slot" data-anchor="peek">
+          <img
+            class="poster"
+            src={assets + 'peek.webp'}
+            width="900"
+            height="900"
+            alt="The groomed dog, looking over the edge of the footer."
+            loading="lazy"
+            draggable="false"
+          />
+        </div>
+      </div>
+      <div class="footer-body">
+        <div class="wrap footer-inner">
+          <a class="brand" href="#top" data-wipe><span data-business>{c.name}</span></a>
+          <p>Website template by FinTaxTech. Fictional business for demonstration.</p>
+          <p>{websiteDemoNotice}</p>
+          <a href={threeDGallery.route}>Browse 3D templates ↗</a>
+        </div>
+      </div>
+    </footer>
+    <div class="wipe" data-wipe-layer aria-hidden="true">
+      <div class="suds"></div>
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <NameDialog
+      title="Whose name’s on the bandana?"
+      placeholder="e.g. Scrub & Tumble"
+      restoreLabel="Back to the sample name"
+    />
+    <script is:inline src="/templates/website/3d/_shared/name-dialog.js"></script>
+    <script>
+      import './_runtime/page';
+    </script>
+  </body>
+</html>

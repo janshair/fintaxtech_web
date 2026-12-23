@@ -416,6 +416,24 @@ export const threeDTemplates: readonly MotionTemplate[] = [
       'Preview a 3D website demo for a fictional roofer. Mend a slipped slate, pull the roof apart layer by layer and try a sample roof inspection booking.',
     noindex: true,
   },
+  {
+    id: 'grooming-23',
+    name: 'The Big Shake',
+    industry: 'Dog groomers',
+    description:
+      'Oat, bath-time mint and tomato red. One scruffy dog on a grooming table: scroll to bath, dry and trim it, then name your own, pick its coat and book a drop-off.',
+    route: '/templates/website/3d/grooming-23/',
+    preview: {
+      src: '/templates/website/3d/grooming-23/preview.webp',
+      alt: 'The Big Shake dog grooming demo: “Drop off a mop. Pick up a dog.” beside a scruffy 3D dog with a leaf in its fur, standing on a round mint grooming table.',
+      width: 1200,
+      height: 900,
+    },
+    seoTitle: 'The Big Shake — Dog groomer website demo by FinTaxTech',
+    seoDescription:
+      'Preview a 3D website demo for a fictional dog groomer. Bath, dry and trim a scruffy dog, then choose a coat, name your dog and try a sample drop-off booking.',
+    noindex: true,
+  },
 ];
 // Use the same descriptive heading on catalogue cards and their structured data.
 export const threeDTemplateHeading = (template: MotionTemplate) =>

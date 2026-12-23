@@ -199,6 +199,23 @@ const industries: Record<string, IndustryCopy> = {
       'An inspection enquiry with the roof type, problem area and urgency',
     ],
   },
+  'grooming-23': {
+    slug: 'dog-groomers',
+    title: '3D Website Design for Dog Groomers',
+    description:
+      'Plan a FinTaxTech dog grooming website with a 3D dog visitors can groom, a clear list of what you offer and a drop-off enquiry regulars can repeat in a few taps.',
+    intro:
+      'FinTaxTech can build a grooming website that shows what each groom does, asks the right questions about a dog’s coat and lets regulars book again without ringing you.',
+    demo: 'The Big Shake puts one scruffy dog on a grooming table. Visitors scroll to bath, dry and trim it, then enter their own dog’s name, size and coat, choose a groom and request a sample drop-off.',
+    question: 'How can a dog grooming website cut down on phone calls?',
+    answer:
+      'Ask for the dog’s size, coat and condition up front, so you know what is coming before you reply. Then offer regulars the same groom again with only a new date to choose. Agree the final details at drop-off, because a coat always tells you more in person.',
+    scope: [
+      'Pages for full grooms, baths, puppy visits, nail trims and hand-stripping',
+      'An interactive dog that shows each stage of a groom',
+      'A drop-off enquiry with the dog’s coat, extras and preferred day',
+    ],
+  },
 };
 
 export const threeDIndustryPages = threeDTemplates.map((template) => {

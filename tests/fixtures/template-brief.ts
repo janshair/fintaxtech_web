@@ -671,6 +671,28 @@ const fixtures: Record<
     },
     files: ['Photos of roofs you’ve worked on (up to 8)', 'Photos of you, your team or the van'],
   },
+  'grooming-23': {
+    name: 'Scrub & Tumble',
+    answers: {
+      groomingServicesSource: ownWords,
+      groomingVisits: 'Owners drop the dog off and collect it later',
+    },
+    rows: {
+      groomingServices: [
+        { label: 'The works', line: 'Bath to  bandana.' },
+        { label: 'Bath', line: 'Washed, dried and brushed.' },
+        { label: 'First visit', line: 'A short one for puppies.' },
+        { label: 'Tidy', line: 'Face, feet and bottom.' },
+        { label: 'Nails', line: 'Just the tips.' },
+        { label: 'De-shed', line: 'Out with the undercoat.' },
+        { label: 'Hand-strip', line: 'For wiry coats.' },
+      ],
+    },
+    files: [
+      'Photos of dogs you’ve groomed, with their owners’ permission (up to 8)',
+      'Photos of you, your team or your salon',
+    ],
+  },
 
 };
 export const templateIds = Object.keys(fixtures);
