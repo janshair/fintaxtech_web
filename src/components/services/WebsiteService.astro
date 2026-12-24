@@ -7,7 +7,7 @@ import { booking, home } from '../../content/site';
 import { motionGallery, threeDGallery } from '../../content/templates';
 import '../../styles/home-motion.css';
 
-import { scotlandLinks, type ServiceLocationPage } from '../../content/service-locations';
+import { localServiceLinks, scotlandLinks, type ServiceLocationPage } from '../../content/service-locations';
 
 interface Props {
   location?: ServiceLocationPage;
@@ -98,9 +98,11 @@ const questions = [
     </p>
     {
       !location && (
-        <a class="text-link service-contact" href={scotlandLinks.websites.href}>
-          {scotlandLinks.websites.label}
-        </a>
+        <div class="actions">
+          {[localServiceLinks.dundeeWebsite, scotlandLinks.websites].map(({ href, label }) => (
+            <a class="text-link service-contact" href={href}>{label}</a>
+          ))}
+        </div>
       )
     }
     <div class="actions service-hero-actions">

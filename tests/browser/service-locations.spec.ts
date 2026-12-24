@@ -18,6 +18,7 @@ const representatives = [
   '/services/websites/london/',
   '/services/websites/perth/',
   '/services/mobile-apps/scotland/',
+  '/services/ai-automation/stirling/',
   '/services/ai-automation/northern-ireland/',
   '/services/branding/edinburgh/',
 ] as const;

@@ -46,11 +46,6 @@ export const searchMetadata: Record<string, { title: string; description: string
     description:
       'Which logo file to use where: website, social media, email signature and print shop. A plain-English guide for business owners.',
   },
-  '/blog/what-to-include-in-brand-guidelines/': {
-    title: 'What to Include in Brand Guidelines (Simple Checklist)',
-    description:
-      'A plain checklist of what brand guidelines should include: logo use, colours, fonts, imagery and tone of voice, with examples.',
-  },
   '/locations/dundee/': {
     title: 'Digital Services for Dundee Businesses | FinTaxTech',
     description:

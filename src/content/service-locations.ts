@@ -62,8 +62,8 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
       pageHeading: 'Web Design and Development in Dundee',
       title: 'Websites built around how Dundee businesses get enquiries',
       paragraphs: [
-        'FinTaxTech is a web design and web development company based in Dundee. We build responsive websites for local businesses, from service pages and booking enquiries to ecommerce, content management and custom web applications. Projects are designed and delivered remotely from our Dundee base.',
-        'See how we brought branding, postcode coverage and a guided WhatsApp enquiry together for Ask Appliance Repairs, a client serving London and Surrey. A Dundee trades business can apply the same principles to its own areas of coverage and enquiry process. Our interactive website templates also let businesses try sample designs with their own name.',
+        'FinTaxTech designs and develops new websites and complete rebuilds for Dundee businesses. For a local trades firm, the design might help a customer find the right service on a phone. The development work can check whether the firm covers their postcode and pass the job details to the team.',
+        'For Ask Appliance Repairs in London and Surrey, we built a postcode checker and a guided WhatsApp enquiry. A Dundee business taking jobs across the Tay could use the same approach to explain which areas it covers before asking for contact details.',
       ],
       links: [
         { href: featuredWork.route, label: 'See the Ask Appliance Repairs website project' },
@@ -83,13 +83,13 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
             'Yes. We plan clear service pages, areas served, mobile-friendly layouts and search-friendly titles and headings around your actual business. We can include enquiry forms, appointment requests or postcode checks and help you connect your website to the tools you use.',
         },
         {
-          question: 'Can you redesign an existing website and preserve its search visibility?',
+          question: 'What happens to my existing pages when you rebuild my website?',
           answer:
-            'Yes. We review the existing pages and agree which URLs and content to retain, where redirects are needed and how the redesigned site will be tested. We also agree hosting, handover and any ongoing maintenance before the work starts.',
+            'Bring your current website address and a list of the pages that generate enquiries. We agree which addresses to keep, plan redirects for pages that move and test the links and enquiry forms before launch. Search rankings can change after a rebuild.',
         },
       ],
       description:
-        'Web design and web development in Dundee. Explore our published website project, interactive templates and indicative estimates for your business.',
+        'Dundee web design and development for new websites and full rebuilds. Explore a postcode checker case study, try a demo and estimate your project cost.',
       indexingReason:
         'The Dundee website page connects a published client project with local service-area planning, interactive demos and website estimates.',
     },
@@ -208,6 +208,38 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
     },
   },
   'ai-automation': {
+    stirling: {
+      pageHeading: 'Digital Transformation Services in Stirling',
+      title: 'From site notes to a quote your team can check',
+      paragraphs: [
+        'FinTaxTech helps Stirling businesses replace repeated data entry with connected forms, document processing and approval steps. We start by tracing one job through the tools your team already uses.',
+        'For example, a contractor covering Stirling and the surrounding villages could record a voice note after a site visit. A draft quote could group tasks by room, flag missing measurements and keep travel costs separate. The estimator checks the details and sets the price before anyone sends the quote.',
+        'For a published example of our work, see how we turned job photos and reviews into repair articles for Ask Appliance Repairs in London and Surrey.',
+      ],
+      links: [
+        { href: '/templates/ai-automation/construction-trades/', label: 'Explore the site notes example' },
+        {
+          href: `${featuredWork.route}#ask-appliance-automation`,
+          label: 'See the Ask Appliance Repairs workflow',
+        },
+      ],
+      questions: [
+        {
+          question: 'Does digital transformation require AI?',
+          answer:
+            'A form can collect a postcode and send it to a job record using fixed rules. AI can help when the input varies, such as a spoken site note. We agree which decisions stay with your team.',
+        },
+        {
+          question: 'How can we tell whether a pilot saves time?',
+          answer:
+            'Record the time from site visit to approved quote for a sample of similar jobs. Compare the same steps during the pilot, including time spent checking drafts and correcting errors.',
+        },
+      ],
+      description:
+        'Digital transformation services for Stirling businesses. Explore how FinTaxTech can connect existing tools and turn site notes into quotes for review.',
+      indexingReason:
+        'A worked example of a contractor’s quoting process, a way to evaluate a pilot and a published automation project.',
+    },
     london: {
       title: 'Turn local service work into articles customers can use',
       paragraphs: [

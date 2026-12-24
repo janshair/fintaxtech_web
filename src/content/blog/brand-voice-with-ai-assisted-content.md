@@ -1,10 +1,11 @@
 ---
 title: 'How to Keep Your Brand Voice Consistent When AI Helps Write Your Content'
-seoTitle: 'Keeping Brand Voice Consistent in AI Content'
-description: 'How to work out what your brand voice actually is, write a one-page voice reference for AI-assisted drafting, and keep content sounding like you.'
-summary: 'To keep AI-assisted content in your brand voice, write a one-page voice reference before anyone drafts anything. It should cover who the reader is, how you address them, how formal you are, the words you use and avoid, and two or three real examples of your own writing. Give it to every tool and writer, and have a person check each draft against it.'
+seoTitle: 'How to Keep AI Writing in Your Brand Voice'
+description: 'Set style guidelines for an AI writing assistant, adapt a draft to your brand voice and check that emails, web pages and social posts sound consistent.'
+summary: 'Tell your AI writing assistant who the reader is, how to address them, how formal to sound and which words to use or avoid. Give it a sample rewrite and rules for handling missing facts. Check the draft against an approved example before publishing.'
 slug: brand-voice-with-ai-assisted-content
 pubDate: 2026-09-30
+updatedDate: 2026-12-24
 author: FinTaxTech Ltd.
 category: AI Automation
 tags: [brand voice, AI content, tone of voice]
@@ -23,9 +24,15 @@ draft: false
 cta: general
 ---
 
-A logo can be copied exactly. A colour has a code you can hand to a printer. Your writing has neither, which is why it is usually the first thing to slip once somebody else starts producing content on your behalf. AI tools make that slip easy to miss, because the draft is rarely bad. It simply is not yours.
+## How do I adapt an AI draft to my brand voice?
 
-If you are using AI to help write service pages, customer emails or product descriptions, the useful question is not whether a tool can match your voice. It is what you can hand it so that it has something to match. This article covers how to work out what your voice actually is, what to write down, and how to keep it steady when more than one person is producing content.
+Start with one message your team sends often. Imagine a repair company that has received an appointment request and still needs to confirm a time.
+
+- **First draft** — “Your service appointment has been successfully scheduled.”
+- **Approved wording for this example** — “Thanks for requesting a repair. We’ll contact you to agree a time.”
+- **Rule to save** — Use “requested” until the team confirms a booking. Tell the customer what happens next.
+
+The first draft sounds formal and promises a booking the customer does not yet have. Save the correction in a [brand voice sheet for AI writing tools](/blog/brand-voice-sheet-for-ai-writing-tools/) so the team can apply it to emails, web forms and chat replies.
 
 ## Voice is a set of decisions, not an adjective
 
@@ -97,7 +104,7 @@ A workable set of instructions follows the same order as the reference:
 5. **Examples**: paste one or two short extracts of your own writing, labelled as examples of the voice to match.
 6. **What not to do**: "Do not invent figures, prices, client names or results. If something is unknown, say so."
 
-The tool you use matters less than the quality of these instructions. A clear page given to an ordinary tool will beat a vague page given to an expensive one. Keep the instructions and the voice reference as one document, so a change to one is a change to both.
+Test the instructions on a fresh example. Ask a colleague to check the wording against the original facts and flag any new promises. Keep the instructions and the voice reference in one document so the team updates both together.
 
 ## Keeping it consistent when several people write
 

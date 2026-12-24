@@ -1,10 +1,11 @@
 ---
-title: 'What Should Brand Guidelines Include? Compact and Extended Guides Explained'
-seoTitle: 'What Should Brand Guidelines Include? A Practical Guide'
-description: 'What brand guidelines cover, what belongs in a compact guide versus an extended one, and how to judge which is right for your business.'
-summary: 'Brand guidelines should include logo use (approved versions, clear space, minimum size and backgrounds), exact colour values for screen and print, typefaces with fallbacks and licence notes, imagery direction, examples of incorrect use, and where the master files live. Larger teams add tone of voice, layout rules, real application examples and a version history.'
+title: 'What Should Brand Guidelines Include? A Seven-Point Checklist'
+seoTitle: 'What to Include in Brand Guidelines: 7 Essentials'
+description: 'Use a seven-point brand guidelines checklist, see real colour and typography pages and decide whether your business needs a compact or extended guide.'
+summary: 'Brand guidelines tell staff and suppliers how to use your identity consistently. Include approved logo files, spacing and size rules, colour values, fonts, examples of incorrect use, tone of voice and a link to the master files. Add imagery and layout examples for teams producing work across several channels.'
 slug: what-to-include-in-brand-guidelines
 pubDate: 2026-09-23
+updatedDate: 2026-12-24
 author: FinTaxTech Ltd.
 category: Branding and Graphic Design
 tags: [brand guidelines, brand identity, small business]
@@ -23,15 +24,17 @@ draft: false
 cta: general
 ---
 
-A logo arrives as a folder of files, and for a while that feels like enough. Then a printer asks which blue to use, a new member of staff builds a poster in whatever typeface was already installed, and the mark on your van no longer quite matches the one on your invoices. None of that is carelessness. It is what happens when the decisions live in one person's head instead of on paper.
+## Brand guidelines checklist for a small business
 
-Brand guidelines are the document that settles those questions once, so anyone who touches your brand makes roughly the same choices you would have made. This article covers what a guide usually contains, how a compact guide differs from an extended one, and how to judge which is proportionate for your business right now.
+1. **Logo files.** Show which version to use on a light background, a dark background and in a small space.
+2. **Spacing and size.** Draw the clear space around the logo and specify its minimum size for print and screen.
+3. **Colours.** Give the HEX and RGB values for screens and CMYK values for print. Identify the main colour.
+4. **Fonts.** Show a heading and a paragraph, name the weights and give a fallback for email and office documents.
+5. **Incorrect uses.** Show what goes wrong when someone stretches the logo, changes its colours or places it on a busy photo.
+6. **Tone of voice.** Pair a typical customer message with a rewrite in your preferred style.
+7. **Master files.** Link to the approved assets and name the person responsible for updates.
 
-## What brand guidelines are actually for
-
-A guide is not a design showcase. It is a reference document with one job: to let someone who was not in the room produce something on-brand without asking you first. That "someone" changes as a business grows — a printer or sign maker early on, later a new employee, a partner, an agency or a developer building your website.
-
-It helps to separate the logo from the wider identity. A logo is one asset; the identity is the whole system — colour, type, imagery, layout and tone — of which the logo is the most recognisable part, a distinction we covered in [logo vs brand identity](https://fintaxtech.co.uk/blog/logo-vs-brand-identity/). Brand guidelines are that system written down in a form other people can follow.
+For [Ask Appliance Repairs](/work/client-01/#ask-appliance-brand), FinTaxTech documented the screen and print values for Engineering Navy and Appliance Teal. The typography page shows four weights of Manrope and how headings and body text work together. A printer and a web developer can both use the same guide.
 
 ## Compact or extended: which do you need?
 
@@ -51,19 +54,7 @@ A compact guide is usually enough when you are the main person producing materia
 
 A reasonable middle path is to start compact and extend it as real questions arrive. Every time someone has to ask you something, that is a section the guide was missing.
 
-## Brand guidelines for a small business: the minimum version
-
-If you are a sole trader or a small team, a few pages can cover what most suppliers will ask for. A workable minimum guide has seven parts:
-
-1. **Your logo files**, with one line on when to use each version.
-2. **Clear space and minimum size**, shown on a simple diagram.
-3. **Two to four colours**, each with its screen and print values, and a note of which one leads.
-4. **One or two typefaces**, plus the fallback to use in emails and office documents.
-5. **Three things not to do** with the logo, shown as pictures.
-6. **A few words on how you sound**, with phrases you use and phrases you avoid.
-7. **Where the master files live** and who to ask for them.
-
-That is enough to brief a printer, a sign maker, a website developer or a freelancer. Add the sections in the rest of this guide when people you do not work with every day start producing material for you.
+For example, a manufacturer could include a product label, a technical data sheet and a distributor catalogue entry for the same item. Mark which elements the distributor can edit and where to find approved product photos. Our [branding and design service](/services/branding/) covers the visual identity and guidelines behind those materials.
 
 ## The core sections almost every guide needs
 

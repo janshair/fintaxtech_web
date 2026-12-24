@@ -24,6 +24,7 @@ const targetHeadings: Record<string, string> = {
   '/services/branding/dundee/': 'Logo Design and Branding in Dundee',
   '/services/mobile-apps/wolverhampton/': 'Mobile App Development in Wolverhampton',
   '/services/mobile-apps/scotland/': 'Mobile App Development in Scotland',
+  '/services/ai-automation/stirling/': 'Digital Transformation Services in Stirling',
 };
 
 describe('service location pages', () => {
@@ -86,6 +87,7 @@ describe('service location pages', () => {
       '/services/websites/scotland/',
       '/services/mobile-apps/wolverhampton/',
       '/services/mobile-apps/scotland/',
+      '/services/ai-automation/stirling/',
       '/services/ai-automation/scotland/',
       '/services/branding/dundee/',
       '/services/branding/scotland/',

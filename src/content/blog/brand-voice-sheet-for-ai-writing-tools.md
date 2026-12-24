@@ -1,10 +1,11 @@
 ---
 title: 'A Brand Voice Sheet for AI Writing Tools: What to Include'
-seoTitle: 'Brand Voice Sheet for AI Writing Tools: What to Include'
-description: 'What style guidelines to give an AI writing assistant so it matches your brand voice: tone words, do and don''t pairs, banned phrases and sample rewrites.'
-summary: 'To make an AI writing assistant match your brand voice, give it a one-page sheet with four tone words (each with a "but not"), pairs of do and don''t examples, a list of banned phrases with replacements, one or two sample rewrites, and hard limits such as never inventing figures. Then check every draft against it.'
+seoTitle: 'Brand Voice Template for AI Writing Assistants'
+description: 'Copy a one-page brand voice template for your AI writing assistant. Adapt the tone, word choices, example rewrites and factual checks to your business.'
+summary: 'A brand voice sheet gives writers and AI assistants the same style guidelines. Record your audience, tone, preferred words, example rewrites and rules for checking facts. Keep one approved copy for everyone who drafts or reviews content.'
 slug: brand-voice-sheet-for-ai-writing-tools
 pubDate: 2026-12-03
+updatedDate: 2026-12-24
 author: FinTaxTech Ltd.
 category: Branding and Graphic Design
 tags: [brand voice, style guide, AI writing]
@@ -14,7 +15,7 @@ faqs:
   - question: 'What style guidelines should I set for an AI writing assistant?'
     answer: 'Give it a short sheet containing four tone words with a "but not" for each, matched do and don''t examples, a list of banned phrases with plainer replacements, one or two sample rewrites, and hard limits such as never inventing figures, prices or client names.'
   - question: 'How long should a brand voice sheet be?'
-    answer: 'One page is enough. If it runs longer, the tool tends to follow the early lines and drop the later ones, and people stop opening it. Put the strongest rules first, keep examples short, and cut anything you have never needed to correct.'
+    answer: 'Aim for one page so a reviewer can check a draft quickly. Put essential rules first, keep examples short and link to longer guidance for specialist topics.'
   - question: 'Should I put real customer emails in my voice sheet?'
     answer: 'Only if you have removed names, contact details and anything commercially sensitive. Short invented examples written in your style are safer and often work just as well. Keep customer material out of any tool until you are sure how it handles the data you paste in.'
   - question: 'How do I know the AI is following my voice sheet?'
@@ -23,13 +24,25 @@ draft: false
 cta: general
 ---
 
-Most businesses do not have a style guide for their writing, and most people who use an AI writing assistant discover that the day a draft arrives sounding like everyone else. The tool is not being difficult. It has simply been given nothing of yours to match.
+## Copy this brand voice template
 
-The fix is a short document written for the tool, and for any person who writes on your behalf. This article sets out what goes on that sheet, with invented examples you can adapt. If you want the wider thinking about what a voice is and how to find yours, our guide to [keeping your brand voice consistent when AI helps write your content](https://fintaxtech.co.uk/blog/brand-voice-with-ai-assisted-content/) covers it. This one is about the sheet itself.
+Replace the text in brackets with your own instructions. Use fictional or anonymised examples.
+
+> Write for [reader] who needs to [task]. Address the reader as [preferred form of address].
+>
+> Sound [tone]. Keep [channel] messages to [length] and lead with [most important detail].
+>
+> Use [preferred words]. Replace [phrase to avoid] with [plain alternative].
+>
+> Follow this example. Change “[original sentence]” to “[approved rewrite]”.
+>
+> Use only facts from [approved source]. Flag missing prices, dates or commitments for [reviewer] before publication.
+
+Try it on a draft and [compare the result with an approved customer message](/blog/brand-voice-with-ai-assisted-content/).
 
 ## What goes on a brand voice sheet?
 
-Five parts, in this order. The order matters, because tools and people both give more weight to what they read first.
+Use these five checks to refine the instructions for your team.
 
 ![A card showing five parts of a brand voice sheet: voice in four words, do and don't pairs, banned phrases, sample rewrites and hard limits](../../assets/blog/brand-voice-sheet-for-ai-writing-tools/brand-voice-sheet-for-ai-writing-tools-parts.png)
 
