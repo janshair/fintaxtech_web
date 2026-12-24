@@ -91,6 +91,7 @@ export const quizCopy = {
     'A place for customers to find or buy from my business online',
     'An app for customers or my team',
     'AI-assisted automation of repetitive business work',
+    'A website that is easier to find in search and AI answers',
   ],
   routingContact: 'Still unsure? Talk to us',
   pdfTitle: 'Project Enquiry Summary',

@@ -24,6 +24,8 @@ async function complete(page) {
       '#questionnaire input[type=radio],#questionnaire input[type=checkbox]',
     );
     if (await options.count()) await options.first().click();
+    const text = page.locator('#questionnaire textarea');
+    if (await text.count()) await text.fill('Example answer');
     const contact = page.locator('#active-question input[type=email]');
     if (await contact.count()) await contact.fill('client@example.com');
     await page.getByRole('button', { name: 'Continue', exact: true }).click();
@@ -37,7 +39,7 @@ test('all services create local PDFs without sending answers', async ({ page }, 
   page.on('request', (r) => {
     if (!r.url().startsWith('http://localhost:4323')) outgoing.push(r.url());
   });
-  for (const service of ['branding', 'websites', 'mobile-apps', 'ai-automation']) {
+  for (const service of ['branding', 'websites', 'mobile-apps', 'ai-automation', 'seo']) {
     await begin(page, service);
     await complete(page);
     await expect(
@@ -178,13 +180,13 @@ test('marketing navigation works without JavaScript', async ({ browser }) => {
     'Branding, websites, mobile apps and software automation.',
   );
   await page.goto('http://localhost:4323/start/');
-  await expect(page.locator('.service-card')).toHaveCount(4);
+  await expect(page.locator('.service-card')).toHaveCount(5);
   await page.goto('http://localhost:4323/enquiry/');
   await expect(page.locator('#quiz-fallback')).toBeVisible();
   await context.close();
 });
 
-for (const service of ['branding', 'websites', 'mobile-apps', 'ai-automation']) {
+for (const service of ['branding', 'websites', 'mobile-apps', 'ai-automation', 'seo']) {
   test(`detailed ${service} brief produces a PDF`, async ({ page }, testInfo) => {
     test.setTimeout(90000);
     await begin(page, service, '&stage=2');

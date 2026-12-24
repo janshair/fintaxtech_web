@@ -58,6 +58,15 @@ const capabilities = [
     link: 'Explore branding and design',
     icon: 'm12 3 8 8-3 8-8 2-6-6 2-8 7-4Z M3 15l6 6 M8 8h3m-1.5-1.5v3 M14 14h3',
   },
+  {
+    name: 'SEO, AEO & GEO',
+    outcome: 'Help more of the right people find you.',
+    description:
+      'Improve how your business appears in Google and how clearly AI tools can describe it.',
+    href: '/services/seo/',
+    link: 'Explore SEO, AEO and GEO',
+    icon: 'M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Z M15.5 15.5 21 21 M8 12v-2 M10.5 12V8 M13 12V9',
+  },
 ];
 ---
 
@@ -238,6 +247,9 @@ const capabilities = [
   @media (--selector-desktop) {
     .service-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .service-card:last-child:nth-child(3n + 1) {
+      grid-column: 1 / -1;
     }
   }
   @media (prefers-reduced-motion: reduce) {

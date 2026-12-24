@@ -1,6 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import type { ServiceId } from '../../lib/types';
+import type { LocalServiceId } from '../../lib/types';
 import {
   serviceLocationPages,
   servicePages,
@@ -9,7 +9,7 @@ import {
 import { locationCopy } from '../../content/locations';
 
 interface Props {
-  service: ServiceId;
+  service: LocalServiceId;
   location?: ServiceLocationPage;
 }
 

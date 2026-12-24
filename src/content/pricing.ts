@@ -4,6 +4,7 @@ import brandingCatalogue from './branding-estimate/pricing.json' with { type: 'j
 import websiteCatalogue from './website-estimate/pricing.json' with { type: 'json' };
 import mobileCatalogue from './mobile-estimate/pricing.json' with { type: 'json' };
 import automationCatalogue from './ai-automation-estimate/pricing.json' with { type: 'json' };
+import visibilityCatalogue from './visibility/pricing.json' with { type: 'json' };
 
 /** Shown after every price. Change here if the VAT treatment changes. */
 export const vatSuffix = '+ VAT';
@@ -32,11 +33,13 @@ export interface PricingPackage {
   price?: number;
   /** True when the figure is the lowest price for that package, not a fixed price. */
   from?: boolean;
+  /** True when the price is charged every month. */
+  monthly?: boolean;
   summary: string;
   includes: string[];
 }
 export interface PricingGroup {
-  id: 'websites' | 'branding' | 'mobile-apps' | 'ai-automation';
+  id: 'websites' | 'branding' | 'mobile-apps' | 'ai-automation' | 'seo';
   name: string;
   /** How the service reads mid-sentence, e.g. "a website". */
   noun: string;
@@ -63,6 +66,14 @@ const growthScreens = app('screens.6_10');
 
 const starter = automation.starter;
 const addOns = automation.addOns;
+
+const visibility = visibilityCatalogue.packages;
+const monthlyTerms = visibilityCatalogue.monthlyTerms;
+const seo = (id: keyof typeof visibility) => ({
+  name: visibility[id].label,
+  price: visibility[id].amountMinor / 100,
+  monthly: visibility[id].billing === 'monthly',
+});
 
 const weeks = (id: 'business' | 'corporate' | 'shopify') => {
   const { min, max } = websiteCatalogue.packages[id].timelineWeeks;
@@ -344,22 +355,93 @@ export const pricingGroups: PricingGroup[] = [
     },
     service: '/services/ai-automation/',
   },
+  {
+    id: 'seo',
+    name: 'SEO, AEO and GEO packages',
+    noun: 'SEO, AEO and GEO',
+    startingPrice: seo('audit').price,
+    intro:
+      'Help customers find you in Google, and make your website clearer to AI tools. Start with a one-off package, or choose a monthly plan for steady improvements.',
+    packages: [
+      {
+        ...seo('audit'),
+        summary: 'Find out what is holding your website back.',
+        includes: [
+          'Technical and content check of your website',
+          'Review of how clearly search engines and AI tools can read your pages',
+          'Prioritised action list in plain English',
+        ],
+      },
+      {
+        ...seo('local'),
+        summary: 'For businesses that serve a town, city or region.',
+        includes: [
+          'Google Business Profile setup or improvement',
+          'Local SEO setup on your website',
+          `Up to ${visibility.local.directoryListings} business directory listings`,
+        ],
+      },
+      {
+        ...seo('complete'),
+        summary: 'SEO, AEO and GEO improvements to your most important pages.',
+        includes: [
+          'Everything in the Search Visibility Audit',
+          `Work on up to ${visibility.complete.pages} pages: titles, headings, content and links`,
+          'Clear answers to the questions your customers ask',
+          'Consistent business details and suitable structured data',
+          'If you already bought the audit, we deduct its price',
+        ],
+      },
+      {
+        ...seo('care'),
+        summary: 'Regular attention after your website is set up.',
+        includes: [
+          `About ${visibility.care.hoursPerMonth} hours of work each month`,
+          'Search Console monitoring and agreed fixes',
+          'Improvements to existing pages',
+          'Monthly report in plain English',
+        ],
+      },
+      {
+        ...seo('growth'),
+        summary: 'More pages, more answers and new articles every month.',
+        includes: [
+          `About ${visibility.growth.hoursPerMonth} hours of work each month`,
+          'Everything in Visibility Care',
+          `Two articles a month, up to ${visibility.growth.wordsPerArticle} words each`,
+          'More improvements to your service pages',
+        ],
+      },
+    ],
+    notes: [
+      `Monthly plans run for at least ${monthlyTerms.minimumMonths} months, then continue until you give ${monthlyTerms.noticeDays} days’ notice.`,
+      'Nobody can guarantee rankings, traffic or mentions in AI answers. Advertising spend and paid third-party tools are not included.',
+      'If we did not build your website, code changes depend on the access available and may be passed to your developer or quoted separately.',
+    ],
+    estimate: { href: '/enquiry/?service=seo', label: 'Prepare an SEO enquiry' },
+    examples: {
+      href: '/work/client-01/',
+      label: 'See the Ask Appliance Repairs project',
+      text: 'See how we organised a repair website for search and AI tools.',
+    },
+    service: '/services/seo/',
+  },
 ];
 
 export const priceLabel = (pkg: PricingPackage) =>
   pkg.price === undefined
     ? 'Quoted after review'
-    : `${pkg.from ? 'From ' : ''}${money(pkg.price)} ${vatSuffix}`;
+    : `${pkg.from ? 'From ' : ''}${money(pkg.price)} ${vatSuffix}${pkg.monthly ? ' a month' : ''}`;
 export const startingLabel = (group: PricingGroup) =>
   `from ${money(group.startingPrice)} ${vatSuffix}`;
 
 export const pricingCopy = {
   title: 'Packages',
-  intro: 'Compare what is included in our branding, website, mobile app and software automation packages. We review your requirements before proposing a scope.',
+  intro: 'Compare what is included in our branding, website, mobile app, software automation and SEO packages. We review your requirements before proposing a scope.',
   seoTitle: 'Website, App, Branding & AI Automation Packages UK',
-  seoDescription: 'Compare FinTaxTech project packages for branding, websites, mobile apps and AI automation. Tell us what you need for a written proposal.',
+  seoDescription: 'Compare FinTaxTech project packages for branding, websites, mobile apps, AI automation and SEO. Tell us what you need for a written proposal.',
   summaryLabel: 'Packages by service',
-  heroLabel: 'Project packages for branding, websites, mobile apps and software automation.',
+  heroLabel: 'Project packages for branding, websites, mobile apps, software automation and SEO.',
   heroCaption: 'Project packages',
   basis: 'We confirm the agreed scope and any third-party costs in your written proposal.',
   faqTitle: 'Common questions',
@@ -375,6 +457,7 @@ export const pricingFaqs: [string, string][] = [
   ['What is included in branding?', 'We agree the logo, guidelines and artwork you need before starting. FinTaxTech provides design files for you and your chosen suppliers.'],
   ['How do you scope a mobile app?', 'We discuss the platforms, screens, device features and integrations your users need, along with testing and support.'],
   ['How do you scope software automation?', 'We review the workflow, tools, source information and points where a person needs to approve the result.'],
+  ['How do the monthly SEO plans work?', `We agree the priorities each month, make the improvements and send you a report. Plans run for at least ${monthlyTerms.minimumMonths} months, then continue until you give ${monthlyTerms.noticeDays} days’ notice.`],
   ['Can I choose the design of my website?', 'Yes. Browse the FinTaxTech website designs, choose your favourite and we adapt it to your brand, content and pages. You can also supply your own design direction.'],
 ];
 

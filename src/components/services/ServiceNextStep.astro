@@ -32,6 +32,12 @@ const nextSteps = {
       'Tell us who you want to reach and where customers will see your brand, such as your website, social profiles or stationery. Bring any existing logo or guidelines you’d like us to review.',
     enquiry: 'Prepare a branding enquiry',
   },
+  seo: {
+    title: 'Find out what is holding your website back',
+    preparation:
+      'Bring your website address, the services you most want to be found for and the areas you serve. Search Console access helps, but you don’t need it to start.',
+    enquiry: 'Prepare an SEO enquiry',
+  },
 } satisfies Record<ServiceId, { title: string; preparation: string; enquiry: string }>;
 
 const { service } = Astro.props;

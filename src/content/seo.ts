@@ -44,6 +44,7 @@ import {
   automationService,
   brandingService,
   mobileAppService,
+  seoService,
   services,
   websiteService,
   customSoftwareService,
@@ -291,12 +292,13 @@ export const seoPages: Record<string, PageSEO> = {
   '/services/': {
     title: 'Technology & Design Services in Dundee',
     description:
-      'Explore mobile app development, websites, fintech tools, AI automation, custom software, integrations and branding from FinTaxTech in Dundee, Scotland.',
+      'Explore mobile app development, websites, fintech tools, AI automation, custom software, integrations, branding and SEO from FinTaxTech in Dundee, Scotland.',
   },
   [automationService.route]: {
     title: automationService.searchTitle,
     description: automationService.description,
   },
+  [seoService.route]: { title: seoService.searchTitle, description: seoService.description },
   [brandingService.route]: {
     title: brandingService.heading,
     description: brandingService.description,

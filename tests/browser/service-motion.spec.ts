@@ -7,7 +7,9 @@ import { serviceMotion } from '../../src/content/service-motion';
 import { featuredWork as work } from '../../src/content/work';
 
 const brandAnchor = work.route + '#ask-appliance-brand';
-const diagramServices = services.filter(({ id }) => id !== 'ai-automation');
+const diagramServices = services.filter(
+  ({ id }) => id !== 'ai-automation' && id !== 'seo',
+);
 const assetNames = ['primary logo', 'brand guide cover', 'colour palette', 'typography'];
 
 test('branding copy, project evidence and metadata are in the initial HTML', async ({

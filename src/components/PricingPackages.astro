@@ -3,9 +3,9 @@ import {
   pricingCopy as c,
   pricingFaqs,
   pricingGroups,
-  priceLabel,
   startingLabel,
 } from '../content/pricing';
+import PackageCards from './PackageCards.astro';
 import ServiceGlyph from './ServiceGlyph.astro';
 import '../styles/home-motion.css';
 ---
@@ -40,28 +40,7 @@ import '../styles/home-motion.css';
         <h2 id={`${group.id}-title`}>{group.name}</h2>
       </div>
       <p class="price-intro">{group.intro}</p>
-      <ul class="price-grid home-motion" data-home-motion>
-        {group.packages.map((pkg, i) => (
-          <li
-            class="price-card motion-part"
-            style={`--motion-order:${i}`}
-            data-motion-end={i === group.packages.length - 1 ? '' : undefined}
-          >
-            <h3>
-              <a class="price-card-link" href={group.examples.href} target="_blank" rel="noopener">
-                {pkg.name} <span class="sr-only">(opens in a new tab)</span>
-              </a>
-            </h3>
-            <p class="price">{priceLabel(pkg)}</p>
-            <p>{pkg.summary}</p>
-            <ul>
-              {pkg.includes.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ul>
+      <PackageCards packages={group.packages} href={group.examples.href} />
       {group.notes.map((note) => (
         <p class="price-note">{note}</p>
       ))}
@@ -76,7 +55,7 @@ import '../styles/home-motion.css';
           Discuss your project
         </a>
         <a href={group.service}>
-          {c.serviceLink}: {group.name.replace(' packages', '').toLowerCase()}
+          {c.serviceLink}: {group.noun.replace(/^an? /, '')}
         </a>
       </div>
     </section>
@@ -153,46 +132,12 @@ import '../styles/home-motion.css';
     background: var(--soft);
     color: var(--accent);
   }
-  .price-card {
-    position: relative;
-    overflow: hidden;
-    transition:
-      transform 200ms ease,
-      border-color 200ms ease,
-      box-shadow 200ms ease;
-  }
-  .price-card::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    height: 2px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 300ms ease;
-  }
-  .price-card:hover,
-  .price-card:focus-within {
-    border-color: var(--accent);
-  }
-  .price-card:hover::before,
-  .price-card:focus-within::before {
-    transform: scaleX(1);
-  }
   @media (prefers-reduced-motion: no-preference) {
-    .price-summary a:hover,
-    .price-card:hover {
+    .price-summary a:hover {
       transform: translateY(-4px);
     }
     .price-summary a:hover i {
       transform: translate(2px, -2px);
-    }
-    .price-card:hover {
-      box-shadow: 0 12px 28px -18px var(--accent);
-    }
-    .price-grid.home-motion {
-      --motion-stagger: 90ms;
-      --motion-y: 18px;
     }
   }
   .price-summary strong {
@@ -223,57 +168,6 @@ import '../styles/home-motion.css';
   }
   .price-intro {
     margin-top: var(--space-4);
-  }
-  .price-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-    gap: var(--space-4);
-    margin: var(--space-6) 0;
-    padding: 0;
-    list-style: none;
-  }
-  .price-card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    padding: var(--space-5);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    background: var(--surface);
-  }
-  .price-card h3 {
-    font-size: var(--h3);
-  }
-  .price-card-link {
-    color: inherit;
-    text-decoration: none;
-  }
-  .price-card-link::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-  }
-  .price-card:hover .price-card-link,
-  .price-card-link:focus-visible {
-    text-decoration: underline;
-  }
-  .price-card p {
-    margin: 0;
-    color: var(--muted);
-  }
-  .price-card .price {
-    font: var(--weight-strong) var(--prose-heading) / var(--line-heading) var(--font-heading);
-    font-variant-numeric: tabular-nums;
-    color: var(--text);
-  }
-  .price-card ul {
-    margin: var(--space-2) 0 0;
-    padding-left: var(--space-5);
-    color: var(--muted);
-    font-size: var(--small);
-  }
-  .price-card li + li {
-    margin-top: var(--space-2);
   }
   .price-note {
     font-size: var(--small);

@@ -325,7 +325,7 @@ for (const property of ['title', 'description']) {
 }
 const start = docs.get('/start/');
 assert.equal(text(elements(start, 'h1')[0]), 'What would you like FinTaxTech to help you create?');
-assert.equal(elements(start, 'a').filter((n) => attr(n, 'class') === 'service-card').length, 4);
+assert.equal(elements(start, 'a').filter((n) => attr(n, 'class') === 'service-card').length, 5);
 for (const phrase of [
   'structured questions',
   'Generating your enquiry PDF',

@@ -181,6 +181,7 @@ test('homepage explains all services, links to booking and presents genuine work
     ['Integrations', '/services/ai-automation/'],
     ['Websites', '/services/websites/'],
     ['Branding', '/services/branding/'],
+    ['SEO, AEO & GEO', '/services/seo/'],
   ];
   const services = page.locator('#choose');
   await expect(services.locator('h3')).toHaveText(capabilities.map(([name]) => name));

@@ -196,6 +196,28 @@ const { service, animated = false } = Astro.props;
       </>
     )
   }
+  {
+    service === 'seo' && (
+      <>
+        <g class="motion-part" style="--motion-order:0;--motion-x:-8px">
+          <rect class="paper outline" x="20" y="20" width="130" height="120" rx="5" />
+          <rect class="soft-fill" x="32" y="32" width="106" height="18" rx="9" />
+          <circle class="line" cx="43" cy="40" r="4" />
+          <path class="line" d="m46 43 3 3M56 41h40" />
+          <path class="blue-line" d="M34 66h50M34 104h42" />
+          <path class="line" d="M34 76h92M34 86h70M34 114h84M34 124h60" />
+        </g>
+        <g class="motion-part" style="--motion-order:1;--motion-x:8px">
+          <path class="ink" d="M134 58h80a6 6 0 0 1 6 6v36a6 6 0 0 1-6 6h-52l-14 14v-14h-14a6 6 0 0 1-6-6V64a6 6 0 0 1 6-6Z" />
+          <path class="reverse-line" d="M142 72h64M142 82h64M142 92h36" />
+        </g>
+        <g class="motion-part" style="--motion-order:2" data-motion-end>
+          <circle class="blue" cx="214" cy="106" r="13" />
+          <path class="check" d="m208 106 4 4 8-9" />
+        </g>
+      </>
+    )
+  }
 </svg>
 
 <style>

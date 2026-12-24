@@ -1,0 +1,296 @@
+---
+import { Image } from 'astro:assets';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import PackageCards from '../../components/PackageCards.astro';
+import ServiceNextStep from '../../components/services/ServiceNextStep.astro';
+import ServiceVisual from '../../components/ServiceVisual.astro';
+import workPreview from '../../assets/work/ask-appliance-repairs-desktop.webp';
+import { pricingGroups } from '../../content/pricing';
+import { seoService, websiteService } from '../../content/services';
+import { booking, home } from '../../content/site';
+import { featuredWork as work } from '../../content/work';
+
+const group = pricingGroups.find(({ id }) => id === 'seo')!;
+const oneOff = group.packages.filter(({ monthly }) => !monthly);
+const monthly = group.packages.filter((pkg) => pkg.monthly);
+
+const parts = [
+  {
+    title: 'SEO',
+    name: 'Search engine optimisation',
+    description:
+      'Help Google and Bing find your pages, understand them and show them to the right people. This covers page titles, headings, content, links, speed and local listings.',
+  },
+  {
+    title: 'AEO',
+    name: 'Answer engine optimisation',
+    description:
+      'Answer real customer questions clearly on the page, so a search engine or voice assistant can use your words.',
+  },
+  {
+    title: 'GEO',
+    name: 'Generative engine optimisation',
+    description:
+      'Keep your business facts clear and consistent, so AI tools such as ChatGPT and Gemini have accurate information to draw on.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Look at where you are now',
+    description:
+      'We check your website, your Google Business Profile and any Search Console data you can share.',
+  },
+  {
+    title: 'Agree what matters most',
+    description:
+      'You tell us which services and areas bring in the best work. We put the fixes in order and confirm the scope in writing.',
+  },
+  {
+    title: 'Make the improvements',
+    description:
+      'We update pages, listings and business details. You approve business facts and new content before anything is published.',
+  },
+  {
+    title: 'Check what changed',
+    description:
+      'We review search data and explain it in plain English, so you can decide what to do next.',
+  },
+];
+
+const questions = [
+  {
+    question: 'Can you guarantee a first-page ranking or a mention in ChatGPT?',
+    answer:
+      'No, and nobody can. Search engines and AI tools decide what they show. We improve the things you control and report what happens.',
+  },
+  {
+    question: 'How long does SEO take to work?',
+    answer:
+      'It depends on your website, your competitors and how often search engines visit your pages. Some fixes show up within weeks, while competitive searches often take months.',
+  },
+  {
+    question: 'Do I need AEO and GEO as well as SEO?',
+    answer:
+      'You don’t need to buy them separately. Google treats work on its AI features as part of SEO, so our packages cover all three together.',
+  },
+  {
+    question: 'Can you work on a website you did not build?',
+    answer:
+      'Yes, if you can give us suitable access. We can edit content through your website editor. Code changes may be passed to your developer or quoted separately.',
+  },
+  {
+    question: 'Do you work with businesses outside the UK?',
+    answer:
+      'Yes. We work remotely with clients worldwide, and we plan the work around the countries and areas you serve.',
+  },
+];
+---
+
+<SiteLayout title={seoService.searchTitle} description={seoService.description}>
+  <header class="container seo-hero">
+    <div>
+      <h1>{seoService.heading}</h1>
+      <p class="lead">{seoService.intro}</p>
+      <p class="muted">
+        Based in Dundee, Scotland. We work remotely with businesses across the UK and worldwide.
+      </p>
+      <div class="actions">
+        <a class="button primary" href={booking.route}>{home.contactLabel}</a>
+        <a class="text-link contact-link" href="#seo-packages">See packages and prices</a>
+      </div>
+    </div>
+    <ServiceVisual service="seo" animated />
+  </header>
+
+  <section class="section seo-section" aria-labelledby="seo-parts">
+    <div class="container">
+      <h2 id="seo-parts">What SEO, AEO and GEO mean</h2>
+      <ul class="seo-parts" role="list">
+        {
+          parts.map(({ title, name, description }) => (
+            <li>
+              <h3>
+                {title} <span>{name}</span>
+              </h3>
+              <p>{description}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section seo-section" aria-labelledby="seo-packages">
+    <div class="container">
+      <h2 id="seo-packages">Packages and prices</h2>
+      <p class="muted">Start with a one-off package, or choose a monthly plan.</p>
+      <PackageCards packages={oneOff} />
+      <PackageCards packages={monthly} />
+      {group.notes.map((note) => <p class="seo-note">{note}</p>)}
+    </div>
+  </section>
+
+  <section class="section seo-section" aria-labelledby="seo-example">
+    <div class="container seo-example">
+      <div>
+        <h2 id="seo-example">See the work on a real website</h2>
+        <p>
+          For {work.name} in {work.caseStudy.serviceArea}, we organised service pages for search,
+          answered common repair questions and added structured business details. This project shows
+          the work we do. It is not a promise of rankings.
+        </p>
+        <ul class="seo-links" role="list">
+          <li><a class="text-link" href={work.route}>See the {work.name} project</a></li>
+          <li>
+            <a class="text-link" href="/work/plumbing/#get-found"
+              >See a concept kit for a plumbing business</a
+            >
+          </li>
+          <li>
+            <a class="text-link" href="/blog/get-mentioned-by-chatgpt-and-google-ai-overviews/"
+              >Read our guide to being mentioned by AI tools</a
+            >
+          </li>
+        </ul>
+      </div>
+      <Image
+        src={workPreview}
+        alt={work.desktopAlt}
+        widths={[400, 800]}
+        sizes="(min-width: 64rem) 32rem, 100vw"
+        format="webp"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  </section>
+
+  <section class="section seo-section" aria-labelledby="seo-steps">
+    <div class="container prose">
+      <h2 id="seo-steps">How we work</h2>
+      {
+        steps.map(({ title, description }) => (
+          <>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section seo-section" aria-labelledby="seo-questions">
+    <div class="container prose">
+      <h2 id="seo-questions">Questions before we begin</h2>
+      {
+        questions.map(({ question, answer }) => (
+          <>
+            <h3>{question}</h3>
+            <p>{answer}</p>
+          </>
+        ))
+      }
+      <p>
+        Need a new website first? See our <a href={websiteService.route}
+          >website design and development</a
+        > service. Essential SEO, AEO and GEO are included with our Business, Corporate and Shopify websites.
+      </p>
+    </div>
+  </section>
+
+  <ServiceNextStep service="seo" />
+</SiteLayout>
+
+<style>
+  .seo-hero {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+    padding-block: clamp(var(--space-6), 5vw, var(--space-9));
+  }
+  .seo-hero h1 {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+  }
+  .seo-hero :global(.service-visual) {
+    max-width: 30rem;
+  }
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  .seo-section {
+    padding-block: clamp(var(--space-6), 5vw, var(--space-8));
+    border-top: 1px solid var(--border);
+  }
+  .seo-section h2 {
+    margin-top: 0;
+    scroll-margin-top: var(--space-9);
+  }
+  .seo-parts {
+    display: grid;
+    gap: var(--space-4);
+    margin: var(--space-5) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .seo-parts li {
+    margin: 0;
+    padding: var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .seo-parts h3 {
+    margin: 0 0 var(--space-3);
+    font-size: var(--h3);
+  }
+  .seo-parts span {
+    display: block;
+    margin-top: var(--space-1);
+    color: var(--accent);
+    font-size: var(--small);
+  }
+  .seo-parts p,
+  .seo-example p,
+  .seo-note {
+    margin: 0;
+    color: var(--muted);
+  }
+  .seo-note {
+    max-width: var(--reading);
+    margin-top: var(--space-3);
+    font-size: var(--small);
+  }
+  .seo-example {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+  .seo-example :global(img) {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .seo-links {
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .seo-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  @media (--tablet) {
+    .seo-parts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .seo-hero,
+    .seo-example {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    }
+  }
+</style>

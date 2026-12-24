@@ -24,6 +24,7 @@ describe('approved questionnaire coverage', () => {
       [5, 11],
       [8, 10],
       [6, 28],
+      [7, 6],
     ]);
   });
   it('uses unique ids and no budget or price questions', () => {
@@ -105,11 +106,12 @@ describe('business boundaries', () => {
     ).toBe(false);
   });
   it('routes outcomes without paid package recommendations', () =>
-    expect([0, 1, 2, 3].map(routeService)).toEqual([
+    expect([0, 1, 2, 3, 4].map(routeService)).toEqual([
       'branding',
       'websites',
       'mobile-apps',
       'ai-automation',
+      'seo',
     ]));
   it('validates limits, exclusive options and unexpected options', () => {
     const q: Question = {

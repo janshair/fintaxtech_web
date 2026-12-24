@@ -143,6 +143,7 @@ test('routes each service and published project to an existing destination', asy
     ['Website development', 'website', 'websites'],
     ['Mobile app development', 'mobile', 'mobile-apps'],
     ['Software automation', 'ai-automation', 'ai-automation'],
+    ['SEO, AEO and GEO', '', 'seo'],
     ['I’m not sure', '', ''],
   ];
   const help = '/enquiry/?route=help';
@@ -160,8 +161,13 @@ test('routes each service and published project to an existing destination', asy
   for (const [label, route] of services) {
     if (route) await destination(label, `/estimate/${route}/`);
   }
+  const scope = dialog.getByText(/Pricing depends on the scope/).filter({ visible: true });
+  await open('SEO, AEO and GEO');
+  await expect(scope).toBeVisible();
+  await destination('Continue to the questionnaire', '/enquiry/?service=seo');
+  await open('Back');
   await open('I’m not sure');
-  await expect(dialog.getByText(/Pricing depends on the scope/)).toBeVisible();
+  await expect(scope).toBeVisible();
   await destination('Continue to the questionnaire', help);
   await destination('Contact page', '/contact/');
   await open('Back');

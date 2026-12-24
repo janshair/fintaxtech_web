@@ -74,5 +74,5 @@ export function pruneHiddenAnswers(journey: Journey): Answers {
   return Object.fromEntries(Object.entries(journey.answers).filter(([id]) => ids.has(id)));
 }
 export function routeService(index: number) {
-  return (['branding', 'websites', 'mobile-apps', 'ai-automation'] as const)[index];
+  return (['branding', 'websites', 'mobile-apps', 'ai-automation', 'seo'] as const)[index];
 }

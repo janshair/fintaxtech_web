@@ -183,6 +183,7 @@ export const showcase: ShowcaseEntry[] = [
       {
         anchor: 'get-found',
         name: 'SEO, AEO and GEO for a local trade business',
+        service: 'seo',
         image: '/showcase/plumbing/getfound-showcase.png',
       },
     ],

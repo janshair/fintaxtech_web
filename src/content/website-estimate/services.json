@@ -856,6 +856,7 @@
         {
           "id": "visibility.services",
           "label": "Which additional services interest you?",
+          "help": "Need several of these? Our Packages page has SEO, AEO and GEO packages that combine them. We review overlapping services before confirming a price.",
           "type": "multi_choice",
           "required": false,
           "default": [],

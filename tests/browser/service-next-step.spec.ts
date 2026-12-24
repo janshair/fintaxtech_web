@@ -1,13 +1,12 @@
 import { expect, test } from '@playwright/test';
 import { services } from '../../src/content/services';
-import { servicePages } from '../../src/content/service-locations';
 import { booking, company, home, ui } from '../../src/content/site';
 
-test('all four services offer a consultation and a written enquiry in the static HTML', async ({
+test('every service offer a consultation and a written enquiry in the static HTML', async ({
   request,
 }) => {
   for (const { id } of services) {
-    const response = await request.get(servicePages[id].route);
+    const response = await request.get(`/services/${id}/`);
     expect(response.ok()).toBe(true);
     const html = await response.text();
     expect(html).toContain('Book a 30-minute Google Meet consultation.');
@@ -20,7 +19,7 @@ for (const { id, name } of services) {
   test(`${id} consultation and enquiry links work from the keyboard`, async ({ page }) => {
     await page.route(company.bookingURL, (route) => route.fulfill({ body: '' }));
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto(servicePages[id].route);
+    await page.goto(`/services/${id}/`);
 
     const section = page.locator('main .final-cta');
     const book = section.getByRole('link', { name: home.contactLabel });

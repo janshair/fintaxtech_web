@@ -1,4 +1,4 @@
-import type { ServiceId } from '../lib/types';
+import type { LocalServiceId } from '../lib/types';
 import { locationAliases, locations, type LocationPage } from './locations';
 import { metoni } from './metoni';
 import { safos } from './safos';
@@ -10,9 +10,9 @@ export const servicePages = {
   'mobile-apps': mobileAppService,
   'ai-automation': automationService,
   branding: brandingService,
-} satisfies Record<ServiceId, { route: string; name: string }>;
+} satisfies Record<LocalServiceId, { route: string; name: string }>;
 
-const serviceHeadings: Record<ServiceId, string> = {
+const serviceHeadings: Record<LocalServiceId, string> = {
   websites: 'Website Design & Development',
   'mobile-apps': mobileAppService.name,
   'ai-automation': 'AI Automation Services',
@@ -24,7 +24,7 @@ const scotlandLink = (route: string, subject: string) => ({
   label: `Explore ${subject} in Scotland`,
 });
 
-export const scotlandLinks: Record<ServiceId, { href: string; label: string }> = {
+export const scotlandLinks: Record<LocalServiceId, { href: string; label: string }> = {
   websites: scotlandLink(websiteService.route, 'website design'),
   'mobile-apps': scotlandLink(mobileAppService.route, 'mobile app development'),
   'ai-automation': scotlandLink(automationService.route, 'software automation'),
@@ -56,7 +56,7 @@ interface LocalEvidence {
   indexingReason?: string;
 }
 
-const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvidence>>>> = {
+const localEvidence: Partial<Record<LocalServiceId, Partial<Record<string, LocalEvidence>>>> = {
   websites: {
     dundee: {
       pageHeading: 'Web Design and Development in Dundee',
@@ -356,9 +356,9 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
   },
 };
 
-const serviceIds = Object.keys(servicePages) as ServiceId[];
+const serviceIds = Object.keys(servicePages) as LocalServiceId[];
 
-export function serviceLocationPath(service: ServiceId, location: LocationPage) {
+export function serviceLocationPath(service: LocalServiceId, location: LocationPage) {
   return `${servicePages[service].route}${location.slug}/`;
 }
 

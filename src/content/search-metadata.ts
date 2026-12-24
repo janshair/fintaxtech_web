@@ -3,6 +3,7 @@ import {
   brandingService,
   customSoftwareService,
   mobileAppService,
+  seoService,
   websiteService,
 } from './services';
 import { motionGallery, threeDGallery } from './templates';
@@ -32,6 +33,10 @@ export const searchMetadata: Record<string, { title: string; description: string
   [brandingService.route]: {
     title: brandingService.seoTitle,
     description: brandingService.description,
+  },
+  [seoService.route]: {
+    title: seoService.seoTitle,
+    description: seoService.description,
   },
   [motionGallery.route]: {
     title: motionGallery.seoTitle,

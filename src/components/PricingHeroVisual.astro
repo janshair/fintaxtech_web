@@ -3,21 +3,23 @@ import { pricingCopy as c, pricingGroups } from '../content/pricing';
 import ServiceGlyph from './ServiceGlyph.astro';
 import '../styles/home-motion.css';
 const rowTop = (i: number) => 86 + i * 46;
+const end = rowTop(pricingGroups.length);
+const height = end + 70;
 ---
 
 <svg
   class="pricing-hero-visual home-motion"
   data-home-motion
-  viewBox="0 0 400 340"
+  viewBox={`0 0 400 ${height}`}
   width="400"
-  height="340"
+  height={height}
   role="img"
   aria-label={c.heroLabel}
   focusable="false"
 >
-  <rect class="backdrop" width="400" height="340" rx="8"></rect>
+  <rect class="backdrop" width="400" height={height} rx="8"></rect>
   <g class="motion-part" style="--motion-order:0;--motion-y:14px">
-    <rect class="sheet" x="40" y="28" width="320" height="284" rx="8"></rect>
+    <rect class="sheet" x="40" y="28" width="320" height={height - 56} rx="8"></rect>
     <text class="caption" x="64" y="62">{c.heroCaption}</text>
     <path class="rule" d="M64 74h272"></path>
   </g>
@@ -34,12 +36,12 @@ const rowTop = (i: number) => 86 + i * 46;
       </g>
     ))
   }
-  <path class="rule motion-stroke" style="--motion-order:5" pathLength="1" d="M64 266h272"></path>
-  <g class="motion-part" style="--motion-order:6" data-motion-end>
-    <rect class="pill" x="64" y="276" width="124" height="24" rx="4"></rect>
-    <text class="on-pill" x="126" y="292" text-anchor="middle">{c.estimateTitle}</text>
-    <circle class="pill" cx="323" cy="288" r="12"></circle>
-    <path class="check" d="m317 288 4 4 8-8"></path>
+  <path class="rule motion-stroke" style={`--motion-order:${pricingGroups.length + 1}`} pathLength="1" d={`M64 ${end - 4}h272`}></path>
+  <g class="motion-part" style={`--motion-order:${pricingGroups.length + 2}`} data-motion-end>
+    <rect class="pill" x="64" y={end + 6} width="124" height="24" rx="4"></rect>
+    <text class="on-pill" x="126" y={end + 22} text-anchor="middle">{c.estimateTitle}</text>
+    <circle class="pill" cx="323" cy={end + 18} r="12"></circle>
+    <path class="check" d={`m317 ${end + 18} 4 4 8-8`}></path>
   </g>
 </svg>
 

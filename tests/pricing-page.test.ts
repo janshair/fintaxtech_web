@@ -41,6 +41,13 @@ describe('pricing page packages', () => {
       'Assistant with Knowledge Base': 1198,
       'Multi-Workflow Automation': 1698,
     });
+    expect(prices('seo')).toEqual({
+      'Search Visibility Audit': 349,
+      'Local Visibility Setup': 699,
+      'Complete Visibility Setup': 999,
+      'Visibility Care': 399,
+      'Visibility Growth': 699,
+    });
   });
 
   it('starts each service at its cheapest priced package', () => {
@@ -51,6 +58,14 @@ describe('pricing page packages', () => {
     expect(startingLabel(group('websites'))).toBe('from £399 + VAT');
     expect(priceLabel(group('websites').packages[4])).toBe('£2,999 + VAT');
     expect(priceLabel(group('websites').packages[5])).toBe('Quoted after review');
+    expect(startingLabel(group('seo'))).toBe('from £349 + VAT');
+    expect(group('seo').packages.map(priceLabel)).toEqual([
+      '£349 + VAT',
+      '£699 + VAT',
+      '£999 + VAT',
+      '£399 + VAT a month',
+      '£699 + VAT a month',
+    ]);
   });
 
   it('links every service to its estimate and examples', () => {
@@ -59,12 +74,14 @@ describe('pricing page packages', () => {
       'websites',
       'mobile-apps',
       'ai-automation',
+      'seo',
     ]);
     expect(pricingGroups.map((g) => g.estimate.href)).toEqual([
       '/estimate/branding/',
       '/estimate/website/',
       '/estimate/mobile/',
       '/estimate/ai-automation/',
+      '/enquiry/?service=seo',
     ]);
     expect(group('websites').examples).toMatchObject({
       href: '/templates/website/',

@@ -40,9 +40,15 @@ assert(!sitemap.includes('/contact.html'));
 assert(
   !/name="robots" content="[^"]*noindex/.test(await readFile('dist/promo/index.html', 'utf8')),
 );
-const packagePrices = pricingGroups
-  .flatMap((group) => group.packages)
-  .flatMap(({ price }) => (price === undefined ? [] : [money(price)]));
+const pricesFor = (groups) =>
+  groups
+    .flatMap((group) => group.packages)
+    .flatMap(({ price }) => (price === undefined ? [] : [money(price)]));
+// Package prices are public on these pages only, and must match the catalogue exactly.
+const pricedPages = {
+  'dist/pricing/index.html': pricesFor(pricingGroups),
+  'dist/services/seo/index.html': pricesFor(pricingGroups.filter(({ id }) => id === 'seo')),
+};
 const broken = [];
 for (const file of all.filter((f) => f.endsWith('.html'))) {
   const html = await readFile(file, 'utf8');
@@ -50,11 +56,10 @@ for (const file of all.filter((f) => f.endsWith('.html'))) {
   const monetaryAmounts = html.match(/(?:[£€]|&pound;|&euro;|(?:US)?\$)\s*\d+(?:[.,]\d+)*/g) ?? [];
   // This client case study reports a historical lead cost and a dated ad snapshot.
   const allowedAmounts = file === 'dist/work/client-01/index.html' ? ['£12', '£36.43', '£0.76'] : [];
-  if (file === 'dist/pricing/index.html')
-    // Package prices are public here only, and must match the catalogue exactly.
+  if (pricedPages[file])
     assert.deepEqual(
       new Set(monetaryAmounts),
-      new Set(packagePrices),
+      new Set(pricedPages[file]),
       `${file}: prices differ from the catalogue`,
     );
   else assert.deepEqual(monetaryAmounts, allowedAmounts, `${file}: unexpected monetary amounts`);

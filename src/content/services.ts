@@ -1,6 +1,6 @@
 import { automationCopy } from './ai-automation';
 import { company } from './site';
-import type { ServiceId } from '../lib/types';
+import type { LocalServiceId, ServiceId } from '../lib/types';
 
 // searchSubject is for a service whose search title differs from its page heading.
 function servicePageHeadings(subject: string, searchSubject = subject) {
@@ -75,6 +75,16 @@ export const automationService = {
   description: `AI automation for UK businesses. ${automationTagline} Reduce manual work on enquiries, documents and data transfers.`,
   intro:
     'We help your team spend less time sorting enquiries, processing documents and re-entering information. Our software automation service includes AI automation. We connect your systems and use rules or AI where they fit, with clear steps for your team to review results and resolve exceptions.',
+};
+
+export const seoService = {
+  route: '/services/seo/',
+  name: 'SEO, AEO & GEO',
+  ...servicePageHeadings('SEO, AEO and GEO Services', 'SEO Services'),
+  description:
+    'SEO services for UK businesses, with AEO and GEO included. Audits, local SEO, page improvements and monthly plans from FinTaxTech in Dundee, Scotland.',
+  intro:
+    'We help customers find your business in Google, and make your website easier for AI tools such as ChatGPT to read and quote. SEO, AEO and GEO share the same groundwork, so we plan them as one service.',
 };
 
 export const services = [
@@ -175,6 +185,28 @@ export const services = [
       'You must have authority to supply and process the material. After engagement, transfer documents securely. Internal prompts, workflows, and templates remain ours.',
     number: '04',
   },
+  {
+    id: 'seo',
+    name: seoService.name,
+    short: seoService.name,
+    description:
+      'Make your business easier to find in Google and clearer to the AI tools your customers ask.',
+    title: 'Help customers find your business.',
+    capabilities: [
+      'Search visibility audits with a prioritised action list',
+      'Google Business Profile and local SEO',
+      'Page titles, headings, content and structured data',
+      'Clear answers to the questions customers ask',
+      'Monthly improvements, articles and plain-English reports',
+    ],
+    suits:
+      'Businesses with a working website that want more of the right people to find it, locally or worldwide.',
+    boundary:
+      'No guarantee of rankings, traffic or mentions in AI answers. If we did not build your website, code changes depend on the access available and may be passed to your developer or quoted separately.',
+    ownership:
+      'Your website, Search Console, analytics and Google Business Profile accounts stay in your name. You approve business facts and published content.',
+    number: '05',
+  },
 ] satisfies {
   id: ServiceId;
   name: string;
@@ -191,9 +223,9 @@ export const services = [
   number: string;
 }[];
 export const serviceCopy = {
-  title: 'Four ways to move your business forward.',
+  title: 'Five ways to move your business forward.',
   intro:
-    'Brands, websites, mobile apps, and Software Automation. Choose a starting point. We will help make the requirements clear.',
+    'Brands, websites, mobile apps, Software Automation and SEO. Choose a starting point. We will help make the requirements clear.',
   capabilities: 'What we can create',
   suits: 'Is this the right fit?',
   boundary: 'A clear scope from the start',
@@ -216,9 +248,10 @@ export const serviceVisuals: Record<ServiceId, string> = {
     'Mobile app illustration: connected phone screens for a task list, details and completion.',
   'ai-automation':
     'AI workflow illustration: source documents move through structured steps to a result checked by a person.',
+  seo: 'Search visibility illustration: a page of search results beside an answer that quotes the business.',
 };
 
-export const serviceQuestions: Record<ServiceId, [string, string][]> = {
+export const serviceQuestions: Record<LocalServiceId, [string, string][]> = {
   branding: [
     [
       'What can a branding project include?',
@@ -277,7 +310,7 @@ export const serviceQuestions: Record<ServiceId, [string, string][]> = {
   ],
 };
 
-export const serviceReading: Record<ServiceId, { href: string; label: string }[]> = {
+export const serviceReading: Record<LocalServiceId, { href: string; label: string }[]> = {
   branding: [{ href: '/estimate/branding/', label: 'Prepare an indicative branding estimate' }],
   websites: [{ href: '/pricing/', label: 'What affects website project pricing?' }],
   'mobile-apps': [

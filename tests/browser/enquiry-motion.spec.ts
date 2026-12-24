@@ -28,7 +28,9 @@ async function back(page: Page) {
 }
 async function contact(page: Page) {
   while ((await root(page).locator('h1').textContent()) !== 'How should we contact you?') {
-    await root(page).locator('input[type=radio], input[type=checkbox]').first().check();
+    const text = root(page).locator('textarea');
+    if (await text.count()) await text.fill('example.com, serving Dundee');
+    else await root(page).locator('input[type=radio], input[type=checkbox]').first().check();
     await next(page);
   }
 }
@@ -49,7 +51,7 @@ test.beforeEach(async ({ page }) => {
   page.on('dialog', (dialog) => dialog.accept());
 });
 
-for (const service of ['branding', 'websites', 'mobile-apps', 'ai-automation'] as const) {
+for (const service of ['branding', 'websites', 'mobile-apps', 'ai-automation', 'seo'] as const) {
   test(`${service}: Stage 1 directions, progress, rapid clicks, focus, review editing and PDF`, async ({
     page,
   }) => {
@@ -239,7 +241,7 @@ test('all unsure routing choices animate into the matching service and return ba
 });
 
 test('Stage 2 and all client briefs never opt into enquiry motion', async ({ page }) => {
-  for (const service of ['branding', 'websites', 'mobile-apps', 'ai-automation']) {
+  for (const service of ['branding', 'websites', 'mobile-apps', 'ai-automation', 'seo']) {
     await page.goto(`/enquiry/?service=${service}&stage=2`);
     await page.getByRole('button', { name: 'Begin', exact: true }).click();
     await expect(root(page)).not.toHaveClass(/enquiry-motion/);
@@ -252,7 +254,7 @@ test('Stage 2 and all client briefs never opt into enquiry motion', async ({ pag
   }
 });
 
-for (const service of ['branding', 'websites', 'mobile-apps', 'ai-automation'])
+for (const service of ['branding', 'websites', 'mobile-apps', 'ai-automation', 'seo'])
   test(`${service}: reduced motion is immediate through review and PDF`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await begin(page, service);

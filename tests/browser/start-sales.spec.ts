@@ -49,7 +49,7 @@ for (const theme of ['light', 'dark'] as const) {
     const staticPage = await context.newPage();
     await staticPage.goto('http://localhost:4323/start/');
     await expect(staticPage.locator('h1')).toHaveText(selectorCopy.title);
-    await expect(staticPage.locator('.service-card')).toHaveCount(4);
+    await expect(staticPage.locator('.service-card')).toHaveCount(services.length);
     await expect(
       staticPage.getByText(
         /Generating your enquiry PDF can also send FinTaxTech your contact details and answers/,

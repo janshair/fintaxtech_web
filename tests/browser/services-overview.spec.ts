@@ -9,6 +9,7 @@ const headlines = [
   'Software Automation',
   'Custom Software & Integrations',
   'Branding & Graphic Design',
+  'SEO, AEO & GEO',
 ];
 const destinationGroups = [
   ['/services/mobile-apps/', '/services/mobile-apps/wolverhampton/', '/metoni/', '/safos/'],
@@ -24,6 +25,7 @@ const destinationGroups = [
     '/safos/',
   ],
   ['/services/branding/', '/services/branding/dundee/', '/work/client-01/#ask-appliance-brand'],
+  ['/services/seo/', '/pricing/#seo', '/work/client-01/'],
 ];
 
 function* elements(
@@ -103,7 +105,7 @@ test('services overview publishes the ordered offerings, evidence and metadata i
       page.find((node) => attr(node, 'name') === 'description')!,
       'content',
     ),
-  ).toContain('custom software, integrations and branding');
+  ).toContain('custom software, integrations, branding and SEO');
   const graph = page
     .filter((node) => attr(node, 'type') === 'application/ld+json')
     .flatMap((node) => JSON.parse(text(node))['@graph']);

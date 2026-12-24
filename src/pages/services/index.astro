@@ -10,6 +10,7 @@ import {
   automationService,
   brandingService,
   mobileAppService,
+  seoService,
   websiteService,
   customSoftwareService,
   fintechSoftware,
@@ -159,6 +160,22 @@ const offerings: Offering[] = [
         ],
       },
     ],
+  },
+  {
+    id: 'seo',
+    name: seoService.name,
+    description:
+      'Help customers find your business in Google, and make your website clearer to the AI tools they ask.',
+    capabilities: [
+      'Search visibility audits',
+      'Google Business Profile and local SEO',
+      'Page improvements, articles and reports',
+    ],
+    details: [
+      { href: seoService.route, label: 'Explore SEO, AEO and GEO' },
+      { href: '/pricing/#seo', label: 'Compare SEO packages' },
+    ],
+    examples: [{ kind: 'Client project', links: [{ href: work.route, label: work.name }] }],
   },
 ];
 ---

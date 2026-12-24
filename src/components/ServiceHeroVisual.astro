@@ -1,8 +1,8 @@
 ---
-import type { ServiceId } from '../lib/types';
+import type { LocalServiceId } from '../lib/types';
 import { serviceMotion, serviceMotionSamples } from '../content/service-motion';
 interface Props {
-  service: ServiceId;
+  service: LocalServiceId;
 }
 const { service } = Astro.props;
 ---

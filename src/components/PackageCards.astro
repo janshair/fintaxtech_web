@@ -1,0 +1,135 @@
+---
+import { priceLabel, type PricingPackage } from '../content/pricing';
+import '../styles/home-motion.css';
+
+interface Props {
+  packages: PricingPackage[];
+  /** Makes each card a link that opens in a new tab. */
+  href?: string;
+}
+const { packages, href } = Astro.props;
+---
+
+<ul class="price-grid home-motion" data-home-motion>
+  {
+    packages.map((pkg, i) => (
+      <li
+        class="price-card motion-part"
+        style={`--motion-order:${i}`}
+        data-motion-end={i === packages.length - 1 ? '' : undefined}
+      >
+        <h3>
+          {href ? (
+            <a class="price-card-link" href={href} target="_blank" rel="noopener">
+              {pkg.name} <span class="sr-only">(opens in a new tab)</span>
+            </a>
+          ) : (
+            pkg.name
+          )}
+        </h3>
+        <p class="price">{priceLabel(pkg)}</p>
+        <p>{pkg.summary}</p>
+        <ul>
+          {pkg.includes.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </li>
+    ))
+  }
+</ul>
+
+<script>
+  import '../scripts/home-motion';
+</script>
+
+<style>
+  .price-card {
+    position: relative;
+    overflow: hidden;
+    transition:
+      transform 200ms ease,
+      border-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+  .price-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms ease;
+  }
+  .price-card:hover,
+  .price-card:focus-within {
+    border-color: var(--accent);
+  }
+  .price-card:hover::before,
+  .price-card:focus-within::before {
+    transform: scaleX(1);
+  }
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: var(--space-4);
+    margin: var(--space-6) 0;
+    padding: 0;
+    list-style: none;
+  }
+  .price-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin: 0;
+    padding: var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .price-card h3 {
+    font-size: var(--h3);
+  }
+  .price-card-link {
+    color: inherit;
+    text-decoration: none;
+  }
+  .price-card-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .price-card:hover .price-card-link,
+  .price-card-link:focus-visible {
+    text-decoration: underline;
+  }
+  .price-card p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .price-card .price {
+    font: var(--weight-strong) var(--prose-heading) / var(--line-heading) var(--font-heading);
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+  .price-card ul {
+    margin: var(--space-2) 0 0;
+    padding-left: var(--space-5);
+    color: var(--muted);
+    font-size: var(--small);
+  }
+  .price-card li + li {
+    margin-top: var(--space-2);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .price-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px -18px var(--accent);
+    }
+    .price-grid.home-motion {
+      --motion-stagger: 90ms;
+      --motion-y: 18px;
+    }
+  }
+</style>

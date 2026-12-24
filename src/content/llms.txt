@@ -16,7 +16,7 @@
 
 ## Services
 
-- [Services overview](https://fintaxtech.co.uk/services/): mobile apps, websites, AI automation, custom software, integrations and branding.
+- [Services overview](https://fintaxtech.co.uk/services/): mobile apps, websites, AI automation, custom software, integrations, branding and SEO.
 
 - [Website Design and Development](https://fintaxtech.co.uk/services/websites/): new websites and complete redesigns, built to explain what you do and bring in enquiries.
 - [3D Website Templates](https://fintaxtech.co.uk/templates/website/3d/): interactive live demos for fictional businesses, with business-name personalisation and sample customer journeys. FinTaxTech can adapt the branding, 3D design, features and integrations to an agreed custom website project. Sample forms do not place orders or make bookings.
@@ -25,6 +25,7 @@
 - [Mobile App Development](https://fintaxtech.co.uk/services/mobile-apps/): iOS and Android apps for customers or internal teams.
 - [Branding and Graphic Design](https://fintaxtech.co.uk/services/branding/): logos and visual identity you can use across everything you publish.
 - [AI Automation](https://fintaxtech.co.uk/services/ai-automation/): reduce manual work by organising enquiries, processing documents and connecting business systems. Suitability depends on source quality, system access, privacy and risk.
+- [SEO, AEO and GEO](https://fintaxtech.co.uk/services/seo/): search visibility audits, local SEO, page improvements and monthly plans, delivered remotely for clients in the UK and worldwide. Rankings, traffic and mentions in AI answers are not guaranteed.
 
 {{PUBLISHED_APPS}}
 

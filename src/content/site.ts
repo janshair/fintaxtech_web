@@ -124,7 +124,7 @@ export const home = {
       'Deliverables, revisions, timing, ownership, and payment are set out in a written proposal.',
     ],
   ],
-  four: 'Four services. One clear process.',
+  four: 'Five services. One clear process.',
   processTitle: 'From an idea to an agreed plan.',
   steps: ['Choose what you need', 'Answer straightforward questions', 'Receive a clear proposal'],
   pdfNotice:

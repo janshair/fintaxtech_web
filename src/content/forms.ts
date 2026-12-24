@@ -43,4 +43,12 @@ export const formGroups = [
       ['Software automation production brief', '/client/prompt-brief/'],
     ],
   },
+  {
+    service: 'seo',
+    title: 'SEO, AEO & GEO',
+    links: [
+      ['SEO enquiry', '/enquiry/?service=seo'],
+      ['Compare SEO packages', '/pricing/#seo'],
+    ],
+  },
 ] as const;

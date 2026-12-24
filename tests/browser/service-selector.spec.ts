@@ -88,7 +88,7 @@ for (const width of [1024, 1280, 1440, 320, 390]) {
         await page.mouse.move(0, 0);
         const selector = page.locator('#choose');
         await expect(selector.getByRole('heading', { level: 2 })).toBeVisible();
-        await expect(selector.locator('.service-card')).toHaveCount(6);
+        await expect(selector.locator('.service-card')).toHaveCount(7);
         await expect(selector.getByRole('link', { name: ui.notSure, exact: true })).toBeVisible();
         await expect(selector.getByRole('button')).toHaveCount(0);
         results.push(await selectorMetrics(page));
@@ -105,7 +105,7 @@ for (const width of [1024, 1280, 1440, 320, 390]) {
         }
       }
       expect(results[1]).toEqual(results[0]);
-      expect(new Set(results[0].cards.map((card) => card.y)).size).toBe(width >= 1024 ? 2 : 6);
+      expect(new Set(results[0].cards.map((card) => card.y)).size).toBe(width >= 1024 ? 3 : 7);
       expect(results[0].metrics['.service-card'].textAlign).toBe('left');
       if (captures.length) {
         const location = await sharp(captures[0])

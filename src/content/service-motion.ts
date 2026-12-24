@@ -1,7 +1,7 @@
-import type { ServiceId } from '../lib/types';
+import type { LocalServiceId } from '../lib/types';
 
 export const serviceMotion: Record<
-  ServiceId,
+  LocalServiceId,
   { heroLabel: string; outcomeLabel: string; steps: string[] }
 > = {
   branding: {

@@ -1,0 +1,37 @@
+{
+  "currency": "GBP",
+  "moneyUnit": "minor",
+  "amountsBasis": "before_any_applicable_VAT",
+  "packages": {
+    "audit": { "label": "Search Visibility Audit", "amountMinor": 34900, "billing": "one_time" },
+    "local": {
+      "label": "Local Visibility Setup",
+      "amountMinor": 69900,
+      "billing": "one_time",
+      "directoryListings": 5
+    },
+    "complete": {
+      "label": "Complete Visibility Setup",
+      "amountMinor": 99900,
+      "billing": "one_time",
+      "pages": 5,
+      "auditCredit": "The audit price is deducted when the customer has already bought the Search Visibility Audit."
+    },
+    "care": {
+      "label": "Visibility Care",
+      "amountMinor": 39900,
+      "billing": "monthly",
+      "hoursPerMonth": 6
+    },
+    "growth": {
+      "label": "Visibility Growth",
+      "amountMinor": 69900,
+      "billing": "monthly",
+      "hoursPerMonth": 12,
+      "articlesPerMonth": 2,
+      "wordsPerArticle": 800
+    }
+  },
+  "monthlyTerms": { "minimumMonths": 3, "noticeDays": 30 },
+  "guarantees": "No guarantee of rankings, traffic, AI citations or inclusion in generated answers."
+}
