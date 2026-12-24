@@ -50,12 +50,17 @@ describe('service location pages', () => {
           location.areaType === 'City'
             ? `${location.name} Businesses`
             : `Businesses Across ${location.name}`;
-        expect(page.heading).toBe(
+        expect(page.searchTitle).toBe(
           targetHeadings[path] ?? `${subjects[service]} for ${audience}`,
+        );
+        expect(page.heading).toBe(
+          service === 'ai-automation' && !targetHeadings[path]
+            ? `AI and Software Automation for ${audience}`
+            : page.searchTitle,
         );
         expect(page.intro).toMatch(/deliver projects remotely/);
         expect(page.description).toContain(location.name);
-        expect(seoPages[path].title).toBe(page.heading);
+        expect(seoPages[path].title).toBe(page.searchTitle);
         expect(canonicalURL(`${path}?utm_source=test`)).toBe(company.url + path);
       }
     }

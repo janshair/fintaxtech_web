@@ -13,5 +13,5 @@ export const proposalServices = {
   branding: { service: 'branding', title: 'Branding project enquiry' },
   mobile: { service: 'mobile-apps', title: 'Mobile app project enquiry' },
   website: { service: 'websites', title: 'Website project enquiry' },
-  'ai-automation': { service: 'ai-automation', title: 'AI automation project enquiry' },
+  'ai-automation': { service: 'ai-automation', title: 'Software automation project enquiry' },
 } as const satisfies Record<EstimateKind, { service: string; title: string }>;

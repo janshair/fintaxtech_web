@@ -643,5 +643,5 @@ export const templateCategories = [
   { title: 'Branding', service: 'branding', route: '/templates/branding/' },
   { title: 'Website', service: 'websites', route: websiteGallery.route },
   { title: 'Mobile Apps', service: 'mobile-apps', route: '/templates/mobile-apps/' },
-  { title: 'AI Automation', service: 'ai-automation', route: '/templates/ai-automation/' },
+  { title: 'Software Automation', service: 'ai-automation', route: '/templates/ai-automation/' },
 ] as const;

@@ -132,7 +132,7 @@ for (const service of ['branding', 'websites', 'mobile-apps', 'ai-automation'])
     const file = await downloading;
     expect(file.suggestedFilename()).toBe(
       service === 'ai-automation'
-        ? 'FinTaxTech-ai-automation-enquiry.pdf'
+        ? 'FinTaxTech-software-automation-enquiry.pdf'
         : 'FinTaxTech-project-enquiry.pdf',
     );
     await file.saveAs(info.outputPath(`${service}-contact.pdf`));

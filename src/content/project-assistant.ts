@@ -32,6 +32,6 @@ export const assistantServices: Record<AssistantService, string> = {
   branding: 'Branding and graphic design',
   websites: 'Website development',
   'mobile-apps': 'Mobile app development',
-  'ai-automation': 'AI automation',
+  'ai-automation': 'Software automation',
   unsure: ui.notSure,
 };

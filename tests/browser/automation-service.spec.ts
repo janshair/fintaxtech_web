@@ -5,7 +5,7 @@ import { automationService } from '../../src/content/services';
 import { booking, company, home } from '../../src/content/site';
 import { featuredWork } from '../../src/content/work';
 
-const headline = 'AI Automation for UK Businesses';
+const headline = 'AI and Software Automation for UK Businesses';
 const examples = [
   'Publishing repair stories from job records',
   'Get new enquiries to the right team',
@@ -28,7 +28,7 @@ function text(node: DefaultTreeAdapterMap['node']): string {
 const attr = (node: DefaultTreeAdapterMap['element'], name: string) =>
   node.attrs.find((attribute) => attribute.name === name)?.value;
 
-test('AI automation examples, evidence and SEO are in the initial HTML', async ({ request }) => {
+test('Software automation examples, evidence and SEO are in the initial HTML', async ({ request }) => {
   const response = await request.get(automationService.route, { maxRedirects: 0 });
   expect(response.status()).toBe(200);
   const document = [...elements(parse(await response.text()))];
@@ -37,6 +37,7 @@ test('AI automation examples, evidence and SEO are in the initial HTML', async (
   const canonical = document.find((node) => attr(node, 'rel') === 'canonical')!;
   const url = company.url + automationService.route;
   expect(text(byTag('title'))).toBe(automationService.seoTitle);
+  expect(text(byTag('title'))).toBe('AI Automation for UK Businesses | FinTaxTech');
   expect(attr(description, 'content')).toBe(automationService.description);
   expect(attr(description, 'content')).toContain(automationService.tagline);
   expect(attr(canonical, 'href')).toBe(url);
@@ -114,7 +115,8 @@ test('AI automation examples, evidence and SEO are in the initial HTML', async (
   expect(graph.some((node) => [node['@type']].flat().includes('FAQPage'))).toBe(false);
   expect(graph.find((node) => node['@type'] === 'Service')).toMatchObject({
     '@id': url + '#service',
-    name: automationService.name,
+    name: 'Software Automation',
+    alternateName: 'AI Automation',
     description: automationService.description,
     url,
   });

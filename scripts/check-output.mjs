@@ -1,6 +1,7 @@
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
+import { money, pricingGroups } from '../src/content/pricing.ts';
 async function files(dir) {
   return (
     await Promise.all(
@@ -39,6 +40,9 @@ assert(!sitemap.includes('/contact.html'));
 assert(
   !/name="robots" content="[^"]*noindex/.test(await readFile('dist/promo/index.html', 'utf8')),
 );
+const packagePrices = pricingGroups
+  .flatMap((group) => group.packages)
+  .flatMap(({ price }) => (price === undefined ? [] : [money(price)]));
 const broken = [];
 for (const file of all.filter((f) => f.endsWith('.html'))) {
   const html = await readFile(file, 'utf8');
@@ -46,7 +50,14 @@ for (const file of all.filter((f) => f.endsWith('.html'))) {
   const monetaryAmounts = html.match(/(?:[£€]|&pound;|&euro;|(?:US)?\$)\s*\d+(?:[.,]\d+)*/g) ?? [];
   // This client case study reports a historical lead cost and a dated ad snapshot.
   const allowedAmounts = file === 'dist/work/client-01/index.html' ? ['£12', '£36.43', '£0.76'] : [];
-  assert.deepEqual(monetaryAmounts, allowedAmounts, `${file}: unexpected monetary amounts`);
+  if (file === 'dist/pricing/index.html')
+    // Package prices are public here only, and must match the catalogue exactly.
+    assert.deepEqual(
+      new Set(monetaryAmounts),
+      new Set(packagePrices),
+      `${file}: prices differ from the catalogue`,
+    );
+  else assert.deepEqual(monetaryAmounts, allowedAmounts, `${file}: unexpected monetary amounts`);
   assert(
     !/\bprinting\b|\bSyncKey\b|AI calling agent/i.test(html),
     `${file}: contains excluded wording`,

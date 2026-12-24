@@ -27,7 +27,7 @@ const scotlandLink = (route: string, subject: string) => ({
 export const scotlandLinks: Record<ServiceId, { href: string; label: string }> = {
   websites: scotlandLink(websiteService.route, 'website design'),
   'mobile-apps': scotlandLink(mobileAppService.route, 'mobile app development'),
-  'ai-automation': scotlandLink(automationService.route, 'AI automation'),
+  'ai-automation': scotlandLink(automationService.route, 'software automation'),
   branding: scotlandLink(brandingService.route, 'branding and design'),
 };
 
@@ -386,6 +386,7 @@ export const serviceLocationPages = serviceIds.flatMap((service) =>
       location,
       path: serviceLocationPath(service, location),
       heading,
+      searchTitle: evidence?.pageHeading ?? servicePages[service].searchTitleFor(audience),
       intro: localIntroduction(location),
       description:
         evidence?.description ??

@@ -68,7 +68,7 @@ export const showcaseIndex = {
     eyebrow: 'What we can do',
     title: 'Concept kits',
     intro:
-      'These are not client projects. Each kit uses an invented business to show how we would design a website, brand, customer app and AI automation together for one trade.',
+      'These are not client projects. Each kit uses an invented business to show how we would design a website, brand, customer app and software automation together for one trade.',
     badge: 'Concept',
     sampleLabel: 'Invented business:',
   },

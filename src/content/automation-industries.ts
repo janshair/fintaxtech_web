@@ -1,6 +1,7 @@
 export const industryDirectory = {
   route: '/templates/ai-automation/',
   title: 'AI automation by industry',
+  heading: 'AI and software automation by industry',
   description:
     'Explore ten examples of how FinTaxTech can help teams automate repetitive work, with practical questions and answers for each industry.',
 };

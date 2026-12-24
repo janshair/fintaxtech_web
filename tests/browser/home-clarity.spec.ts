@@ -177,7 +177,7 @@ test('homepage explains all services, links to booking and presents genuine work
   const capabilities = [
     ['Mobile Apps', '/services/mobile-apps/'],
     ['Custom Software', '/services/custom-software/'],
-    ['AI Automation', '/services/ai-automation/'],
+    ['Software Automation', '/services/ai-automation/'],
     ['Integrations', '/services/ai-automation/'],
     ['Websites', '/services/websites/'],
     ['Branding', '/services/branding/'],

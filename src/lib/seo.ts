@@ -473,6 +473,9 @@ export function structuredData(
               '@type': 'Service',
               '@id': url + '#service',
               name: service.name,
+              ...('alternateName' in service && service.alternateName
+                ? { alternateName: service.alternateName }
+                : {}),
               description,
               url,
               provider: { '@id': organization },

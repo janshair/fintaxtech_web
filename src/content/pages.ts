@@ -67,7 +67,7 @@ export const pages: Record<string, InfoPage> = {
         'App pricing depends on the platforms, user journeys, device features, offline behaviour, back-end services, integrations and testing requirements. Store-submission support and long-term support needs should be scoped explicitly. We review technical requirements before we agree the scope.',
       ],
       [
-        'What determines the price of AI automation?',
+        'What determines the price of software automation?',
         'Automation pricing depends on the process, source quality, system access, integrations, human approvals and exception handling. Privacy and risk affect suitability as well as scope. Any ongoing platform or usage costs must be considered separately from the agreed implementation work.',
       ],
       [

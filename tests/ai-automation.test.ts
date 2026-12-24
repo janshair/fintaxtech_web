@@ -37,11 +37,11 @@ export function workflowBrief(kind = 'Repetitive administrative workflow') {
   return state;
 }
 afterEach(() => vi.unstubAllGlobals());
-describe('AI Automation branches and compatibility', () => {
+describe('Software Automation branches and compatibility', () => {
   it('normalises legacy IDs without accepting unknown services', () => {
     expect(normalizeService('prompt-services')).toBe('ai-automation');
     expect(normalizeService('ai-automation')).toBe('ai-automation');
-    expect(normalizeService('AI Automation')).toBeUndefined();
+    expect(normalizeService('Software Automation')).toBeUndefined();
     expect(normalizeService(null)).toBeUndefined();
   });
   for (const stage of ['2'] as const) {
@@ -128,7 +128,7 @@ it('creates public and production automation PDFs through the existing local gen
         clientBriefDefinitions.prompt,
         workflowBrief('AI assistant or knowledge helper'),
       ),
-      'AI Automation Production Brief',
+      'Software Automation Production Brief',
     ],
   ] as const) {
     const bytes = Buffer.from(await pdf.arrayBuffer());

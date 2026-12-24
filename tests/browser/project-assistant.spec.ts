@@ -142,7 +142,7 @@ test('routes each service and published project to an existing destination', asy
     ['Branding and graphic design', 'branding', 'branding'],
     ['Website development', 'website', 'websites'],
     ['Mobile app development', 'mobile', 'mobile-apps'],
-    ['AI automation', 'ai-automation', 'ai-automation'],
+    ['Software automation', 'ai-automation', 'ai-automation'],
     ['I’m not sure', '', ''],
   ];
   const help = '/enquiry/?route=help';

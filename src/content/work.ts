@@ -34,7 +34,7 @@ export const featuredWork = {
   statusBadge: 'Live',
   cardLink: 'See the project',
   name: 'Ask Appliance Repairs',
-  category: 'Branding, website and AI automation',
+  category: 'Branding, website and software automation',
   summary:
     'A logo, brand identity, responsive website and AI blog writing for a London appliance repair business. Visitors can explore repair services, check the London service area and find a way to get in touch.',
   caseStudy: {

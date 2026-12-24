@@ -25,7 +25,7 @@ test('the canonical automation service works with the legacy redirect and shared
   for (const path of ['/', '/start/', '/services/', '/services/ai-automation/']) {
     expect((await page.goto(path))?.status()).toBe(200);
     await expect(
-      page.locator('footer').getByRole('link', { name: 'AI Automation', exact: true }),
+      page.locator('footer').getByRole('link', { name: 'Software Automation', exact: true }),
     ).toHaveAttribute('href', c.redirect.destination);
     expect(await page.locator('main').innerText()).not.toMatch(
       /Prompt Services|Content from my documents/,
@@ -133,7 +133,7 @@ test('existing client URL supports workflow branches, review and local PDF in bo
   const requests: string[] = [];
   page.on('request', (r) => requests.push(`${r.method()} ${r.url()} ${r.postData() ?? ''}`));
   await page.goto('/client/prompt-brief/');
-  await expect(page.locator('h1')).toHaveText('AI Automation Production Brief');
+  await expect(page.locator('h1')).toHaveText('Software Automation Production Brief');
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex,nofollow');
   await page.getByRole('button', { name: promptBriefCopy.begin }).click();
   await page.getByLabel('Connection between business systems', { exact: true }).click();
@@ -169,7 +169,7 @@ test('existing client URL supports workflow branches, review and local PDF in bo
   const downloading = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
   const pdf = await downloading;
-  expect(pdf.suggestedFilename()).toBe('FinTaxTech-ai-automation-production-brief.pdf');
+  expect(pdf.suggestedFilename()).toBe('FinTaxTech-software-automation-production-brief.pdf');
   await pdf.saveAs(info.outputPath('automation-production.pdf'));
   await page
     .getByRole('button', { name: 'Edit answers: Your automation project', exact: true })

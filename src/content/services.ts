@@ -2,10 +2,19 @@ import { automationCopy } from './ai-automation';
 import { company } from './site';
 import type { ServiceId } from '../lib/types';
 
-function servicePageHeadings(subject: string) {
+// searchSubject is for a service whose search title differs from its page heading.
+function servicePageHeadings(subject: string, searchSubject = subject) {
   const headingFor = (audience: string) => `${subject} for ${audience}`;
+  const searchTitleFor = (audience: string) => `${searchSubject} for ${audience}`;
   const heading = headingFor('UK Businesses');
-  return { headingFor, heading, seoTitle: `${heading} | ${company.name}` };
+  const searchTitle = searchTitleFor('UK Businesses');
+  return {
+    headingFor,
+    searchTitleFor,
+    heading,
+    searchTitle,
+    seoTitle: `${searchTitle} | ${company.name}`,
+  };
 }
 
 export const brandingService = {
@@ -60,11 +69,12 @@ const automationTagline = 'Minimum technology. Maximum business value.';
 export const automationService = {
   route: automationCopy.redirect.destination,
   name: automationCopy.name,
-  ...servicePageHeadings(automationCopy.name),
+  alternateName: automationCopy.searchName,
+  ...servicePageHeadings('AI and Software Automation', automationCopy.searchName),
   tagline: automationTagline,
   description: `AI automation for UK businesses. ${automationTagline} Reduce manual work on enquiries, documents and data transfers.`,
   intro:
-    'We help your team spend less time sorting enquiries, processing documents and re-entering information. We connect your systems and use rules or AI where they fit, with clear steps for your team to review results and resolve exceptions.',
+    'We help your team spend less time sorting enquiries, processing documents and re-entering information. Our software automation service includes AI automation. We connect your systems and use rules or AI where they fit, with clear steps for your team to review results and resolve exceptions.',
 };
 
 export const services = [
@@ -145,6 +155,7 @@ export const services = [
   {
     id: 'ai-automation',
     name: automationCopy.name,
+    alternateName: automationCopy.searchName,
     short: automationCopy.name,
     description:
       'Spend less time sorting enquiries, processing documents and copying information between systems.',
@@ -167,6 +178,7 @@ export const services = [
 ] satisfies {
   id: ServiceId;
   name: string;
+  alternateName?: string;
   short: string;
   description: string;
   title: string;
@@ -181,7 +193,7 @@ export const services = [
 export const serviceCopy = {
   title: 'Four ways to move your business forward.',
   intro:
-    'Brands, websites, mobile apps, and AI Automation. Choose a starting point. We will help make the requirements clear.',
+    'Brands, websites, mobile apps, and Software Automation. Choose a starting point. We will help make the requirements clear.',
   capabilities: 'What we can create',
   suits: 'Is this the right fit?',
   boundary: 'A clear scope from the start',
@@ -251,7 +263,7 @@ export const serviceQuestions: Record<ServiceId, [string, string][]> = {
   ],
   'ai-automation': [
     [
-      'Which processes are suitable for AI automation?',
+      'Which processes are suitable for software automation?',
       'A defined, repetitive process is a useful starting point. Suitability depends on source quality, access to your systems, available APIs, privacy and risk. FinTaxTech scopes each workflow individually and does not promise autonomous or error-free decisions.',
     ],
     [

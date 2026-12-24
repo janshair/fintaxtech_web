@@ -15,7 +15,9 @@ interface Props {
 }
 const { post } = Astro.props;
 const { data } = post;
-const related = services.find((service) => service.name === data.category);
+const related = services.find(
+  ({ name, alternateName }) => data.category === name || data.category === alternateName,
+);
 const relatedArticles = relatedPosts(post, await getPublishedPosts());
 // Entries read from an Astro content cache written before the schema gained faqs have no default.
 const faqs = data.faqs ?? [];

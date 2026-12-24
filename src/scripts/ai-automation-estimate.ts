@@ -165,7 +165,7 @@ if (root) {
             const { createAIEstimatePDF } = await import('../lib/ai-automation-estimate/pdf');
             download(
               await createAIEstimatePDF(e, currency),
-              `FinTaxTech-AI-Automation-Estimate-${e.preparedAt.slice(0, 10)}.pdf`,
+              `FinTaxTech-Software-Automation-Estimate-${e.preparedAt.slice(0, 10)}.pdf`,
             );
           } catch {
             error.textContent = c.downloadError;

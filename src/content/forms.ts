@@ -36,11 +36,11 @@ export const formGroups = [
   },
   {
     service: 'ai-automation',
-    title: 'AI automation',
+    title: 'Software automation',
     links: [
-      ['AI automation enquiry', '/enquiry/?service=ai-automation'],
-      ['AI automation estimate', '/estimate/ai-automation/'],
-      ['AI automation production brief', '/client/prompt-brief/'],
+      ['Software automation enquiry', '/enquiry/?service=ai-automation'],
+      ['Software automation estimate', '/estimate/ai-automation/'],
+      ['Software automation production brief', '/client/prompt-brief/'],
     ],
   },
 ] as const;

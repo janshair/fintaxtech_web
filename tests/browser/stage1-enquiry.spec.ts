@@ -233,5 +233,5 @@ test('AI Stage 1 keeps five topics and two outcomes across kinds, with the exist
   await expect(root(page)).not.toContainText('Document sorting');
   await expect(root(page)).toContainText('Make handovers easier');
   await expect(root(page)).toContainText('Save staff time, Other');
-  await pdf(page, 'FinTaxTech-ai-automation-enquiry.pdf');
+  await pdf(page, 'FinTaxTech-software-automation-enquiry.pdf');
 });

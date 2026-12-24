@@ -292,8 +292,8 @@ export const pricingGroups: PricingGroup[] = [
   },
   {
     id: 'ai-automation',
-    name: 'AI automation packages',
-    noun: 'AI automation',
+    name: 'Software automation packages',
+    noun: 'software automation',
     startingPrice: starter.price,
     intro:
       'One defined business process, automated and handed over with documentation. Add steps, connections or a knowledge base as the workflow grows.',
@@ -336,7 +336,7 @@ export const pricingGroups: PricingGroup[] = [
       `We discuss any extra steps, tool connections and ongoing monitoring before agreeing the scope.`,
       'AI platform and usage fees from third parties are paid by you and are not included. Sensitive or regulated processes may be declined.',
     ],
-    estimate: { href: '/estimate/ai-automation/', label: 'Get an AI automation estimate' },
+    estimate: { href: '/estimate/ai-automation/', label: 'Get a software automation estimate' },
     examples: {
       href: '/templates/ai-automation/',
       label: 'Browse automation examples',
@@ -355,11 +355,11 @@ export const startingLabel = (group: PricingGroup) =>
 
 export const pricingCopy = {
   title: 'Packages',
-  intro: 'Compare what is included in our branding, website, mobile app and AI automation packages. We review your requirements before proposing a scope.',
+  intro: 'Compare what is included in our branding, website, mobile app and software automation packages. We review your requirements before proposing a scope.',
   seoTitle: 'Website, App, Branding & AI Automation Packages UK',
   seoDescription: 'Compare FinTaxTech project packages for branding, websites, mobile apps and AI automation. Tell us what you need for a written proposal.',
   summaryLabel: 'Packages by service',
-  heroLabel: 'Project packages for branding, websites, mobile apps and AI automation.',
+  heroLabel: 'Project packages for branding, websites, mobile apps and software automation.',
   heroCaption: 'Project packages',
   basis: 'We confirm the agreed scope and any third-party costs in your written proposal.',
   faqTitle: 'Common questions',
@@ -374,7 +374,7 @@ export const pricingFaqs: [string, string][] = [
   ['What affects the scope of a website?', 'We look at the pages, content, design and features your customers need, including any booking, shop or other tools the site should connect to.'],
   ['What is included in branding?', 'We agree the logo, guidelines and artwork you need before starting. FinTaxTech provides design files for you and your chosen suppliers.'],
   ['How do you scope a mobile app?', 'We discuss the platforms, screens, device features and integrations your users need, along with testing and support.'],
-  ['How do you scope AI automation?', 'We review the workflow, tools, source information and points where a person needs to approve the result.'],
+  ['How do you scope software automation?', 'We review the workflow, tools, source information and points where a person needs to approve the result.'],
   ['Can I choose the design of my website?', 'Yes. Browse the FinTaxTech website designs, choose your favourite and we adapt it to your brand, content and pages. You can also supply your own design direction.'],
 ];
 

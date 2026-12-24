@@ -271,9 +271,9 @@ export const seoPages: Record<string, PageSEO> = {
     ]),
   ),
   ...Object.fromEntries(
-    serviceLocationPages.map(({ path, heading, description }) => [
+    serviceLocationPages.map(({ path, searchTitle, description }) => [
       path,
-      { title: heading, description },
+      { title: searchTitle, description },
     ]),
   ),
   ...Object.fromEntries(
@@ -294,7 +294,7 @@ export const seoPages: Record<string, PageSEO> = {
       'Explore mobile app development, websites, fintech tools, AI automation, custom software, integrations and branding from FinTaxTech in Dundee, Scotland.',
   },
   [automationService.route]: {
-    title: automationService.heading,
+    title: automationService.searchTitle,
     description: automationService.description,
   },
   [brandingService.route]: {

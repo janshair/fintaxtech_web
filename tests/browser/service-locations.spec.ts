@@ -75,7 +75,7 @@ test('canonical service variants share the parent content in the initial HTML', 
     const find = (name: string, value: string) => page.find((node) => attr(node, name) === value);
     const canonical = company.url + path;
     expect(page.filter(({ tagName }) => tagName === 'h1').map(text)).toEqual([local.heading]);
-    const title = `${local.heading} | FinTaxTech`;
+    const title = `${local.searchTitle} | FinTaxTech`;
     expect(text(page.find(({ tagName }) => tagName === 'title')!)).toBe(title);
     expect(attr(find('property', 'og:title')!, 'content')).toBe(title);
     expect(attr(find('name', 'twitter:title')!, 'content')).toBe(title);

@@ -10,23 +10,23 @@ import type { BriefSection } from '../lib/client-brief/types';
 export const promptBriefCopy: BriefCopy = {
   ...briefCopy,
   route: '/client/prompt-brief/',
-  title: 'AI Automation Production Brief',
+  title: 'Software Automation Production Brief',
   description:
-    'Prepare your post-payment AI Automation brief locally, review your requirements and download a PDF to share manually with FinTaxTech.',
+    'Prepare your post-payment Software Automation brief locally, review your requirements and download a PDF to share manually with FinTaxTech.',
   intro:
-    'Complete this brief after FinTaxTech has confirmed your advance payment. It records the production requirements for your agreed AI Automation project; it is not a quote request.',
+    'Complete this brief after FinTaxTech has confirmed your advance payment. It records the production requirements for your agreed Software Automation project; it is not a quote request.',
   privacy:
     'Your answers stay in this page’s memory. Nothing is sent automatically or saved by this website. Refreshing or closing clears the brief. Download your PDF before leaving. Do not enter confidential records, credentials or personal data.',
   workflow:
     automationCopy.boundary +
     ' This form does not upload or store source documents. Download the brief PDF, then share it and your source material separately with FinTaxTech through the agreed channel. Confirm permission to use the sources and identify any specialist reviewer or final approver separately. Public availability does not automatically mean permission to reuse. AI-assisted content needs human checking before publication or use.',
-  begin: 'Begin AI Automation brief',
-  reviewTitle: 'Review your AI Automation brief',
+  begin: 'Begin Software Automation brief',
+  reviewTitle: 'Review your Software Automation brief',
   reviewIntro:
     'Check your process or content requirements, source readiness, human approvals and outputs. Only applicable answers appear in the PDF. Nothing has been sent. Share source documents separately after downloading your brief.',
   disclaimer:
     'Automations need agreed human review, approval and exception handling. This brief records production requirements and does not alter the agreed proposal, scope or price. Source permissions, factual accuracy and any specialist review must be confirmed before publication or use.',
-  pdfFilename: 'FinTaxTech-ai-automation-production-brief.pdf',
+  pdfFilename: 'FinTaxTech-software-automation-production-brief.pdf',
 };
 
 const sensitivityNote =

@@ -6,7 +6,7 @@ const overview = '/services/';
 const headlines = [
   'Mobile App Development',
   'Website Development',
-  'AI Automation',
+  'Software Automation',
   'Custom Software & Integrations',
   'Branding & Graphic Design',
 ];

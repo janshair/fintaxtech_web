@@ -22,7 +22,7 @@ export async function GET() {
     ...serviceLocationPages
       .filter(({ evidence }) => evidence?.indexingReason)
       .map(
-        ({ heading, path, description }) => `- [${heading}](${absoluteURL(path)}): ${description}`,
+        ({ searchTitle, path, description }) => `- [${searchTitle}](${absoluteURL(path)}): ${description}`,
       ),
   ].join('\n');
 

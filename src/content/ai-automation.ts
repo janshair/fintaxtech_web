@@ -2,7 +2,9 @@ import type { BriefField } from '../lib/client-brief/types';
 import type { Question } from '../lib/types';
 
 export const automationCopy = {
-  name: 'AI Automation',
+  name: 'Software Automation',
+  /** The phrase people search for. Used in search titles, structured data and blog categories. */
+  searchName: 'AI Automation',
   description: 'Organise enquiries, process documents and connect systems to reduce manual work.',
   headline: 'Spend less time on repetitive business tasks.',
   boundary:
@@ -25,15 +27,15 @@ export const automationCopy = {
   privacy:
     'Describe the process and information categories only. Do not enter confidential records, personal data, passwords or API keys. If a detail is unknown, say Not sure; suitability and access will be reviewed before work begins.',
   otherLabel: 'What else would you like to automate?',
-  pdfTitle: 'AI Automation Project Enquiry',
-  pdfFilename: 'FinTaxTech-ai-automation-enquiry.pdf',
+  pdfTitle: 'Software Automation Project Enquiry',
+  pdfFilename: 'FinTaxTech-software-automation-enquiry.pdf',
   redirect: {
     route: '/services/prompt-services/',
     destination: '/services/ai-automation/',
-    title: 'Explore AI Automation',
+    title: 'Explore Software Automation',
     message:
-      'This service is now called AI Automation. You are being redirected to its current service page.',
-    link: 'Continue to AI Automation',
+      'This service is now called Software Automation. You are being redirected to its current service page.',
+    link: 'Continue to Software Automation',
   },
 };
 export const contentAutomation = automationCopy.projectOptions[0];

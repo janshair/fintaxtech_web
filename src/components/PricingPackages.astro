@@ -1,5 +1,11 @@
 ---
-import { pricingCopy as c, pricingFaqs, pricingGroups } from '../content/pricing';
+import {
+  pricingCopy as c,
+  pricingFaqs,
+  pricingGroups,
+  priceLabel,
+  startingLabel,
+} from '../content/pricing';
 import ServiceGlyph from './ServiceGlyph.astro';
 import '../styles/home-motion.css';
 ---
@@ -16,6 +22,7 @@ import '../styles/home-motion.css';
         data-motion-end={i === pricingGroups.length - 1 ? '' : undefined}
       >
         <strong>{group.name}</strong>
+        <span>{startingLabel(group)}</span>
         <i aria-hidden="true">↗</i>
         <span class="sr-only">(opens in a new tab)</span>
       </a>
@@ -45,6 +52,7 @@ import '../styles/home-motion.css';
                 {pkg.name} <span class="sr-only">(opens in a new tab)</span>
               </a>
             </h3>
+            <p class="price">{priceLabel(pkg)}</p>
             <p>{pkg.summary}</p>
             <ul>
               {pkg.includes.map((item) => (
@@ -252,6 +260,11 @@ import '../styles/home-motion.css';
   .price-card p {
     margin: 0;
     color: var(--muted);
+  }
+  .price-card .price {
+    font: var(--weight-strong) var(--prose-heading) / var(--line-heading) var(--font-heading);
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
   }
   .price-card ul {
     margin: var(--space-2) 0 0;

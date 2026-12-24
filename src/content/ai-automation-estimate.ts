@@ -1,9 +1,9 @@
 import definitions from './ai-automation-estimate/services.json' with { type: 'json' };
 export const aiEstimateCopy = {
   route: definitions.route,
-  title: 'Get Your AI Automation Estimate',
+  title: 'Get Your Software Automation Estimate',
   description:
-    'Describe a business workflow, review indicative implementation and support costs, and download a private AI automation estimate.',
+    'Describe a business workflow, review indicative implementation and support costs, and download a private software automation estimate.',
   intro:
     'Tell us which repetitive work you want to simplify. Six short sections help you prepare an indicative estimate for scope review.',
   privacy:
@@ -48,7 +48,7 @@ export const aiEstimateCopy = {
   error: 'Please complete the required fields and check your answers.',
   review: 'Scope review required',
   requirements: 'Your requirements',
-  pdfTitle: 'AI Automation — Indicative Estimate',
+  pdfTitle: 'Software Automation — Indicative Estimate',
   reference: 'Local estimate reference',
   date: 'Prepared on',
   version: 'Configuration versions',
@@ -64,7 +64,7 @@ export const aiEstimateCopy = {
     basic_documentation: 'Basic documentation',
     handover: 'Handover',
   },
-  starter: 'AI Automation Starter',
+  starter: 'Software Automation Starter',
   extraSteps: 'Additional standard workflow steps',
   extraConnections: 'Additional supported application connections',
   extraWorkflows: 'Additional independent workflows',
