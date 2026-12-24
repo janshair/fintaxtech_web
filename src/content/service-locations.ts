@@ -1,8 +1,8 @@
-import type { LocalServiceId } from '../lib/types';
+import type { ServiceId } from '../lib/types';
 import { locationAliases, locations, type LocationPage } from './locations';
 import { metoni } from './metoni';
 import { safos } from './safos';
-import { automationService, brandingService, mobileAppService, websiteService } from './services';
+import { automationService, brandingService, mobileAppService, seoService, websiteService } from './services';
 import { featuredWork } from './work';
 
 export const servicePages = {
@@ -10,13 +10,15 @@ export const servicePages = {
   'mobile-apps': mobileAppService,
   'ai-automation': automationService,
   branding: brandingService,
-} satisfies Record<LocalServiceId, { route: string; name: string }>;
+  seo: seoService,
+} satisfies Record<ServiceId, { route: string; name: string }>;
 
-const serviceHeadings: Record<LocalServiceId, string> = {
+const serviceHeadings: Record<ServiceId, string> = {
   websites: 'Website Design & Development',
   'mobile-apps': mobileAppService.name,
   'ai-automation': 'AI Automation Services',
   branding: 'Branding & Graphic Design',
+  seo: 'SEO, AEO & GEO Services',
 };
 
 const scotlandLink = (route: string, subject: string) => ({
@@ -24,11 +26,12 @@ const scotlandLink = (route: string, subject: string) => ({
   label: `Explore ${subject} in Scotland`,
 });
 
-export const scotlandLinks: Record<LocalServiceId, { href: string; label: string }> = {
+export const scotlandLinks: Record<ServiceId, { href: string; label: string }> = {
   websites: scotlandLink(websiteService.route, 'website design'),
   'mobile-apps': scotlandLink(mobileAppService.route, 'mobile app development'),
   'ai-automation': scotlandLink(automationService.route, 'software automation'),
   branding: scotlandLink(brandingService.route, 'branding and design'),
+  seo: scotlandLink(seoService.route, 'SEO, AEO and GEO'),
 };
 
 export const localServiceLinks = {
@@ -56,7 +59,7 @@ interface LocalEvidence {
   indexingReason?: string;
 }
 
-const localEvidence: Partial<Record<LocalServiceId, Partial<Record<string, LocalEvidence>>>> = {
+const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvidence>>>> = {
   websites: {
     dundee: {
       pageHeading: 'Web Design and Development in Dundee',
@@ -354,11 +357,64 @@ const localEvidence: Partial<Record<LocalServiceId, Partial<Record<string, Local
         'Practical guidance on where a Scottish business logo must work, a published identity project and a logo style gallery, with a consultation.',
     },
   },
+  seo: {
+    london: {
+      title: 'Show customers which parts of London you cover',
+      paragraphs: [
+        'For Ask Appliance Repairs, which serves London and Surrey, we built separate service pages, a postcode coverage checker and answers to common repair questions. The website also uses consistent business details and structured data to identify the company and its services.',
+        'If you travel to customers, name the boroughs or postcodes you really cover and answer the questions people ask before they call. Visitors can then see quickly whether you can help them.',
+      ],
+      links: [
+        { href: featuredWork.route, label: 'See the Ask Appliance Repairs project' },
+        { href: '/pricing/#seo', label: 'Compare SEO packages' },
+      ],
+      description:
+        'SEO, AEO and GEO for London businesses, delivered remotely from Dundee. See how we organised the Ask Appliance Repairs website for search.',
+      indexingReason:
+        'A published London and Surrey project, with practical advice on describing a London service area.',
+    },
+    dundee: {
+      title: 'Local search for Dundee businesses, from a Dundee company',
+      paragraphs: [
+        'FinTaxTech is based in Dundee. We help local businesses describe their services, opening hours and service area in the same way on their website and Google Business Profile.',
+        'Decide where your customers come from first. A café needs clear directions and opening hours. A trade business may also cover Broughty Ferry, Fife or Angus, so its website should say which areas it travels to and which jobs it takes on there.',
+      ],
+      links: [
+        { href: '/pricing/#seo', label: 'Compare SEO packages' },
+        {
+          href: '/blog/holiday-opening-hours-google-bing-website/',
+          label: 'Keep your opening hours right on Google and Bing',
+        },
+      ],
+      description:
+        'SEO, AEO and GEO for Dundee businesses from a Dundee company. Improve your website and Google Business Profile, with one-off and monthly packages.',
+      indexingReason:
+        'Practical local search advice for Dundee businesses from a company based in the city.',
+    },
+    scotland: {
+      title: 'Be clear about where in Scotland you work',
+      paragraphs: [
+        'We work remotely with businesses across Scotland from our Dundee studio. Before changing any pages, we agree whether you need to be found in one town, across a region or throughout the country.',
+        'A business that visits customers should list the areas it covers, including any islands or remote postcodes with different arrangements. A business that delivers should explain where it sends orders and what changes for the Highlands and Islands.',
+      ],
+      links: [
+        { href: '/pricing/#seo', label: 'Compare SEO packages' },
+        {
+          href: '/blog/get-mentioned-by-chatgpt-and-google-ai-overviews/',
+          label: 'Read our guide to being mentioned by AI tools',
+        },
+      ],
+      description:
+        'SEO, AEO and GEO for businesses across Scotland from our Dundee studio. Plan which areas to target, then choose a one-off or monthly package.',
+      indexingReason:
+        'Advice on describing service and delivery areas across Scotland, including the Highlands and Islands.',
+    },
+  },
 };
 
-const serviceIds = Object.keys(servicePages) as LocalServiceId[];
+const serviceIds = Object.keys(servicePages) as ServiceId[];
 
-export function serviceLocationPath(service: LocalServiceId, location: LocationPage) {
+export function serviceLocationPath(service: ServiceId, location: LocationPage) {
   return `${servicePages[service].route}${location.slug}/`;
 }
 

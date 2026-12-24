@@ -72,8 +72,9 @@ The four main service URLs remain the starting points for browsing or searching 
 - `/services/mobile-apps/`
 - `/services/ai-automation/`
 - `/services/branding/`
+- `/services/seo/`
 
-Astro builds `/services/<service>/<location>/` for each canonical location in `src/content/locations.ts`. Existing location pages link to their four service variants. Each variant links back to its main service and location page.
+Astro builds `/services/<service>/<location>/` for each canonical location in `src/content/locations.ts`. Existing location pages link to their five service variants. Each variant links back to its main service and location page.
 
 ### Shared content
 

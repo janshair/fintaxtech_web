@@ -21,6 +21,8 @@ const representatives = [
   '/services/ai-automation/stirling/',
   '/services/ai-automation/northern-ireland/',
   '/services/branding/edinburgh/',
+  '/services/seo/london/',
+  '/services/seo/leeds/',
 ] as const;
 
 function* elements(

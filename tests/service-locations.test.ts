@@ -18,6 +18,7 @@ const subjects: Record<ServiceId, string> = {
   'mobile-apps': 'Mobile App Development',
   'ai-automation': 'AI Automation',
   branding: 'Branding Agency',
+  seo: 'SEO Services',
 };
 const targetHeadings: Record<string, string> = {
   '/services/websites/dundee/': 'Web Design and Development in Dundee',
@@ -28,12 +29,13 @@ const targetHeadings: Record<string, string> = {
 };
 
 describe('service location pages', () => {
-  it('uses the four existing canonical service routes and a variant for each canonical location', () => {
+  it('uses the existing canonical service routes and a variant for each canonical location', () => {
     expect(serviceIds.map((id) => servicePages[id].route)).toEqual([
       '/services/websites/',
       '/services/mobile-apps/',
       '/services/ai-automation/',
       '/services/branding/',
+      '/services/seo/',
     ]);
     expect(serviceLocationPages).toHaveLength(serviceIds.length * locations.length);
     for (const service of serviceIds) {
@@ -53,11 +55,11 @@ describe('service location pages', () => {
         expect(page.searchTitle).toBe(
           targetHeadings[path] ?? `${subjects[service]} for ${audience}`,
         );
-        expect(page.heading).toBe(
-          service === 'ai-automation' && !targetHeadings[path]
-            ? `AI and Software Automation for ${audience}`
-            : page.searchTitle,
-        );
+        const heading = {
+          'ai-automation': `AI and Software Automation for ${audience}`,
+          seo: `SEO, AEO and GEO Services for ${audience}`,
+        }[service as string];
+        expect(page.heading).toBe(targetHeadings[path] ?? heading ?? page.searchTitle);
         expect(page.intro).toMatch(/deliver projects remotely/);
         expect(page.description).toContain(location.name);
         expect(seoPages[path].title).toBe(page.searchTitle);
@@ -96,6 +98,9 @@ describe('service location pages', () => {
       '/services/ai-automation/scotland/',
       '/services/branding/dundee/',
       '/services/branding/scotland/',
+      '/services/seo/london/',
+      '/services/seo/dundee/',
+      '/services/seo/scotland/',
     ]);
     const scotland = serviceLocationFromPath('/services/mobile-apps/scotland/')!;
     expect(evidenced[0].evidence?.paragraphs.join(' ')).toContain('postcode coverage checker');

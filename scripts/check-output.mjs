@@ -45,9 +45,13 @@ const pricesFor = (groups) =>
     .flatMap((group) => group.packages)
     .flatMap(({ price }) => (price === undefined ? [] : [money(price)]));
 // Package prices are public on these pages only, and must match the catalogue exactly.
-const pricedPages = {
-  'dist/pricing/index.html': pricesFor(pricingGroups),
-  'dist/services/seo/index.html': pricesFor(pricingGroups.filter(({ id }) => id === 'seo')),
+const allPrices = pricesFor(pricingGroups);
+const seoPrices = pricesFor(pricingGroups.filter(({ id }) => id === 'seo'));
+const publicPrices = (file, html) => {
+  if (file === 'dist/pricing/index.html') return allPrices;
+  // The SEO service page and its location variants, but not the location alias redirects.
+  if (file.startsWith('dist/services/seo/') && !html.includes('id="location-alias-redirect"'))
+    return seoPrices;
 };
 const broken = [];
 for (const file of all.filter((f) => f.endsWith('.html'))) {
@@ -56,10 +60,11 @@ for (const file of all.filter((f) => f.endsWith('.html'))) {
   const monetaryAmounts = html.match(/(?:[£€]|&pound;|&euro;|(?:US)?\$)\s*\d+(?:[.,]\d+)*/g) ?? [];
   // This client case study reports a historical lead cost and a dated ad snapshot.
   const allowedAmounts = file === 'dist/work/client-01/index.html' ? ['£12', '£36.43', '£0.76'] : [];
-  if (pricedPages[file])
+  const prices = publicPrices(file, html);
+  if (prices)
     assert.deepEqual(
       new Set(monetaryAmounts),
-      new Set(pricedPages[file]),
+      new Set(prices),
       `${file}: prices differ from the catalogue`,
     );
   else assert.deepEqual(monetaryAmounts, allowedAmounts, `${file}: unexpected monetary amounts`);

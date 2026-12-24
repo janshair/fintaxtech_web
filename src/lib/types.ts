@@ -1,6 +1,6 @@
 export type ServiceId = 'branding' | 'websites' | 'mobile-apps' | 'ai-automation' | 'seo';
-/** Services that also have a page for each location. */
-export type LocalServiceId = Exclude<ServiceId, 'seo'>;
+/** Services with an animated hero diagram. */
+export type DiagramServiceId = Exclude<ServiceId, 'seo'>;
 export type Answer = string | string[];
 export type Answers = Record<string, Answer>;
 export interface Question {

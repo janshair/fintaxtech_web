@@ -1,6 +1,6 @@
 import { automationCopy } from './ai-automation';
 import { company } from './site';
-import type { LocalServiceId, ServiceId } from '../lib/types';
+import type { ServiceId } from '../lib/types';
 
 // searchSubject is for a service whose search title differs from its page heading.
 function servicePageHeadings(subject: string, searchSubject = subject) {
@@ -251,7 +251,7 @@ export const serviceVisuals: Record<ServiceId, string> = {
   seo: 'Search visibility illustration: a page of search results beside an answer that quotes the business.',
 };
 
-export const serviceQuestions: Record<LocalServiceId, [string, string][]> = {
+export const serviceQuestions: Partial<Record<ServiceId, [string, string][]>> = {
   branding: [
     [
       'What can a branding project include?',
@@ -310,7 +310,7 @@ export const serviceQuestions: Record<LocalServiceId, [string, string][]> = {
   ],
 };
 
-export const serviceReading: Record<LocalServiceId, { href: string; label: string }[]> = {
+export const serviceReading: Partial<Record<ServiceId, { href: string; label: string }[]>> = {
   branding: [{ href: '/estimate/branding/', label: 'Prepare an indicative branding estimate' }],
   websites: [{ href: '/pricing/', label: 'What affects website project pricing?' }],
   'mobile-apps': [

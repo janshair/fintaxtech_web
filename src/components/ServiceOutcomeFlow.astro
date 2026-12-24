@@ -1,12 +1,12 @@
 ---
-import type { LocalServiceId } from '../lib/types';
+import type { DiagramServiceId } from '../lib/types';
 import { serviceMotion } from '../content/service-motion';
 interface Props {
-  service: LocalServiceId;
+  service: DiagramServiceId;
 }
 const { service } = Astro.props;
 const c = serviceMotion[service];
-const icons: Record<LocalServiceId, string[]> = {
+const icons: Record<DiagramServiceId, string[]> = {
   branding: [
     'M6 7h9v18H6Zm13 9h8v9h-8ZM19 7h8v6h-8Z',
     'M5 8h22v18H5ZM5 14h22M12 14v12M20 14v12',

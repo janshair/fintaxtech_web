@@ -5,6 +5,7 @@ import ServiceLocationContext from '../../../components/services/ServiceLocation
 import AutomationService from '../../../components/services/AutomationService.astro';
 import BrandingService from '../../../components/services/BrandingService.astro';
 import MobileAppService from '../../../components/services/MobileAppService.astro';
+import SeoService from '../../../components/services/SeoService.astro';
 import WebsiteService from '../../../components/services/WebsiteService.astro';
 import {
   serviceLocationAliases,
@@ -34,6 +35,7 @@ const templates = {
   'mobile-apps': MobileAppService,
   'ai-automation': AutomationService,
   branding: BrandingService,
+  seo: SeoService,
 };
 const Content = page && templates[page.service];
 ---
