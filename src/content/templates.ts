@@ -434,6 +434,24 @@ export const threeDTemplates: readonly MotionTemplate[] = [
       'Preview a 3D website demo for a fictional dog groomer. Bath, dry and trim a scruffy dog, then choose a coat, name your dog and try a sample drop-off booking.',
     noindex: true,
   },
+  {
+    id: 'electrical-24',
+    name: 'Upstairs Lights',
+    industry: 'Electricians',
+    description:
+      'Clean white, graphite and earth green. One consumer unit on a wall: open the door, flip a breaker and watch part of the house go dark, then tap the one that trips and book a visit.',
+    route: '/templates/website/3d/electrical-24/',
+    preview: {
+      src: '/templates/website/3d/electrical-24/preview.webp',
+      alt: 'The Upstairs Lights electrician demo: “Blame the kettle. Then book us.” above a 3D consumer unit on a green wall, with a drawing of a home whose rooms are lit by its circuits.',
+      width: 1200,
+      height: 900,
+    },
+    seoTitle: 'Upstairs Lights — Electrician website demo by FinTaxTech',
+    seoDescription:
+      'Preview a 3D website demo for a fictional electrician. Flip the breakers, look inside a consumer unit, tap the circuit that trips and try a sample visit booking.',
+    noindex: true,
+  },
 ];
 // Use the same descriptive heading on catalogue cards and their structured data.
 export const threeDTemplateHeading = (template: MotionTemplate) =>

@@ -693,6 +693,28 @@ const fixtures: Record<
       'Photos of you, your team or your salon',
     ],
   },
+  'electrical-24': {
+    name: 'Kettle & Son Electrical',
+    answers: {
+      electricalServicesSource: ownWords,
+      electricalClients: 'Homes, landlords and small businesses',
+    },
+    rows: {
+      electricalServices: [
+        { label: 'Faults', line: 'We  find it, then fix it.' },
+        { label: 'New boards', line: 'Out with the fuse wire.' },
+        { label: 'Rewires', line: 'One room or the lot.' },
+        { label: 'Sockets', line: 'Where you need them.' },
+        { label: 'EV chargers', line: 'Board checked first.' },
+        { label: 'Reports', line: 'Each circuit in turn.' },
+        { label: 'Outside', line: 'Lights, sheds and sockets.' },
+      ],
+    },
+    files: [
+      'Photos of boards and jobs you’ve finished, with the owner’s permission (up to 8)',
+      'Photos of you, your team or the van',
+    ],
+  },
 
 };
 export const templateIds = Object.keys(fixtures);

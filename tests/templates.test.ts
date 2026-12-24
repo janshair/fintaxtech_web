@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import {
   motionTemplates,
   motionGallery,
@@ -1275,5 +1275,102 @@ describe('3D dog groomer demonstration', () => {
     expect(page).toMatch(/data-tag[^>]*>[\s\S]*data-business/);
     expect(runtime).not.toMatch(/name-dialog|showModal|#change-name/);
     expect(runtime).toMatch(/setWords\(/);
+  });
+});
+
+describe('3D electrician demonstration', () => {
+  const electrical = threeDTemplates.find((t) => t.id === 'electrical-24')!;
+  const route = electrical.route;
+  const page = readFileSync(`src/pages${route}index.astro`, 'utf8');
+  const read = (f: string) => readFileSync(`src/pages${route}_runtime/${f}.ts`, 'utf8');
+  const runtime = [
+    'page',
+    'acts',
+    'circuits',
+    'controller',
+    'home',
+    'light',
+    'map',
+    'memory',
+    'mini',
+    'old',
+    'parts',
+    'prints',
+    'scene',
+    'views',
+  ]
+    .map(read)
+    .join('\n');
+  it('takes the next globally unique number, joins the 3D gallery and stays out of search', () => {
+    expect(Number(electrical.id.split('-').at(-1))).toBe(24);
+    expect(route).toBe('/templates/website/3d/electrical-24/');
+    expect(electrical.noindex).toBe(true);
+    expect(indexablePaths).not.toContain(route);
+    expect(page).toContain('name="robots" content="noindex,follow"');
+  });
+  it('ships a light still for every state of the board, and licensed fonts', () => {
+    for (const file of ['preview', 'hero-s', 'closed', 'tripped', 'open', 'ev', 'old', 'inside']) {
+      expect(statSync(`public${route}${file}.webp`).size).toBeGreaterThan(1000);
+      expect(statSync(`public${route}${file}.webp`).size).toBeLessThanOrEqual(135_000);
+    }
+    const fonts = readdirSync(`public${route}fonts`);
+    expect(fonts.filter((f) => f.startsWith('OFL-'))).toHaveLength(3);
+    expect(existsSync(`public${route}three-LICENSE.txt`)).toBe(true);
+  });
+  it('has honest demo content: no prices, promises, schemes, brands or DIY advice', async () => {
+    const mod = await import('../src/content/electrical-demo');
+    expect(mod.services.map((s) => s.id)).toEqual([
+      'fault',
+      'upgrade',
+      'rewire',
+      'sockets',
+      'ev',
+      'eicr',
+      'outdoor',
+    ]);
+    expect(mod.parts).toHaveLength(8);
+    // Calls, WhatsApp and email reach FinTaxTech.
+    expect(mod.electricalDemo.phone).toEqual({
+      display: '07442 906018',
+      tel: '07442906018',
+      international: '447442906018',
+    });
+    expect(mod.electricalDemo.email).toBe('ask@fintaxtech.co.uk');
+    for (const hook of ['hero', 'work', 'inside', 'book', 'chart', 'contact'])
+      expect(page).toContain(`data-capture="${hook}"`);
+    for (const anchor of ['hero', 'work', 'inside', 'book'])
+      expect(page).toContain(`data-anchor="${anchor}"`);
+    expect(page).toContain('Demo: nothing is booked.');
+    expect(page).toContain('<p>{websiteDemoNotice}</p>');
+    expect(page).toContain('<DemoStrip number="24">');
+    expect(page).not.toMatch(/<form[^>]*action=/);
+    expect(page).not.toMatch(/data-book[^>]*href="#(?!book)/);
+    const content = page + JSON.stringify(mod);
+    expect(content).toContain(
+      'If anything is sparking, smoking or smells of burning, keep clear and call us now. If there’s a fire, call 999.',
+    );
+    expect(content).not.toMatch(
+      /£|\$\d|\bprices?\b|\bfree\b|24\/7|same day|emergency|\bminutes\b|\bhours\b|guarantee|warrant|insur(ed|ance)|accredited|approved|registered|qualified|certified|\bawards?\b|\breviews?\b|\d+ years|since \d{4}|your \w+ here|\bexample|01632/i,
+    );
+    expect(content).not.toMatch(
+      /NICEIC|NAPIT|ELECSA|Part P\b|18th|BS ?7671|TrustMark|Checkatrade|\bgrants?\b|OZEV|Zappi|Ohme|Tesla|Pod Point|Hager|Wylex|Schneider|\bMK\b|legally|must have/,
+    );
+    expect(content).not.toMatch(
+      /elevate|unleash|seamless|journey|powering|peace of mind|no job too small|trusted|second to none|next level|look no further|reset (it|the)/i,
+    );
+  });
+  it('keeps the last property on this device only', () => {
+    expect(page + runtime).not.toMatch(/XMLHttpRequest|sendBeacon|FormData|fetch\(/);
+    const memory = read('memory');
+    expect(memory.match(/localStorage/g)!.length).toBeLessThanOrEqual(
+      memory.match(/try \{/g)!.length,
+    );
+    expect(page).toContain('We remember the address on this device only.');
+  });
+  it('never opens the name dialog by itself and prints the name on the door and chart', () => {
+    expect(page).toContain('src="/templates/website/3d/_shared/name-dialog.js"');
+    expect(page).toMatch(/data-chart[\s\S]*data-business/);
+    expect(runtime).not.toMatch(/name-dialog|showModal|#change-name/);
+    expect(runtime).toMatch(/setName\(/);
   });
 });

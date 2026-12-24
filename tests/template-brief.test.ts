@@ -50,6 +50,7 @@ import { accountsDemo, services as accountsServices } from '../src/content/accou
 import { joineryDemo, pieces as joineryPieces } from '../src/content/joinery-demo';
 import { roofingDemo, services as roofingServices } from '../src/content/roofing-demo';
 import { groomingDemo, services as groomingServices } from '../src/content/grooming-demo';
+import { electricalDemo, services as electricalServices } from '../src/content/electrical-demo';
 import { designDemo, services as designServices } from '../src/content/design-demo';
 import {
   barberReview,
@@ -167,6 +168,11 @@ const contentFiles: Record<string, { file: unknown; extras: string[]; samples: s
   'grooming-23': {
     file: { ...groomingDemo, services: groomingServices },
     extras: ['visits'],
+    samples: ['services'],
+  },
+  'electrical-24': {
+    file: { ...electricalDemo, services: electricalServices },
+    extras: ['clients'],
     samples: ['services'],
   },
 };
@@ -341,6 +347,7 @@ const requiredFacts: Record<string, string> = {
   joineryVisits: 'how measuring visits really work',
   roofingVisits: 'how a roof check really starts',
   groomingVisits: 'whether owners drop off, wait or are visited',
+  electricalClients: 'who they really work for',
   designOffer: 'whether they really offer design, video or both',
   kitchensRooms: 'which rooms they really fit',
   kitchensVisits: 'how design visits really work',

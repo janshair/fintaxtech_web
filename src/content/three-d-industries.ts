@@ -216,6 +216,23 @@ const industries: Record<string, IndustryCopy> = {
       'A drop-off enquiry with the dog’s coat, extras and preferred day',
     ],
   },
+  'electrical-24': {
+    slug: 'electricians',
+    title: '3D Website Design for Electricians',
+    description:
+      'Plan a FinTaxTech electrician website with a 3D consumer unit visitors can explore, clear pages for each job and a booking that landlords can repeat in a few taps.',
+    intro:
+      'FinTaxTech can build an electrician’s website that explains what is behind the cover, asks which circuit is playing up before you visit and lets returning customers book without phoning.',
+    demo: 'Upstairs Lights puts one consumer unit on a wall beside a drawing of a home. Visitors flip breakers, watch rooms go dark, look inside the board, then tap the circuit that trips and request a sample visit.',
+    question: 'What should an electrician’s website ask before a visit?',
+    answer:
+      'Ask what kind of job it is, what sort of property it is and roughly how old, and for a fault, which circuit is affected and what it does. That tells you what to bring. Leave testing and diagnosis for the visit, and never ask visitors to open or test anything themselves.',
+    scope: [
+      'Pages for fault finding, rewires, consumer units, EV chargers and safety reports',
+      'An interactive board that shows what each part does',
+      'A booking that remembers the property for landlords and repeat customers',
+    ],
+  },
 };
 
 export const threeDIndustryPages = threeDTemplates.map((template) => {
