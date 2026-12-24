@@ -13,7 +13,12 @@ const headlines = [
 ];
 const destinationGroups = [
   ['/services/mobile-apps/', '/services/mobile-apps/wolverhampton/', '/metoni/', '/safos/'],
-  ['/services/websites/', '/services/websites/dundee/', '/work/client-01/'],
+  [
+    '/services/websites/',
+    '/services/websites/dundee/',
+    '/services/websites/scotland/',
+    '/work/client-01/',
+  ],
   [
     '/services/ai-automation/',
     '/work/client-01/#ask-appliance-automation',

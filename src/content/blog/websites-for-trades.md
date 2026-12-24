@@ -162,4 +162,6 @@ If you need help deciding how these connect, our guide to [planning your website
 
 A trades website works best when it is simple, honest and quick on a phone. If you are planning a new site or a complete rebuild and would like to talk it through, you are welcome to start an enquiry. There is no obligation, and we will tell you plainly what we think is needed.
 
+If you cover several towns, islands or rural areas, see how we approach [websites for businesses across Scotland](/services/websites/scotland/).
+
 **[Plan your website →](/enquiry/?service=websites)**

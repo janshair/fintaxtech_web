@@ -22,6 +22,7 @@ const subjects: Record<ServiceId, string> = {
 };
 const targetHeadings: Record<string, string> = {
   '/services/websites/dundee/': 'Web Design and Development in Dundee',
+  '/services/websites/scotland/': 'Web Design and Development in Scotland',
   '/services/branding/dundee/': 'Logo Design and Branding in Dundee',
   '/services/mobile-apps/wolverhampton/': 'Mobile App Development in Wolverhampton',
   '/services/mobile-apps/scotland/': 'Mobile App Development in Scotland',

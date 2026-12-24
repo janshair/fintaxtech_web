@@ -3,6 +3,7 @@ import SiteLayout from '../../../../layouts/SiteLayout.astro';
 import TemplateCard from '../../../../components/templates/TemplateCard.astro';
 import { threeDGallery as c, motionGallery, threeDTemplateHeading } from '../../../../content/templates';
 import { websiteService } from '../../../../content/services';
+import { localServiceLinks } from '../../../../content/service-locations';
 import { threeDIndustryCopy, threeDIndustryPages } from '../../../../content/three-d-industries';
 import { booking, ui } from '../../../../content/site';
 import { websiteEstimateCopy } from '../../../../content/website-estimate';
@@ -49,6 +50,11 @@ import { websiteEstimateCopy } from '../../../../content/website-estimate';
         <li><a href={c.costGuide.href}>{c.costGuide.label}</a></li>
         <li><a href={c.planningGuide.href}>{c.planningGuide.label}</a></li>
         <li><a href={websiteService.route}>Website design and development services</a></li>
+        {
+          [localServiceLinks.dundeeWebsite, localServiceLinks.scotlandWebsite].map(({ href, label }) => (
+            <li><a href={href}>{label}</a></li>
+          ))
+        }
         <li><a href={motionGallery.route}>Explore motion website templates</a></li>
       </ul>
       <div class="actions">

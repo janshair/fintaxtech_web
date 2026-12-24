@@ -130,6 +130,6 @@ No one can promise that a new site will rank better or produce more enquiries, a
 
 If you work through that list and the answer is "content and maintenance", that is a good outcome — spend the money there instead. If the foundations are the problem and a complete rebuild is what you need, we are happy to look at it with you, and to say so plainly if we think a smaller piece of work would serve you better.
 
-Our enquiry questionnaire runs in your browser and produces a PDF on your own device, so you can read it over before deciding to send anything.
+Our enquiry questionnaire runs in your browser and produces a PDF on your own device, so you can read it over before deciding to send anything. You can also read how we plan [website rebuilds for businesses in Scotland](/services/websites/scotland/).
 
 **[Talk to us about a website rebuild →](/enquiry/?service=websites)**

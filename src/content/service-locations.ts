@@ -39,6 +39,10 @@ export const localServiceLinks = {
     href: `${websiteService.route}dundee/`,
     label: 'Web design and development in Dundee',
   },
+  scotlandWebsite: {
+    href: scotlandLinks.websites.href,
+    label: 'Web design and development in Scotland',
+  },
   dundeeLogo: {
     href: `${brandingService.route}dundee/`,
     label: 'Logo design and branding in Dundee',
@@ -67,23 +71,31 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
       paragraphs: [
         'FinTaxTech designs and develops new websites and complete rebuilds for Dundee businesses. For a local trades firm, the design might help a customer find the right service on a phone. The development work can check whether the firm covers their postcode and pass the job details to the team.',
         'For Ask Appliance Repairs in London and Surrey, we built a postcode checker and a guided WhatsApp enquiry. A Dundee business taking jobs across the Tay could use the same approach to explain which areas it covers before asking for contact details.',
+        'Start with what customers need from you. A shop or café needs directions, opening hours and a menu or product list that is easy to read on a phone. A trade covering Broughty Ferry, Fife and Angus needs its areas, services and a quick way to ask for a quote. If students are a large part of your trade, your hours and offers may change around term dates, so we can plan which details your team should be able to update.',
       ],
       links: [
         { href: featuredWork.route, label: 'See the Ask Appliance Repairs website project' },
         { href: '/templates/website/motion/', label: 'Try animated websites for service businesses' },
         { href: '/templates/website/3d/', label: 'Explore interactive 3D website templates' },
         { href: '/estimate/website/', label: 'Get an indicative website estimate' },
+        { href: '/pricing/#websites', label: 'Compare website packages' },
+        { href: scotlandLinks.websites.href, label: 'Website design elsewhere in Scotland' },
       ],
       questions: [
         {
           question: 'How much does web design and development cost in Dundee?',
           answer:
-            'The price depends on pages, design, content, booking or ecommerce features, and any integrations. Our website estimate calculator helps you define the scope. We agree the final deliverables, price and timing in a written proposal.',
+            'Our pricing page lists fixed-price packages, from a single page to an online shop. For a custom project, the price depends on pages, design, content, booking or ecommerce features, and any integrations. Our website estimate calculator helps you define the scope. We agree the final deliverables, price and timing in a written proposal.',
         },
         {
           question: 'Can you build a website that helps customers find my Dundee business?',
           answer:
             'Yes. We plan clear service pages, areas served, mobile-friendly layouts and search-friendly titles and headings around your actual business. We can include enquiry forms, appointment requests or postcode checks and help you connect your website to the tools you use.',
+        },
+        {
+          question: 'Do we need to meet in person?',
+          answer:
+            'No. Although we are based in Dundee, we discuss projects on scheduled Google Meet calls and deliver the work remotely. The first consultation takes 30 minutes.',
         },
         {
           question: 'What happens to my existing pages when you rebuild my website?',
@@ -114,6 +126,7 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
         'The published London project documents postcode coverage and a guided enquiry. The page explains how a business serving selected London postcodes can apply those decisions.',
     },
     scotland: {
+      pageHeading: 'Web Design and Development in Scotland',
       title: 'Plan your website with our Dundee studio',
       paragraphs: [
         'We work remotely with businesses across Scotland, so you don’t need to be near Dundee. In a 30-minute Google Meet consultation, we can talk through what your customers need to do on your website and what your current one makes difficult.',
@@ -124,7 +137,32 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
       links: [
         { href: '/templates/website/motion/', label: 'Preview website templates' },
         { href: `${featuredWork.route}#project-approach`, label: 'See a website we built' },
-        { href: '/pricing/', label: 'See how pricing works' },
+        { href: '/pricing/#websites', label: 'Compare website packages' },
+        { href: '/estimate/website/', label: 'Get an indicative website estimate' },
+        { href: '/blog/websites-for-trades/', label: 'Read our guide to websites for trades' },
+        { href: `${websiteService.route}dundee/`, label: 'Web design and development in Dundee' },
+      ],
+      questions: [
+        {
+          question: 'How much does a website cost in Scotland?',
+          answer:
+            'Our pricing page lists fixed-price packages, from a single page to an online shop. For a custom project, the price depends on the pages, content, features and integrations you need. Our website estimate calculator helps you work out the scope before we prepare a written proposal.',
+        },
+        {
+          question: 'Do I need a separate page for every town I cover?',
+          answer:
+            'Usually not. One clear page listing the towns and areas you serve is enough for many businesses. Add a page for a particular place when you have something useful to say about it, such as work you have done there, different opening hours or a separate branch.',
+        },
+        {
+          question: 'Can my website show different delivery or travel terms for the Highlands and Islands?',
+          answer:
+            'Yes. We built a postcode checker for Ask Appliance Repairs that tells visitors whether the business covers their area. A similar check could show a customer in Shetland, Orkney or the Western Isles your delivery times, travel charge or visiting days before they order or get in touch. You decide the areas and terms.',
+        },
+        {
+          question: 'Will my website work for customers with a weak mobile signal?',
+          answer:
+            'We check loading speed and mobile layouts before launch. If many of your customers live in rural areas, tell us early. We can keep images and animation light, and put your phone number and main services near the top of the page.',
+        },
       ],
       description:
         'Website design for businesses across Scotland from our Dundee studio. Preview templates with your business name and book a 30-minute consultation.',
