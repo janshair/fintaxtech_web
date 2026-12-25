@@ -73,7 +73,7 @@ Tools look for consistency. If your opening hours differ between your website, y
 - Say who you are, where you are based and who is responsible for the advice.
 - Keep pages accurate and up to date, and remove anything out of date.
 
-For a local business, Google points owners to its Business Profile tools, which are worth completing properly.
+For a local business, Google points owners to its Business Profile tools, which are worth completing properly. Our [setup guide](https://fintaxtech.co.uk/blog/google-business-profile-setup-guide/) goes through the steps.
 
 ## Which tactics are worth your time?
 
@@ -100,7 +100,7 @@ A short list of frequently asked questions can help, provided the answers are ho
 
 You cannot see inside an AI tool, but you can still measure.
 
-1. **Verify your site in Search Console.** Google says its reports include data on how your pages appear in its generative AI search features.
+1. **Verify your site in Search Console.** Google says its reports include data on how your pages appear in its generative AI search features. Our [Search Console guide for small businesses](https://fintaxtech.co.uk/blog/google-search-console-for-small-businesses/) explains setup.
 2. **Watch impressions and clicks for your core topics**, not only your homepage.
 3. **Ask the tools yourself.** Try ten questions a customer might ask and note whether your business appears. Treat it as a rough check, because answers vary between sessions.
 4. **Ask new customers how they found you.** Add the question to your enquiry form.

@@ -32,6 +32,8 @@ which-business-tasks-to-hand-to-ai-first,
 ai-document-extraction-explained, planning-an-ai-assistant-for-your-business,
 repeatable-ai-workflows-for-your-business, who-owns-an-ai-tool-after-it-is-built
 
+SEO and AI Search (6): google-business-profile-setup-guide, get-more-google-reviews-and-reply, show-up-on-google-maps, find-the-words-customers-search-for, google-search-console-for-small-businesses, location-pages-without-duplicate-content
+
 - 2026-10-03: what-slows-a-website-build-down — pushed to main, awaiting owner review
 - 2026-10-04: website-copy-that-answers-customer-questions — pushed to main, awaiting owner review
 - 2026-10-05: do-you-need-a-booking-system-or-a-contact-form — pushed to main, awaiting owner review
@@ -81,6 +83,12 @@ repeatable-ai-workflows-for-your-business, who-owns-an-ai-tool-after-it-is-built
 - 2026-12-23: app-localisation-several-languages — pushed to main, awaiting owner review (queue item 49; no social files; queue now empty)
 - 2026-12-24: email-signatures-on-brand — pushed to main, awaiting owner review (queue item 50; no social files; item 51 is next)
 - 2026-12-25: comparable-app-development-quotes — pushed to main, awaiting owner review (queue item 51; no social files; item 52 is next)
+- 2026-11-28: google-business-profile-setup-guide — written 2026-12-25 with a back-dated publication date at the owner's request, for the new SEO category
+- 2026-11-29: get-more-google-reviews-and-reply — written 2026-12-25 with a back-dated publication date at the owner's request, for the new SEO category
+- 2026-11-30: show-up-on-google-maps — written 2026-12-25 with a back-dated publication date at the owner's request, for the new SEO category
+- 2026-12-04: find-the-words-customers-search-for — written 2026-12-25 with a back-dated publication date at the owner's request, for the new SEO category
+- 2026-12-05: google-search-console-for-small-businesses — written 2026-12-25 with a back-dated publication date at the owner's request, for the new SEO category
+- 2026-12-06: location-pages-without-duplicate-content — written 2026-12-25 with a back-dated publication date at the owner's request, for the new SEO category
 
 ## Drafted, not yet published
 
@@ -177,6 +185,6 @@ Daily batch 3 — researched 2026-12-22 by the owner with Claude (Search Console
 
 - Categories and CTA values: Mobile App Development → mobile-apps; Website Design and
   Development → websites; Branding and Graphic Design → branding; AI Automation →
-  ai-automation. There is no prompt-services value.
+  ai-automation; SEO and AI Search → seo. There is no prompt-services value.
 - Articles are pushed straight to main and deploy automatically; the owner reviews them afterwards.
 - Hero images are real photos (Pexels), chosen by the owner with Claude when the queue is refreshed. Each queue entry names its slug, the hero photo already committed at `src/assets/blog/<slug>/<slug>-hero.jpg` and its imageAlt. The routine uses them as given and does not draw a hero. Credits and the full photo library are kept outside the repository.

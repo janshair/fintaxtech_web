@@ -33,6 +33,13 @@ const destinations = [
     label: 'Explore app development',
     href: '/services/mobile-apps/',
   },
+  {
+    category: 'SEO and AI Search',
+    tags: ['seo basics', 'local seo'],
+    text: 'Find out what to fix first on your website and Google Business Profile.',
+    label: 'Explore SEO, AEO and GEO',
+    href: '/services/seo/',
+  },
 ];
 const next = destinations.find((item) => item.category === category) ??
   destinations.find((item) => tags.some((tag) => item.tags.includes(tag.toLowerCase()))) ?? {

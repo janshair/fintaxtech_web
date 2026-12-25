@@ -94,6 +94,9 @@ const socialImage = Astro.props.socialImage ?? {
 };
 const imageURL = absoluteURL(socialImage.url);
 const appInformation = appKnowledge.find((app) => pathname.startsWith(app.route));
+// The plain-text summary for AI tools: an app's own on its pages, the site's on other public pages.
+const summaryRoute =
+  appInformation?.llmsRoute ?? (hasShell && !noindex ? '/llms.txt' : undefined);
 ---
 
 <!doctype html>
@@ -121,8 +124,8 @@ const appInformation = appKnowledge.find((app) => pathname.startsWith(app.route)
     /><link rel="canonical" href={canonical} />{
       redirectTarget && <meta http-equiv="refresh" content={`0; url=${redirectTarget}`} />
     }{
-      appInformation && (
-        <link rel="describedby" type="text/plain" href={absoluteURL(appInformation.llmsRoute)} />
+      summaryRoute && (
+        <link rel="describedby" type="text/plain" href={absoluteURL(summaryRoute)} />
       )
     }<link rel="icon" type="image/svg+xml" href="/favicon.svg" />{
       noindex && (

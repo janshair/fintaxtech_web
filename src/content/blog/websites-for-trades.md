@@ -87,7 +87,7 @@ Customers search by place, so say clearly where you work. A short list of towns 
 - List the places you genuinely cover, not every town within a long drive.
 - Say plainly if travel beyond a certain area is considered case by case.
 - Avoid copying the same text onto a page for each town. It adds little for the reader, and nobody can promise it will help you appear higher in search.
-- A page for a specific area is worthwhile only when you can say something real about it, such as the type of properties you often work on.
+- A page for a specific area is worthwhile only when you can say something real about it, such as the type of properties you often work on. Our guide to [location pages without duplicate content](https://fintaxtech.co.uk/blog/location-pages-without-duplicate-content/) has a quick test for this.
 
 ## Which photos and proof build trust?
 
@@ -107,7 +107,7 @@ Reviews tell a nervous customer that others have been happy. A few honest ones a
 - Quote real reviews and link to where they were left, so visitors can see the original.
 - Ask permission before using someone's name or photo.
 - Do not write reviews yourself or pay for them. It can mislead customers, and review platforms have rules against it.
-- Reply to criticism calmly. A polite, factual reply often reassures readers more than a flawless record would.
+- Reply to criticism calmly. A polite, factual reply often reassures readers more than a flawless record would. See [how to get more Google reviews and reply to them well](https://fintaxtech.co.uk/blog/get-more-google-reviews-and-reply/).
 
 ## Why does your Google Business Profile matter?
 
@@ -118,7 +118,7 @@ Many local customers will find you through a map listing before they ever visit 
 - Categories and a short description
 - Photos of real work
 
-Consistency matters more than volume. If your phone number or hours differ between the profile and the site, customers notice. Review the profile when you update the website, and again before any holiday period. Our article on [holiday opening hours on Google, Bing and your website](https://fintaxtech.co.uk/blog/holiday-opening-hours-google-bing-website/) is a useful companion.
+Consistency matters more than volume. If your phone number or hours differ between the profile and the site, customers notice. Review the profile when you update the website, and again before any holiday period. Our article on [holiday opening hours on Google, Bing and your website](https://fintaxtech.co.uk/blog/holiday-opening-hours-google-bing-website/) is a useful companion, and our [Google Business Profile setup guide](https://fintaxtech.co.uk/blog/google-business-profile-setup-guide/) covers the first steps.
 
 ## Which pages does a small trades site need?
 

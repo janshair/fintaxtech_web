@@ -14,29 +14,6 @@
 - [Ask Appliance Repairs website design case study](https://fintaxtech.co.uk/work/client-01/): FinTaxTech built a website, brand identity, guided WhatsApp enquiries and an AI-assisted article workflow for a London and Surrey repair business. The case study distinguishes client-reported outcomes, a dated Google Ads snapshot and desktop lab measurements. The client manages its ads independently.
 - [AI use and content policy](https://fintaxtech.co.uk/ai-content-policy/): FinTaxTech’s approach to oversight, privacy and accountability.
 
-## Services
-
-- [Services overview](https://fintaxtech.co.uk/services/): mobile apps, websites, AI automation, custom software, integrations, branding and SEO.
-
-- [Website Design and Development](https://fintaxtech.co.uk/services/websites/): new websites and complete redesigns, built to explain what you do and bring in enquiries.
-- [3D Website Templates](https://fintaxtech.co.uk/templates/website/3d/): interactive live demos for fictional businesses, with business-name personalisation and sample customer journeys. FinTaxTech can adapt the branding, 3D design, features and integrations to an agreed custom website project. Sample forms do not place orders or make bookings.
-- [Custom Software Development](https://fintaxtech.co.uk/services/custom-software/): dashboards, internal tools, web applications and integrations.
-- [Financial technology software in Dundee](https://fintaxtech.co.uk/services/#offering-custom-software): FinTaxTech develops software for financial workflows. Its own published product Safos creates invoices, receipts and branded PDFs, and manages client details and document status.
-- [Mobile App Development](https://fintaxtech.co.uk/services/mobile-apps/): iOS and Android apps for customers or internal teams.
-- [Branding and Graphic Design](https://fintaxtech.co.uk/services/branding/): logos and visual identity you can use across everything you publish.
-- [AI Automation](https://fintaxtech.co.uk/services/ai-automation/): reduce manual work by organising enquiries, processing documents and connecting business systems. Suitability depends on source quality, system access, privacy and risk.
-- [SEO, AEO and GEO](https://fintaxtech.co.uk/services/seo/): search visibility audits, local SEO, page improvements and monthly plans, delivered remotely for clients in the UK and worldwide. Rankings, traffic and mentions in AI answers are not guaranteed.
-
-{{PUBLISHED_APPS}}
-
-{{PRICING}}
-
-## Start a project
-
-- [Discuss Your Requirements](https://fintaxtech.co.uk/book/): book a Google Meet consultation to discuss what you need.
-- [Prepare project requirements](https://fintaxtech.co.uk/start/): complete a questionnaire and generate a PDF to download. Generating the PDF can also send your contact details and answers to FinTaxTech for review.
-- [Contact FinTaxTech](https://fintaxtech.co.uk/contact/): use the contact form, email or WhatsApp.
-
 ## Contact
 
 - Email: ask@fintaxtech.co.uk
@@ -44,19 +21,42 @@
 - Registered office: 79 Yarrow Terrace, Dundee, Scotland, DD2 4DX. Services are delivered remotely.
 - Hours: Monday to Friday, 09:00–18:00 UK time
 
-## Blog
+## Services
 
-- [FinTaxTech blog](https://fintaxtech.co.uk/blog/): articles on websites, mobile apps, branding and AI automation for business owners.
-- [XML sitemap](https://fintaxtech.co.uk/sitemap.xml): canonical public pages and published articles.
+- [Services overview](https://fintaxtech.co.uk/services/): mobile apps, websites, AI automation, custom software, integrations, branding and SEO.
+- [Website Design and Development](https://fintaxtech.co.uk/services/websites/): new websites and complete redesigns, built to explain what you do and bring in enquiries.
+- [Mobile App Development](https://fintaxtech.co.uk/services/mobile-apps/): iOS and Android apps for customers or internal teams.
+- [Branding and Graphic Design](https://fintaxtech.co.uk/services/branding/): logos and visual identity you can use across everything you publish.
+- [AI Automation](https://fintaxtech.co.uk/services/ai-automation/): reduce manual work by organising enquiries, processing documents and connecting business systems. Suitability depends on source quality, system access, privacy and risk.
+- [SEO, AEO and GEO](https://fintaxtech.co.uk/services/seo/): search visibility audits, local SEO, page improvements and monthly plans, delivered remotely for clients in the UK and worldwide. Rankings, traffic and mentions in AI answers are not guaranteed.
+- [Custom Software Development](https://fintaxtech.co.uk/services/custom-software/): dashboards, internal tools, web applications and integrations.
+- [Financial technology software in Dundee](https://fintaxtech.co.uk/services/#offering-custom-software): FinTaxTech develops software for financial workflows. Its own published product Safos creates invoices, receipts and branded PDFs, and manages client details and document status.
 
-## Official profiles
+{{PRICING}}
 
-{{OFFICIAL_PROFILES}}
+## How a project works
 
-## Project boundaries and privacy
+- [How it works](https://fintaxtech.co.uk/how-it-works/): the steps from guided requirements to a written proposal, production, review, handover and a 30-day defect warranty.
+- [Discuss Your Requirements](https://fintaxtech.co.uk/book/): book a Google Meet consultation to discuss what you need.
+- [Prepare project requirements](https://fintaxtech.co.uk/start/): complete a questionnaire and generate a PDF to download. Generating the PDF can also send your contact details and answers to FinTaxTech for review.
+- [Contact FinTaxTech](https://fintaxtech.co.uk/contact/): use the contact form, email or WhatsApp.
 
-Client briefs and enquiry forms are noindex utility pages. The Forms directory links to the questionnaires. Search indexing settings are not access control. Generating an initial enquiry PDF can also send the contact details and questionnaire answers to FinTaxTech for review. The PDF is generated in the browser and can be downloaded and shared separately.
+Normally 50% is paid before work begins and 50% at final approval, before launch or unrestricted delivery. Business accounts remain in the customer's name. Ownership of agreed final deliverables transfers after full payment, subject to licences and the written proposal. FinTaxTech retains its internal prompts, workflows and methods.
 
-Client briefs have separate submission actions. On the logo brief, reviewing sends nothing; Submit brief sends reviewed answers, image filenames and explanations to FinTaxTech through Slack. Image files remain in the browser and PDF until the customer shares the PDF. On the website production brief, Download PDF, Open email and Open WhatsApp send the reviewed text to FinTaxTech through Slack. The PDF is generated locally and is not uploaded to Slack. Refreshing or closing clears local answers, not messages already delivered. Slack retains received messages under workspace settings. Source documents are shared separately by arrangement. See the [privacy notice](https://fintaxtech.co.uk/privacy/).
+{{COMMON_QUESTIONS}}
 
-Business accounts remain in the customer's name. Ownership of agreed final deliverables transfers after full payment, subject to licences and the written proposal. FinTaxTech retains its internal prompts, workflows and methods. See the [service terms](https://fintaxtech.co.uk/terms/).
+{{TEMPLATES}}
+
+{{PUBLISHED_APPS}}
+
+{{CONCEPT_KITS}}
+
+{{ARTICLES}}
+
+{{AREAS}}
+
+## Enquiry forms and privacy
+
+Client briefs and enquiry forms are noindex utility pages. Search indexing settings are not access control. Creating an enquiry PDF, or submitting, downloading or sharing a client brief, can send the answers to FinTaxTech, in some cases through Slack. The [privacy notice](https://fintaxtech.co.uk/privacy/) explains what each action sends and how long enquiries are kept.
+
+{{OPTIONAL}}
