@@ -1139,12 +1139,11 @@ describe('3D roofer demonstration', () => {
   const runtime = ['page', 'controller', 'scene', 'sketch', 'views', 'faults', 'rain']
     .map((f) => readFileSync(`src/pages${route}_runtime/${f}.ts`, 'utf8'))
     .join('\n');
-  it('takes the next globally unique number, joins the 3D gallery and stays out of search', () => {
+  it('takes the next globally unique number, joins the 3D gallery and is open to search', () => {
     expect(Number(roofing.id.split('-').at(-1))).toBe(22);
     expect(route).toBe('/templates/website/3d/roofing-22/');
-    expect(roofing.noindex).toBe(true);
-    expect(indexablePaths).not.toContain(route);
-    expect(page).toContain('name="robots" content="noindex,follow"');
+    expect(roofing.noindex).toBeUndefined();
+    expect(indexablePaths.filter((path) => path === route)).toHaveLength(1);
   });
   it('ships a light still for every roof, fault and layer view, and licensed fonts', () => {
     const files = ['preview', 'hero', 'hero-s', 'card', 'window'];
@@ -1210,12 +1209,11 @@ describe('3D dog groomer demonstration', () => {
   const runtime = ['page', 'grooms', 'controller', 'scene', 'fur', 'dog', 'volumes', 'worker', 'workshop', 'views', 'sketch', 'memory']
     .map((f) => readFileSync(`src/pages${route}_runtime/${f}.ts`, 'utf8'))
     .join('\n');
-  it('takes the next globally unique number, joins the 3D gallery and stays out of search', () => {
+  it('takes the next globally unique number, joins the 3D gallery and is open to search', () => {
     expect(Number(grooming.id.split('-').at(-1))).toBe(23);
     expect(route).toBe('/templates/website/3d/grooming-23/');
-    expect(grooming.noindex).toBe(true);
-    expect(indexablePaths).not.toContain(route);
-    expect(page).toContain('name="robots" content="noindex,follow"');
+    expect(grooming.noindex).toBeUndefined();
+    expect(indexablePaths.filter((path) => path === route)).toHaveLength(1);
   });
   it('ships a light still for every coat and groom, and licensed fonts', () => {
     const files = ['preview', 'hero-s', 'knotted', 'bath', 'dry', 'trim', 'nails', 'ears', 'tidy', 'shed', 'puppy', 'strip', 'peek'];
@@ -1301,12 +1299,11 @@ describe('3D electrician demonstration', () => {
   ]
     .map(read)
     .join('\n');
-  it('takes the next globally unique number, joins the 3D gallery and stays out of search', () => {
+  it('takes the next globally unique number, joins the 3D gallery and is open to search', () => {
     expect(Number(electrical.id.split('-').at(-1))).toBe(24);
     expect(route).toBe('/templates/website/3d/electrical-24/');
-    expect(electrical.noindex).toBe(true);
-    expect(indexablePaths).not.toContain(route);
-    expect(page).toContain('name="robots" content="noindex,follow"');
+    expect(electrical.noindex).toBeUndefined();
+    expect(indexablePaths.filter((path) => path === route)).toHaveLength(1);
   });
   it('ships a light still for every state of the board, and licensed fonts', () => {
     for (const file of ['preview', 'hero-s', 'closed', 'tripped', 'open', 'ev', 'old', 'inside']) {

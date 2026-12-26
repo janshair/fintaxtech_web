@@ -414,7 +414,6 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     seoTitle: 'Tingle & Batten — Roofer website demo by FinTaxTech',
     seoDescription:
       'Preview a 3D website demo for a fictional roofer. Mend a slipped slate, pull the roof apart layer by layer and try a sample roof inspection booking.',
-    noindex: true,
   },
   {
     id: 'grooming-23',
@@ -432,7 +431,6 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     seoTitle: 'The Big Shake — Dog groomer website demo by FinTaxTech',
     seoDescription:
       'Preview a 3D website demo for a fictional dog groomer. Bath, dry and trim a scruffy dog, then choose a coat, name your dog and try a sample drop-off booking.',
-    noindex: true,
   },
   {
     id: 'electrical-24',
@@ -450,7 +448,6 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     seoTitle: 'Upstairs Lights — Electrician website demo by FinTaxTech',
     seoDescription:
       'Preview a 3D website demo for a fictional electrician. Flip the breakers, look inside a consumer unit, tap the circuit that trips and try a sample visit booking.',
-    noindex: true,
   },
 ];
 // Use the same descriptive heading on catalogue cards and their structured data.
