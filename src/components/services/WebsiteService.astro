@@ -60,6 +60,12 @@ const discoverability = [
 
 const questions = [
   {
+    question: 'How much does a website cost?',
+    answer:
+      'It depends on the number of pages, whether you need bookings, payments or customer accounts, and who supplies the words and images. We offer fixed-price packages, and larger projects get a written quote.',
+    link: { href: '/pricing/#websites', label: 'Compare website packages and costs' },
+  },
+  {
     question: 'Can you redesign my existing website?',
     answer:
       'Yes. We build new websites and complete rebuilds. We agree which content and URLs to keep and plan redirects for pages that move.',
@@ -175,10 +181,17 @@ const questions = [
     <h2 id="website-faq-title">Questions before we begin</h2>
     <div class="website-faq-list">
       {
-        questions.map(({ question, answer }) => (
+        questions.map(({ question, answer, link }) => (
           <details>
             <summary>{question}</summary>
             <p>{answer}</p>
+            {link && (
+              <p>
+                <a class="text-link" href={link.href}>
+                  {link.label}
+                </a>
+              </p>
+            )}
           </details>
         ))
       }

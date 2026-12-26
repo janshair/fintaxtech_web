@@ -48,6 +48,7 @@ const locationSeeds: (string | LocationSeed)[] = [
   'Wolverhampton',
   'Plymouth',
   'Southampton',
+  'Bournemouth',
   'Reading',
   { name: 'Derby', indexable: true },
   { name: 'Glasgow', indexable: true },

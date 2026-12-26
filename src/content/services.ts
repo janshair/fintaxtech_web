@@ -17,12 +17,19 @@ function servicePageHeadings(subject: string, searchSubject = subject) {
   };
 }
 
+// The main service page can target a broader search than its area pages.
+const mainPageTitle = (searchTitle: string) => ({
+  searchTitle,
+  seoTitle: `${searchTitle} | ${company.name}`,
+});
+
 export const brandingService = {
   route: '/services/branding/',
   name: 'Branding and Graphic Design',
   ...servicePageHeadings('Branding Agency'),
+  ...mainPageTitle('Logo Design & Branding Agency for UK Businesses'),
   description:
-    'Dundee branding agency for UK businesses. Brand identity design, logos, brand guidelines and graphics for websites, social media and stationery.',
+    'Logo design and branding from a Dundee agency for UK businesses. Brand identity, guidelines and graphics for websites, social media and stationery.',
   intro:
     'We design logos, visual identities and brand guidelines. We can also create graphics for your website, social channels and stationery so customers recognise your business wherever they find it.',
 };
@@ -71,8 +78,9 @@ export const automationService = {
   name: automationCopy.name,
   alternateName: automationCopy.searchName,
   ...servicePageHeadings('AI and Software Automation', automationCopy.searchName),
+  ...mainPageTitle('AI Agents & Automation for UK Businesses'),
   tagline: automationTagline,
-  description: `AI automation for UK businesses. ${automationTagline} Reduce manual work on enquiries, documents and data transfers.`,
+  description: `AI agents and automation for UK businesses. ${automationTagline} Less manual work on enquiries, documents and data entry.`,
   intro:
     'We help your team spend less time sorting enquiries, processing documents and re-entering information. Our software automation service includes AI automation. We connect your systems and use rules or AI where they fit, with clear steps for your team to review results and resolve exceptions.',
 };
@@ -82,9 +90,9 @@ export const seoService = {
   name: 'SEO, AEO & GEO',
   ...servicePageHeadings('SEO, AEO and GEO Services', 'SEO Services'),
   description:
-    'SEO services for UK businesses, with AEO and GEO included. Audits, local SEO, page improvements and monthly plans from FinTaxTech in Dundee, Scotland.',
+    'SEO services for UK businesses, covering Google Search, AI Mode and ChatGPT. Audits, local SEO and monthly plans from FinTaxTech in Dundee, Scotland.',
   intro:
-    'We help customers find your business in Google, and make your website easier for AI tools such as ChatGPT to read and quote. SEO, AEO and GEO share the same groundwork, so we plan them as one service.',
+    'We help customers find your business in Google, and make your website easier for AI tools such as ChatGPT and Google AI Mode to read and quote. SEO, AEO and GEO share the same groundwork, so we plan them as one service.',
 };
 
 export const services = [

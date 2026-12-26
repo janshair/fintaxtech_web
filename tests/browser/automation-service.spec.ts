@@ -37,7 +37,7 @@ test('Software automation examples, evidence and SEO are in the initial HTML', a
   const canonical = document.find((node) => attr(node, 'rel') === 'canonical')!;
   const url = company.url + automationService.route;
   expect(text(byTag('title'))).toBe(automationService.seoTitle);
-  expect(text(byTag('title'))).toBe('AI Automation for UK Businesses | FinTaxTech');
+  expect(text(byTag('title'))).toBe('AI Agents & Automation for UK Businesses | FinTaxTech');
   expect(attr(description, 'content')).toBe(automationService.description);
   expect(attr(description, 'content')).toContain(automationService.tagline);
   expect(attr(canonical, 'href')).toBe(url);
@@ -101,6 +101,8 @@ test('Software automation examples, evidence and SEO are in the initial HTML', a
     '/ai-content-policy/',
     caseStudy,
     '/blog/how-to-review-ai-assisted-content/',
+    '/blog/ai-agents-chatbots-or-automations/',
+    '/blog/how-much-does-an-ai-agent-cost/',
   ]) {
     expect(hrefs).toContain(route);
     expect((await request.get(route)).ok()).toBe(true);

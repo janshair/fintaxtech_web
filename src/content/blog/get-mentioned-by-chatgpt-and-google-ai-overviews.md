@@ -43,6 +43,12 @@ You will see two new acronyms. **AEO** means answer engine optimisation, and **G
 
 Treat them as labels, not as a separate technique. Google treats optimising for its AI features as search optimisation, and the habits below serve both.
 
+## What about Google AI Mode?
+
+AI Mode is a separate way to search on Google. You ask a full question, get an AI-written answer with links to websites, and can ask follow-up questions. It is available in the UK, and [Google's help page](https://support.google.com/websearch/answer/16011537) explains how to open it.
+
+For your website, the approach is the same as for AI Overviews. Google says a page must be indexed and eligible to appear in Search with a snippet, and no extra file or markup is needed. One difference is worth planning for: Google breaks a question into smaller topics and searches for each one. A page that answers the obvious next question as well, such as how long a job takes or which areas you cover, gives it more to work with.
+
 ## What do AI tools need from your website?
 
 Think of an AI answer as a summary built from pages the tool can read and trust. Your site has to pass three tests.

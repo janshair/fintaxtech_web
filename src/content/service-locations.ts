@@ -396,6 +396,22 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
     },
   },
   seo: {
+    bournemouth: {
+      pageHeading: 'SEO Services in Bournemouth',
+      title: 'Help visitors and residents find the right local information',
+      paragraphs: [
+        'For a Bournemouth guest house, a search for parking near the beach can be a booking question. We can make it easy for guests to check whether parking is available, what it costs and how to reserve a space before they book.',
+        'For a business that travels to customers, the key question is often whether it covers their address. We can show which services are available in areas such as Boscombe and Southbourne, then check that the website and Google Business Profile agree on coverage and hours.',
+      ],
+      links: [
+        { href: '/pricing/#seo', label: 'Compare SEO packages' },
+        { href: '/blog/google-business-profile-setup-guide/', label: 'Set up a Google Business Profile' },
+      ],
+      description:
+        'Local SEO services for Bournemouth businesses. FinTaxTech works remotely from Dundee on search audits, website content and Google Business Profiles.',
+      indexingReason:
+        'Local search examples for Bournemouth accommodation providers and businesses that visit customers.',
+    },
     london: {
       title: 'Show customers which parts of London you cover',
       paragraphs: [

@@ -300,7 +300,7 @@ export const seoPages: Record<string, PageSEO> = {
   },
   [seoService.route]: { title: seoService.searchTitle, description: seoService.description },
   [brandingService.route]: {
-    title: brandingService.heading,
+    title: brandingService.searchTitle,
     description: brandingService.description,
   },
   [customSoftwareService.route]: {

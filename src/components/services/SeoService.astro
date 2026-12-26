@@ -16,10 +16,9 @@ interface Props {
   location?: ServiceLocationPage;
 }
 const { location } = Astro.props;
-// Area pages keep to their local content; the guides are linked from the main service page.
-const guides = location
-  ? []
-  : (await getPublishedPosts()).filter(({ data }) => data.category === 'SEO and AI Search');
+const guides = (await getPublishedPosts()).filter(
+  ({ data }) => data.category === 'SEO and AI Search',
+);
 
 const group = pricingGroups.find(({ id }) => id === 'seo')!;
 const oneOff = group.packages.filter(({ monthly }) => !monthly);
@@ -42,7 +41,7 @@ const parts = [
     title: 'GEO',
     name: 'Generative engine optimisation',
     description:
-      'Keep your business facts clear and consistent, so AI tools such as ChatGPT and Gemini have accurate information to draw on.',
+      'Keep your business facts clear and consistent, so AI tools such as ChatGPT, Gemini and Google AI Mode have accurate information to draw on.',
   },
 ];
 
@@ -74,6 +73,11 @@ const questions = [
     question: 'Can you guarantee a first-page ranking or a mention in ChatGPT?',
     answer:
       'No, and nobody can. Search engines and AI tools decide what they show. We improve the things you control and report what happens.',
+  },
+  {
+    question: 'How can my website appear in Google AI Mode?',
+    answer:
+      'Google says a page must be indexed and able to appear in Search with a snippet. No special file or markup is needed, and appearing is never guaranteed. We check those basics, your Search Console settings and whether your pages answer customers’ questions clearly.',
   },
   {
     question: 'How long does SEO take to work?',

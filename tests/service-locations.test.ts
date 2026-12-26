@@ -20,6 +20,11 @@ const subjects: Record<ServiceId, string> = {
   branding: 'Branding Agency',
   seo: 'SEO Services',
 };
+// Main service pages that target a broader search than their area pages.
+const mainPageSubjects: Partial<typeof subjects> = {
+  branding: 'Logo Design & Branding Agency',
+  'ai-automation': 'AI Agents & Automation',
+};
 const targetHeadings: Record<string, string> = {
   '/services/websites/dundee/': 'Web Design and Development in Dundee',
   '/services/websites/scotland/': 'Web Design and Development in Scotland',
@@ -27,6 +32,7 @@ const targetHeadings: Record<string, string> = {
   '/services/mobile-apps/wolverhampton/': 'Mobile App Development in Wolverhampton',
   '/services/mobile-apps/scotland/': 'Mobile App Development in Scotland',
   '/services/ai-automation/stirling/': 'Digital Transformation Services in Stirling',
+  '/services/seo/bournemouth/': 'SEO Services in Bournemouth',
 };
 
 describe('service location pages', () => {
@@ -42,7 +48,7 @@ describe('service location pages', () => {
     for (const service of serviceIds) {
       expect(indexablePaths).toContain(servicePages[service].route);
       expect(servicePages[service].seoTitle).toBe(
-        `${subjects[service]} for UK Businesses | FinTaxTech`,
+        `${mainPageSubjects[service] ?? subjects[service]} for UK Businesses | FinTaxTech`,
       );
       for (const location of locations) {
         const path = serviceLocationPath(service, location);
@@ -100,6 +106,7 @@ describe('service location pages', () => {
       '/services/branding/dundee/',
       '/services/branding/scotland/',
       '/services/seo/london/',
+      '/services/seo/bournemouth/',
       '/services/seo/dundee/',
       '/services/seo/scotland/',
     ]);
