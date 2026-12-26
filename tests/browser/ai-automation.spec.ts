@@ -9,8 +9,8 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
   page.on('dialog', (d) => d.accept());
   await page.route('https://hooks.slack.com/**', (r) => r.fulfill({ status: 200, body: 'ok' }));
-  await page.route('https://api.web3forms.com/**', (r) =>
-    r.fulfill({ status: 200, body: '{"success":true}' }),
+  await page.route('https://enquiries.invalid/**', (r) =>
+    r.fulfill({ status: 200, body: '{"saved":true}' }),
   );
 });
 test('the canonical automation service works with the legacy redirect and shared navigation', async ({
@@ -121,7 +121,7 @@ for (const stage of ['2'])
     const pdf = await downloading;
     expect(pdf.suggestedFilename()).toBe(c.pdfFilename);
     await pdf.saveAs(info.outputPath(`automation-enquiry-${stage}.pdf`));
-    const notificationHosts = ['https://hooks.slack.com/', 'https://api.web3forms.com/'];
+    const notificationHosts = ['https://hooks.slack.com/', 'https://enquiries.invalid/'];
     const nonNotification = requests.filter((r) => !notificationHosts.some((h) => r.includes(h)));
     expect(nonNotification.join('\n')).not.toContain(secret);
     expect(await page.evaluate(() => Object.keys(sessionStorage))).toEqual([]);

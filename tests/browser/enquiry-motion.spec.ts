@@ -45,8 +45,8 @@ async function finish(page: Page) {
 }
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
-  await page.route('https://api.web3forms.com/**', (route) =>
-    route.fulfill({ status: 200, body: '{"success":true}' }),
+  await page.route('https://enquiries.invalid/**', (route) =>
+    route.fulfill({ status: 200, body: '{"saved":true}' }),
   );
   page.on('dialog', (dialog) => dialog.accept());
 });

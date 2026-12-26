@@ -20,8 +20,8 @@ async function continueToContact(page: Page) {
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
   page.on('dialog', (dialog) => dialog.accept());
-  await page.route('https://api.web3forms.com/**', (route) =>
-    route.fulfill({ status: 200, body: '{"success":true}' }),
+  await page.route('https://enquiries.invalid/**', (route) =>
+    route.fulfill({ status: 200, body: '{"saved":true}' }),
   );
 });
 for (const service of ['branding', 'websites', 'mobile-apps', 'ai-automation'])

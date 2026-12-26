@@ -21,8 +21,7 @@ export const company = {
   url: 'https://fintaxtech.co.uk',
   bookingURL:
     'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1bPB3zkV37qZYkX-F8pplsZjHiMOCKoPVz9rT_ZNEqtD2aHW0t-ga3Iaj2ClvE0LZzpZhvpcgA?gv=true',
-  description:
-    `${fullBrandName} is an engineering-led technology company based in Dundee, Scotland. We build websites, mobile apps, custom software and business automation, and design brand identities for clients across the UK and internationally.`,
+  description: `${fullBrandName} is an engineering-led technology company based in Dundee, Scotland. We build websites, mobile apps, custom software and business automation, and design brand identities for clients across the UK and internationally.`,
   registryName: 'Companies House',
   registryURL: 'https://find-and-update.company-information.service.gov.uk/company/SC807896',
 };
@@ -66,11 +65,11 @@ export const ui = {
 export const booking = {
   route: '/book/',
   description: 'Choose an available time to discuss your project with FinTaxTech on Google Meet.',
-  intro: 'Use this 30-minute Google Meet consultation to discuss your goals, what you need and the next step for your project.',
+  intro:
+    'Use this 30-minute Google Meet consultation to discuss your goals, what you need and the next step for your project.',
   confirmation:
-    'Choose an available time in the calendar below. After booking, check your email for Google Calendar’s confirmation and the Google Meet details.',
+    'Choose a day and a time below. We will email you a calendar invitation with the Google Meet link.',
   contactLabel: 'Use the contact form',
-  closeLabel: 'Close booking and return to home',
 };
 export const contactRedirect = {
   legacyRoute: '/contact.html',
@@ -98,8 +97,7 @@ const paymentFaq = [
 export const home = {
   headline: 'Technology That Connects Your Business and Powers',
   headlineWords: ['Growth', 'Productivity', 'Efficiency', 'Innovation'],
-  intro:
-    `At ${fullBrandName}, we design and develop mobile apps, websites and custom software that solve real business challenges, simplify everyday operations and support growth.`,
+  intro: `At ${fullBrandName}, we design and develop mobile apps, websites and custom software that solve real business challenges, simplify everyday operations and support growth.`,
   supportingIntro:
     'We design recognisable brand identities and connect existing tools to reduce manual work. Our team takes responsibility for technical decisions, testing and delivery.',
   serviceArea: 'Based in Dundee, Scotland · Supporting businesses across the UK and beyond',
@@ -172,7 +170,8 @@ export const consentCopy = {
     'Theme, brand animation, consent and Project Assistant display preferences stay on this device. Your answers are kept only in memory while this page is open.',
   wordmark: 'Animate the FinTaxTech wordmark',
   analytics: 'Optional analytics and advertising',
-  analyticsDetail: 'Google tags can measure visits and interactions, measure advertising and personalise ads. We do not send form answers, contact details or PDF contents in these events.',
+  analyticsDetail:
+    'Google tags can measure visits and interactions, measure advertising and personalise ads. We do not send form answers, contact details or PDF contents in these events.',
   close: 'Close preferences',
   link: 'Cookie policy',
 };

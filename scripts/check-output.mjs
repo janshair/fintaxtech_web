@@ -12,6 +12,7 @@ async function files(dir) {
   ).flat();
 }
 const all = await files('dist');
+let enquiryBundles = 0;
 for (const file of all.filter((file) => /\.(?:html|js|mjs|json|map)$/.test(file))) {
   const text = await readFile(file, 'utf8');
   assert(!text.includes('hooks.slack.com/services/'), `${file}: contains a webhook URL`);
@@ -19,7 +20,16 @@ for (const file of all.filter((file) => /\.(?:html|js|mjs|json|map)$/.test(file)
     !text.includes('PUBLIC_SLACK_WEBHOOK'),
     `${file}: contains the retired public secret variable`,
   );
+  assert(!text.includes('api.web3forms.com'), `${file}: contains the retired form service`);
+  assert(
+    !text.includes('enquiries.invalid'),
+    `${file}: was built for browser tests; run pnpm build`,
+  );
+  assert(!text.includes('PENDING_DEPLOYMENT'), `${file}: set the enquiry script address`);
+  if (text.includes('submissionId') && /script\.google\.com\/macros\/s\/[\w-]+\/exec/.test(text))
+    enquiryBundles++;
 }
+assert(enquiryBundles > 0, 'No page can send an enquiry to the Google Apps Script');
 // Native video must remain a real, reasonably sized GitHub Pages asset, not an LFS pointer.
 for (const file of all.filter((path) => /\.(mp4|webm|mov)$/i.test(path))) {
   const size = (await stat(file)).size;
@@ -59,7 +69,8 @@ for (const file of all.filter((f) => f.endsWith('.html'))) {
   assert(!html.includes('x-dc') && !html.includes('support.js') && !html.includes('dc.html'), file);
   const monetaryAmounts = html.match(/(?:[£€]|&pound;|&euro;|(?:US)?\$)\s*\d+(?:[.,]\d+)*/g) ?? [];
   // This client case study reports a historical lead cost and a dated ad snapshot.
-  const allowedAmounts = file === 'dist/work/client-01/index.html' ? ['£12', '£36.43', '£0.76'] : [];
+  const allowedAmounts =
+    file === 'dist/work/client-01/index.html' ? ['£12', '£36.43', '£0.76'] : [];
   const prices = publicPrices(file, html);
   if (prices)
     assert.deepEqual(

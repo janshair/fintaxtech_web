@@ -1,0 +1,506 @@
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+import { randomUUID } from 'node:crypto';
+import { describe, expect, it, vi } from 'vitest';
+import {
+  bookSlot,
+  getSlots,
+  messageLimit,
+  sendEnquiry,
+  type Booking,
+  type Enquiry,
+} from '../src/lib/enquiry-delivery';
+import { groupByDay, monthDays, timeLabel } from '../src/lib/booking-days';
+
+// A Saturday.
+const start = Date.UTC(2026, 11, 26, 9);
+const calendarId = 'bookings@example.com';
+const headers = [
+  'Submission ID',
+  'Reference',
+  'Received (UTC)',
+  'Type',
+  'Name',
+  'Email',
+  'Phone',
+  'Service',
+  'Message',
+  'Appointment (UK time)',
+  'Notification',
+];
+const message: Enquiry = {
+  type: 'contact',
+  name: 'Test Visitor',
+  email: 'visitor@example.com',
+  phone: '+44 7700 900123',
+  service: 'Not sure yet',
+  message: '=1+1\nSecond line',
+};
+
+function fakeAppsScript() {
+  const rows: string[][] = [headers.slice()];
+  const events: Record<string, any>[] = [];
+  const access = { role: 'writer' };
+  let locked = false;
+  let now = start;
+  const sendEmail = vi.fn();
+  const quota = vi.fn(() => 50);
+  const listEvents = vi.fn((_calendar: string, _options: Record<string, unknown>) => ({
+    items: events,
+    accessRole: access.role,
+  }));
+  const insertEvent = vi.fn((event: Record<string, any>, calendar: string, options: unknown) => {
+    expect(locked).toBe(true);
+    expect(calendar).toBe(calendarId);
+    expect(options).toEqual({ conferenceDataVersion: 1, sendUpdates: 'all' });
+    if (events.some(({ id }) => id === event.id)) throw new Error('409');
+    const saved = {
+      ...event,
+      status: 'confirmed',
+      created: new Date(now).toISOString(),
+      organizer: { email: calendarId },
+      hangoutLink: 'https://meet.google.com/new-meet-ing',
+    };
+    events.push(saved);
+    return saved;
+  });
+  const batchUpdate = vi.fn();
+  const append = vi.fn((record, _id, _range, options) => {
+    expect(locked).toBe(true);
+    expect(options).toEqual({ valueInputOption: 'RAW', insertDataOption: 'OVERWRITE' });
+    rows.push(...record.values);
+    const range = `'Fintaxtech Enquiries'!A${rows.length}:K${rows.length}`;
+    return { updates: { updatedRows: 1, updatedRange: range } };
+  });
+  const properties: Record<string, string> = {
+    SHEET_ID: 'TEST_SHEET',
+    SHEET_TAB_ID: '7',
+    BUSINESS_INBOX: 'inbox@example.com',
+    BOOKING_CALENDAR: calendarId,
+    BOOKINGS_SINCE: new Date(start).toISOString(),
+  };
+  const script = runInNewContext(
+    readFileSync('scripts/google-apps-script/enquiries/Code.gs', 'utf8') +
+      '\n({ doGet, doPost, syncBookings, setup });',
+    {
+      Date: class extends Date {
+        constructor(value: string | number = now) {
+          super(value);
+        }
+        static now() {
+          return now;
+        }
+      },
+      PropertiesService: { getScriptProperties: () => ({ getProperties: () => properties }) },
+      LockService: {
+        getScriptLock: () => ({
+          waitLock: () => {
+            expect(locked).toBe(false);
+            locked = true;
+          },
+          releaseLock: () => {
+            locked = false;
+          },
+        }),
+      },
+      Utilities: {
+        getUuid: randomUUID,
+        formatDate: (date: Date, timeZone: string, format: string) => {
+          if (format === 'H')
+            return new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit' }).format(date);
+          expect(format).toBe('EEE d MMM yyyy, HH:mm');
+          return date.toLocaleString('en-GB', { timeZone });
+        },
+      },
+      ContentService: {
+        MimeType: { JSON: 'json' },
+        createTextOutput: (text: string) => ({ setMimeType: () => text }),
+      },
+      MailApp: { sendEmail, getRemainingDailyQuota: quota },
+      Calendar: { Events: { list: listEvents, insert: insertEvent } },
+      Sheets: {
+        Spreadsheets: {
+          get: () => ({
+            sheets: [{ properties: { sheetId: 7, title: 'Fintaxtech Enquiries' } }],
+          }),
+          batchUpdate,
+          Values: {
+            get: () => ({ values: rows.map((row) => row.slice()) }),
+            append,
+            update: (body: { values: string[][] }, _id: string, range: string) => {
+              const cell = range.match(/!K(\d+)$/);
+              if (cell) rows[Number(cell[1]) - 1][10] = body.values[0][0];
+              else rows[0] = body.values[0].slice();
+            },
+          },
+        },
+      },
+    },
+  );
+  const post = (fields: Record<string, string>, queryString = '') =>
+    JSON.parse(
+      script.doPost({
+        queryString,
+        parameters: Object.fromEntries(
+          Object.entries(fields).map(([name, value]) => [name, [value]]),
+        ),
+      }),
+    );
+  return {
+    rows,
+    events,
+    properties,
+    sendEmail,
+    quota,
+    listEvents,
+    insertEvent,
+    access,
+    batchUpdate,
+    append,
+    post,
+    sync: script.syncBookings as () => void,
+    setup: script.setup as () => void,
+    advance(ms: number) {
+      now += ms;
+    },
+    // The website's own request, answered by the script.
+    fetcher: (async (url, request) =>
+      Response.json(
+        request?.body
+          ? post(Object.fromEntries(request.body as URLSearchParams))
+          : JSON.parse(
+              script.doGet({
+                parameter: Object.fromEntries(new URL(String(url)).searchParams),
+              }),
+            ),
+      )) as typeof fetch,
+  };
+}
+
+const booking = (id: string, changes: Record<string, unknown> = {}) => ({
+  id,
+  status: 'confirmed',
+  created: new Date(start + 60000).toISOString(),
+  organizer: { email: calendarId },
+  start: { dateTime: '2027-07-01T13:00:00Z' },
+  hangoutLink: 'https://meet.google.com/abc-defg-hij',
+  attendees: [{ email: calendarId, organizer: true }, { email: 'guest@example.com' }],
+  description:
+    '<b>Booked by</b>\nGuest &amp; Co\nguest@example.com\n07700900123\n<br>Book appointments for fintaxtech website',
+  ...changes,
+});
+
+describe('website enquiries', () => {
+  it('saves a message as plain text and sends one email that replies to the visitor', async () => {
+    const gs = fakeAppsScript();
+    await sendEnquiry(message, randomUUID(), gs.fetcher);
+    expect(gs.rows).toHaveLength(2);
+    expect(gs.rows[1].slice(2)).toEqual([
+      new Date(start).toISOString(),
+      'Contact form',
+      message.name,
+      message.email,
+      message.phone,
+      message.service,
+      message.message,
+      '',
+      'SENT',
+    ]);
+    expect(gs.sendEmail).toHaveBeenCalledOnce();
+    expect(gs.sendEmail.mock.calls[0][0]).toMatchObject({
+      to: 'inbox@example.com',
+      replyTo: message.email,
+      subject: 'New message from Test Visitor: Not sure yet',
+      body: expect.stringContaining(message.message),
+    });
+  });
+
+  it('treats a repeated request as the same entry and refuses changed details', async () => {
+    const gs = fakeAppsScript();
+    const id = randomUUID();
+    await sendEnquiry(message, id, gs.fetcher);
+    await sendEnquiry(message, id, gs.fetcher);
+    await expect(sendEnquiry({ ...message, name: 'Other' }, id, gs.fetcher)).rejects.toThrow();
+    expect(gs.rows).toHaveLength(2);
+    expect(gs.sendEmail).toHaveBeenCalledOnce();
+  });
+
+  it('accepts a questionnaire without contact details and shortens very long answers', async () => {
+    const gs = fakeAppsScript();
+    await sendEnquiry(
+      { ...message, type: 'project', name: '', email: '', phone: '', message: 'a'.repeat(90_000) },
+      randomUUID(),
+      gs.fetcher,
+    );
+    expect(gs.rows[1][3]).toBe('Project enquiry');
+    expect(gs.rows[1][8]).toHaveLength(messageLimit);
+    expect(gs.rows[1][8]).toContain('Shortened');
+    expect(gs.sendEmail.mock.calls[0][0]).not.toHaveProperty('replyTo');
+  });
+
+  it('rejects spam and malformed requests without writing or emailing', () => {
+    const gs = fakeAppsScript();
+    const valid = { ...message, website: '', submissionId: randomUUID() } as Record<string, string>;
+    const { phone: _phone, ...missing } = valid;
+    for (const fields of [
+      { ...valid, website: 'https://spam.example' },
+      { ...valid, email: 'not-an-email' },
+      { ...valid, email: '' },
+      { ...valid, name: 'Name\nBcc: other@example.com' },
+      { ...valid, message: ' ' },
+      { ...valid, type: 'constructor' },
+      { ...valid, submissionId: '1' },
+      { ...valid, extra: 'field' },
+      missing,
+    ])
+      expect(gs.post(fields)).toEqual({ saved: false, reason: 'invalid' });
+    expect(gs.post(valid, 'a=b')).toEqual({ saved: false, reason: 'invalid' });
+    expect(gs.append).not.toHaveBeenCalled();
+    expect(gs.sendEmail).not.toHaveBeenCalled();
+  });
+
+  it('limits floods and recovers after ten minutes', async () => {
+    const gs = fakeAppsScript();
+    const send = () => sendEnquiry(message, randomUUID(), gs.fetcher);
+    for (let i = 0; i < 5; i++) await send();
+    await expect(send()).rejects.toThrow();
+    gs.advance(11 * 60 * 1000);
+    await send();
+    expect(gs.rows).toHaveLength(7);
+  });
+
+  it('never reports success when the sheet is not ready or the append is unconfirmed', async () => {
+    const gs = fakeAppsScript();
+    gs.append.mockReturnValueOnce({ updates: { updatedRows: 0, updatedRange: '' } });
+    await expect(sendEnquiry(message, randomUUID(), gs.fetcher)).rejects.toThrow();
+    gs.rows[0][0] = 'Changed';
+    await expect(sendEnquiry(message, randomUUID(), gs.fetcher)).rejects.toThrow();
+    expect(gs.sendEmail).not.toHaveBeenCalled();
+  });
+
+  it('keeps the entry when the email fails and sends it on a later run', async () => {
+    const gs = fakeAppsScript();
+    gs.sendEmail.mockImplementationOnce(() => {
+      throw new Error('quota');
+    });
+    await sendEnquiry(message, randomUUID(), gs.fetcher);
+    expect(gs.rows[1][10]).toBe('FAILED');
+    gs.quota.mockReturnValueOnce(0);
+    gs.sync();
+    expect(gs.rows[1][10]).toBe('FAILED');
+    gs.sync();
+    gs.sync();
+    expect(gs.rows[1][10]).toBe('SENT');
+    expect(gs.sendEmail).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('calendar bookings', () => {
+  it('records each new booking once with UK time, contact details and one email', () => {
+    const gs = fakeAppsScript();
+    gs.events.push(booking('one'));
+    gs.sync();
+    gs.sync();
+    expect(gs.listEvents.mock.calls[0][0]).toBe(calendarId);
+    expect(gs.rows).toHaveLength(2);
+    expect(gs.rows[1][0]).toBe('booking-one');
+    expect(gs.rows[1].slice(3)).toEqual([
+      'Booking',
+      'Guest & Co',
+      'guest@example.com',
+      '07700900123',
+      'Consultation',
+      'Book appointments for fintaxtech website\nGoogle Meet: https://meet.google.com/abc-defg-hij',
+      '01/07/2027, 14:00:00',
+      'SENT',
+    ]);
+    expect(gs.sendEmail).toHaveBeenCalledOnce();
+    expect(gs.sendEmail.mock.calls[0][0]).toMatchObject({ replyTo: 'guest@example.com' });
+  });
+
+  it('ignores ordinary, cancelled, older and other people’s events', () => {
+    const gs = fakeAppsScript();
+    gs.events.push(
+      booking('private', { description: 'Dentist' }),
+      booking('cancelled', { status: 'cancelled' }),
+      booking('old', { created: new Date(start - 1).toISOString() }),
+      { id: 'deleted', status: 'cancelled' },
+      booking('imitation', { organizer: { email: 'other@example.com' } }),
+    );
+    gs.sync();
+    expect(gs.rows).toHaveLength(1);
+    expect(gs.sendEmail).not.toHaveBeenCalled();
+  });
+});
+
+describe('website bookings', () => {
+  const meeting: Booking = {
+    name: 'Guest & Co',
+    email: 'guest@example.com',
+    phone: '',
+    message: 'A new website',
+    start: '2026-12-28T10:00:00.000Z',
+  };
+  const busy = (from: string, to: string, changes = {}) => ({
+    id: from,
+    start: { dateTime: from },
+    end: { dateTime: to },
+    ...changes,
+  });
+
+  it('offers UK hours at least 24 hours and at most 60 days ahead, across a clock change', async () => {
+    const gs = fakeAppsScript();
+    const slots = await getSlots(gs.fetcher);
+    expect(slots.slice(0, 5)).toEqual([
+      '2026-12-28T10:00:00.000Z',
+      '2026-12-28T10:30:00.000Z',
+      '2026-12-28T11:00:00.000Z',
+      '2026-12-28T11:30:00.000Z',
+      '2026-12-29T12:00:00.000Z',
+    ]);
+    expect(slots.at(-1)).toBe('2027-02-24T15:30:00.000Z');
+    // Monday 28 December, 12:45: Tuesday's first two slots are now too soon.
+    gs.advance((2 * 24 + 3.75) * 60 * 60 * 1000);
+    expect((await getSlots(gs.fetcher))[0]).toBe('2026-12-29T13:00:00.000Z');
+    // The UK clocks go forward on 28 March 2027.
+    gs.advance(80 * 24 * 60 * 60 * 1000);
+    const spring = await getSlots(gs.fetcher);
+    expect(spring).toContain('2027-03-26T10:00:00.000Z');
+    expect(spring).toContain('2027-03-29T09:00:00.000Z');
+    expect(spring).not.toContain('2027-03-29T11:00:00.000Z');
+  });
+
+  it('leaves out busy times, and ignores free, declined and cancelled events', async () => {
+    const gs = fakeAppsScript();
+    const [from, to] = ['2026-12-28T10:00:00Z', '2026-12-28T11:00:00Z'];
+    gs.events.push(
+      busy(from, to, { transparency: 'transparent' }),
+      busy(from, to, { status: 'cancelled' }),
+      busy(from, to, { attendees: [{ self: true, responseStatus: 'declined' }] }),
+    );
+    expect(await getSlots(gs.fetcher)).toContain(meeting.start);
+    gs.events.push(busy('2026-12-28T10:15:00Z', '2026-12-28T11:00:00Z'), {
+      id: 'holiday',
+      start: { date: '2026-12-29' },
+      end: { date: '2026-12-30' },
+    });
+    expect((await getSlots(gs.fetcher)).slice(0, 3)).toEqual([
+      '2026-12-28T11:00:00.000Z',
+      '2026-12-28T11:30:00.000Z',
+      '2026-12-30T14:00:00.000Z',
+    ]);
+  });
+
+  it('creates one event, row and email, and a repeated request changes nothing', async () => {
+    const gs = fakeAppsScript();
+    const id = randomUUID();
+    expect(await bookSlot(meeting, id, gs.fetcher)).toBe('booked');
+    expect(await bookSlot(meeting, id, gs.fetcher)).toBe('booked');
+    gs.sync();
+    expect(gs.insertEvent).toHaveBeenCalledOnce();
+    const [event] = gs.insertEvent.mock.calls[0];
+    expect(event).toMatchObject({
+      start: { dateTime: meeting.start },
+      end: { dateTime: '2026-12-28T10:30:00.000Z' },
+      attendees: [{ email: meeting.email }],
+    });
+    // The invitation must not carry a stranger's text to the address they typed.
+    const { extendedProperties: _private, ...invitation } = event;
+    expect(JSON.stringify(invitation)).not.toContain(meeting.message);
+    expect(JSON.stringify(invitation)).not.toContain(meeting.name);
+    expect(gs.rows).toHaveLength(2);
+    expect(gs.rows[1].slice(3)).toEqual([
+      'Booking',
+      'Guest & Co',
+      'guest@example.com',
+      '',
+      'Consultation',
+      'A new website\nGoogle Meet: https://meet.google.com/new-meet-ing',
+      '28/12/2026, 10:00:00',
+      'SENT',
+    ]);
+    expect(gs.sendEmail).toHaveBeenCalledOnce();
+    expect(gs.sendEmail.mock.calls[0][0]).toMatchObject({ replyTo: meeting.email });
+    expect(await getSlots(gs.fetcher)).not.toContain(meeting.start);
+  });
+
+  it('refuses a time that is taken, too soon or outside the hours', async () => {
+    const gs = fakeAppsScript();
+    await bookSlot(meeting, randomUUID(), gs.fetcher);
+    for (const time of [
+      meeting.start,
+      '2026-12-26T10:00:00.000Z',
+      '2026-12-28T10:15:00.000Z',
+      '2026-12-28T15:00:00.000Z',
+      '2027-06-07T09:00:00.000Z',
+    ])
+      expect(await bookSlot({ ...meeting, start: time }, randomUUID(), gs.fetcher)).toBe('taken');
+    expect(gs.insertEvent).toHaveBeenCalledOnce();
+    expect(gs.rows).toHaveLength(2);
+  });
+
+  it('completes a booking whose row was not saved, by a retry or the next sync', async () => {
+    for (const finish of ['retry', 'sync']) {
+      const gs = fakeAppsScript();
+      const id = randomUUID();
+      gs.append.mockReturnValueOnce({ updates: { updatedRows: 0, updatedRange: '' } });
+      await expect(bookSlot(meeting, id, gs.fetcher)).rejects.toThrow();
+      expect(gs.rows).toHaveLength(1);
+      if (finish === 'sync') gs.sync();
+      expect(await bookSlot(meeting, id, gs.fetcher)).toBe('booked');
+      expect(gs.insertEvent).toHaveBeenCalledOnce();
+      expect(gs.rows).toHaveLength(2);
+      expect(gs.rows[1][0]).toBe(id);
+      expect(gs.rows[1][4]).toBe(meeting.name);
+    }
+  });
+
+  it('limits repeated bookings and rejects malformed ones', async () => {
+    const gs = fakeAppsScript();
+    const slots = await getSlots(gs.fetcher);
+    const book = (index: number, changes = {}) =>
+      bookSlot({ ...meeting, start: slots[index], ...changes }, randomUUID(), gs.fetcher);
+    await expect(book(0, { name: '' })).rejects.toThrow();
+    await expect(book(0, { message: 'a'.repeat(901) })).rejects.toThrow();
+    await expect(book(0, { start: 'tomorrow' })).rejects.toThrow();
+    await expect(book(0, { website: 'https://spam.example' })).rejects.toThrow();
+    await book(0);
+    await book(1);
+    await expect(book(2)).rejects.toThrow();
+    for (let i = 2; i < 10; i++) await book(i, { email: `guest${i}@example.com` });
+    await expect(book(10, { email: 'last@example.com' })).rejects.toThrow();
+    expect(gs.insertEvent).toHaveBeenCalledTimes(10);
+  });
+
+  it('reports free times as unavailable when the calendar cannot be read', async () => {
+    const gs = fakeAppsScript();
+    gs.listEvents.mockImplementationOnce(() => {
+      throw new Error('403');
+    });
+    await expect(getSlots(gs.fetcher)).rejects.toThrow();
+  });
+});
+
+it('shows days and times in the visitor’s own time zone', () => {
+  const slot = '2026-12-28T11:30:00.000Z';
+  expect([...groupByDay([slot], 'Pacific/Auckland').keys()]).toEqual(['2026-12-29']);
+  expect([...groupByDay([slot], 'America/New_York').keys()]).toEqual(['2026-12-28']);
+  expect(timeLabel('2026-12-29T12:00:00.000Z', 'Europe/London')).toMatch(/^12:00\sPM$/);
+  expect(monthDays('2027-02')).toMatchObject({ blanks: 0 });
+  expect(monthDays('2027-02').days).toHaveLength(28);
+  expect(monthDays('2027-01').blanks).toBe(4);
+});
+
+it('sets up an empty tab once and refuses the wrong tab', () => {
+  const gs = fakeAppsScript();
+  gs.rows.length = 0;
+  gs.setup();
+  gs.setup();
+  expect(gs.rows).toEqual([headers]);
+  expect(gs.batchUpdate).toHaveBeenCalledOnce();
+  gs.properties.SHEET_TAB_ID = '8';
+  expect(gs.setup).toThrow('Check SHEET_ID and SHEET_TAB_ID');
+  gs.properties.SHEET_TAB_ID = '7';
+  gs.access.role = 'reader';
+  expect(gs.setup).toThrow('permission to make changes');
+});

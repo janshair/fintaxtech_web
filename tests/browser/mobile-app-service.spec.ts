@@ -112,7 +112,6 @@ for (const width of [320, 375, 768, 1024, 1440]) {
     await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.route(company.bookingURL, (route) => route.fulfill({ body: '' }));
     await page.goto(mobileAppService.route);
     await expect(page.locator('[data-service-hero]')).toHaveAttribute(
       'data-motion-state',

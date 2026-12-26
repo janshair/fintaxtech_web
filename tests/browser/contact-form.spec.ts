@@ -3,21 +3,14 @@ import { expect, test } from '@playwright/test';
 test('validates and announces contact fields before sending, then confirms successful delivery', async ({
   page,
 }) => {
-  await page.addInitScript(() => {
-    localStorage.setItem('ftt:consent', 'rejected');
-    // The preview does not need a real delivery key. Set a fixture value before modules load.
-    const observer = new MutationObserver(() => {
-      const form = document.querySelector<HTMLFormElement>('#contact-form');
-      if (!form) return;
-      form.dataset.web3formsKey = 'TEST_ONLY';
-      observer.disconnect();
-    });
-    observer.observe(document, { childList: true, subtree: true });
-  });
-  const submissions: unknown[] = [];
-  await page.route('https://api.web3forms.com/submit', (route) => {
+  await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
+  const submissions: Record<string, string>[] = [];
+  await page.route('https://enquiries.invalid/exec', (route) => {
     submissions.push(route.request().postDataJSON());
-    return route.fulfill({ json: { success: true } });
+    // The first reply is lost, so the visitor has to try again.
+    return submissions.length === 1
+      ? route.abort()
+      : route.fulfill({ json: { saved: true, reference: 'FTT-TEST' } });
   });
 
   await page.setViewportSize({ width: 320, height: 800 });
@@ -25,6 +18,11 @@ test('validates and announces contact fields before sending, then confirms succe
   const button = page.getByRole('button', { name: 'Send message' });
   const name = page.getByRole('textbox', { name: 'Your name' });
   const email = page.getByRole('textbox', { name: 'Email address' });
+
+  // The form comes first; the contact details follow the send button.
+  const details = page.getByRole('heading', { name: 'Talk to FinTaxTech' });
+  const [buttonBox, detailsBox] = [await button.boundingBox(), await details.boundingBox()];
+  expect(detailsBox!.y).toBeGreaterThan(buttonBox!.y + buttonBox!.height);
 
   await name.fill('   ');
   await button.click();
@@ -46,13 +44,27 @@ test('validates and announces contact fields before sending, then confirms succe
 
   await email.fill('visitor@example.com');
   await button.press('Enter');
+  await expect(page.locator('#cf-error')).toContainText('email us directly');
+  await expect(button).toBeEnabled();
+  await button.press('Enter');
   const confirmation = page
     .getByRole('status')
     .filter({ hasText: 'Your message has been delivered.' });
   await expect(confirmation).toBeVisible();
   await expect(confirmation).toBeFocused();
   await expect(button).toBeHidden();
-  expect(submissions).toEqual([
-    expect.objectContaining({ access_key: 'TEST_ONLY', email: 'visitor@example.com' }),
-  ]);
+  const [first, second] = submissions;
+  expect(submissions).toHaveLength(2);
+  expect(first).toEqual({
+    type: 'contact',
+    name: 'Preview visitor',
+    email: 'visitor@example.com',
+    phone: '',
+    service: 'Mobile App Development',
+    message: 'Preview only',
+    website: '',
+    submissionId: expect.stringMatching(/^[0-9a-f-]{36}$/),
+  });
+  // The same ID lets the script recognise a repeat instead of saving it twice.
+  expect(second).toEqual(first);
 });

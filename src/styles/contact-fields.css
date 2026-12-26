@@ -1,0 +1,41 @@
+/* Shared by the contact and booking forms. */
+.contact-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: var(--reading);
+}
+.contact-fields .form-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.contact-fields .form-row label {
+  font-weight: var(--weight-strong);
+  font-size: var(--small);
+}
+.contact-fields select {
+  width: 100%;
+  padding: var(--space-4);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.contact-fields [aria-invalid='true'] {
+  border-color: var(--error);
+}
+.contact-fields .contact-field-error {
+  margin: 0;
+  color: var(--error);
+  font-size: var(--small);
+}
+.contact-success {
+  max-width: var(--reading);
+  margin-block: var(--space-6) var(--space-8);
+  padding: var(--space-5);
+  border: 1px solid var(--success);
+  border-radius: var(--radius);
+}

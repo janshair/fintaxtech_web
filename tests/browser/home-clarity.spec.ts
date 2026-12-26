@@ -60,10 +60,12 @@ test('consultation and alternative enquiry routes are connected in the initial H
   expect(ctas.map((link) => attribute(link, 'href'))).toEqual([booking.route, booking.route]);
   const book = consultation.find((node) => attribute(node, 'aria-labelledby') === 'booking-title')!;
   const bookingContent = [...elements(book)];
-  expect(bookingContent.filter((node) => node.tagName === 'form')).toHaveLength(0);
-  const calendar = bookingContent.find((node) => node.tagName === 'iframe')!;
-  expect(attribute(calendar, 'src')).toBe(company.bookingURL);
-  expect(attribute(calendar, 'title')).toBe(ui.bookAppointment);
+  expect(bookingContent.filter((node) => node.tagName === 'iframe')).toHaveLength(0);
+  expect(
+    bookingContent.some(
+      (node) => node.tagName === 'form' && attribute(node, 'id') === 'booking-form',
+    ),
+  ).toBe(true);
   expect(
     bookingContent.some((node) => node.tagName === 'a' && attribute(node, 'href') === '/contact/'),
   ).toBe(true);
@@ -85,36 +87,22 @@ test('consultation and alternative enquiry routes are connected in the initial H
   ).toBe(true);
 });
 
-test('closing the appointment booking page returns home', async ({ page }) => {
-  await page.route(company.bookingURL, (route) =>
-    route.fulfill({ contentType: 'text/html', body: '<h1>Google Calendar booking</h1>' }),
-  );
+test('the booking page leads to the contact form and guided requirements', async ({ page }) => {
   await openHome(page);
-  await expect(page.locator(`iframe[src="${company.bookingURL}"]`)).toHaveCount(0);
   await page.goto('/locations/dundee/');
   await page.locator('.hero').getByRole('link', { name: home.contactLabel }).click();
   await expect(page).toHaveURL(booking.route);
   await expect(page.getByRole('heading', { name: ui.bookAppointment })).toBeVisible();
   await expect(page.locator('.booking-page')).toContainText(booking.intro);
   await expect(page.locator('.booking-page')).toContainText(booking.confirmation);
-  await expect(page.frameLocator('iframe').getByRole('heading')).toHaveText(
-    'Google Calendar booking',
-  );
-  await expect(page.getByRole('link', { name: 'Open Google Calendar in a new tab' })).toHaveCount(
-    0,
-  );
   await expect(page.getByRole('link', { name: ui.backHome, exact: true })).toHaveCount(0);
-  const close = page.getByRole('link', { name: booking.closeLabel });
   const contact = page.getByRole('link', { name: booking.contactLabel });
   for (const width of [320, 375, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       width,
     );
-    await expect(close).toBeVisible();
     await expect(contact).toBeVisible();
-    const frameWidth = (await page.locator('iframe').boundingBox())!.width;
-    expect(frameWidth).toBeGreaterThanOrEqual(320);
   }
   await contact.press('Enter');
   await expect(page).toHaveURL('/contact/');
@@ -126,9 +114,6 @@ test('closing the appointment booking page returns home', async ({ page }) => {
   await page.locator('.final-cta').getByRole('link', { name: ui.start }).press('Enter');
   await expect(page).toHaveURL('/start/');
   await expect(page.locator('#start-choose a[href^="/enquiry/"]')).not.toHaveCount(0);
-  await page.goto(booking.route);
-  await close.press('Enter');
-  await expect(page).toHaveURL('/');
 });
 
 test('mobile menu brings keyboard focus into the navigation and restores it on Escape', async ({
@@ -154,7 +139,6 @@ test('mobile menu brings keyboard focus into the navigation and restores it on E
 test('homepage explains all services, links to booking and presents genuine work', async ({
   page,
 }) => {
-  await page.route(company.bookingURL, (route) => route.fulfill({ body: '' }));
   await openHome(page);
   await expect(page.locator('h1')).toHaveAccessibleName(
     'Technology That Connects Your Business and Powers Growth.',

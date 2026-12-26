@@ -16,9 +16,16 @@ import {
   promoAllowed,
   routeService,
 } from '../lib/rules';
-import { validateQuestion, validEmail, validCompanyNumber, exclusive } from '../lib/validation';
+import {
+  validateQuestion,
+  validContactEmail,
+  validEmail,
+  validCompanyNumber,
+  exclusive,
+} from '../lib/validation';
 import { emailHref, whatsappHref, download, canShare, share } from '../lib/sharing';
 import { track } from '../lib/analytics';
+import { sendEnquiry } from '../lib/enquiry-delivery';
 import type { Journey, ServiceId, SummaryRow } from '../lib/types';
 const root = document.querySelector<HTMLElement>('#questionnaire')!;
 const selectionView = document.querySelector<HTMLElement>('#start-selection')!;
@@ -691,9 +698,6 @@ window.addEventListener('beforeunload', (event) => {
   }
 });
 function sendNotifications() {
-  const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY as string | undefined;
-  if (!web3formsKey) return;
-
   const serviceName = services.find((s) => s.id === journey.service)?.name ?? journey.service;
   const questions = visibleQuestions(journey);
   const answerLines = questions
@@ -706,32 +710,28 @@ function sendNotifications() {
   const selectedContact = questions
     .map((q) => contactField(q, journey.answers))
     .find((field) => field);
-  const replyEmail = selectedContact
-    ? selectedContact.type === 'email'
-      ? String(journey.answers[selectedContact.id] ?? '').trim()
-      : ''
-    : customer.email;
+  const contactValue = (type: 'email' | 'tel', other: string) =>
+    selectedContact
+      ? selectedContact.type === type
+        ? String(journey.answers[selectedContact.id] ?? '').trim()
+        : ''
+      : other;
+  const replyEmail = contactValue('email', customer.email);
   const contactLines = customerRows()
     .map((r) => `${r.label}: ${r.value}`)
     .join('\n');
 
-  if (web3formsKey) {
-    fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        access_key: web3formsKey,
-        subject: `New enquiry from ${customer.name} — ${serviceName}`,
-        from_name: customer.name,
-        email: replyEmail,
-        message: `${contactLines}\n\n${answerLines}`,
-      }),
-    })
-      .then(async (response) => {
-        if (response.ok && (await response.json()).success) track('generate_lead');
-      })
-      .catch(() => {});
-  }
+  sendEnquiry({
+    type: 'project',
+    name: customer.name,
+    // An address that cannot receive a reply still appears in the message.
+    email: validContactEmail(replyEmail) ? replyEmail : '',
+    phone: contactValue('tel', customer.phone),
+    service: serviceName,
+    message: `${contactLines}\n\n${answerLines}`,
+  })
+    .then(() => track('generate_lead'))
+    .catch(() => {});
 }
 // URLs accept only non-personal routing values; no answers, campaign marker or customer fields.
 const requestedService = normalizeService(params.get('service')) ?? null;

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { services } from '../../src/content/services';
-import { booking, company, home, ui } from '../../src/content/site';
+import { booking, home, ui } from '../../src/content/site';
 
 test('every service offer a consultation and a written enquiry in the static HTML', async ({
   request,
@@ -17,7 +17,6 @@ test('every service offer a consultation and a written enquiry in the static HTM
 
 for (const { id, name } of services) {
   test(`${id} consultation and enquiry links work from the keyboard`, async ({ page }) => {
-    await page.route(company.bookingURL, (route) => route.fulfill({ body: '' }));
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`/services/${id}/`);
 
@@ -39,6 +38,6 @@ for (const { id, name } of services) {
     await expect(
       page.getByRole('heading', { name: ui.bookAppointment, exact: true }),
     ).toBeVisible();
-    await expect(page.locator(`iframe[title="${ui.bookAppointment}"]`)).toBeVisible();
+    await expect(page.getByRole('heading', { name: ui.bookAppointment })).toBeVisible();
   });
 }

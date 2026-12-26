@@ -29,7 +29,10 @@ const serviceAreas =
         <p class="eyebrow">{company.name}</p><h1>{page.title}</h1><p class="lead">{page.intro}</p>
         {Astro.params.slug === 'about' && <p>{company.scope}</p>}
       </div>{isPricing && <PricingHeroVisual />}
-    </header>{isPricing && <PricingPackages />}<div class="prose">
+    </header>{isPricing && <PricingPackages />}{
+      /* The form comes before the details, so phone visitors reach it first. */
+      Astro.params.slug === 'contact' && <ContactForm />
+    }<div class="prose">
       {isPricing && <h2 class="pricing-how">{pricingCopy.howTitle}</h2>}
       {page.legal && <p class="notice">{ui.draftLegal}</p>}{
         page.sections.map(([title, text]) => (
@@ -49,20 +52,19 @@ const serviceAreas =
     }
     {
       Astro.params.slug === 'contact' && (
-        <>
-          <p>
-            <a href={`mailto:${company.email}`}>{ui.email}</a>
-            {' · '}
-            <a href={`https://wa.me/${company.whatsapp}`}>{ui.whatsapp}</a>
-          </p>
-          <ContactForm />
-        </>
+        <p>
+          <a href={`mailto:${company.email}`}>{ui.email}</a>
+          {' · '}
+          <a href={`https://wa.me/${company.whatsapp}`}>{ui.whatsapp}</a>
+        </p>
       )
     }
     {
       Astro.params.slug === 'privacy' && (
         <section>
-          <p><a href={unsubscribePage}>{seoPages[unsubscribePage].title}</a></p>
+          <p>
+            <a href={unsubscribePage}>{seoPages[unsubscribePage].title}</a>
+          </p>
           <>
             <h2>{seoCopy.appPolicies}</h2>
             <ul>

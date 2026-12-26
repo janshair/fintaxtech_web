@@ -7,8 +7,8 @@ test.beforeEach(async ({ page }, testInfo) => {
   if (testInfo.title.startsWith('consent')) return;
   await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
   await page.route('https://hooks.slack.com/**', (r) => r.fulfill({ status: 200, body: 'ok' }));
-  await page.route('https://api.web3forms.com/**', (r) =>
-    r.fulfill({ status: 200, body: '{"success":true}' }),
+  await page.route('https://enquiries.invalid/**', (r) =>
+    r.fulfill({ status: 200, body: '{"saved":true}' }),
   );
 });
 async function begin(page, service = 'websites', extra = '') {
@@ -59,7 +59,7 @@ test('all services create local PDFs without sending answers', async ({ page }, 
     expect(await page.evaluate(() => Object.keys(localStorage))).toEqual(['ftt:consent']);
     expect(await page.evaluate(() => Object.keys(sessionStorage))).toEqual([]);
   }
-  const notificationHosts = ['https://hooks.slack.com/', 'https://api.web3forms.com/'];
+  const notificationHosts = ['https://hooks.slack.com/', 'https://enquiries.invalid/'];
   expect(outgoing.filter((url) => !notificationHosts.some((h) => url.startsWith(h)))).toEqual([]);
 });
 test('required validation and no-assets separate tab preserve website answers', async ({

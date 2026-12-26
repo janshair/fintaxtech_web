@@ -1,11 +1,15 @@
 ---
-const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+import '../styles/contact-fields.css';
 ---
 
-<form id="contact-form" data-web3forms-key={web3formsKey} novalidate>
+<form id="contact-form" class="contact-fields" novalidate>
+  <div hidden>
+    <label for="cf-website">Website</label>
+    <input id="cf-website" name="website" type="text" autocomplete="off" tabindex="-1" />
+  </div>
   <div class="form-row">
     <label for="cf-name">Your name</label>
-    <input id="cf-name" name="name" type="text" autocomplete="name" required />
+    <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="200" required />
   </div>
   <div class="form-row">
     <label for="cf-email">Email address</label>
@@ -13,7 +17,7 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
   </div>
   <div class="form-row">
     <label for="cf-phone">Phone number</label>
-    <input id="cf-phone" name="phone" type="tel" autocomplete="tel" />
+    <input id="cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="60" />
   </div>
   <div class="form-row">
     <label for="cf-service">Service you are interested in</label>
@@ -31,6 +35,7 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
     <textarea
       id="cf-message"
       name="message"
+      maxlength="10000"
       required
       placeholder="Tell us a little about your project or question…"></textarea>
   </div>
@@ -44,7 +49,7 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
     >.
   </p>
 </noscript>
-<div id="cf-success" class="cf-success" role="status" tabindex="-1" hidden>
+<div id="cf-success" class="contact-success" role="status" tabindex="-1" hidden>
   <p>
     <strong>Your message has been delivered.</strong> We aim to reply within two UK business days.
   </p>
@@ -52,75 +57,50 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
 
 <script>
   import { track } from '../lib/analytics';
+  import { sendEnquiry } from '../lib/enquiry-delivery';
+  import { requiredFields } from '../lib/required-fields';
   const form = document.querySelector<HTMLFormElement>('#contact-form')!;
-  const web3formsKey = form.dataset.web3formsKey;
   const submitBtn = document.querySelector<HTMLButtonElement>('#cf-submit')!;
   const errorBox = document.querySelector<HTMLElement>('#cf-error')!;
   const successBox = document.querySelector<HTMLElement>('#cf-success')!;
-  const requiredFields = form.querySelectorAll<
-    HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
-  >('[required]');
-  const requiredMessages: Record<string, string> = {
+  const valid = requiredFields(form, {
     name: 'Enter your name.',
     email: 'Enter your email address.',
     service: 'Choose a service.',
     message: 'Enter your message.',
-  };
-  const fieldError = document.createElement('p');
-  fieldError.id = 'cf-field-error';
-  fieldError.className = 'contact-field-error';
-  let invalidField: (typeof requiredFields)[number] | undefined;
+  });
+  // Kept while the message is unchanged, so trying again cannot save it twice.
+  let submissionId: string | undefined;
 
-  function validationMessage(field: (typeof requiredFields)[number]) {
-    if (!field.value.trim()) return requiredMessages[field.name];
-    if (field.validity.typeMismatch)
-      return 'Enter an email address in the format name@example.com.';
-  }
-
-  function clearFieldError() {
-    invalidField?.removeAttribute('aria-invalid');
-    invalidField?.removeAttribute('aria-describedby');
-    invalidField = undefined;
-    fieldError.remove();
-  }
-
-  form.addEventListener('input', (event) => {
-    if (invalidField && event.target === invalidField && !validationMessage(invalidField)) {
-      clearFieldError();
-    }
+  form.addEventListener('input', () => {
+    submissionId = undefined;
   });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (submitBtn.disabled) return;
     errorBox.textContent = '';
+    if (!valid()) return;
 
-    clearFieldError();
-    for (const field of requiredFields) {
-      const message = validationMessage(field);
-      if (!message) continue;
-      invalidField = field;
-      fieldError.textContent = message;
-      field.after(fieldError);
-      field.setAttribute('aria-describedby', fieldError.id);
-      field.setAttribute('aria-invalid', 'true');
-      field.focus();
-      return;
-    }
-    if (!web3formsKey) {
-      errorBox.textContent =
-        'Please email us directly at ask@fintaxtech.co.uk. Online message delivery is unavailable.';
-      return;
-    }
-
-    const data = Object.fromEntries(
-      Array.from(new FormData(form), ([name, value]) => [name, String(value).trim()]),
-    );
+    const data = new FormData(form);
+    const value = (name: string) => String(data.get(name) ?? '').trim();
+    submissionId ??= crypto.randomUUID();
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending…';
 
     try {
-      await sendWeb3Forms(data, web3formsKey);
+      await sendEnquiry(
+        {
+          type: 'contact',
+          name: value('name'),
+          email: value('email'),
+          phone: value('phone'),
+          service: value('service'),
+          message: value('message'),
+          website: value('website'),
+        },
+        submissionId,
+      );
       track('generate_lead');
       form.hidden = true;
       successBox.hidden = false;
@@ -135,64 +115,10 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
     }
   });
   submitBtn.disabled = false;
-
-  async function sendWeb3Forms(data: Record<string, string>, key: string) {
-    const res = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        access_key: key,
-        subject: `New enquiry from ${data.name} — ${data.service}`,
-        from_name: data.name,
-        ...data,
-      }),
-    });
-    const result = await res.json();
-    if (!res.ok || !result.success) throw new Error('Web3Forms error');
-  }
 </script>
 
 <style>
   #contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-5);
-    max-width: var(--reading);
-    margin-top: var(--space-6);
     padding-bottom: var(--space-8);
-  }
-  .form-row {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-  }
-  label {
-    font-weight: var(--weight-strong);
-    font-size: var(--small);
-  }
-  select {
-    width: 100%;
-    padding: var(--space-4);
-    border: 1px solid var(--control-border);
-    border-radius: var(--radius);
-    background: var(--surface);
-    color: var(--text);
-    font: inherit;
-    cursor: pointer;
-  }
-  #contact-form [aria-invalid='true'] {
-    border-color: var(--error);
-  }
-  #contact-form :global(.contact-field-error) {
-    margin: 0;
-    color: var(--error);
-    font-size: var(--small);
-  }
-  .cf-success {
-    max-width: var(--reading);
-    margin-block: var(--space-6) var(--space-8);
-    padding: var(--space-5);
-    border: 1px solid var(--success);
-    border-radius: var(--radius);
   }
 </style>

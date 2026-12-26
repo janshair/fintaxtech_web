@@ -270,7 +270,6 @@ for (const width of [320, 768, 1440]) {
     await page.setViewportSize({ width, height: 950 });
     await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.route(company.bookingURL, (route) => route.fulfill({ body: '' }));
 
     for (const path of representatives) {
       const local = serviceLocationFromPath(path)!;

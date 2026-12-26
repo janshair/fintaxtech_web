@@ -16,6 +16,8 @@ export default defineConfig({
     env: {
       SLACK_WEBHOOK: 'https://hooks.slack.com/services/TEST_ONLY',
       PUBLIC_SLACK_WEBHOOK: '',
+      // Never resolves: a test without its own mock cannot reach the real sheet or inbox.
+      PUBLIC_ENQUIRY_URL: 'https://enquiries.invalid/exec',
       BRIEF_MOCK_CALLS_FILE: resolve('test-results/slack-http-mock.jsonl'),
     },
     url: 'http://localhost:4323',

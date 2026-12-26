@@ -116,7 +116,6 @@ for (const width of [320, 375, 768, 1024, 1440]) {
     await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.route(company.bookingURL, (route) => route.fulfill({ body: '' }));
     await page.goto(websiteService.route);
     const project = page.getByRole('article', { name: featuredWork.name });
     const images = project.getByRole('img');

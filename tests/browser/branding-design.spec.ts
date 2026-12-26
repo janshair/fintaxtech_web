@@ -7,8 +7,8 @@ test('branding design image grid validates, preserves Back and review edits, and
 }, info) => {
   await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
   page.on('dialog', (dialog) => dialog.accept());
-  await page.route('https://api.web3forms.com/**', (route) =>
-    route.fulfill({ status: 200, body: '{"success":true}' }),
+  await page.route('https://enquiries.invalid/**', (route) =>
+    route.fulfill({ status: 200, body: '{"saved":true}' }),
   );
   await page.goto('/enquiry/?service=branding');
   await page.getByRole('button', { name: 'Begin', exact: true }).click();
