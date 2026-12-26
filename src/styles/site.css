@@ -693,6 +693,9 @@ legend {
   background: #fff;
   border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
 }
+.choice-illustrated img[src^='/images/logo-references/'] {
+  padding: var(--space-4);
+}
 .choice-title {
   display: flex;
   align-items: center;

@@ -39,7 +39,7 @@ test('branding design image grid validates, preserves Back and review edits, and
   await guidePage.close();
   await expect(heading).toHaveText('Choose desired design');
   await expect(page.locator('#active-question input:checked')).toHaveCount(0);
-  await expect(page.locator('#active-question input[type=radio]')).toHaveCount(19);
+  await expect(page.locator('#active-question input[type=checkbox]')).toHaveCount(19);
   await expect(page.locator('.choices-followup .choice')).toHaveCount(2);
   await expect
     .poll(() =>
@@ -53,6 +53,8 @@ test('branding design image grid validates, preserves Back and review edits, and
   await next();
   await expect(heading).toHaveText('Choose desired design');
   await expect(page.getByRole('alert')).not.toBeEmpty();
+  // The header wordmark fades on a loop, so hold it still for the contrast checks.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const width of [1280, 768, 320]) {
     await page.setViewportSize({ width, height: 900 });
     for (const theme of ['light', 'dark']) {
@@ -71,32 +73,28 @@ test('branding design image grid validates, preserves Back and review edits, and
       });
     }
   }
-  await page.getByLabel('Minimalism', { exact: true }).check();
-  await page.getByLabel('Minimalism', { exact: true }).focus();
-  await page.keyboard.press('ArrowRight');
-  await expect(page.getByLabel('Maximalism', { exact: true })).toBeChecked();
-  for (const style of [
-    'Flat design',
-    'Geometric',
-    'Retro / Vintage',
-    'Hand-drawn / Organic',
-    'Typographic',
-    'Illustrative / Mascot',
-    'Luxury / Elegant',
-    'Abstract',
-    'Not sure — help me choose',
-    'Other — share a reference later',
-  ]) {
-    await page.getByLabel(style, { exact: true }).check();
-    await expect(page.getByLabel(style, { exact: true })).toBeChecked();
-    await expect(page.locator('#active-question input[type=radio]:checked')).toHaveCount(1);
-  }
+  const checked = page.locator('#active-question input[type=checkbox]:checked');
+  const option = (name: string) => page.getByLabel(name, { exact: true });
+  await option('Minimalism').focus();
+  await page.keyboard.press('Space');
+  await expect(option('Minimalism')).toBeChecked();
+  for (const { style } of logoStyles) await option(style).check();
+  await expect(checked).toHaveCount(17);
+  await option('Not sure — help me choose').check();
+  await expect(checked).toHaveCount(1);
+  await option('Geometric').check();
+  await expect(option('Not sure — help me choose')).not.toBeChecked();
+  await option('Abstract').check();
+  await option('Abstract').uncheck();
+  await option('Other — share a reference later').check();
+  await expect(checked).toHaveCount(2);
   await expect(
-    page.locator('#active-question textarea, #active-question input:not([type=radio])'),
+    page.locator('#active-question textarea, #active-question input:not([type=checkbox])'),
   ).toHaveCount(0);
   await page.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(page.getByLabel('Logo', { exact: true })).toBeChecked();
   await next();
+  await expect(option('Geometric')).toBeChecked();
   await expect(page.getByLabel('Other — share a reference later', { exact: true })).toBeChecked();
   await next();
   await page.getByLabel('New business', { exact: true }).check();
@@ -119,8 +117,9 @@ test('branding design image grid validates, preserves Back and review edits, and
   await page.getByRole('button', { name: 'Edit: Choose desired design', exact: true }).click();
   await expect(page.getByLabel('Not sure — help me choose', { exact: true })).toBeChecked();
   await page.getByLabel('Retro / Vintage', { exact: true }).check();
+  await option('Typographic').check();
   await page.getByRole('button', { name: 'Review your requirements', exact: true }).click();
-  await expect(page.locator('#questionnaire')).toContainText('Retro / Vintage');
+  await expect(page.locator('#questionnaire')).toContainText('Retro / Vintage, Typographic');
   await page.getByRole('button', { name: 'Create PDF', exact: true }).click();
   await expect(heading).toHaveText('Your project enquiry PDF is ready');
   const downloading = page.waitForEvent('download');

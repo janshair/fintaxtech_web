@@ -42,14 +42,36 @@ it('keeps six focused sections and shares all nineteen design choices with the p
   expect(fieldOptions(field('designStyle'), state.answers)).toEqual(brandingDesignQuestion.options);
   expect(field('designStyle').examples).toBe(brandingDesignQuestion.examples);
   for (const option of brandingDesignQuestion.options!) {
-    state.answers.designStyle = option;
+    state.answers.designStyle = [option];
     expect(rules.validateField(field('designStyle'), state)).toBeUndefined();
     expect(formatLogoBrief(canonicalLogoSubmission(state))).toContain(
       `Desired design style:\n  ${option}`,
     );
   }
+  state.answers.designStyle = ['Minimalism', 'Geometric', 'Other — share a reference later'];
+  expect(rules.validateField(field('designStyle'), state)).toBeUndefined();
+  expect(formatLogoBrief(canonicalLogoSubmission(state))).toContain(
+    'Desired design style:\n  Minimalism; Geometric; Other — share a reference later',
+  );
+  state.answers.designStyle = ['Minimalism', 'Not sure — help me choose'];
+  expect(rules.validateField(field('designStyle'), state)).toBeTruthy();
   delete state.answers.designStyle;
   expect(rules.validateField(field('designStyle'), state)).toBeTruthy();
+});
+
+it('accepts several logo types but keeps recommendation and unsure answers on their own', () => {
+  const state = completeLogoBrief();
+  const format = field('format');
+  state.answers.format = ['Wordmark', 'Emblem/badge'];
+  expect(rules.validateField(format, state)).toBeUndefined();
+  for (const alone of ['Designer to recommend', 'Not sure']) {
+    state.answers.format = [alone];
+    expect(rules.validateField(format, state)).toBeUndefined();
+    state.answers.format = [alone, 'Wordmark'];
+    expect(rules.validateField(format, state)).toBeTruthy();
+  }
+  state.answers.format = [];
+  expect(rules.validateField(format, state)).toBeTruthy();
 });
 
 it('requires redesign problems only for redesign and removes obsolete identity fields and images', () => {
@@ -83,7 +105,7 @@ it('requires redesign problems only for redesign and removes obsolete identity f
 
 it('accepts deferred design and reference choices without requiring an upload or an Other field', () => {
   const state = completeLogoBrief();
-  state.answers.designStyle = 'Other — share a reference later';
+  state.answers.designStyle = ['Other — share a reference later'];
   state.answers.references = 'Share a reference later';
   expect(rules.invalidSection(state)).toBe(-1);
   const submission = canonicalLogoSubmission(state, date);
@@ -174,8 +196,8 @@ it('creates deterministic UTF-8 text, preserves explicit choices and omits inapp
     legal: 'STALE',
     future: 'Not sure',
     futureDetail: 'We may add repairs.',
-    format: 'Designer to recommend',
-    designStyle: 'Not sure — help me choose',
+    format: ['Wordmark', 'Symbol plus name'],
+    designStyle: ['Not sure — help me choose'],
     anything: 'Café & care\nKeep this exact sentence.',
     brandStory: '',
   });
@@ -186,7 +208,7 @@ it('creates deterministic UTF-8 text, preserves explicit choices and omits inapp
   for (const text of [
     'No tagline',
     'Not sure — help me choose',
-    'Designer to recommend',
+    'Preferred logo type:\n  Wordmark; Symbol plus name',
     'Café & care\n  Keep this exact sentence.',
     'Brand/name story:\n  Not provided',
   ])

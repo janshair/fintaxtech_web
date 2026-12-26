@@ -71,7 +71,7 @@ const baseQuestionSets = {
       {
         id: 'branding-2-2',
         label: 'Which logo structure suits the name?',
-        type: 'single',
+        type: 'multi',
         optional: false,
         stage: 2,
         options: [

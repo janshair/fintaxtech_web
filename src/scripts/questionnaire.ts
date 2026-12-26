@@ -299,9 +299,10 @@ function question() {
             chosen.push(option);
           } else chosen = chosen.filter((x) => x !== option);
           journey.answers[q.id] = chosen;
-          choices
-            .querySelectorAll<HTMLInputElement>('input')
-            .forEach((i) => (i.checked = chosen.includes(i.value)));
+          for (const group of [choices, otherChoices])
+            group
+              .querySelectorAll<HTMLInputElement>('input')
+              .forEach((i) => (i.checked = chosen.includes(i.value)));
         }
         journey.answers = pruneHiddenAnswers(journey);
         updateProgress();

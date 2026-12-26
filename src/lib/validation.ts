@@ -4,7 +4,7 @@ import { contactField } from './enquiry-contact';
 import type { Answer, Answers, Question } from './types';
 import { quizCopy as c } from '../content/questionnaire';
 export function exclusive(value: string) {
-  return /^(none|not sure|unsure|undecided|open to recommendation|no identity|no assets|nothing specific)$/i.test(
+  return /^(none|not sure(?: — help me choose)?|unsure|undecided|open to recommendation|no identity|no assets|nothing specific)$/i.test(
     value,
   );
 }

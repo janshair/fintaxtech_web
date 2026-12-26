@@ -127,7 +127,7 @@ test('shortened sections, exact name, Other, maximum and shared design cards pre
   await advanceTo(page, sectionIndex('designStyle'));
   const designs = page.locator('#field-designStyle');
   await expect(designs.locator('.choice-illustrated img')).toHaveCount(17);
-  await expect(designs.locator('input[type=radio]')).toHaveCount(19);
+  await expect(designs.locator('input[type=checkbox]')).toHaveCount(19);
   await expect(designs.locator('.choice-credit')).toHaveCount(17);
   expect(
     await designs
@@ -149,9 +149,14 @@ test('shortened sections, exact name, Other, maximum and shared design cards pre
         ),
     )
     .toBe(true);
+  await designs.getByLabel('Minimalism', { exact: true }).check();
+  await designs.getByLabel('Geometric', { exact: true }).check();
+  await expect(designs.locator('input:checked')).toHaveCount(2);
   await designs.getByLabel('Not sure — help me choose', { exact: true }).check();
+  await expect(designs.locator('input:checked')).toHaveCount(1);
   await designs.getByLabel('Other — share a reference later', { exact: true }).check();
-  await expect(designs.locator('input:not([type=radio]), textarea')).toHaveCount(0);
+  await expect(designs.getByLabel('Not sure — help me choose', { exact: true })).not.toBeChecked();
+  await expect(designs.locator('input:not([type=checkbox]), textarea')).toHaveCount(0);
   await page.getByRole('button', { name: 'Back', exact: true }).click();
   await expect(page.locator('#field-personality input:checked')).toHaveCount(5);
   await page.getByRole('button', { name: 'Next', exact: true }).click();
@@ -172,7 +177,16 @@ test('shortened sections, exact name, Other, maximum and shared design cards pre
   await expect(ideas).toHaveValue('Explore a circular symbol based on the initials.');
   await expect(priority.locator('input')).toHaveCount(4);
   await expect(priority.locator('input:checked')).toHaveCount(0);
-  await page.getByLabel('Designer to recommend', { exact: true }).check();
+  const types = page.locator('#field-format');
+  await types.getByLabel('Wordmark', { exact: true }).check();
+  await types.getByLabel('Monogram/initials', { exact: true }).check();
+  await expect(types.locator('input:checked')).toHaveCount(2);
+  await types.getByLabel('Designer to recommend', { exact: true }).check();
+  await expect(types.locator('input:checked')).toHaveCount(1);
+  await types.getByLabel('Wordmark', { exact: true }).check();
+  await types.getByLabel('Symbol plus name', { exact: true }).check();
+  await expect(types.getByLabel('Designer to recommend', { exact: true })).not.toBeChecked();
+  await expect(types.locator('input:checked')).toHaveCount(2);
   await page.getByRole('button', { name: 'Next', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('Complete');
   await priority
@@ -186,6 +200,8 @@ test('shortened sections, exact name, Other, maximum and shared design cards pre
   await priority.getByLabel('Please explore it in at least one concept', { exact: true }).check();
   await page.locator('#avoidSymbols').fill('No sharp angles or bright gradients.');
   await expect(page.locator('#field-avoid')).toHaveCount(0);
+  // The header wordmark fades on a loop, so hold it still for the contrast checks.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const width of [1280, 320]) {
     await page.setViewportSize({ width, height: 900 });
     for (const theme of ['light', 'dark']) {
@@ -203,7 +219,9 @@ test('shortened sections, exact name, Other, maximum and shared design cards pre
   await advanceTo(page, sectionIndex('anything'));
   await fillSection(page, sectionIndex('anything'));
   await page.getByRole('button', { name: 'Review brief', exact: true }).click();
-  await expect(page.locator('.brief-review')).toContainText('Retro / Vintage');
+  await expect(page.locator('.brief-review')).toContainText(
+    /Other — share a reference later[;,] Retro \/ Vintage/,
+  );
   await expect(page.locator('.brief-review')).toContainText('No sharp angles or bright gradients.');
   await expect(page.locator('.brief-review')).not.toContainText('Brand voice');
   await expect(page.locator('.brief-review')).not.toContainText('Future services?');
@@ -296,6 +314,7 @@ test('review and local PDF preserve privacy, render on mobile, and clear on refr
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: info.outputPath('review-mobile-light.png'), fullPage: true });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   const downloading = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
@@ -562,6 +581,7 @@ test('ZIP download preserves original attachments through replacement, removal a
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     await page.screenshot({ path: info.outputPath(`zip-review-${theme}.png`), fullPage: true });
   }

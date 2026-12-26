@@ -208,7 +208,7 @@ it.each(['branding', 'websites', 'mobile-apps', 'ai-automation'] as const)(
             }
           : service === 'branding'
             ? {
-                'branding-1-design': 'Other — share a reference later',
+                'branding-1-design': ['Minimalism', 'Other — share a reference later'],
                 'branding-1-1': 'STALE PROJECT TYPE',
               }
             : {},
@@ -244,7 +244,9 @@ it.each(['branding', 'websites', 'mobile-apps', 'ai-automation'] as const)(
       expect(printed).toContain(row.value);
     }
     if (service === 'branding') {
-      expect(printed).toContain('Choose desired design\nOther — share a reference later');
+      expect(printed).toContain(
+        'Choose desired design\nMinimalism, Other — share a reference later',
+      );
       expect(printed).not.toContain('STALE PROJECT TYPE');
       expect(printed).not.toContain('What do you need?');
     }

@@ -205,15 +205,17 @@ export const logoBriefSections: BriefSection[] = [
       {
         id: 'designStyle',
         label: 'Choose desired design',
-        type: 'single',
+        type: 'multi',
+        exclusive: ['Not sure — help me choose'],
         options: brandingDesignQuestion.options,
         examples: brandingDesignQuestion.examples,
-        help: 'Choose the look closest to your taste. These existing designs are visual references to discuss with your designer. You can also ask us to help you choose or share a reference later.',
+        help: 'Choose one or more looks you like. These existing logos are visual references to discuss with your designer. You can also ask us to help you choose or share a reference later.',
       },
       {
         id: 'format',
         label: 'Preferred logo type',
-        type: 'single',
+        type: 'multi',
+        exclusive: ['Designer to recommend', 'Not sure'],
         options: [
           'Designer to recommend',
           'Wordmark',
@@ -223,7 +225,7 @@ export const logoBriefSections: BriefSection[] = [
           'Not sure',
         ],
         examples: formatExamples,
-        help: 'These original examples illustrate formats, not proposed designs for your business.',
+        help: 'Choose one or more. “Designer to recommend” and “Not sure” cannot be combined with other answers. These original examples illustrate formats, not proposed designs for your business.',
       },
       {
         id: 'welcomeIdeas',
