@@ -16,6 +16,10 @@ const redirectDestinations = {
   '/services.html': '/services/',
   '/contact.html': '/start/',
   '/services/prompt-services/': '/services/ai-automation/',
+  '/blog/ai-tool-ownership-handover-and-documentation/':
+    '/blog/who-owns-an-ai-tool-after-it-is-built/',
+  '/blog/making-tax-digital-receipts-and-invoices/':
+    '/blog/making-tax-digital-paperwork-receipts-invoices/',
 };
 async function files(dir) {
   return (
@@ -183,7 +187,7 @@ for (const file of (await files('dist')).filter((f) => f.endsWith('.html'))) {
   } else {
     assert(!posting, `${path}: JobPosting belongs only on a job detail page`);
   }
-  if (/^\/blog\/[^/]+\/$/.test(path)) {
+  if (/^\/blog\/[^/]+\/$/.test(path) && !redirectDestinations[path]) {
     const article = graph.find((n) => n['@type'] === 'BlogPosting');
     assert(article, `${path}: missing BlogPosting`);
     assert(!noindex, path);
@@ -290,7 +294,7 @@ assert.deepEqual(
   'Careers listing must match generated detail pages',
 );
 const articleURLs = rows
-  .filter((row) => /^\/blog\/[^/]+\/$/.test(row.path))
+  .filter((row) => /^\/blog\/[^/]+\/$/.test(row.path) && !redirectDestinations[row.path])
   .map((row) => row.canonical)
   .sort();
 const feed = await readFile('dist/rss.xml', 'utf8');

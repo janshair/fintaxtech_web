@@ -51,6 +51,7 @@ import {
 } from './services';
 import { booking, company, contactRedirect, ui } from './site';
 import { showcase, showcaseIndex, workRedirects } from '../data/showcase';
+import { blogRedirects } from '../data/blog-redirects';
 import { featuredWork } from './work';
 import { unsubscribePage } from '../lib/unsubscribe';
 export const seoCopy = {
@@ -245,6 +246,19 @@ export const seoPages: Record<string, PageSEO> = {
   // /showcase/ and /selected-work/ moved to /work/; the old addresses are redirect pages.
   ...Object.fromEntries(
     workRedirects.map((r) => [
+      r.route,
+      {
+        title: r.title,
+        description: r.message,
+        canonical: r.destination,
+        noindex: true,
+        nofollow: true,
+      },
+    ]),
+  ),
+  // Blog articles whose address changed; the old addresses are redirect pages.
+  ...Object.fromEntries(
+    blogRedirects.map((r) => [
       r.route,
       {
         title: r.title,

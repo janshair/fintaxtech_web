@@ -1,0 +1,19 @@
+---
+// Old address of a blog article. Keeps search results and old links working.
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import StaticRedirect from '../../components/StaticRedirect.astro';
+import { blogRedirects } from '../../data/blog-redirects';
+const r = blogRedirects.find(
+  (item) => item.route === '/blog/making-tax-digital-receipts-and-invoices/',
+)!;
+---
+
+<SiteLayout title={r.title}>
+  <StaticRedirect
+    title={r.title}
+    message={r.message}
+    destination={r.destination}
+    label={r.label}
+    id="blog-redirect-link"
+  />
+</SiteLayout>
