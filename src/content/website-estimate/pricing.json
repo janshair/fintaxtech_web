@@ -8,7 +8,7 @@
   "minorUnitsPerMajor": 100,
   "source": "User-supplied approved specification, sections 1–14, 30 October 2026",
   "sourceNotes": [
-    "The approved original Service Prices Question 7 includes up to five standard informational pages in the Shopify package; store system screens are additional included templates, not extra informational pages.",
+    "The approved original Service Prices Question 7 includes up to five standard informational pages in the e-commerce package; store system screens are additional included templates, not extra informational pages.",
     "The final supplied specification supersedes earlier submission, email, branding-screen and minor-refresh proposals."
   ],
   "publication": {
@@ -93,11 +93,11 @@
       }
     },
     "shopify": {
-      "label": "Shopify E-commerce",
+      "label": "E-commerce Website",
       "kind": "fixed",
       "amountMinor": 299900,
       "billing": "one_time",
-      "platform": "Shopify",
+      "platform": "FinTaxTech build",
       "standardPageAllowance": 5,
       "initialProductAllowance": 20,
       "includedCapabilities": [
@@ -136,7 +136,7 @@
       }
     },
     "custom_web_app": {
-      "label": "Custom Web Application",
+      "label": "3D and Custom Web Application",
       "kind": "manual",
       "amountMinor": null,
       "billing": "one_time",
@@ -726,18 +726,23 @@
       ]
     },
     "shopify_care": {
-      "label": "Shopify Store Care",
+      "label": "Store Care",
       "amountMinor": 14900,
       "billing": "monthly",
       "allowedPackages": ["shopify"],
       "minorUpdateMinutes": 60,
       "includes": [
         "Store monitoring",
-        "Theme and app compatibility checks",
+        "Compatibility checks",
         "Technical assistance",
         "Up to 60 minutes of minor store updates monthly"
       ],
-      "excludes": ["Shopify subscription", "Paid apps", "Transaction fees", "Domain registration"]
+      "excludes": [
+        "Store hosting",
+        "Paid third-party services",
+        "Transaction fees",
+        "Domain registration"
+      ]
     }
   },
   "calculationContract": {
@@ -957,7 +962,7 @@
     },
     {
       "id": "hosting_bundles",
-      "resolution": "Choose exactly one optional plan. Care/Care Plus already includes compatible hosting; no extra £19 hosting line. Shopify subscription provides store hosting."
+      "resolution": "Choose exactly one optional plan. Care/Care Plus already includes compatible hosting; no extra £19 hosting line. Store hosting is arranged and quoted separately."
     },
     {
       "id": "defect_maintenance",
@@ -974,8 +979,8 @@
     "complex": "Complex products need assessment even if they fall within the first 20 listings.",
     "selfManaged": "Customer-added products after handover do not incur FinTaxTech setup fees.",
     "excludedProviderCosts": [
-      "Shopify subscription",
-      "Paid themes and apps",
+      "Store hosting",
+      "Paid third-party services",
       "Payment processing fees",
       "Domain registration"
     ],
@@ -1010,7 +1015,7 @@
       "Placement of ready-to-use customer-supplied content",
       "Up to 10 standard redirects for a rebuild where technically supported"
     ],
-    "hostingMigration": "£149 only for actually moving an existing compatible website/service, not launching the new build. Shopify platform migration is reviewed.",
+    "hostingMigration": "£149 only for actually moving an existing compatible website/service, not launching the new build. Store migration is reviewed.",
     "standaloneDns": "£99 catalogue rate retained but hidden in this complete-build journey, because standard domain connection is included.",
     "reviewChecks": [
       "Ownership and access",
@@ -1127,7 +1132,6 @@
       "Paid hosting/platform services",
       "Ongoing maintenance",
       "Paid tools/themes/plugins",
-      "Shopify subscription",
       "Transaction fees",
       "Translation",
       "Specialist professional review"
@@ -1987,7 +1991,7 @@
     },
     {
       "id": "example_09",
-      "name": "Shopify 20 included plus 3 simple and 2 variable; Store Care",
+      "name": "E-commerce 20 included plus 3 simple and 2 variable; Store Care",
       "input": {
         "packageId": "shopify",
         "customAppBrief": "",
@@ -2107,7 +2111,7 @@
     },
     {
       "id": "example_10",
-      "name": "Shopify has no duplicate CMS or standard checkout fee",
+      "name": "E-commerce has no duplicate CMS or standard checkout fee",
       "input": {
         "packageId": "shopify",
         "customAppBrief": "",
@@ -2232,7 +2236,7 @@
     },
     {
       "id": "example_11",
-      "name": "Shopify checkout screen does not consume a page",
+      "name": "E-commerce checkout screen does not consume a page",
       "input": {
         "packageId": "shopify",
         "customAppBrief": "",
@@ -2357,7 +2361,7 @@
     },
     {
       "id": "example_12",
-      "name": "Reject static hosting plan for Shopify",
+      "name": "Reject static hosting plan for e-commerce",
       "input": {
         "packageId": "shopify",
         "customAppBrief": "",
@@ -2482,7 +2486,7 @@
     },
     {
       "id": "example_13",
-      "name": "Reject Shopify-only support for Business",
+      "name": "Reject store-only support for Business",
       "input": {
         "packageId": "business",
         "customAppBrief": "",

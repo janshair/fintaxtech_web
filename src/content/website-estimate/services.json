@@ -32,7 +32,7 @@
       "true": "Boolean true"
     },
     "combination": "all: every child condition; any: at least one; not: negate one condition. Missing values never satisfy conditions except explicit missing-validation rules.",
-    "hiddenAnswers": "Preserve inactive answers locally so returning to a choice restores them, but exclude all inactive branches from pricing and PDF. Reject incompatible imported selections; never silently price hidden Shopify options.",
+    "hiddenAnswers": "Preserve inactive answers locally so returning to a choice restores them, but exclude all inactive branches from pricing and PDF. Reject incompatible imported selections; never silently price hidden e-commerce options.",
     "defaults": "Apply only on first entry or explicit reset; never overwrite an existing answer."
   },
   "packageOptions": [
@@ -62,15 +62,15 @@
     },
     {
       "id": "shopify",
-      "label": "Shopify E-commerce",
+      "label": "E-commerce Website",
       "priceRef": "packages.shopify",
-      "summary": "A Shopify store with twenty initial product listings and up to five informational pages."
+      "summary": "An online shop we design and build, with twenty initial product listings and up to five informational pages."
     },
     {
       "id": "custom_web_app",
-      "label": "Custom Web Application",
+      "label": "3D and Custom Web Application",
       "priceRef": "packages.custom_web_app",
-      "summary": "A bespoke portal, platform or application requiring a technical quotation."
+      "summary": "A 3D website or a bespoke portal, platform or application requiring a technical quotation."
     }
   ],
   "capabilityLabels": {
@@ -95,8 +95,8 @@
     "case_studies": "Case studies and portfolios using standard layouts",
     "analytics": "Basic analytics and search performance setup",
     "cms_handover": "CMS handover",
-    "shopify_admin": "Shopify Admin for product, inventory and order management",
-    "storefront": "Shopify storefront",
+    "shopify_admin": "Store admin for product, inventory and order management",
+    "storefront": "Online storefront",
     "product_templates": "Standard product and catalogue layouts",
     "cart_checkout": "Basket and checkout",
     "standard_gateway": "One standard payment gateway",
@@ -710,7 +710,7 @@
         },
         {
           "id": "shopify",
-          "label": "Initial Shopify product setup",
+          "label": "Initial product setup",
           "type": "shopify_products",
           "required": true,
           "visibleWhen": {
@@ -992,7 +992,7 @@
             },
             {
               "id": "shopify_care",
-              "label": "Shopify Store Care",
+              "label": "Store Care",
               "priceRef": "monthlyPlans.shopify_care",
               "visibleWhen": {
                 "field": "packageId",
@@ -1001,7 +1001,7 @@
               }
             }
           ],
-          "help": "Choose one plan. Shopify hosting is billed directly by Shopify. Other compatible hosting can be arranged separately."
+          "help": "Choose one plan. Store hosting is not included in the package or Store Care, and is quoted separately. Other compatible hosting can also be arranged."
         },
         {
           "id": "support.additionalNeeds",
@@ -1011,7 +1011,7 @@
           "reviewPriceRef": "items.support_review"
         }
       ],
-      "policyCopy": "Care Plus and Shopify Store Care include up to 60 minutes of qualifying minor updates monthly. Hosting Essentials and Website Care include no discretionary content-update hours. Extra work is estimated and agreed before work or charges. Warranty defects and maintenance already covered by your plan are not charged again.",
+      "policyCopy": "Care Plus and Store Care include up to 60 minutes of qualifying minor updates monthly. Hosting Essentials and Website Care include no discretionary content-update hours. Extra work is estimated and agreed before work or charges. Warranty defects and maintenance already covered by your plan are not charged again.",
       "policyRef": "pricing.json#supportRules"
     },
     {

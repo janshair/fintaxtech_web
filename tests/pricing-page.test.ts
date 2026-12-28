@@ -21,8 +21,8 @@ describe('pricing page packages', () => {
       'Single Landing Page': 699,
       'Business Website': 999,
       'Corporate Website': 1999,
-      'Shopify E-commerce': 2999,
-      'Custom Web Application': undefined,
+      'E-commerce Website': 2999,
+      '3D and Custom Web Application': undefined,
     });
     expect(prices('branding')).toEqual({
       'Design Set': 180,

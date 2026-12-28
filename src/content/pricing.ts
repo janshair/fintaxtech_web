@@ -213,18 +213,20 @@ export const pricingGroups: PricingGroup[] = [
       {
         name: websiteCatalogue.packages.shopify.label,
         price: web('shopify'),
-        summary: 'An online shop on Shopify, ready to take orders.',
+        summary: 'An online shop we design and build for you, ready to take orders.',
         includes: [
           `Storefront with up to ${websiteCatalogue.packages.shopify.initialProductAllowance} products loaded`,
           'Basket, checkout and one standard payment gateway',
           'Shipping, tax, inventory and order setup',
+          'Essential SEO, AEO and GEO',
           'Store training and handover',
           weeks('shopify'),
         ],
       },
       {
         name: websiteCatalogue.packages.custom_web_app.label,
-        summary: 'Accounts, dashboards, booking engines and other custom software.',
+        summary:
+          'Interactive 3D websites, accounts, dashboards, booking engines and other custom software.',
         includes: [
           'Scoped around your process and users',
           'Back end, database and integrations',
