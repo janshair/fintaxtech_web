@@ -521,8 +521,8 @@ export const times = [
 export const photographyDemo = {
   id: 'photography-25',
   route: '/templates/website/3d/photography-25/',
-  name: 'One for Luck',
-  monogram: 'OL',
+  name: 'Shoot by Inse',
+  monogram: 'SI',
   area: 'Stirling',
   // Calls, WhatsApp and email reach FinTaxTech.
   phone: { display: '07442 906018', tel: '07442906018', international: '447442906018' },

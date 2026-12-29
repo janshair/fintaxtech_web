@@ -1,6 +1,6 @@
-# Credits: photography-25 (One for Luck)
+# Credits: photography-25 (Shoot by Inse)
 
-One for Luck is a fictional business. The photos are samples, not its work.
+Shoot by Inse is a fictional business. The photos are samples, not its work.
 
 ## Photos
 

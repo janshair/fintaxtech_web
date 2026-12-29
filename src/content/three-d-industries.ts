@@ -240,7 +240,7 @@ const industries: Record<string, IndustryCopy> = {
       'Plan a FinTaxTech photographer website with a 3D camera visitors can play with, a portfolio grouped by shoot, and a booking that asks the right questions first.',
     intro:
       'FinTaxTech can build a photographer’s website that shows your work by kind of shoot, lets clients try a look before they choose it and takes the booking without a week of emails.',
-    demo: 'One for Luck puts one camera on a plinth. Visitors open the aperture, swap the lens for each kind of shoot, see inside a lens, regrade a sample photo in four looks and finish with a contact sheet for a sample booking.',
+    demo: 'Shoot by Inse puts one camera on a plinth. Visitors open the aperture, swap the lens for each kind of shoot, see inside a lens, regrade a sample photo in four looks and finish with a contact sheet for a sample booking.',
     question: 'What should a photographer’s website ask before a shoot?',
     answer:
       'Ask what kind of shoot it is, where it will happen, how many people or items there are and what look the client likes. For weddings, ask the date, the type of venue and how much of the day to cover. That is enough to say yes and plan the light. Save the shot list for a conversation.',

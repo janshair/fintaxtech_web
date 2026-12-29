@@ -47,7 +47,7 @@ test('books a sample shoot, then the same again after a reload', async ({ page }
     'Demo: nothing is booked.',
   ])
     await expect(sheet(page)).toContainText(text);
-  await expect(page.locator('body')).not.toContainText(/One for Luck|Stirling/);
+  await expect(page.locator('body')).not.toContainText(/Shoot by Inse|Stirling/);
 
   await page.reload();
   const welcome = page.locator('[data-welcome]');

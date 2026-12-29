@@ -1,7 +1,7 @@
 import type { TemplateBriefSchema } from './index';
 import { rowValues, sampleChoice, whenOwn } from './shared';
 
-// photography-25 (One for Luck, 3D). Content mirrors
+// photography-25 (Shoot by Inse, 3D). Content mirrors
 // src/content/photography-demo.ts: the eight kinds of shoot, each with a name
 // and one plain line. The lens the 3D camera wears for each one stays the same.
 export const photography25: TemplateBriefSchema = {
