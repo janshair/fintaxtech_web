@@ -59,7 +59,7 @@ describe('service location pages', () => {
         const audience =
           location.areaType === 'City'
             ? `${location.name} Businesses`
-            : `Businesses Across ${location.name}`;
+            : `Businesses Across ${location.inText}`;
         expect(page.searchTitle).toBe(
           targetHeadings[path] ?? `${subjects[service]} for ${audience}`,
         );
@@ -69,7 +69,7 @@ describe('service location pages', () => {
         }[service as string];
         expect(page.heading).toBe(targetHeadings[path] ?? heading ?? page.searchTitle);
         expect(page.intro).toMatch(/deliver projects remotely/);
-        expect(page.description).toContain(location.name);
+        expect(page.description).toContain(location.inText);
         expect(seoPages[path].title).toBe(page.searchTitle);
         expect(canonicalURL(`${path}?utm_source=test`)).toBe(company.url + path);
       }

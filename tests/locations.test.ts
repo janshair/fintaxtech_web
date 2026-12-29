@@ -105,7 +105,7 @@ describe('static location pages', () => {
         expect(location.office).toBeUndefined();
         if (location.slug !== 'scotland') {
           expect(location.availability).toContain('based in Dundee');
-          expect(location.availability).toContain(`do not have an office in ${location.name}`);
+          expect(location.availability).toContain(`do not have an office in ${location.inText}`);
         }
       }
     }

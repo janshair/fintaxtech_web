@@ -1,6 +1,7 @@
 import type { ServiceId } from '../lib/types';
 import { homeCountry, locationAliases, locations, type LocationPage } from './locations';
 import { metoni } from './metoni';
+import { overseasEvidence } from './overseas-locations';
 import { safos } from './safos';
 import { automationService, brandingService, mobileAppService, seoService, websiteService } from './services';
 import { featuredWork } from './work';
@@ -53,13 +54,13 @@ export const localServiceLinks = {
   },
 };
 
-interface LocalEvidence {
+export interface LocalEvidence {
   title: string;
   pageHeading?: string;
   paragraphs: string[];
   links: { href: string; label: string }[];
   questions?: { question: string; answer: string }[];
-  description: string;
+  description?: string;
   indexingReason?: string;
 }
 
@@ -479,16 +480,17 @@ function localIntroduction(location: LocationPage) {
   if (location.slug === 'scotland') {
     return 'From our base in Dundee, we deliver projects remotely for businesses across Scotland.';
   }
-  const preposition = location.areaType === 'AdministrativeArea' ? 'across' : 'in';
-  return `We are based in Dundee, Scotland, and deliver projects remotely for businesses ${preposition} ${location.name}.`;
+  const preposition = location.areaType === 'City' ? 'in' : 'across';
+  return `We are based in Dundee, Scotland, and deliver projects remotely for businesses ${preposition} ${location.inText}.`;
 }
 
 export function createServiceLocationPage(service: ServiceId, location: LocationPage) {
   const audience =
     location.areaType === 'City'
       ? `${location.name} Businesses`
-      : `Businesses Across ${location.name}`;
-  const evidence = localEvidence[service]?.[location.slug];
+      : `Businesses Across ${location.inText}`;
+  const evidence: LocalEvidence | undefined =
+    localEvidence[service]?.[location.slug] ?? overseasEvidence(service, location.slug);
   const heading = evidence?.pageHeading ?? servicePages[service].headingFor(audience);
   const delivery =
     location.country === homeCountry
@@ -503,7 +505,7 @@ export function createServiceLocationPage(service: ServiceId, location: Location
     intro: localIntroduction(location),
     description:
       evidence?.description ??
-      `${serviceHeadings[service]} for businesses in ${location.name}. ${delivery}`,
+      `${serviceHeadings[service]} for businesses in ${location.inText}. ${delivery}`,
     evidence,
   };
 }

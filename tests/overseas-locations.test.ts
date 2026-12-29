@@ -1,0 +1,77 @@
+import { existsSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { createLocation, homeCountry, locations } from '../src/content/locations';
+import {
+  overseasEvidence,
+  overseasPlaces,
+  overseasSeeds,
+} from '../src/content/overseas-locations';
+import { seoPages } from '../src/content/seo';
+import { createServiceLocationPage, servicePages } from '../src/content/service-locations';
+import { callTimes } from '../src/lib/call-times';
+import type { ServiceId } from '../src/lib/types';
+
+const serviceIds = Object.keys(servicePages) as ServiceId[];
+const places = overseasSeeds.map(createLocation);
+
+describe('wording for places outside the UK', () => {
+  it('gives every place its own address, outside the UK and clear of the UK list', () => {
+    expect(new Set(places.map(({ slug }) => slug)).size).toBe(places.length);
+    for (const { slug, country } of places) {
+      expect(country).not.toBe(homeCountry);
+      expect(locations.some((l) => l.country === homeCountry && l.slug === slug), slug).toBe(false);
+    }
+  });
+
+  it('writes a title and paragraphs for every service that no other page repeats', () => {
+    const copy = places.flatMap((place) =>
+      serviceIds.flatMap((service) => {
+        const page = createServiceLocationPage(service, place);
+        const evidence = overseasEvidence(service, place.slug)!;
+        expect(page.evidence).toEqual(evidence);
+        expect(evidence.paragraphs, page.path).toHaveLength(2);
+        return [evidence.title, ...evidence.paragraphs];
+      }),
+    );
+    copy.push(...places.map((place) => place.paragraphs[0]));
+    expect(new Set(copy).size).toBe(copy.length);
+  });
+
+  it('links only to pages that exist, and quotes no figures or local presence', () => {
+    for (const place of places) {
+      expect(place.faqs).toHaveLength(3);
+      expect(place.availability).toContain(`do not have an office in ${place.inText}`);
+      for (const service of serviceIds) {
+        const { title, paragraphs, links, questions } = overseasEvidence(service, place.slug)!;
+        for (const { href } of links) {
+          const path = href.split('#')[0];
+          const article = /^\/blog\/(.+)\/$/.exec(path)?.[1];
+          if (article) expect(existsSync(`src/content/blog/${article}.md`), href).toBe(true);
+          else expect(seoPages, href).toHaveProperty([path]);
+        }
+        const text = [title, ...paragraphs, ...questions!.map((q) => q.answer)].join(' ');
+        expect(text).not.toMatch(/[£$€]|our (?:local )?(?:office|team|clients?) in|guarantee/i);
+        expect(text).toContain('pounds sterling');
+      }
+    }
+  });
+
+  it('offers dollar estimates to American readers only', () => {
+    for (const { seed, dollarEstimates } of overseasPlaces)
+      expect(Boolean(dollarEstimates), seed.name).toBe(seed.country === 'United States');
+  });
+
+  it('converts our office hours, by season where the difference changes', () => {
+    const uk = 'We work Monday to Friday, 9am to 6pm UK time.';
+    expect(callTimes([['Dublin', 'Europe/Dublin']])).toBe(uk);
+    expect(
+      callTimes([
+        ['New York', 'America/New_York'],
+        ['Chicago', 'America/Chicago'],
+      ]),
+    ).toBe(`${uk} In New York, that is 4am to 1pm. In Chicago, that is 3am to midday.`);
+    expect(callTimes([['Sydney', 'Australia/Sydney']])).toBe(
+      `${uk} In Sydney, that is 8pm to 5am in January and 6pm to 3am in July.`,
+    );
+  });
+});

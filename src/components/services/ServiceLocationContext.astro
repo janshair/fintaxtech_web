@@ -42,7 +42,7 @@ const main = servicePages[service];
 }
 <nav class="container service-area-links" aria-label="Service and area links">
   <a class="text-link" href={main.route}>{main.name} overview</a>
-  <a class="text-link" href={`/locations/${location.slug}/`}>All services for {location.name}</a>
+  <a class="text-link" href={`/locations/${location.slug}/`}>All services for {location.inText}</a>
 </nav>
 
 <style>
