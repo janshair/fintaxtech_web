@@ -3,7 +3,13 @@ import { homeCountry, locationAliases, locations, type LocationPage } from './lo
 import { metoni } from './metoni';
 import { overseasEvidence } from './overseas-locations';
 import { safos } from './safos';
-import { automationService, brandingService, mobileAppService, seoService, websiteService } from './services';
+import {
+  automationService,
+  brandingService,
+  mobileAppService,
+  seoService,
+  websiteService,
+} from './services';
 import { featuredWork } from './work';
 
 export const servicePages = {
@@ -76,7 +82,10 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
       ],
       links: [
         { href: featuredWork.route, label: 'See the Ask Appliance Repairs website project' },
-        { href: '/templates/website/motion/', label: 'Try animated websites for service businesses' },
+        {
+          href: '/templates/website/motion/',
+          label: 'Try animated websites for service businesses',
+        },
         { href: '/templates/website/3d/', label: 'Explore interactive 3D website templates' },
         { href: '/estimate/website/', label: 'Get an indicative website estimate' },
         { href: '/pricing/#websites', label: 'Compare website packages' },
@@ -155,7 +164,8 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
             'Usually not. One clear page listing the towns and areas you serve is enough for many businesses. Add a page for a particular place when you have something useful to say about it, such as work you have done there, different opening hours or a separate branch.',
         },
         {
-          question: 'Can my website show different delivery or travel terms for the Highlands and Islands?',
+          question:
+            'Can my website show different delivery or travel terms for the Highlands and Islands?',
           answer:
             'Yes. We built a postcode checker for Ask Appliance Repairs that tells visitors whether the business covers their area. A similar check could show a customer in Shetland, Orkney or the Western Isles your delivery times, travel charge or visiting days before they order or get in touch. You decide the areas and terms.',
         },
@@ -183,7 +193,10 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
         { href: metoni.route, label: 'Explore Metoni and its offline workflow' },
         { href: safos.route, label: 'Explore Safos and its invoice workflow' },
         { href: '/estimate/mobile/', label: 'Get an indicative mobile app development estimate' },
-        { href: '/blog/mobile-app-requirements-checklist/', label: 'Prepare your app development requirements' },
+        {
+          href: '/blog/mobile-app-requirements-checklist/',
+          label: 'Prepare your app development requirements',
+        },
       ],
       questions: [
         {
@@ -218,8 +231,14 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
         { href: metoni.route, label: 'See how Metoni logs workouts offline' },
         { href: safos.route, label: 'See how Safos creates branded invoices' },
         { href: '/estimate/mobile/', label: 'Get an indicative mobile app development estimate' },
-        { href: '/blog/why-mobile-app-quotes-vary/', label: 'What affects mobile app development costs?' },
-        { href: '/blog/how-to-choose-an-app-development-agency/', label: 'How to choose an app developer' },
+        {
+          href: '/blog/why-mobile-app-quotes-vary/',
+          label: 'What affects mobile app development costs?',
+        },
+        {
+          href: '/blog/how-to-choose-an-app-development-agency/',
+          label: 'How to choose an app developer',
+        },
       ],
       questions: [
         {
@@ -259,7 +278,10 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
         'For a published example of our work, see how we turned job photos and reviews into repair articles for Ask Appliance Repairs in London and Surrey.',
       ],
       links: [
-        { href: '/templates/ai-automation/construction-trades/', label: 'Explore the site notes example' },
+        {
+          href: '/templates/ai-automation/construction-trades/',
+          label: 'Explore the site notes example',
+        },
         {
           href: `${featuredWork.route}#ask-appliance-automation`,
           label: 'See the Ask Appliance Repairs workflow',
@@ -332,10 +354,16 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
         'Explore the logo and brand guidelines we created for Ask Appliance Repairs, a client working in London and Surrey. The identity uses consistent colours and typography across business materials and its website. Dundee businesses can compare logo styles in our gallery and prepare a brief around their own audience, message and practical requirements.',
       ],
       links: [
-        { href: `${featuredWork.route}#ask-appliance-brand`, label: 'See a published logo and brand identity project' },
+        {
+          href: `${featuredWork.route}#ask-appliance-brand`,
+          label: 'See a published logo and brand identity project',
+        },
         { href: '/templates/branding/logo/', label: 'Compare logo design styles' },
         { href: '/estimate/branding/', label: 'Get an indicative logo and branding estimate' },
-        { href: '/blog/how-to-write-a-logo-design-brief/', label: 'Prepare your logo design brief' },
+        {
+          href: '/blog/how-to-write-a-logo-design-brief/',
+          label: 'Prepare your logo design brief',
+        },
       ],
       questions: [
         {
@@ -406,7 +434,10 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
       ],
       links: [
         { href: '/pricing/#seo', label: 'Compare SEO packages' },
-        { href: '/blog/google-business-profile-setup-guide/', label: 'Set up a Google Business Profile' },
+        {
+          href: '/blog/google-business-profile-setup-guide/',
+          label: 'Set up a Google Business Profile',
+        },
       ],
       description:
         'Local SEO services for Bournemouth businesses. FinTaxTech works remotely from Dundee on search audits, website content and Google Business Profiles.',
@@ -486,9 +517,11 @@ function localIntroduction(location: LocationPage) {
 
 export function createServiceLocationPage(service: ServiceId, location: LocationPage) {
   const audience =
-    location.areaType === 'City'
-      ? `${location.name} Businesses`
-      : `Businesses Across ${location.inText}`;
+    location.areaType !== 'City'
+      ? `Businesses Across ${location.inText}`
+      : location.name.includes(',')
+        ? `Businesses in ${location.name}`
+        : `${location.name} Businesses`;
   const evidence: LocalEvidence | undefined =
     localEvidence[service]?.[location.slug] ?? overseasEvidence(service, location.slug);
   const heading = evidence?.pageHeading ?? servicePages[service].headingFor(audience);

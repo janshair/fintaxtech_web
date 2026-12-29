@@ -1,14 +1,10 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { createLocation, homeCountry, locations } from '../src/content/locations';
-import {
-  overseasEvidence,
-  overseasPlaces,
-  overseasSeeds,
-} from '../src/content/overseas-locations';
+import { overseasEvidence, overseasPlaces, overseasSeeds } from '../src/content/overseas-locations';
 import { seoPages } from '../src/content/seo';
 import { createServiceLocationPage, servicePages } from '../src/content/service-locations';
-import { callTimes } from '../src/lib/call-times';
+import { callAdvice, callTimes } from '../src/lib/call-times';
 import type { ServiceId } from '../src/lib/types';
 
 const serviceIds = Object.keys(servicePages) as ServiceId[];
@@ -19,7 +15,10 @@ describe('wording for places outside the UK', () => {
     expect(new Set(places.map(({ slug }) => slug)).size).toBe(places.length);
     for (const { slug, country } of places) {
       expect(country).not.toBe(homeCountry);
-      expect(locations.some((l) => l.country === homeCountry && l.slug === slug), slug).toBe(false);
+      expect(
+        locations.some((l) => l.country === homeCountry && l.slug === slug),
+        slug,
+      ).toBe(false);
     }
   });
 
@@ -29,7 +28,7 @@ describe('wording for places outside the UK', () => {
         const page = createServiceLocationPage(service, place);
         const evidence = overseasEvidence(service, place.slug)!;
         expect(page.evidence).toEqual(evidence);
-        expect(evidence.paragraphs, page.path).toHaveLength(2);
+        expect(evidence.paragraphs.join(' ').split(' ').length, page.path).toBeGreaterThan(18);
         return [evidence.title, ...evidence.paragraphs];
       }),
     );
@@ -59,6 +58,35 @@ describe('wording for places outside the UK', () => {
   it('offers dollar estimates to American readers only', () => {
     for (const { seed, dollarEstimates } of overseasPlaces)
       expect(Boolean(dollarEstimates), seed.name).toBe(seed.country === 'United States');
+  });
+
+  it('covers four times the first 15 cities, and gives shared names their own address', () => {
+    expect(places.filter(({ areaType }) => areaType === 'City')).toHaveLength(60);
+    const slugs = places.map(({ slug }) => slug);
+    for (const slug of [
+      'perth-australia',
+      'hamilton-canada',
+      'hamilton-new-zealand',
+      'new-york',
+      'new-york-state',
+      'washington-dc',
+      'washington-state',
+      'hawkes-bay',
+      'manawatu-whanganui',
+    ])
+      expect(slugs).toContain(slug);
+    const perth = places.find(({ slug }) => slug === 'perth-australia')!;
+    expect(JSON.stringify(createServiceLocationPage('seo', perth))).toContain(
+      'Businesses in Perth, Australia',
+    );
+  });
+
+  it('suggests call times from the shared part of the day', () => {
+    expect(callAdvice('Europe/Dublin')).toContain('same working day');
+    expect(callAdvice('America/New_York')).toContain('Your morning');
+    expect(callAdvice('Pacific/Honolulu')).toContain('late in your evening');
+    expect(callAdvice('Australia/Perth')).toContain('end of your working day');
+    expect(callTimes([['Adelaide', 'Australia/Adelaide']])).toContain('7:30pm to 4:30am');
   });
 
   it('converts our office hours, by season where the difference changes', () => {

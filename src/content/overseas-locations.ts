@@ -1,13 +1,21 @@
-import { callTimes, type TimeZonePlace } from '../lib/call-times';
+import { callAdvice, callTimes, type TimeZonePlace } from '../lib/call-times';
+import { locationSlug } from '../lib/location-slug';
 import type { ServiceId } from '../lib/types';
 import type { LocationSeed } from './locations';
+import { australiaPlaces } from './overseas/australia';
+import { canadaPlaces } from './overseas/canada';
+import { irelandPlaces } from './overseas/ireland';
+import { ai, app, demo, guides, link, seoPackages, type Link } from './overseas/links';
+import { newZealandPlaces } from './overseas/new-zealand';
+import type { PlaceCopy } from './overseas/place';
+import { usaCities } from './overseas/usa-cities';
+import { usaStates } from './overseas/usa-states';
 import type { LocalEvidence } from './service-locations';
 
 // Wording for places outside the UK. A place gets no pages until its seed joins
 // locationSeeds in locations.ts. Use details that would be wrong for another place,
 // and never suggest an office, client or project we do not have there.
 
-type Link = LocalEvidence['links'][number];
 type Copy = Pick<LocalEvidence, 'title' | 'paragraphs' | 'links'>;
 
 interface OverseasPlace {
@@ -19,71 +27,13 @@ interface OverseasPlace {
   services: Record<ServiceId, Copy>;
 }
 
-const link = (href: string, label: string): Link => ({ href, label });
-const guides = {
-  aiFirst: link('/blog/which-business-tasks-to-hand-to-ai-first/', 'Choose which tasks to hand to AI first'),
-  aiMode: link('/blog/google-ai-mode-for-small-businesses/', 'See what Google AI Mode changes'),
-  aiReceptionist: link('/blog/ai-receptionists-for-small-businesses/', 'What an AI receptionist can handle'),
-  appLanguages: link('/blog/app-localisation-several-languages/', 'Plan an app for several languages'),
-  appOrWebsite: link('/blog/mobile-app-or-mobile-friendly-website/', 'Decide between an app and a mobile website'),
-  bookingOrForm: link('/blog/do-you-need-a-booking-system-or-a-contact-form/', 'Choose a booking system or a contact form'),
-  brandColours: link('/blog/choosing-brand-colours-and-fonts/', 'Choose brand colours and fonts'),
-  brandLocations: link('/blog/one-brand-across-several-locations/', 'Keep one brand across several locations'),
-  businessProfile: link('/blog/google-business-profile-setup-guide/', 'Set up a Google Business Profile'),
-  customerWords: link('/blog/find-the-words-customers-search-for/', 'Find the words your customers search for'),
-  documents: link('/blog/ai-document-extraction-explained/', 'How AI reads details from documents'),
-  firstVersion: link('/blog/mvp-vs-full-mobile-app/', 'Decide what the first version needs'),
-  googleMaps: link('/blog/show-up-on-google-maps/', 'Show up on Google Maps'),
-  holidayHours: link('/blog/holiday-opening-hours-google-bing-website/', 'Update your holiday opening hours'),
-  locationPages: link('/blog/location-pages-without-duplicate-content/', 'Write location pages worth reading'),
-  logoBrief: link('/blog/how-to-write-a-logo-design-brief/', 'Write a logo design brief'),
-  logoStyles: link('/templates/branding/logo/', 'Compare logo styles'),
-  offline: link('/blog/does-your-app-need-to-work-offline/', 'Decide what should work offline'),
-  print: link('/blog/designing-for-print-without-owning-a-press/', 'Prepare artwork for a printer'),
-  push: link('/blog/push-notifications-without-annoying-people/', 'Plan useful push notifications'),
-  rebrand: link('/blog/rebrand-or-refresh-your-business-brand/', 'Decide between a rebrand and a refresh'),
-  stationery: link('/blog/stationery-and-marketing-assets-after-logo/', 'Choose what to design after the logo'),
-  trades: link('/blog/websites-for-trades/', 'What a trades website needs'),
-  translate: link('/blog/translating-your-website-brand-voice/', 'Translate a website and keep its voice'),
-};
-const demo = {
-  beauty: link('/templates/website/motion/beauty-nail-and-lash-salons/', 'Try a salon website demo'),
-  cleaning: link('/templates/website/motion/cleaning-companies/', 'Try a cleaning company website demo'),
-  consultants: link('/templates/website/3d/business-consultants/', 'Try a consultant website demo'),
-  electricians: link('/templates/website/3d/electricians/', 'Try an electrician website demo'),
-  food: link('/templates/website/3d/pasta-shops-and-takeaways/', 'Try a food business website demo'),
-  gardeners: link('/templates/website/3d/gardeners-and-landscapers/', 'Try a landscaper website demo'),
-  kitchens: link('/templates/website/3d/kitchen-and-bathroom-fitters/', 'Try a kitchen fitter website demo'),
-  photographers: link('/templates/website/3d/photographers/', 'Try a photographer website demo'),
-  plumbers: link('/templates/website/motion/plumbers-and-heating-engineers/', 'Try a plumber website demo'),
-  roofers: link('/templates/website/3d/roofers/', 'Try a roofer website demo'),
-};
-const app = {
-  booking: link('/templates/mobile-apps/booking-appointments/', 'Explore a booking app concept'),
-  field: link('/templates/mobile-apps/field-service-inspections/', 'Explore a field service app concept'),
-  loyalty: link('/templates/mobile-apps/customer-loyalty-rewards/', 'Explore a loyalty app concept'),
-  training: link('/templates/mobile-apps/learning-training/', 'Explore a training app concept'),
-};
-const ai = {
-  accounting: link('/templates/ai-automation/accounting-bookkeeping/', 'Automation for accountants'),
-  agencies: link('/templates/ai-automation/marketing-creative-agencies/', 'Automation for creative agencies'),
-  construction: link('/templates/ai-automation/construction-trades/', 'Automation for construction and trades'),
-  hotels: link('/templates/ai-automation/hotels-hospitality/', 'Automation for hotels and hospitality'),
-  legal: link('/templates/ai-automation/legal-services/', 'Automation for legal services'),
-  manufacturing: link('/templates/ai-automation/manufacturing/', 'Automation for manufacturers'),
-  property: link('/templates/ai-automation/property-lettings/', 'Automation for property teams'),
-  retail: link('/templates/ai-automation/retail-ecommerce/', 'Automation for online shops'),
-  transport: link('/templates/ai-automation/transport-logistics/', 'Automation for transport and logistics'),
-};
-const seoPackages = link('/pricing/#seo', 'Compare SEO packages');
-
 const copy = (title: string, paragraphs: string[], links: Link[]): Copy => ({
   title,
   paragraphs,
   links,
 });
 
-export const overseasPlaces: OverseasPlace[] = [
+const mainPlaces: OverseasPlace[] = [
   {
     seed: {
       name: 'Ireland',
@@ -314,7 +264,8 @@ export const overseasPlaces: OverseasPlace[] = [
         'New York customers are often comparing several businesses from a phone, between other things. Tell us which boroughs you serve, how you get to jobs and what building managers ask you for, so the first screen answers the questions that decide the enquiry.',
     },
     timeZones: [['New York', 'America/New_York']],
-    calls: 'Your morning is the best time for a call, because our day ends early in your afternoon.',
+    calls:
+      'Your morning is the best time for a call, because our day ends early in your afternoon.',
     dollarEstimates: true,
     services: {
       websites: copy(
@@ -531,7 +482,8 @@ export const overseasPlaces: OverseasPlace[] = [
         'Miami businesses often serve residents, winter visitors and buyers from abroad in more than one language. Tell us who your customers are in January and in August, because the answers may be quite different.',
     },
     timeZones: [['Miami', 'America/New_York']],
-    calls: 'Your morning is the best time for a call, because our day ends early in your afternoon.',
+    calls:
+      'Your morning is the best time for a call, because our day ends early in your afternoon.',
     dollarEstimates: true,
     services: {
       websites: copy(
@@ -643,7 +595,8 @@ export const overseasPlaces: OverseasPlace[] = [
         'Toronto customers may be in a downtown condo or a house in Scarborough, and the job is different in each. Tell us which parts of the Greater Toronto Area you serve and what you need to know about the building before you arrive.',
     },
     timeZones: [['Toronto', 'America/Toronto']],
-    calls: 'Your morning is the best time for a call, because our day ends early in your afternoon.',
+    calls:
+      'Your morning is the best time for a call, because our day ends early in your afternoon.',
     services: {
       websites: copy(
         'Ask about the condo before booking the job',
@@ -862,7 +815,8 @@ export const overseasPlaces: OverseasPlace[] = [
         'In Sydney, crossing the harbour can decide whether a job is worth taking. Tell us which side you work on, whether you deal with strata managers and what customers ask first, so the project reflects how your week really runs.',
     },
     timeZones: [['Sydney', 'Australia/Sydney']],
-    calls: 'Calls fall in your evening. For most of the project, you send feedback in your day and we act on it in ours.',
+    calls:
+      'Calls fall in your evening. For most of the project, you send feedback in your day and we act on it in ours.',
     services: {
       websites: copy(
         'Say which side of the harbour you work on',
@@ -915,7 +869,8 @@ export const overseasPlaces: OverseasPlace[] = [
         'Melbourne customers have plenty of choice in food, design and events, and the weather often changes the plan. Tell us what regulars already like about you and what new customers misunderstand, because the first page has to help both.',
     },
     timeZones: [['Melbourne', 'Australia/Melbourne']],
-    calls: 'Calls fall in your evening. We put decisions in writing, so you can reply the next morning without waiting for us.',
+    calls:
+      'Calls fall in your evening. We put decisions in writing, so you can reply the next morning without waiting for us.',
     services: {
       websites: copy(
         'Help people find the door down the laneway',
@@ -968,7 +923,8 @@ export const overseasPlaces: OverseasPlace[] = [
         'Brisbane keeps the same clock all year while Sydney and Melbourne change theirs, and summer brings storms. Tell us whether you also serve the Gold Coast, Ipswich or the Sunshine Coast, and how bad weather changes your bookings.',
     },
     timeZones: [['Brisbane', 'Australia/Brisbane']],
-    calls: 'Calls fall in your evening. Queensland has no daylight saving, so the hour moves only when the UK clocks change.',
+    calls:
+      'Calls fall in your evening. Queensland has no daylight saving, so the hour moves only when the UK clocks change.',
     services: {
       websites: copy(
         'Be ready for storm season enquiries',
@@ -1155,7 +1111,7 @@ export const overseasPlaces: OverseasPlace[] = [
           'Consultants and policy teams in Wellington often work through long reports and submissions. A workflow can group the points by theme and link each one to the page it came from.',
           'The link matters as much as the summary. If a statement can’t be traced to the document, it shouldn’t reach the final paper.',
         ],
-        [link('/blog/ai-summaries-of-long-documents/', 'Use AI summaries of long documents safely'), ai.legal],
+        [guides.summaries, ai.legal],
       ),
       branding: copy(
         'A sign that copes with the wind',
@@ -1177,6 +1133,43 @@ export const overseasPlaces: OverseasPlace[] = [
   },
 ];
 
+const fromCopy = (country: string, places: PlaceCopy[]): OverseasPlace[] =>
+  places.map(({ name, inText, region, zones, overview, ...rows }) => {
+    const timeZones: TimeZonePlace[] =
+      typeof zones === 'string' ? [[inText ?? name, zones]] : zones;
+    const services = Object.fromEntries(
+      Object.entries(rows).map(([service, [title, text, ...links]]) => [
+        service,
+        copy(title, [text], links),
+      ]),
+    ) as Record<ServiceId, Copy>;
+    // The seo pages all lead to the packages first.
+    services.seo.links.unshift(seoPackages);
+    return {
+      seed: {
+        name,
+        inText,
+        areaType: region ? 'AdministrativeArea' : 'City',
+        country,
+        indexable: true,
+        overview,
+      },
+      timeZones,
+      calls: callAdvice(timeZones[0][1]),
+      ...(country === 'United States' ? { dollarEstimates: true as const } : {}),
+      services,
+    };
+  });
+
+export const overseasPlaces: OverseasPlace[] = [
+  ...mainPlaces,
+  ...fromCopy('Ireland', irelandPlaces),
+  ...fromCopy('United States', [...usaCities, ...usaStates]),
+  ...fromCopy('Canada', canadaPlaces),
+  ...fromCopy('Australia', australiaPlaces),
+  ...fromCopy('New Zealand', newZealandPlaces),
+];
+
 const estimatePaths: Partial<Record<ServiceId, string>> = {
   websites: '/estimate/website/usd/',
   'mobile-apps': '/estimate/mobile/usd/',
@@ -1193,9 +1186,7 @@ export const overseasSeeds: LocationSeed[] = overseasPlaces.map((place) => ({
   callTimes: callAnswer(place),
 }));
 
-const placesBySlug = new Map(
-  overseasPlaces.map((place) => [place.seed.name.toLowerCase().replaceAll(' ', '-'), place]),
-);
+const placesBySlug = new Map(overseasPlaces.map((place) => [locationSlug(place.seed.name), place]));
 
 export function overseasEvidence(service: ServiceId, slug: string): LocalEvidence | undefined {
   const place = placesBySlug.get(slug);

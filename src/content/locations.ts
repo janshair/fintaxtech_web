@@ -1,3 +1,4 @@
+import { locationSlug } from '../lib/location-slug';
 import { company } from './site';
 import { googleBusinessProfile } from './social';
 
@@ -103,18 +104,18 @@ export const createLocation = (entry: string | LocationSeed): LocationPage => {
   } = typeof entry === 'string' ? { name: entry } : entry;
   const city = {
     name,
-    slug: name
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, ''),
+    slug: locationSlug(name),
     isBase: name === 'Dundee',
   };
   const includesRegisteredOffice = city.isBase || city.name === 'Scotland';
   const overseas = country !== homeCountry;
   // Readers outside the UK may not know where Dundee is.
   const base = overseas ? 'Dundee, Scotland' : 'Dundee';
+  // “Businesses in Perth, Australia” reads better than “Perth, Australia businesses”.
+  const sharedName = name.includes(',');
   const area = `${areaType === 'City' ? 'in' : 'across'} ${inText}`;
-  const businesses = areaType === 'City' ? `${city.name} businesses` : `businesses ${area}`;
+  const businesses =
+    areaType === 'City' && !sharedName ? `${city.name} businesses` : `businesses ${area}`;
   return {
     name: city.name,
     inText,
@@ -124,7 +125,7 @@ export const createLocation = (entry: string | LocationSeed): LocationPage => {
     indexable,
     seoTitle: city.isBase
       ? `Software Company in ${city.name} | Websites, Apps & Automation`
-      : `Software Services ${areaType === 'City' ? `for ${city.name} Businesses` : `Across ${inText}`} | Remote Delivery`,
+      : `Software Services ${areaType !== 'City' ? `Across ${inText}` : sharedName ? `in ${city.name}` : `for ${city.name} Businesses`} | Remote Delivery`,
     description: `Websites, mobile apps, branding and AI automation for ${businesses}, delivered remotely by ${overseas ? `FinTaxTech from ${base}` : 'Dundee-based FinTaxTech'}.`,
     heading: city.isBase
       ? `A software company in ${city.name} for websites, apps and automation.`
@@ -169,7 +170,7 @@ export const createLocation = (entry: string | LocationSeed): LocationPage => {
         }
       : {}),
     canonical: `${company.url}/locations/${city.slug}/`,
-    welcomeHeading: `What would you like to create for your ${city.name} business?`,
+    welcomeHeading: `What would you like to create for your ${sharedName ? `business in ${city.name}` : `${city.name} business`}?`,
   };
 };
 
