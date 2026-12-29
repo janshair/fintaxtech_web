@@ -1,0 +1,69 @@
+---
+import { homeCountry, type LocationPage } from '../content/locations';
+
+interface Props {
+  areas: { path: string; location: LocationPage }[];
+  // Show the UK list without a click.
+  homeOpen?: boolean;
+}
+const { areas, homeOpen = false } = Astro.props;
+
+const typeOrder = { Country: 0, AdministrativeArea: 1, City: 2 };
+const byName = (a: string, b: string) => a.localeCompare(b, 'en-GB');
+// The UK comes first, then each country in turn. Countries and regions come before cities.
+const groups = [...Map.groupBy(areas, ({ location }) => location.country)]
+  .toSorted(([a], [b]) => Number(b === homeCountry) - Number(a === homeCountry) || byName(a, b))
+  .map(([country, items]) => ({
+    country,
+    items: items.toSorted(
+      (a, b) =>
+        typeOrder[a.location.areaType] - typeOrder[b.location.areaType] ||
+        byName(a.location.name, b.location.name),
+    ),
+  }));
+---
+
+{
+  groups.map(({ country, items }) => (
+    <details class="area-group" open={homeOpen && country === homeCountry}>
+      <summary>{country}</summary>
+      <ul role="list">
+        {items.map(({ path, location }) => (
+          <li>
+            <a href={path}>{location.name}</a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  ))
+}
+
+<style>
+  .area-group {
+    padding-block: 0;
+    border-top: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .area-group summary {
+    padding-block: var(--space-3);
+    min-block-size: 44px;
+    cursor: pointer;
+    font-weight: var(--weight-strong);
+  }
+  .area-group ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+    margin: 0;
+    padding: 0 0 var(--space-3);
+    list-style: none;
+  }
+  .area-group li {
+    margin: 0;
+  }
+  .area-group a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+</style>

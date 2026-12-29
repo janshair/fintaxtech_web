@@ -34,18 +34,15 @@ export const templatesText = () =>
 /** Location pages share one description, so they are listed by name; service pages with local content keep theirs. */
 export const areasText = () => {
   const listed = locations.filter(({ indexable }) => indexable);
-  const names = (regions: boolean) =>
-    listed
-      .filter(({ areaType }) => (areaType === 'AdministrativeArea') === regions)
-      .map(({ name, canonical }) => `[${name}](${canonical})`)
-      .join(', ');
   return [
     '## Areas we serve',
     '',
-    'FinTaxTech is based in Dundee. It serves these places remotely with websites, mobile apps, branding and AI automation.',
+    'FinTaxTech is based in Dundee, Scotland. It serves these places remotely with websites, mobile apps, branding and AI automation.',
     '',
-    `- Nations: ${names(true)}`,
-    `- Cities: ${names(false)}`,
+    ...[...Map.groupBy(listed, ({ country }) => country)].map(
+      ([country, places]) =>
+        `- ${country}: ${places.map(({ name, canonical }) => `[${name}](${canonical})`).join(', ')}`,
+    ),
     '',
     '### Services by area',
     '',

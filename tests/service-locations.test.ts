@@ -57,9 +57,11 @@ describe('service location pages', () => {
         expect(page.location).toBe(location);
         expect(page.service).toBe(service);
         const audience =
-          location.areaType === 'City'
-            ? `${location.name} Businesses`
-            : `Businesses Across ${location.inText}`;
+          location.areaType !== 'City'
+            ? `Businesses Across ${location.inText}`
+            : location.name.includes(',')
+              ? `Businesses in ${location.name}`
+              : `${location.name} Businesses`;
         expect(page.searchTitle).toBe(
           targetHeadings[path] ?? `${subjects[service]} for ${audience}`,
         );

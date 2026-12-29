@@ -1,4 +1,5 @@
 ---
+import AreaList from '../AreaList.astro';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import type { ServiceId } from '../../lib/types';
 import {
@@ -16,11 +17,7 @@ interface Props {
 const { service, location } = Astro.props;
 const definition = servicePages[service];
 // Every area page is indexed, so the main service page links to each one.
-const areas = location
-  ? []
-  : serviceLocationPages
-      .filter((page) => page.service === service)
-      .toSorted((a, b) => a.location.name.localeCompare(b.location.name, 'en-GB'));
+const areas = location ? [] : serviceLocationPages.filter((page) => page.service === service);
 ---
 
 <SiteLayout
@@ -32,13 +29,7 @@ const areas = location
     !location && (
       <nav class="container service-areas" aria-labelledby="service-areas-title">
         <h2 id="service-areas-title">{locationCopy.areasTitle}</h2>
-        <ul role="list">
-          {areas.map(({ path, location: area }) => (
-            <li>
-              <a href={path}>{area.name}</a>
-            </li>
-          ))}
-        </ul>
+        <AreaList areas={areas} homeOpen />
       </nav>
     )
   }
@@ -47,21 +38,5 @@ const areas = location
 <style>
   .service-areas {
     padding-block: var(--space-6);
-  }
-  .service-areas ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--space-4);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .service-areas li {
-    margin: 0;
-  }
-  .service-areas a {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 44px;
   }
 </style>

@@ -1,4 +1,5 @@
 import { locationSlug } from '../lib/location-slug';
+import { publishedSeeds } from './overseas-locations';
 import { company } from './site';
 import { googleBusinessProfile } from './social';
 
@@ -174,7 +175,7 @@ export const createLocation = (entry: string | LocationSeed): LocationPage => {
   };
 };
 
-export const locations: LocationPage[] = locationSeeds.map(createLocation);
+export const locations: LocationPage[] = [...locationSeeds, ...publishedSeeds].map(createLocation);
 
 const northernIreland = locations.find((location) => location.slug === 'northern-ireland')!;
 export const locationAliases = ['ni', 'northernireland'].map((slug) => ({

@@ -2,7 +2,15 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import ServiceSelector from '../components/ServiceSelector.astro';
 import { startCopy as c } from '../content/start';
+import { locationAliases, locations } from '../content/locations';
 import { seoPages } from '../content/seo';
+
+// Only the headings go to the browser, not the wording for every place.
+const welcomeHeadings = Object.fromEntries(
+  [...locations.map((location) => ({ slug: location.slug, location })), ...locationAliases].map(
+    ({ slug, location }) => [slug, location.welcomeHeading],
+  ),
+);
 ---
 
 <SiteLayout title={seoPages['/start/'].title} description={seoPages['/start/'].description}>
@@ -18,17 +26,23 @@ import { seoPages } from '../content/seo';
       <p class="notice">{c.privacy}</p>
     </div>
   </div>
+  <script
+    is:inline
+    type="application/json"
+    id="welcome-headings"
+    set:html={JSON.stringify(welcomeHeadings).replaceAll('<', '\\u003c')}
+  />
   <script>
-    import { locationFromSlug } from '../content/locations';
     import { legacyJourneyURL } from '../lib/journey-url';
     const destination = legacyJourneyURL(location.search);
     if (destination) location.replace(destination);
     else {
-      const approvedLocation = locationFromSlug(
-        new URLSearchParams(location.search).get('location'),
-      );
+      const slug = new URLSearchParams(location.search).get('location') ?? '';
       const heading = document.getElementById('start-title');
-      if (heading && approvedLocation) heading.textContent = approvedLocation.welcomeHeading;
+      const approved: Record<string, string> = JSON.parse(
+        document.getElementById('welcome-headings')?.textContent ?? '{}',
+      );
+      if (heading && Object.hasOwn(approved, slug)) heading.textContent = approved[slug];
     }
   </script>
 </SiteLayout>

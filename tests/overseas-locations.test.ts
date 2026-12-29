@@ -81,6 +81,16 @@ describe('wording for places outside the UK', () => {
     );
   });
 
+  it('publishes the first batch only, and leaves the rest without pages', () => {
+    const live = locations.filter(({ country }) => country !== homeCountry);
+    expect(live).toHaveLength(21);
+    const slugs = live.map(({ slug }) => slug);
+    for (const slug of ['usa', 'new-york', 'australia', 'perth-australia', 'dublin'])
+      expect(slugs).toContain(slug);
+    expect(slugs).not.toContain('texas');
+    expect(seoPages).not.toHaveProperty(['/services/seo/texas/']);
+  });
+
   it('suggests call times from the shared part of the day', () => {
     expect(callAdvice('Europe/Dublin')).toContain('same working day');
     expect(callAdvice('America/New_York')).toContain('Your morning');

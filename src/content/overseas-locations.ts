@@ -12,8 +12,8 @@ import { usaCities } from './overseas/usa-cities';
 import { usaStates } from './overseas/usa-states';
 import type { LocalEvidence } from './service-locations';
 
-// Wording for places outside the UK. A place gets no pages until its seed joins
-// locationSeeds in locations.ts. Use details that would be wrong for another place,
+// Wording for places outside the UK. A place gets no pages until it is added
+// to `published` below. Use details that would be wrong for another place,
 // and never suggest an office, client or project we do not have there.
 
 type Copy = Pick<LocalEvidence, 'title' | 'paragraphs' | 'links'>;
@@ -1180,11 +1180,16 @@ const estimatePaths: Partial<Record<ServiceId, string>> = {
 const callAnswer = ({ timeZones, calls }: OverseasPlace) =>
   `${callTimes(timeZones)} ${calls} Our booking page shows free times in your own time zone, and you can email us if none of them suit.`;
 
-/** Ready to join locationSeeds in locations.ts, which is what publishes the pages. */
+// Places with live pages. Add names here to publish the next batch.
+const published = new Set([...mainPlaces.map(({ seed }) => seed.name), 'Perth, Australia']);
+
 export const overseasSeeds: LocationSeed[] = overseasPlaces.map((place) => ({
   ...place.seed,
   callTimes: callAnswer(place),
 }));
+
+/** Joins the UK list in locations.ts, which creates the pages. */
+export const publishedSeeds = overseasSeeds.filter(({ name }) => published.has(name));
 
 const placesBySlug = new Map(overseasPlaces.map((place) => [locationSlug(place.seed.name), place]));
 
