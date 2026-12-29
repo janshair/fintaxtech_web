@@ -5,12 +5,15 @@ export interface LocationPage {
   name: string;
   slug: string;
   areaType: 'City' | 'AdministrativeArea';
+  country: string;
   indexable: boolean;
   seoTitle: string;
   description: string;
   heading: string;
   intro: string;
   availability: string;
+  // Replaces the homepage's UK service area line on pages for places outside the UK.
+  serviceArea?: string;
   sectionTitle: string;
   paragraphs: string[];
   faqTitle: string;
@@ -22,9 +25,13 @@ export interface LocationPage {
 
 export const locationCopy = { areasTitle: 'Areas We Serve' };
 
+export const homeCountry = 'United Kingdom';
+
 interface LocationSeed {
   name: string;
   areaType?: LocationPage['areaType'];
+  // Leave out for places in the UK.
+  country?: string;
   indexable?: true;
 }
 
@@ -77,10 +84,11 @@ const locationSeeds: (string | LocationSeed)[] = [
   { name: 'Northern Ireland', areaType: 'AdministrativeArea', indexable: true },
 ];
 
-export const locations: LocationPage[] = locationSeeds.map((entry): LocationPage => {
+export const createLocation = (entry: string | LocationSeed): LocationPage => {
   const {
     name,
     areaType = 'City',
+    country = homeCountry,
     indexable = false,
   } = typeof entry === 'string' ? { name: entry } : entry;
   const city = {
@@ -92,24 +100,31 @@ export const locations: LocationPage[] = locationSeeds.map((entry): LocationPage
     isBase: name === 'Dundee',
   };
   const includesRegisteredOffice = city.isBase || city.name === 'Scotland';
+  const overseas = country !== homeCountry;
+  // Readers outside the UK may not know where Dundee is.
+  const base = overseas ? 'Dundee, Scotland' : 'Dundee';
   const area = `${areaType === 'City' ? 'in' : 'across'} ${city.name}`;
   const businesses = areaType === 'City' ? `${city.name} businesses` : `businesses ${area}`;
   return {
     name: city.name,
     slug: city.slug,
     areaType,
+    country,
     indexable,
     seoTitle: city.isBase
       ? `Software Company in ${city.name} | Websites, Apps & Automation`
       : `Software Services ${areaType === 'City' ? `for ${city.name} Businesses` : `Across ${city.name}`} | Remote Delivery`,
-    description: `Websites, mobile apps, branding and AI automation for ${businesses}, delivered remotely by Dundee-based FinTaxTech.`,
+    description: `Websites, mobile apps, branding and AI automation for ${businesses}, delivered remotely by ${overseas ? `FinTaxTech from ${base}` : 'Dundee-based FinTaxTech'}.`,
     heading: city.isBase
       ? `A software company in ${city.name} for websites, apps and automation.`
       : `Software and digital services for businesses ${area}.`,
     intro: `FinTaxTech helps ${businesses} plan websites, mobile apps and automation workflows. We define the tasks, content and integrations together before agreeing the project scope.`,
     availability: includesRegisteredOffice
       ? 'Based in Dundee, Scotland. We deliver projects remotely and discuss requirements by email, WhatsApp or a scheduled Google Meet call.'
-      : `FinTaxTech is based in Dundee and works remotely with businesses in ${city.name}. We do not have an office in ${city.name}.`,
+      : `FinTaxTech is based in ${base}${overseas ? ',' : ''} and works remotely with businesses in ${city.name}. We do not have an office in ${city.name}.`,
+    ...(overseas
+      ? { serviceArea: 'Based in Dundee, Scotland · Working remotely with businesses worldwide' }
+      : {}),
     sectionTitle: `Planning a remote project ${area}`,
     paragraphs: [
       `Start with what customers or staff in ${city.name} need to do. Describe the current process, the tools involved and the result you want, so we can distinguish a public website from a mobile app or integration project.`,
@@ -121,7 +136,7 @@ export const locations: LocationPage[] = locationSeeds.map((entry): LocationPage
         `Do you have an office in ${city.name}?`,
         includesRegisteredOffice
           ? `Yes. Our registered office is ${company.address}. Projects are delivered remotely; the registered office is not advertised as a walk-in customer location.`
-          : `FinTaxTech works remotely with ${businesses} from our base in Dundee.`,
+          : `FinTaxTech works remotely with ${businesses} from our base in ${base}.`,
       ],
       [
         `How can a business ${area} start a project?`,
@@ -141,7 +156,9 @@ export const locations: LocationPage[] = locationSeeds.map((entry): LocationPage
     canonical: `${company.url}/locations/${city.slug}/`,
     welcomeHeading: `What would you like to create for your ${city.name} business?`,
   };
-});
+};
+
+export const locations: LocationPage[] = locationSeeds.map(createLocation);
 
 const northernIreland = locations.find((location) => location.slug === 'northern-ireland')!;
 export const locationAliases = ['ni', 'northernireland'].map((slug) => ({

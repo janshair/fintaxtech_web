@@ -12,8 +12,9 @@ import HeroPlaybackButton from './HeroPlaybackButton.astro';
 
 interface Props {
   headline?: string;
+  serviceArea?: string;
 }
-const { headline } = Astro.props;
+const { headline, serviceArea = c.serviceArea } = Astro.props;
 ---
 
 <section class="container hero hero-with-demo">
@@ -25,7 +26,7 @@ const { headline } = Astro.props;
     <HomeHeadline headline={headline} />
     <p class="lead">{c.intro}</p>
     <p class="muted hero-supporting">{c.supportingIntro}</p>
-    <p class="muted hero-location">{c.serviceArea}</p>
+    <p class="muted hero-location">{serviceArea}</p>
     <div class="actions">
       <a class="button primary" href={booking.route}>{c.contactLabel}</a>
     </div>

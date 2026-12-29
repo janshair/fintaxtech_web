@@ -39,7 +39,7 @@ const localServices = serviceLocationPages.filter((page) => page.location === lo
     <LocationAliasRedirect title={location.name} destination={`/locations/${location.slug}/`} />
   ) : (
     <SiteLayout title={location.seoTitle} description={location.description}>
-      <HomePresentation headline={location.heading}>
+      <HomePresentation headline={location.heading} serviceArea={location.serviceArea}>
         <section
           slot="after-hero"
           id="location-context"

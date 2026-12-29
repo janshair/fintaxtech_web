@@ -1,5 +1,5 @@
 import type { ServiceId } from '../lib/types';
-import { locationAliases, locations, type LocationPage } from './locations';
+import { homeCountry, locationAliases, locations, type LocationPage } from './locations';
 import { metoni } from './metoni';
 import { safos } from './safos';
 import { automationService, brandingService, mobileAppService, seoService, websiteService } from './services';
@@ -483,30 +483,36 @@ function localIntroduction(location: LocationPage) {
   return `We are based in Dundee, Scotland, and deliver projects remotely for businesses ${preposition} ${location.name}.`;
 }
 
-export const serviceLocationPages = serviceIds.flatMap((service) =>
-  locations.map((location) => {
-    const audience =
-      location.areaType === 'City'
-        ? `${location.name} Businesses`
-        : `Businesses Across ${location.name}`;
-    const evidence = localEvidence[service]?.[location.slug];
-    const heading = evidence?.pageHeading ?? servicePages[service].headingFor(audience);
-    return {
-      service,
-      location,
-      path: serviceLocationPath(service, location),
-      heading,
-      searchTitle: evidence?.pageHeading ?? servicePages[service].searchTitleFor(audience),
-      intro: localIntroduction(location),
-      description:
-        evidence?.description ??
-        `${serviceHeadings[service]} for businesses in ${location.name}. FinTaxTech is based in Dundee and delivers projects remotely across the UK.`,
-      evidence,
-    };
-  }),
-);
+export function createServiceLocationPage(service: ServiceId, location: LocationPage) {
+  const audience =
+    location.areaType === 'City'
+      ? `${location.name} Businesses`
+      : `Businesses Across ${location.name}`;
+  const evidence = localEvidence[service]?.[location.slug];
+  const heading = evidence?.pageHeading ?? servicePages[service].headingFor(audience);
+  const delivery =
+    location.country === homeCountry
+      ? 'FinTaxTech is based in Dundee and delivers projects remotely across the UK.'
+      : 'FinTaxTech is based in Dundee, Scotland, and works remotely with clients worldwide.';
+  return {
+    service,
+    location,
+    path: serviceLocationPath(service, location),
+    heading,
+    searchTitle: evidence?.pageHeading ?? servicePages[service].searchTitleFor(audience),
+    intro: localIntroduction(location),
+    description:
+      evidence?.description ??
+      `${serviceHeadings[service]} for businesses in ${location.name}. ${delivery}`,
+    evidence,
+  };
+}
 
-export type ServiceLocationPage = (typeof serviceLocationPages)[number];
+export type ServiceLocationPage = ReturnType<typeof createServiceLocationPage>;
+
+export const serviceLocationPages = serviceIds.flatMap((service) =>
+  locations.map((location) => createServiceLocationPage(service, location)),
+);
 
 export const serviceLocationAliases = serviceIds.flatMap((service) =>
   locationAliases.map(({ slug, location }) => ({

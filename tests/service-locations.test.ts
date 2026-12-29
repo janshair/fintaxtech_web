@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { locationAliases, locations } from '../src/content/locations';
+import { createLocation, homeCountry, locationAliases, locations } from '../src/content/locations';
 import {
+  createServiceLocationPage,
   serviceLocationAliases,
   serviceLocationFromPath,
   serviceLocationPages,
@@ -122,6 +123,35 @@ describe('service location pages', () => {
       '/blog/why-mobile-app-quotes-vary/',
       '/blog/how-to-choose-an-app-development-agency/',
     ]);
+  });
+
+  it('describes places outside the UK without UK-only wording, and leaves UK pages as they were', () => {
+    for (const [name, areaType, country] of [
+      ['Texas', 'AdministrativeArea', 'United States'],
+      ['Sydney', 'City', 'Australia'],
+    ] as const) {
+      const location = createLocation({ name, areaType, country });
+      expect(location.serviceArea).toContain('worldwide');
+      for (const text of [
+        location.description,
+        location.availability,
+        ...location.faqs.flat(),
+        ...serviceIds.flatMap((service) => {
+          const page = createServiceLocationPage(service, location);
+          expect(page.description).toContain('works remotely with clients worldwide');
+          return [page.heading, page.searchTitle, page.intro, page.description];
+        }),
+      ]) {
+        expect(text).not.toMatch(/\bUK\b|United Kingdom/);
+        // Dundee always comes with Scotland for readers who may not know it.
+        expect(text).not.toMatch(/Dundee(?!, Scotland)/);
+      }
+    }
+    for (const page of serviceLocationPages) {
+      if (page.location.country !== homeCountry || page.evidence) continue;
+      expect(page.location.serviceArea).toBeUndefined();
+      expect(page.description).toContain('delivers projects remotely across the UK');
+    }
   });
 
   it('consolidates aliases into the canonical variant for the same service', () => {
