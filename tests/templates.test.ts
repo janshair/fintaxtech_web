@@ -1380,11 +1380,11 @@ describe('3D photographer demonstration', () => {
     .filter((f) => f.endsWith('.ts'))
     .map((f) => readFileSync(`src/pages${route}_runtime/${f}`, 'utf8'))
     .join('\n');
-  it('takes the next globally unique number, joins the 3D gallery and stays out of search', () => {
+  it('takes the next globally unique number, joins the 3D gallery and is open to search', () => {
     expect(Number(photography.id.split('-').at(-1))).toBe(25);
     expect(route).toBe('/templates/website/3d/photography-25/');
-    expect(photography.noindex).toBe(true);
-    expect(indexablePaths).not.toContain(route);
+    expect(photography.noindex).toBeUndefined();
+    expect(indexablePaths.filter((path) => path === route)).toHaveLength(1);
   });
   it('credits every photo it ships, with a source and a licence', async () => {
     const { photos } = await import('../src/content/photography-demo');

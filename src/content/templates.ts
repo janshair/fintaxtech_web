@@ -465,7 +465,6 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     seoTitle: 'One for Luck — Photographer website demo by FinTaxTech',
     seoDescription:
       'Preview a 3D website demo for a fictional photographer. Open the aperture, swap lenses, look inside one, then pick a shoot and a look and try a sample booking.',
-    noindex: true,
   },
 ];
 // Use the same descriptive heading on catalogue cards and their structured data.
