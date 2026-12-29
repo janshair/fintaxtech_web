@@ -715,6 +715,26 @@ const fixtures: Record<
       'Photos of you, your team or the van',
     ],
   },
+  'photography-25': {
+    name: 'Marsh & Moss Photography',
+    answers: { photographyShootsSource: ownWords },
+    rows: {
+      photographyShoots: [
+        { name: 'Portraits', line: 'We  walk, we talk, I click.' },
+        { name: 'Families', line: 'Bring snacks.' },
+        { name: 'Headshots', line: 'Ten faces, one lunch break.' },
+        { name: 'Weddings', line: 'I stay out of the way.' },
+        { name: 'Events', line: 'Back of the room.' },
+        { name: 'Products', line: 'One item at a time.' },
+        { name: 'Food', line: 'Shot before it wilts.' },
+        { name: 'Property', line: 'Lights on, bins out.' },
+      ],
+    },
+    files: [
+      'Your best photos, two to four for each kind of shoot, with permission from everyone in them',
+      'A photo of you, if you can bear it',
+    ],
+  },
 
 };
 export const templateIds = Object.keys(fixtures);

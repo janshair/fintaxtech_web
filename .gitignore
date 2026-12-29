@@ -85,3 +85,4 @@ src/.DS_Store
 
 # Template image provenance must travel with its assets.
 !public/templates/website/3d/juice-bar-05/images/SOURCES.md
+!public/templates/website/3d/photography-25/CREDITS.md

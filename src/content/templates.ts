@@ -449,6 +449,24 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     seoDescription:
       'Preview a 3D website demo for a fictional electrician. Flip the breakers, look inside a consumer unit, tap the circuit that trips and try a sample visit booking.',
   },
+  {
+    id: 'photography-25',
+    name: 'One for Luck',
+    industry: 'Photographers',
+    description:
+      'Darkroom black, proof-paper cream and safelight red. One camera on a plinth: open the aperture, swap the lens for each kind of shoot, try four looks on the same photo and leave with a contact sheet.',
+    route: '/templates/website/3d/photography-25/',
+    preview: {
+      src: '/templates/website/3d/photography-25/preview.webp',
+      alt: 'The One for Luck photographer demo: “Don’t look at the camera.” beside a 3D camera with a large portrait lens, standing on a plinth in front of a red disc.',
+      width: 1200,
+      height: 900,
+    },
+    seoTitle: 'One for Luck — Photographer website demo by FinTaxTech',
+    seoDescription:
+      'Preview a 3D website demo for a fictional photographer. Open the aperture, swap lenses, look inside one, then pick a shoot and a look and try a sample booking.',
+    noindex: true,
+  },
 ];
 // Use the same descriptive heading on catalogue cards and their structured data.
 export const threeDTemplateHeading = (template: MotionTemplate) =>

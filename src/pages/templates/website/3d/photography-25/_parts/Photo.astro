@@ -1,0 +1,33 @@
+---
+// One sample photo in two sizes. Phones get the small one.
+import { photos, type PhotoId } from '../../../../../../content/photography-demo';
+interface Props {
+  id: PhotoId;
+  sizes: string;
+  alt?: string;
+  eager?: boolean;
+  class?: string;
+}
+const { id, sizes, eager, class: name } = Astro.props;
+const { size, at } = photos[id];
+const alt = Astro.props.alt ?? photos[id].alt;
+const base = '/templates/website/3d/photography-25/photos/';
+---
+
+<picture style="display:contents">
+  <source media="(max-width: 600px)" srcset={`${base}${id}-s.webp`} />
+  <img
+    class={name}
+    src={`${base}${id}-s.webp`}
+    srcset={`${base}${id}-s.webp ${size[0]}w, ${base}${id}-l.webp ${size[2]}w`}
+    sizes={sizes}
+    width={size[2]}
+    height={size[3]}
+    alt={alt}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    draggable="false"
+    style={`object-position:${at}`}
+    data-photo={id}
+  />
+</picture>

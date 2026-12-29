@@ -51,6 +51,7 @@ import { joineryDemo, pieces as joineryPieces } from '../src/content/joinery-dem
 import { roofingDemo, services as roofingServices } from '../src/content/roofing-demo';
 import { groomingDemo, services as groomingServices } from '../src/content/grooming-demo';
 import { electricalDemo, services as electricalServices } from '../src/content/electrical-demo';
+import { photographyDemo, shoots as photographyShoots } from '../src/content/photography-demo';
 import { designDemo, services as designServices } from '../src/content/design-demo';
 import {
   barberReview,
@@ -174,6 +175,11 @@ const contentFiles: Record<string, { file: unknown; extras: string[]; samples: s
     file: { ...electricalDemo, services: electricalServices },
     extras: ['clients'],
     samples: ['services'],
+  },
+  'photography-25': {
+    file: { ...photographyDemo, shoots: photographyShoots },
+    extras: [],
+    samples: ['shoots'],
   },
 };
 // Every key the brief writes exists in the content file with the same type, item by item.

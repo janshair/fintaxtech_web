@@ -1,0 +1,36 @@
+---
+// Nine shutter blades drawn in SVG. In a real iris each blade lies over the next
+// all the way round, so what you see of one is a 40° wedge whose tip is a corner
+// of the hole. Sliding every wedge out along its own radius opens the hole, and
+// the blades can never overlap the wrong way. CSS moves them with --open.
+interface Props {
+  class?: string;
+  id: string;
+}
+const { class: name, id } = Astro.props;
+const at = (deg: number) =>
+  `${(2400 * Math.cos((deg * Math.PI) / 180)).toFixed(1)} ${(2400 * Math.sin((deg * Math.PI) / 180)).toFixed(1)}`;
+---
+
+<svg
+  class:list={['blades', name]}
+  viewBox="-500 -500 1000 1000"
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+>
+  <defs>
+    <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="-130" y1="200" x2="150" y2="200">
+      <stop offset="0" stop-color="#0b0807"></stop><stop offset=".55" stop-color="#241b17"
+      ></stop><stop offset="1" stop-color="#463a33"></stop>
+    </linearGradient>
+  </defs>
+  <g class="turn">
+    {
+      Array.from({ length: 9 }, (_, i) => (
+        <g transform={`rotate(${i * 40})`}>
+          <path d={`M0 0L${at(70)}L${at(110)}Z`} fill={`url(#${id})`} />
+        </g>
+      ))
+    }
+  </g>
+</svg>

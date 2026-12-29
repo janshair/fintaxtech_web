@@ -1371,3 +1371,68 @@ describe('3D electrician demonstration', () => {
     expect(runtime).toMatch(/setName\(/);
   });
 });
+
+describe('3D photographer demonstration', () => {
+  const photography = threeDTemplates.find((t) => t.id === 'photography-25')!;
+  const route = photography.route;
+  const page = readFileSync(`src/pages${route}index.astro`, 'utf8');
+  const runtime = readdirSync(`src/pages${route}_runtime`)
+    .filter((f) => f.endsWith('.ts'))
+    .map((f) => readFileSync(`src/pages${route}_runtime/${f}`, 'utf8'))
+    .join('\n');
+  it('takes the next globally unique number, joins the 3D gallery and stays out of search', () => {
+    expect(Number(photography.id.split('-').at(-1))).toBe(25);
+    expect(route).toBe('/templates/website/3d/photography-25/');
+    expect(photography.noindex).toBe(true);
+    expect(indexablePaths).not.toContain(route);
+  });
+  it('credits every photo it ships, with a source and a licence', async () => {
+    const { photos } = await import('../src/content/photography-demo');
+    const credits = readFileSync(`public${route}CREDITS.md`, 'utf8');
+    const files = readdirSync(`public${route}photos`).filter((f) => f !== 'strip.webp');
+    expect(files).toHaveLength(Object.keys(photos).length * 2);
+    for (const [id, photo] of Object.entries(photos)) {
+      expect(photo.alt.length, id).toBeGreaterThan(15);
+      for (const size of ['s', 'l']) expect(files).toContain(`${id}-${size}.webp`);
+      const row = credits.split('\n').find((line) => line.startsWith(`| ${id} |`));
+      expect(row, id).toMatch(/https:\/\//);
+      expect(row, id).toMatch(/licen[cs]e/i);
+    }
+  });
+  it('ships a light still for every lens, and licensed fonts', () => {
+    for (const file of ['preview', 'camera-hero-s', 'camera-portrait', 'camera-zoom', 'camera-macro', 'camera-wide', 'camera-back', 'lens-apart']) {
+      expect(statSync(`public${route}${file}.webp`).size).toBeGreaterThan(1000);
+      expect(statSync(`public${route}${file}.webp`).size).toBeLessThanOrEqual(80_000);
+    }
+    expect(readdirSync(`public${route}fonts`).filter((f) => f.endsWith('.txt'))).toHaveLength(3);
+    expect(existsSync(`public${route}three-LICENSE.txt`)).toBe(true);
+  });
+  it('has honest demo content: no prices, promises, brands or stock phrases', async () => {
+    const mod = await import('../src/content/photography-demo');
+    expect(mod.shoots.map((s) => s.id)).toEqual(['portraits', 'family', 'headshots', 'wedding', 'event', 'product', 'food', 'property']);
+    expect(mod.parts).toHaveLength(6);
+    expect(mod.photographyDemo.phone).toEqual({
+      display: '07442 906018',
+      tel: '07442906018',
+      international: '447442906018',
+    });
+    expect(mod.photographyDemo.email).toBe('ask@fintaxtech.co.uk');
+    expect(page).toContain('Demo: nothing is booked.');
+    expect(page).toContain('Sample photos for demonstration, used under their licences.');
+    expect(page).toContain('<p>{websiteDemoNotice}</p>');
+    expect(page).not.toMatch(/<form[^>]*action=/);
+    expect(page).not.toMatch(/data-book[^>]*href="#(?!plan)/);
+    const content = page + JSON.stringify(mod);
+    expect(content).not.toMatch(
+      /£|\$\d|\bprices?\b|\bpackages?\b|\bfree\b|same day|\bdays\b|\bweeks\b|guarantee|insur(ed|ance)|accredited|qualified|\bawards?\b|\bpublished\b|featured in|\d+ years|since \d{4}|\bprints?\b|\balbums?\b|\bframing\b|\bexample|01632/i,
+    );
+    expect(content).not.toMatch(/Canon|Nikon|Sony|Fujifilm|Leica|Hasselblad|Sigma|Tamron|Zeiss/);
+    expect(content).not.toMatch(
+      /elevate|unleash|seamless|journey|capturing|precious|last a lifetime|through my lens|passionate|second to none|next level/i,
+    );
+  });
+  it('keeps the last booking on this device only and never opens the name dialog', () => {
+    expect(page + runtime).not.toMatch(/XMLHttpRequest|sendBeacon|FormData|fetch\(/);
+    expect(runtime).not.toMatch(/name-dialog|showModal|#change-name/);
+  });
+});

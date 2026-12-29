@@ -1,0 +1,37 @@
+---
+// A still of the camera, for before the 3D arrives and for when it can't. The
+// name plate is blank in the picture; the business name is written over it.
+import points from '../_runtime/still-points.json';
+interface Props {
+  lens: keyof typeof points.plates;
+  alt: string;
+  hero?: boolean;
+  name: string;
+}
+const { lens, alt, hero, name } = Astro.props;
+const assets = '/templates/website/3d/photography-25/';
+---
+
+<img
+  class="poster"
+  src={`${assets}camera-${lens}.webp`}
+  srcset={hero
+    ? `${assets}camera-hero-s.webp 520w, ${assets}camera-portrait.webp 1040w`
+    : undefined}
+  sizes={hero ? '(max-width: 900px) 100vw, 55vw' : undefined}
+  width="1040"
+  height="1080"
+  alt={alt}
+  fetchpriority={hero ? 'high' : undefined}
+  loading={hero ? undefined : 'lazy'}
+  draggable="false"
+  data-still
+/><svg class="poster plate" viewBox="0 0 1040 1080" aria-hidden="true" data-plate
+  ><text
+    transform={`matrix(${points.plates[lens].join(' ')})`}
+    text-anchor="middle"
+    y="19"
+    font-size="62"
+    data-business>{name}</text
+  ></svg
+>
