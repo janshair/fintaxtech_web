@@ -6,7 +6,7 @@ import { brandingGallery, logoGallery } from '../content/branding-gallery';
 import { locationFromPath } from '../content/locations';
 import { serviceLocationFromPath, servicePages } from '../content/service-locations';
 import { company, homepageFaqs, ui } from '../content/site';
-import { seoPages } from '../content/seo';
+import { companyPaths, seoPages } from '../content/seo';
 import { publicProfiles } from '../content/social';
 import { services, customSoftwareService } from '../content/services';
 import { blogCopy } from '../content/blog';
@@ -48,7 +48,8 @@ const normalizeAuthor = (name: string) => name.trim().replace(/\.$/, '').toLower
 const organizationNames = [company.name, company.legal].map(normalizeAuthor);
 export function breadcrumbs(path: string, title?: string) {
   const location = locationFromPath(path);
-  if (path === '/' || (seoPages[path]?.noindex && !location)) return [];
+  if (path === '/') return [];
+  if (seoPages[path]?.noindex && !location && !companyPaths.includes(path)) return [];
   const items = [{ name: ui.home, url: absoluteURL('/') }];
   if (path.startsWith(templateDirectory.route) && path !== templateDirectory.route)
     items.push({

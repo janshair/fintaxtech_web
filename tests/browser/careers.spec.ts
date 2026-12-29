@@ -31,7 +31,8 @@ test('careers navigation, static vacancy, metadata and email application', async
       'href',
       `${company.url}${path}`,
     );
-    await expect(staticPage.locator('meta[name=robots]')).toHaveCount(0);
+    // The careers page is kept out of search; live job adverts are not.
+    await expect(staticPage.locator('meta[name=robots]')).toHaveCount(path === '/careers/' ? 1 : 0);
     const graph = JSON.parse(
       await staticPage.locator('script[type="application/ld+json"]').innerText(),
     )['@graph'];

@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { company, home, homepageFaqs } from '../src/content/site';
 import { pages } from '../src/content/pages';
 import { publicProfiles } from '../src/content/social';
-import { indexablePaths, seoPages } from '../src/content/seo';
+import { companyPaths, indexablePaths, seoPages } from '../src/content/seo';
 import { structuredData } from '../src/lib/seo';
 import { GET as getLLMS } from '../src/pages/llms.txt';
 import { locations } from '../src/content/locations';
@@ -94,10 +94,22 @@ describe('company identity and discovery', () => {
         appKnowledge.some((app) => app.llmsRoute === url.pathname)
       )
         continue;
+      // Company pages stay readable for AI tools while being kept out of search.
+      if (companyPaths.includes(url.pathname)) continue;
       expect(indexablePaths).toContain(url.pathname);
       expect(seoPages[url.pathname]?.noindex).not.toBe(true);
     }
     expect(summary).toContain('not access control');
     expect(summary).toContain('after full payment');
+  });
+
+  it('keeps the company and policy pages out of search, but not the pages customers use', () => {
+    expect(companyPaths).toHaveLength(9);
+    for (const path of companyPaths) {
+      expect(seoPages[path].noindex, path).toBe(true);
+      expect(indexablePaths, path).not.toContain(path);
+    }
+    for (const path of ['/', '/contact/', '/pricing/', '/how-it-works/'])
+      expect(indexablePaths, path).toContain(path);
   });
 });

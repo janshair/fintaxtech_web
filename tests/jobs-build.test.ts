@@ -86,7 +86,8 @@ it('generates only active job pages and sitemap entries, then removes them and r
     expect(empty).not.toContain('fixture vacancy');
     expect(empty).not.toContain('"@type":"JobPosting"');
     const emptyMap = await readFile(join(output, 'sitemap.xml'), 'utf8');
-    expect(emptyMap).toContain('/careers/</loc>');
+    // The careers page itself is kept out of search; only live job adverts are listed.
+    expect(emptyMap).not.toContain('/careers/');
     expect(emptyMap).not.toMatch(/\/careers\/[^<]+\/<\/loc>/);
   } finally {
     await rm(sandbox, { recursive: true, force: true });

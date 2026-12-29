@@ -36,7 +36,7 @@ import { websiteBriefCopy } from './website-brief';
 import { formsDirectory } from './forms';
 import { logoBriefCopy } from './logo-brief';
 import { templateBriefCopy, templateBriefRedirect, templateChoices } from './template-brief';
-import { pages } from './pages';
+import { legalLinks, pages } from './pages';
 import { pricingCopy } from './pricing';
 import { searchMetadata } from './search-metadata';
 import { blogCopy } from './blog';
@@ -401,6 +401,10 @@ for (const kind of estimateKinds) {
     seoPages[path] = { ...seoPages[base], canonical: path };
   }
 }
+// The footer's "Company and policies" pages: open to visitors and AI tools, but kept
+// out of search results because they bring no customer enquiries.
+export const companyPaths = ['/about/', careersCopy.route, ...legalLinks.map(([href]) => href)];
+for (const path of companyPaths) seoPages[path].noindex = true;
 export const indexablePaths = Object.keys(seoPages).filter((path) => !seoPages[path].noindex);
 
 export const appPolicyPaths = indexablePaths.filter(

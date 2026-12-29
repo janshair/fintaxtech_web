@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { automationCopy } from '../../src/content/ai-automation';
 import { legacyRedirects } from '../../src/content/legacy-redirects';
+import { companyPaths } from '../../src/content/seo';
 
 for (const redirect of [...legacyRedirects, automationCopy.redirect]) {
   test(`${redirect.route} forwards to the replacement and preserves suffix and history`, async ({
@@ -35,6 +36,6 @@ for (const redirect of [...legacyRedirects, automationCopy.redirect]) {
     expect(sitemap).not.toContain(`<loc>https://fintaxtech.co.uk${redirect.route}</loc>`);
     expect(
       sitemap.split(`<loc>https://fintaxtech.co.uk${redirect.destination}</loc>`),
-    ).toHaveLength(2);
+    ).toHaveLength(companyPaths.includes(redirect.destination) ? 1 : 2);
   });
 }
