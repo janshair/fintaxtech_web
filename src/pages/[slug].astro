@@ -10,6 +10,8 @@ import PricingHeroVisual from '../components/PricingHeroVisual.astro';
 import { pricingCopy } from '../content/pricing';
 import { company, ui } from '../content/site';
 import { locations } from '../content/locations';
+import { getActiveJobs } from '../lib/jobs';
+import { jobURL } from '../lib/job-posts';
 import { unsubscribePage } from '../lib/unsubscribe';
 export function getStaticPaths() {
   return Object.entries(pages).map(([slug, page]) => ({ params: { slug }, props: { page } }));
@@ -20,6 +22,8 @@ const serviceAreas =
   Astro.params.slug === 'about'
     ? locations.toSorted((a, b) => a.name.localeCompare(b.name, 'en-GB'))
     : [];
+// The careers page is kept out of search, so live adverts need a link from a page that is not.
+const jobs = Astro.params.slug === 'contact' ? await getActiveJobs() : [];
 ---
 
 <SiteLayout title={page.title} description={page.intro}
@@ -56,6 +60,19 @@ const serviceAreas =
           <a href={`mailto:${company.email}`}>{ui.email}</a>
           {' · '}
           <a href={`https://wa.me/${company.whatsapp}`}>{ui.whatsapp}</a>
+        </p>
+      )
+    }
+    {
+      jobs.length > 0 && (
+        <p>
+          Looking for a job? See our current vacancies:{' '}
+          {jobs.map((job, index) => (
+            <>
+              {index > 0 && ', '}
+              <a href={jobURL(job)}>{job.data.title}</a>
+            </>
+          ))}
         </p>
       )
     }
