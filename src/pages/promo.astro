@@ -46,7 +46,6 @@ const closed = promoStatus === 'closed';
     import { setPromoIntent } from '../lib/storage';
     import { track } from '../lib/analytics';
     import { quizCopy } from '../content/questionnaire';
-    track('promo_viewed');
     document.querySelector('#promo-start')?.addEventListener('click', (event) => {
       if (!setPromoIntent()) {
         event.preventDefault();

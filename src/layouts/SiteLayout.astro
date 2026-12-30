@@ -12,6 +12,7 @@ import {
   type SocialImage,
 } from '../lib/seo';
 import type { JobSEO } from '../lib/job-seo';
+import { isPrivatePath } from '../lib/measured-page';
 import { blogCopy } from '../content/blog';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -116,7 +117,7 @@ const summaryRoute =
       (pathname === '/' || pathname === booking.route || locationPage) && (
         <link rel="preload" href={headingFont} as="font" type="font/woff2" crossorigin />
       )
-    }{!privateUtility && !pathname.startsWith('/client/') && <GoogleTag />}<title
+    }{!privateUtility && !isPrivatePath(pathname) && <GoogleTag />}<title
       set:text={pageTitle}
     /><meta name="description" content={description} /><meta
       name="color-scheme"

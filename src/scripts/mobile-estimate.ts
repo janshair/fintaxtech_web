@@ -1,3 +1,4 @@
+import { trackOnce } from '../lib/analytics';
 import { currencyFromPath } from '../lib/estimate-currency';
 import { mobileServices as services, mobileEstimateCopy as c } from '../content/mobile-estimate';
 import {
@@ -202,6 +203,7 @@ function initialize(root: HTMLElement) {
     if (moveFocus) focus();
   }
   function renderReview() {
+    trackOnce('estimate_completed', { service: 'mobile-apps' });
     host.replaceChildren(el('h2', c.review), el('p', c.reviewIntro));
     services.steps.forEach((section, i) => {
       const block = el('section', '', 'estimate-review-row');
@@ -419,6 +421,7 @@ function initialize(root: HTMLElement) {
   begin.hidden = false;
   begin.onclick = () => {
     root.querySelector<HTMLElement>('[data-estimate-intro]')!.hidden = true;
+    trackOnce('estimate_started', { service: 'mobile-apps' });
     host.hidden = false;
     renderStep();
   };

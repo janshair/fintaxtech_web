@@ -1,3 +1,4 @@
+import { trackOnce } from '../lib/analytics';
 import { currencyFromPath } from '../lib/estimate-currency';
 import { aiEstimateCopy as c, questions, type Question } from '../content/ai-automation-estimate';
 import { services, pricing } from '../lib/ai-automation-estimate/config';
@@ -133,6 +134,7 @@ if (root) {
     for (const q of questions(step, a)) if (!q.show || q.show(a)) form.append(choices(q));
     if (step === 4) form.append(el('p', c.thirdParty, 'notice'), el('p', c.extraWork));
     if (step === 5) {
+      trackOnce('estimate_completed', { service: 'ai-automation' });
       result ??= calculate(a);
       const e = result;
       const box = el('section', '', 'estimate-summary');
@@ -213,6 +215,7 @@ if (root) {
   begin.hidden = false;
   begin.onclick = () => {
     root.querySelector<HTMLElement>('[data-estimate-intro]')!.hidden = true;
+    trackOnce('estimate_started', { service: 'ai-automation' });
     host.hidden = false;
     render();
   };

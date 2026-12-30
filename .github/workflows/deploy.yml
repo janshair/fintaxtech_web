@@ -36,6 +36,14 @@ jobs:
       - run: pnpm verify
         env:
           SLACK_WEBHOOK: ${{ secrets.PUBLIC_SLACK_WEBHOOK }}
+          # Public Google tracking IDs from Settings, Secrets and variables, Actions, Variables.
+          # Tracking stays off while they are not set. See docs/google-ads-ga4-setup.md.
+          PUBLIC_GA4_MEASUREMENT_ID: ${{ vars.PUBLIC_GA4_MEASUREMENT_ID }}
+          PUBLIC_GOOGLE_ADS_CONVERSION_MODE: ${{ vars.PUBLIC_GOOGLE_ADS_CONVERSION_MODE }}
+          PUBLIC_GOOGLE_ADS_ID: ${{ vars.PUBLIC_GOOGLE_ADS_ID }}
+          PUBLIC_GOOGLE_ADS_ENQUIRY_LABEL: ${{ vars.PUBLIC_GOOGLE_ADS_ENQUIRY_LABEL }}
+          PUBLIC_GOOGLE_ADS_CONTACT_LABEL: ${{ vars.PUBLIC_GOOGLE_ADS_CONTACT_LABEL }}
+          PUBLIC_GOOGLE_ADS_BOOKING_LABEL: ${{ vars.PUBLIC_GOOGLE_ADS_BOOKING_LABEL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/

@@ -73,7 +73,7 @@ const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 </div>
 
 <script>
-  import { track } from '../lib/analytics';
+  import { trackLead, trackOnce } from '../lib/analytics';
   import { dayLabel, groupByDay, monthDays, timeLabel } from '../lib/booking-days';
   import { bookSlot, getSlots } from '../lib/enquiry-delivery';
   import { requiredFields } from '../lib/required-fields';
@@ -170,7 +170,9 @@ const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     submissionId = undefined;
     error.textContent = '';
     element('chosen').textContent = slot ? describe(slot) : 'Choose a time above.';
-    if (slot) details.hidden = false;
+    if (!slot) return;
+    details.hidden = false;
+    trackOnce('booking_started');
   }
 
   /** Loads the free times, and returns whether there are any to show. */
@@ -239,7 +241,7 @@ const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     submit.textContent = 'Booking…';
     picker.inert = true;
     try {
-      const result = await bookSlot(
+      const { status: outcome, reference } = await bookSlot(
         {
           name: value('name'),
           email: value('email'),
@@ -250,8 +252,8 @@ const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
         },
         submissionId,
       );
-      if (result === 'booked') {
-        track('generate_lead');
+      if (outcome === 'booked') {
+        trackLead('consultation_booking', { reference });
         element('booked').textContent = describe(chosen);
         form.hidden = true;
         element('success').hidden = false;

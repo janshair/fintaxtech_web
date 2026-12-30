@@ -148,7 +148,7 @@ export const pages: Record<string, InfoPage> = {
       ],
       [
         'Preferences and analytics',
-        'Theme, brand animation and consent choices may be saved locally. Optional Google Analytics and Google Ads tags load only after consent and when their IDs are configured. No names, answers, company details, passwords, filenames, prices, or PDF contents are sent as analytics events. Hosting providers may process technical request data.',
+        'Theme, brand animation and consent choices may be saved locally. Google Analytics and Google Ads are optional, separate choices. Neither loads until you allow it, and only when it is configured. If you allow analytics, Google Analytics receives the public page address and title, the site and campaign that brought you here, and events such as starting a questionnaire, choosing a service or sending an enquiry. If you allow advertising, Google can also receive the identifier of the advert you clicked and, where we use Google Ads measurement on this site, a record that an enquiry or booking was made with our reference number. We do not send names, contact details, company details, answers, messages, appointment times, passwords, filenames or PDF contents to these services. As with any website request, Google also receives technical data such as your IP address and browser type. Hosting providers may process technical request data.',
       ],
       [
         'When you contact us',
@@ -178,7 +178,7 @@ export const pages: Record<string, InfoPage> = {
   },
   cookies: {
     title: 'Cookies and local preferences',
-    intro: 'Optional analytics is your choice.',
+    intro: 'Optional analytics and advertising are your choice.',
     legal: true,
     sections: [
       [
@@ -187,11 +187,15 @@ export const pages: Record<string, InfoPage> = {
       ],
       [
         'Optional analytics',
-        'Basic Consent Mode means no Google tag or requests before you accept. When configured and enabled, Google tags use cookies to measure site use and advertising, and can personalise ads. Manage your choices from the footer at any time.',
+        'We use Google Consent Mode in its basic form, so no Google tag loads and nothing is sent to Google before you allow it. When configured and allowed, Google Analytics uses cookies whose names start with _ga to recognise a returning browser and measure how the site is used. They last for up to two years.',
+      ],
+      [
+        'Optional advertising',
+        'Advertising is a separate choice. When configured and allowed, Google uses cookies whose names start with _gcl to link a later visit or enquiry to the advert you clicked, usually for up to 90 days, and can personalise ads. Allowing analytics alone does not allow this. Without it, we remove the advert identifier from the page address we report and note only that the visit came from a Google advert.',
       ],
       [
         'Changing your choice',
-        'Rejecting optional cookies stops site analytics and advertising events and removes accessible Google measurement cookies. You can also delete cookies and site data through your browser settings.',
+        'Choose Manage cookies in the footer to allow or stop either one at any time. Stopping one takes effect at once and removes its Google cookies that this site can reach. If you accepted optional cookies before the two choices were separated, we ask you again. You can also delete cookies and site data through your browser settings.',
       ],
     ],
   },

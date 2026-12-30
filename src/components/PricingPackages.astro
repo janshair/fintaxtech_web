@@ -40,7 +40,7 @@ import '../styles/home-motion.css';
         <h2 id={`${group.id}-title`}>{group.name}</h2>
       </div>
       <p class="price-intro">{group.intro}</p>
-      <PackageCards packages={group.packages} href={group.examples.href} />
+      <PackageCards packages={group.packages} href={group.examples.href} service={group.id} />
       {group.notes.map((note) => (
         <p class="price-note">{note}</p>
       ))}

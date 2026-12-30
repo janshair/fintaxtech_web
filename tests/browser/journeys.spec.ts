@@ -174,6 +174,7 @@ test('consent rejects by default and remains changeable', async ({ page }) => {
   await page.locator('#consent-banner').getByRole('button', { name: 'Manage cookies' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await expect(page.getByRole('checkbox', { name: 'Optional analytics' })).not.toBeChecked();
+  await expect(page.getByRole('checkbox', { name: 'Optional advertising' })).not.toBeChecked();
   await page.getByRole('button', { name: 'Save preferences' }).click();
   await expect(page.locator('#consent-banner')).toBeHidden();
   await page.locator('footer').getByRole('button', { name: 'Manage cookies' }).click();

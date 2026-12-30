@@ -516,7 +516,8 @@ describe('website enquiries', () => {
 
   it('records the same enquiry once, even with a new ID after a reload', async () => {
     const gs = fakeAppsScript();
-    const send = (enquiry = project, id = randomUUID()) => sendEnquiry(enquiry, id, gs.fetcher);
+    const send = async (enquiry = project, id = randomUUID()) =>
+      (await sendEnquiry(enquiry, id, gs.fetcher)).status;
     const id = randomUUID();
     expect(await send(project, id)).toBe('saved');
     // The first answer may have been lost, so the same ID still counts as this lead.
@@ -546,7 +547,10 @@ describe('website enquiries', () => {
     const failure = await sendEnquiry(project, id, gs.fetcher).catch((error) => error);
     expect(failure).toBeInstanceOf(Error);
     expect(failure).not.toBeInstanceOf(EnquiryRefused);
-    expect(await sendEnquiry(project, id, gs.fetcher)).toBe('saved');
+    expect(await sendEnquiry(project, id, gs.fetcher)).toEqual({
+      status: 'saved',
+      reference: gs.rows[1][1],
+    });
     expect(gs.rows).toHaveLength(2);
   });
 
@@ -788,8 +792,10 @@ describe('website bookings', () => {
   it('creates one event, row and email, and a repeated request changes nothing', async () => {
     const gs = fakeAppsScript();
     const id = randomUUID();
-    expect(await bookSlot(meeting, id, gs.fetcher)).toBe('booked');
-    expect(await bookSlot(meeting, id, gs.fetcher)).toBe('booked');
+    const first = await bookSlot(meeting, id, gs.fetcher);
+    expect(first).toEqual({ status: 'booked', reference: gs.rows[1][1] });
+    // A retry gets the same reference, so it cannot be counted as another booking.
+    expect(await bookSlot(meeting, id, gs.fetcher)).toEqual(first);
     gs.sync();
     expect(gs.insertEvent).toHaveBeenCalledOnce();
     const [event] = gs.insertEvent.mock.calls[0];
@@ -828,7 +834,9 @@ describe('website bookings', () => {
       '2026-12-28T15:00:00.000Z',
       '2027-06-07T09:00:00.000Z',
     ])
-      expect(await bookSlot({ ...meeting, start: time }, randomUUID(), gs.fetcher)).toBe('taken');
+      expect(await bookSlot({ ...meeting, start: time }, randomUUID(), gs.fetcher)).toEqual({
+        status: 'taken',
+      });
     expect(gs.insertEvent).toHaveBeenCalledOnce();
     expect(gs.rows).toHaveLength(2);
   });
@@ -841,7 +849,7 @@ describe('website bookings', () => {
       await expect(bookSlot(meeting, id, gs.fetcher)).rejects.toThrow();
       expect(gs.rows).toHaveLength(1);
       if (finish === 'sync') gs.sync();
-      expect(await bookSlot(meeting, id, gs.fetcher)).toBe('booked');
+      expect(await bookSlot(meeting, id, gs.fetcher)).toMatchObject({ status: 'booked' });
       expect(gs.insertEvent).toHaveBeenCalledOnce();
       expect(gs.rows).toHaveLength(2);
       expect(gs.rows[1][0]).toBe(id);

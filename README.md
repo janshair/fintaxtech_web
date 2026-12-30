@@ -54,8 +54,8 @@ On Linux CI use `pnpm exec playwright install --with-deps chromium firefox webki
 | `src/lib/rules.ts`             | Visibility, branching, routing, campaign gating and summary selection.                |
 | `src/lib/validation.ts`        | Required answers, limits, exclusive choices and contact validation.                   |
 | `src/lib/pdf.ts`               | A4 PDF layout and browser-side generation, loaded on demand.                          |
-| `src/lib/storage.ts`           | Only theme, consent and one-use campaign intent. No answers.                          |
-| `src/lib/analytics.ts`         | Consent gate and an allowlist of payload-free event calls.                            |
+| `src/lib/storage.ts`           | Only preferences, one-use campaign intent and opt-in attribution. No answers.         |
+| `src/lib/analytics.ts`         | Consent gate, page views, leads and the allowlisted event calls.                      |
 | `src/lib/sharing.ts`           | Download, mailto, WhatsApp and device-share handoffs.                                 |
 | `src/scripts/`                 | Browser interaction and questionnaire screen composition.                             |
 | `public/`                      | Files copied unchanged to the build, including CNAME, the social image and PDF fonts. |
@@ -234,13 +234,14 @@ Run `pnpm verify`, `pnpm build:brief-server` and `pnpm test:browser`. Logo cover
 
 ## Analytics and consent
 
-Set `GA4_ID` and `ADS_ID` in `src/content/google-tag.ts`, then rebuild. Visitors must accept analytics and advertising before a configured Google tag loads. Placeholder IDs leave the tag disabled.
+Google Analytics 4 and Google Ads are off until their public IDs are set for the build. [docs/google-ads-ga4-setup.md](docs/google-ads-ga4-setup.md) covers the accounts, variables, deployment, checks and rollback. `.env.example` lists every variable.
 
-Before enabling the property, disable Enhanced Measurement, Google signals and advertising features in Google Analytics so only the approved manual events are collected. Check provider disclosures and cookie wording against the actual configuration. Basic Consent Mode loads nothing before acceptance. Reject and Manage are always available; consent can be changed from the footer.
-
-`generate_lead` means the enquiry script confirmed a new contact message, project enquiry or booking. PDF, email and WhatsApp actions have their own events. Events go to `GA4_ID` only, so for Google Ads link the two accounts and import `generate_lead` as the conversion; setting `ADS_ID` alone records no conversions. Do not import `email_click`, `whatsapp_click` or `questionnaire_completed` as leads.
-
-`track()` accepts only a named event and no payload. Do not extend it to receive form answers, names, contact details, filenames, prices or PDF contents. Page queries and referring URLs are excluded from our event calls. Review reporting weekly in the first month and monthly thereafter. An email-click event cannot prove that an enquiry was sent.
+- **Consent:** no Google tag loads before a visitor allows analytics or advertising. They are separate choices, always changeable from the footer. An acceptance saved before they were separated is asked for again; a rejection still stands.
+- **Leads:** `generate_lead` means the enquiry script confirmed a new contact message, project enquiry or booking. Its `lead_type` says which. Only `trackLead()` sends it. Never treat `email_click`, `whatsapp_click`, `phone_click` or `questionnaire_completed` as a lead: a click cannot prove that anything was sent.
+- **Google Ads:** import `generate_lead` from GA4, or set `PUBLIC_GOOGLE_ADS_CONVERSION_MODE=direct` with an ID and labels. Use one, or each lead counts twice.
+- **Data:** every event, parameter and value is listed in `src/content/analytics-events.ts`, and anything else is dropped. Do not add form answers, names, contact details, filenames or free text. The address sent to Google is the canonical path plus approved campaign parameters; the referrer is cut to its origin.
+- **Pages:** `src/lib/measured-page.ts` keeps the tag off `/client/`, `/forms/` and `/unsub/`, and labels template demonstrations so they never record a lead. The live host is the only one measured.
+- **Failures:** a blocked or broken tag never reaches the forms.
 
 ## Campaign changes
 

@@ -1,10 +1,6 @@
-import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import type { ProjectEnquiry } from '../src/lib/enquiry-delivery';
-
-vi.mock('../src/content/google-tag', async (importOriginal) => ({
-  ...(await importOriginal<typeof import('../src/content/google-tag')>()),
-  GA4_ID: 'G-TEST123',
-}));
+import { afterEach, expect, it, vi } from 'vitest';
+import type { ProjectEnquiry, Receipt } from '../src/lib/enquiry-delivery';
+import { closePage, directAds, ga4, openPage } from './mocks/tracking';
 
 const enquiry: ProjectEnquiry = {
   type: 'project',
@@ -18,29 +14,23 @@ const enquiry: ProjectEnquiry = {
   message: 'One: a\nTwo: b\nThree: private answer',
 };
 const changed = { ...enquiry, message: enquiry.message + ' changed' };
-let dataLayer: unknown[][];
-const leads = () => dataLayer.filter(([, name]) => name === 'generate_lead');
-
-beforeEach(() => {
-  vi.resetModules();
-  dataLayer = [];
-  vi.stubGlobal('localStorage', { getItem: () => null });
-  vi.stubGlobal('window', { dataLayer, gtag: (...args: unknown[]) => dataLayer.push(args) });
-  vi.stubGlobal('location', {
-    origin: 'https://fintaxtech.co.uk',
-    pathname: '/enquiry/',
-    hostname: 'fintaxtech.co.uk',
-  });
-  vi.stubGlobal('document', { cookie: '', createElement: () => ({}), head: { append: vi.fn() } });
+let page: Awaited<ReturnType<typeof openPage>>;
+const leads = () => page.events('generate_lead');
+const receipt = (status: 'saved' | 'repeated', reference = 'FTT-1A2B3C4D5E') => ({
+  status,
+  reference,
 });
-afterEach(() => vi.unstubAllGlobals());
 
-async function setup(consent: boolean) {
-  const { setAnalyticsConsent } = await import('../src/lib/analytics');
+afterEach(closePage);
+
+async function setup(consent: boolean, options: Parameters<typeof openPage>[0] = {}) {
+  page = await openPage({ canonical: '/enquiry/', ...options });
   const { createSubmitter } = await import('../src/lib/enquiry-submission');
-  setAnalyticsConsent(consent);
+  page.allow(consent, consent);
+  let count = 0;
   const send = vi.fn(
-    async (_enquiry: unknown, _id: string): Promise<'saved' | 'repeated'> => 'saved',
+    async (_enquiry: unknown, _id: string): Promise<Receipt<'saved' | 'repeated'>> =>
+      receipt('saved', `FTT-${String(++count).padStart(10, '0')}`),
   );
   return { send, submitter: createSubmitter(send) };
 }
@@ -89,7 +79,7 @@ it('uses a new ID for changed answers, and the first ID when they are changed ba
 
 it('does not count an enquiry that was already saved before the page was reloaded', async () => {
   const { send, submitter } = await setup(true);
-  send.mockResolvedValueOnce('repeated');
+  send.mockResolvedValueOnce(receipt('repeated'));
   await submitter.submit(enquiry);
   expect(submitter.received(enquiry)).toBe(true);
   await submitter.submit(changed);
@@ -101,7 +91,7 @@ it('does not count an enquiry that was already saved before the page was reloade
 
 it('keeps requests for different enquiries apart', async () => {
   const { send, submitter } = await setup(true);
-  let finish = (_result: 'saved') => {};
+  let finish = (_result: Receipt<'saved'>) => {};
   send.mockImplementationOnce(() => new Promise((resolve) => (finish = resolve)));
   const first = submitter.submit(enquiry);
   await submitter.submit(changed);
@@ -110,7 +100,7 @@ it('keeps requests for different enquiries apart', async () => {
   expect(submitter.received(enquiry)).toBe(false);
   // A late answer for a journey that was left does not count against the next one.
   submitter.reset();
-  finish('saved');
+  finish({ status: 'saved' });
   await first;
   expect(submitter.anyReceived()).toBe(false);
   await submitter.submit({ ...enquiry, message: 'Another project' });
@@ -122,12 +112,40 @@ it('delivers without tracking when analytics is rejected', async () => {
   await submitter.submit(enquiry);
   expect(send).toHaveBeenCalledOnce();
   expect(submitter.received(enquiry)).toBe(true);
-  expect(dataLayer.filter(([command]) => command === 'event')).toEqual([]);
+  expect(page.calls).toEqual([]);
 });
 
 it('never passes answers or contact details to analytics', async () => {
   const { submitter } = await setup(true);
   await submitter.submit(enquiry);
   expect(leads()).toHaveLength(1);
-  expect(JSON.stringify(dataLayer)).not.toMatch(/private/i);
+  expect(JSON.stringify(page.calls)).not.toMatch(/private/i);
+});
+
+it('reports the service and, in direct mode, one Google Ads conversion for one enquiry', async () => {
+  const { send, submitter } = await setup(true, { env: { ...ga4, ...directAds } });
+  send.mockRejectedValueOnce(new Error('lost'));
+  await expect(submitter.submit(enquiry)).rejects.toThrow('lost');
+  expect(page.events('conversion')).toEqual([]);
+  await Promise.all([submitter.submit(enquiry), submitter.submit(enquiry)]);
+  await submitter.submit(changed);
+  expect(leads()).toEqual([
+    expect.objectContaining({ lead_type: 'project_enquiry', service: 'websites' }),
+  ]);
+  expect(page.events('conversion')).toEqual([
+    expect.objectContaining({
+      send_to: 'AW-123456789/enquiry_label',
+      transaction_id: 'FTT-0000000001',
+    }),
+  ]);
+});
+
+it('confirms an enquiry even when the Google tag throws', async () => {
+  const { submitter } = await setup(true, {
+    gtag: () => {
+      throw new Error('Blocked');
+    },
+  });
+  await submitter.submit(enquiry);
+  expect(submitter.received(enquiry)).toBe(true);
 });

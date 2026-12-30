@@ -1,3 +1,5 @@
+import { enquiryAttribution } from './attribution';
+
 // The Google Apps Script web app in scripts/google-apps-script/enquiries. This address is public.
 // PUBLIC_ENQUIRY_URL replaces it in browser tests, so they can never reach the real sheet.
 export const enquiryURL: string =
@@ -44,6 +46,12 @@ export interface Booking {
   website?: string;
 }
 
+/** What the script confirmed. The reference is its own number for the entry, such as FTT-1A2B3C4D5E. */
+export interface Receipt<Status extends string> {
+  status: Status;
+  reference?: string;
+}
+
 /** The script refused the request, so nothing was saved and an immediate retry would not help. */
 export class EnquiryRefused extends Error {}
 
@@ -53,13 +61,14 @@ async function post(fields: Record<string, string>, fetcher: typeof fetch) {
     credentials: 'omit',
     cache: 'no-store',
     // A form-encoded body needs no preflight request, which Apps Script cannot answer.
-    body: new URLSearchParams({ website: '', ...fields }),
+    body: new URLSearchParams({ website: '', ...fields, ...enquiryAttribution() }),
     signal: AbortSignal.timeout(45_000),
   });
   if (!response.ok) throw new Error('No answer from the enquiry script');
   return (await response.json()) as {
     saved?: boolean;
     repeated?: boolean;
+    reference?: string;
     reason?: string;
   } | null;
 }
@@ -76,18 +85,18 @@ export async function getSlots(fetcher: typeof fetch = fetch): Promise<string[]>
   return slots;
 }
 
-/** Resolves to 'taken' if someone else has the time. Reuse the ID to retry without a duplicate. */
+/** The status is 'taken' if someone else has the time. Reuse the ID to retry without a duplicate. */
 export async function bookSlot(
   booking: Booking,
   submissionId: string,
   fetcher: typeof fetch = fetch,
-): Promise<'booked' | 'taken'> {
+): Promise<Receipt<'booked' | 'taken'>> {
   const result = await post(
     { ...booking, type: 'booking', service: 'Consultation', submissionId },
     fetcher,
   );
-  if (result?.saved === true) return 'booked';
-  if (result?.reason === 'taken') return 'taken';
+  if (result?.saved === true) return { status: 'booked', reference: result.reference };
+  if (result?.reason === 'taken') return { status: 'taken' };
   throw new Error('Booking was not confirmed');
 }
 
@@ -99,7 +108,7 @@ export async function sendEnquiry(
   enquiry: Enquiry,
   submissionId: string,
   fetcher: typeof fetch = fetch,
-): Promise<'saved' | 'repeated'> {
+): Promise<Receipt<'saved' | 'repeated'>> {
   const message = enquiry.message.trim();
   const result = await post(
     {
@@ -112,7 +121,11 @@ export async function sendEnquiry(
     },
     fetcher,
   );
-  if (result?.saved === true) return result.repeated === true ? 'repeated' : 'saved';
+  if (result?.saved === true)
+    return {
+      status: result.repeated === true ? 'repeated' : 'saved',
+      reference: result.reference,
+    };
   if (['invalid', 'limited', 'conflict'].includes(result?.reason ?? ''))
     throw new EnquiryRefused('Enquiry was refused');
   throw new Error('Enquiry was not confirmed');

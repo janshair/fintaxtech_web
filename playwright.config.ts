@@ -18,6 +18,10 @@ export default defineConfig({
       PUBLIC_SLACK_WEBHOOK: '',
       // Never resolves: a test without its own mock cannot reach the real sheet or inbox.
       PUBLIC_ENQUIRY_URL: 'https://enquiries.invalid/exec',
+      // Browser tests must never reach a real Google account, whatever .env contains.
+      PUBLIC_GA4_MEASUREMENT_ID: '',
+      PUBLIC_GOOGLE_ADS_ID: '',
+      PUBLIC_ENQUIRY_ATTRIBUTION: '',
       BRIEF_MOCK_CALLS_FILE: resolve('test-results/slack-http-mock.jsonl'),
     },
     url: 'http://localhost:4323',

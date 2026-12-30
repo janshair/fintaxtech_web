@@ -160,7 +160,7 @@ export const homepageFaqs = home.faqs.filter((faq) => faq !== paymentFaq);
 export const consentCopy = {
   title: 'Your privacy, your choice.',
   description:
-    'Draft questionnaire answers stay in page memory until you choose to share or submit them. With your consent, Google tags help us measure site use and advertising, and can personalise ads.',
+    'Draft questionnaire answers stay in page memory until you choose to share or submit them. With your consent, Google Analytics measures how the site is used, and Google Ads measures advertising and can personalise ads. You can allow either, both or neither.',
   accept: 'Accept analytics and advertising',
   reject: 'Reject optional cookies',
   manage: 'Manage cookies',
@@ -169,9 +169,12 @@ export const consentCopy = {
   essentialDetail:
     'Theme, brand animation, consent and Project Assistant display preferences stay on this device. Your answers are kept only in memory while this page is open.',
   wordmark: 'Animate the FinTaxTech wordmark',
-  analytics: 'Optional analytics and advertising',
+  analytics: 'Optional analytics',
   analyticsDetail:
-    'Google tags can measure visits and interactions, measure advertising and personalise ads. We do not send form answers, contact details or PDF contents in these events.',
+    'Google Analytics can measure visits, the campaign that brought you here, how far you get through an enquiry and whether one was sent. We do not send form answers, contact details or PDF contents.',
+  advertising: 'Optional advertising',
+  advertisingDetail:
+    'Google Ads can link a visit or an enquiry to the advert you clicked, and can personalise ads. We do not send form answers or contact details.',
   close: 'Close preferences',
   link: 'Cookie policy',
 };

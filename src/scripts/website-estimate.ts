@@ -1,3 +1,4 @@
+import { trackOnce } from '../lib/analytics';
 import { currencyFromPath } from '../lib/estimate-currency';
 import {
   services,
@@ -404,6 +405,7 @@ if (root) {
     error.setAttribute('role', 'alert');
     form.append(error);
     if (step === 5) {
+      trackOnce('estimate_completed', { service: 'websites' });
       form.append(finalContent());
       const save = button(c.download, async () => {
         save.disabled = true;
@@ -463,6 +465,7 @@ if (root) {
   begin.hidden = false;
   begin.onclick = () => {
     root.querySelector<HTMLElement>('[data-estimate-intro]')!.hidden = true;
+    trackOnce('estimate_started', { service: 'websites' });
     host.hidden = false;
     render();
   };

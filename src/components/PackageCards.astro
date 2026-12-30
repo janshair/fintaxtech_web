@@ -1,4 +1,5 @@
 ---
+import { packageId } from '../content/analytics-events';
 import { priceLabel, type PricingPackage } from '../content/pricing';
 import '../styles/home-motion.css';
 
@@ -6,8 +7,9 @@ interface Props {
   packages: PricingPackage[];
   /** Makes each card a link that opens in a new tab. */
   href?: string;
+  service?: string;
 }
-const { packages, href } = Astro.props;
+const { packages, href, service } = Astro.props;
 ---
 
 <ul class="price-grid home-motion" data-home-motion>
@@ -20,7 +22,14 @@ const { packages, href } = Astro.props;
       >
         <h3>
           {href ? (
-            <a class="price-card-link" href={href} target="_blank" rel="noopener">
+            <a
+              class="price-card-link"
+              href={href}
+              target="_blank"
+              rel="noopener"
+              data-package={packageId(pkg.name)}
+              data-package-service={service}
+            >
               {pkg.name} <span class="sr-only">(opens in a new tab)</span>
             </a>
           ) : (

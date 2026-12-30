@@ -1,5 +1,6 @@
 import { readPreference, writePreference } from '../lib/storage';
-import { hasAnalyticsConsent, setAnalyticsConsent, track } from '../lib/analytics';
+import { currentConsent, setConsent, track } from '../lib/analytics';
+import { noConsent, readConsent, type ConsentChoice } from '../lib/consent';
 
 const headerBrand = document.querySelector<HTMLElement>('[data-header-brand]');
 headerBrand?.toggleAttribute('data-wordmark-ready', readPreference('wordmark-motion') !== 'paused');
@@ -51,22 +52,27 @@ if (menu && nav) {
 }
 const banner = document.querySelector<HTMLElement>('#consent-banner');
 const dialog = document.querySelector<HTMLDialogElement>('#consent-dialog');
-const choice = document.querySelector<HTMLInputElement>('#analytics-choice');
+const analyticsChoice = document.querySelector<HTMLInputElement>('#analytics-choice');
+const advertisingChoice = document.querySelector<HTMLInputElement>('#advertising-choice');
 const wordmarkChoice = document.querySelector<HTMLInputElement>('#wordmark-choice');
-if (banner && !hasAnalyticsConsent() && readPreference('consent') !== 'rejected')
-  banner.hidden = false;
-function save(value: string) {
-  writePreference('consent', value === 'accepted' ? 'accepted-v2' : 'rejected');
-  setAnalyticsConsent(value === 'accepted');
+if (banner && !readConsent()) banner.hidden = false;
+function save(choice: ConsentChoice) {
+  setConsent(choice);
   if (banner) banner.hidden = true;
   dialog?.close();
 }
 document
   .querySelectorAll<HTMLButtonElement>('[data-consent]')
-  .forEach((b) => b.addEventListener('click', () => save(b.dataset.consent!)));
+  .forEach((b) =>
+    b.addEventListener('click', () =>
+      save(b.dataset.consent === 'accepted' ? { analytics: true, advertising: true } : noConsent),
+    ),
+  );
 document.querySelectorAll('[data-consent-manage]').forEach((b) =>
   b.addEventListener('click', () => {
-    if (choice) choice.checked = hasAnalyticsConsent();
+    const { analytics, advertising } = currentConsent();
+    if (analyticsChoice) analyticsChoice.checked = analytics;
+    if (advertisingChoice) advertisingChoice.checked = advertising;
     if (wordmarkChoice && headerBrand) {
       wordmarkChoice.checked = headerBrand.hasAttribute('data-wordmark-ready');
     }
@@ -78,9 +84,9 @@ document.querySelector('#consent-save')?.addEventListener('click', () => {
     headerBrand.toggleAttribute('data-wordmark-ready', wordmarkChoice.checked);
     writePreference('wordmark-motion', wordmarkChoice.checked ? 'playing' : 'paused');
   }
-  save(choice?.checked ? 'accepted' : 'rejected');
+  save({
+    analytics: !!analyticsChoice?.checked,
+    advertising: !!advertisingChoice?.checked,
+  });
 });
 document.querySelector('#consent-close')?.addEventListener('click', () => dialog?.close());
-document
-  .querySelectorAll('[data-external-project]')
-  .forEach((a) => a.addEventListener('click', () => track('external_project_viewed')));

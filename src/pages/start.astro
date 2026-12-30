@@ -33,10 +33,14 @@ const welcomeHeadings = Object.fromEntries(
     set:html={JSON.stringify(welcomeHeadings).replaceAll('<', '\\u003c')}
   />
   <script>
+    import { campaignQuery, readCampaign } from '../lib/campaign';
     import { legacyJourneyURL } from '../lib/journey-url';
     const destination = legacyJourneyURL(location.search);
-    if (destination) location.replace(destination);
-    else {
+    if (destination) {
+      // An advert can use an old link, so its campaign goes with the visitor.
+      const campaign = campaignQuery(readCampaign(location.search), true);
+      location.replace(destination + (campaign && '&' + campaign));
+    } else {
       const slug = new URLSearchParams(location.search).get('location') ?? '';
       const heading = document.getElementById('start-title');
       const approved: Record<string, string> = JSON.parse(

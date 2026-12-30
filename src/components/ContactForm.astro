@@ -23,11 +23,11 @@ import '../styles/contact-fields.css';
     <label for="cf-service">Service you are interested in</label>
     <select id="cf-service" name="service" required>
       <option value="" disabled selected>Choose a service…</option>
-      <option>Branding and Graphic Design</option>
-      <option>Website Design and Development</option>
-      <option>Mobile App Development</option>
-      <option>Software Automation</option>
-      <option>Not sure yet</option>
+      <option data-service="branding">Branding and Graphic Design</option>
+      <option data-service="websites">Website Design and Development</option>
+      <option data-service="mobile-apps">Mobile App Development</option>
+      <option data-service="ai-automation">Software Automation</option>
+      <option data-service="not-sure">Not sure yet</option>
     </select>
   </div>
   <div class="form-row">
@@ -56,7 +56,7 @@ import '../styles/contact-fields.css';
 </div>
 
 <script>
-  import { track } from '../lib/analytics';
+  import { trackLead, trackOnce } from '../lib/analytics';
   import { sendEnquiry } from '../lib/enquiry-delivery';
   import { requiredFields } from '../lib/required-fields';
   const form = document.querySelector<HTMLFormElement>('#contact-form')!;
@@ -74,6 +74,7 @@ import '../styles/contact-fields.css';
 
   form.addEventListener('input', () => {
     submissionId = undefined;
+    trackOnce('contact_form_started');
   });
 
   form.addEventListener('submit', async (e) => {
@@ -84,12 +85,13 @@ import '../styles/contact-fields.css';
 
     const data = new FormData(form);
     const value = (name: string) => String(data.get(name) ?? '').trim();
+    const service = form.querySelector<HTMLSelectElement>('#cf-service')!.selectedOptions[0];
     submissionId ??= crypto.randomUUID();
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending…';
 
     try {
-      const result = await sendEnquiry(
+      const { status, reference } = await sendEnquiry(
         {
           type: 'contact',
           name: value('name'),
@@ -101,7 +103,8 @@ import '../styles/contact-fields.css';
         },
         submissionId,
       );
-      if (result === 'saved') track('generate_lead');
+      if (status === 'saved')
+        trackLead('contact_form', { reference, service: service.dataset.service });
       form.hidden = true;
       successBox.hidden = false;
       successBox.focus();

@@ -23,7 +23,8 @@ import {
   exclusive,
 } from '../lib/validation';
 import { emailHref, whatsappHref, download, canShare, share } from '../lib/sharing';
-import { track } from '../lib/analytics';
+import { track as trackEvent } from '../lib/analytics';
+import type { InteractionName } from '../content/analytics-events';
 import { EnquiryRefused } from '../lib/enquiry-delivery';
 import {
   companyDetailsMissing,
@@ -59,6 +60,23 @@ let assetDecision = false;
 const emptyCustomer: Customer = { name: '', company: '', email: '', phone: '', companyNumber: '' };
 let customer = { ...emptyCustomer };
 const submitter = createSubmitter();
+/** Progress already recorded, so going back or editing does not count a step again. */
+let recorded = new Set<string>();
+/** Records an interaction with the service and set of questions, never with an answer. */
+function track(event: InteractionName, step?: number) {
+  const stage = journey.stage === '2' ? 'detailed' : 'first';
+  trackEvent(event, {
+    service: journey.service,
+    enquiry_stage: journey.promo ? 'promo' : journey.short ? 'short' : stage,
+    step_number: step,
+  });
+}
+function trackProgress(event: InteractionName, step?: number) {
+  const key = `${event} ${step}`;
+  if (recorded.has(key)) return;
+  recorded.add(key);
+  track(event, step);
+}
 /** True once the script has confirmed exactly these answers and contact details. */
 const received = () =>
   !partial &&
@@ -133,11 +151,9 @@ function lockButtons() {
 }
 function contactLinks() {
   const email = link(c.email, emailHref());
-  email.addEventListener('click', () => track('email_selected'));
   const whatsapp = link(c.whatsapp, whatsappHref());
   whatsapp.target = '_blank';
   whatsapp.rel = 'noopener noreferrer';
-  whatsapp.addEventListener('click', () => track('whatsapp_selected'));
   return [email, whatsapp];
 }
 // The other ways to reach us, shown once after a problem.
@@ -198,6 +214,7 @@ function start(service: ServiceId) {
   partial = false;
   editing = false;
   submitter.reset();
+  recorded = new Set();
   track('service_selected');
   intro();
 }
@@ -212,7 +229,7 @@ function intro() {
     button(
       c.begin,
       () => {
-        track('questionnaire_started');
+        trackProgress('questionnaire_started');
         motion.go(question, 'rise');
       },
       'button primary',
@@ -440,7 +457,7 @@ function question() {
       showError(error, message);
       return;
     }
-    track('question_step_completed');
+    if (!editing) trackProgress('question_step_completed', position + 1);
     journey.answers = pruneHiddenAnswers(journey);
     if (needsBranding(journey) && !assetDecision && q.id === 'websites-2-4') {
       assetBranch();
@@ -633,7 +650,7 @@ function review(unfinished = false) {
   );
   if (!unfinished) {
     submission(controls, error);
-    if (!firstIncompleteQuestion(journey)) track('questionnaire_completed');
+    if (!firstIncompleteQuestion(journey)) trackProgress('questionnaire_completed');
   }
 }
 // The only place that sends an enquiry, and only when the visitor chooses Submit Enquiry.

@@ -1,4 +1,4 @@
-import { track } from './analytics';
+import { trackLead } from './analytics';
 import { contactField } from './enquiry-contact';
 import { sendEnquiry, type ProjectEnquiry } from './enquiry-delivery';
 import { questionSummary, visibleQuestions } from './rules';
@@ -122,10 +122,14 @@ export function createSubmitter(send: typeof sendEnquiry = sendEnquiry) {
   const key = (enquiry: ProjectEnquiry) => JSON.stringify(enquiry);
 
   async function deliver(enquiry: ProjectEnquiry, attempt: Attempt, sender: typeof journey) {
-    const result = await send(enquiry, attempt.id);
+    const { status, reference } = await send(enquiry, attempt.id);
     attempt.received = true;
     // A corrected version, or one already saved before the page was reloaded, is not another lead.
-    if (!sender.received && result === 'saved') track('generate_lead');
+    if (!sender.received && status === 'saved')
+      trackLead('project_enquiry', {
+        reference,
+        service: services.find(({ name }) => name === enquiry.service)?.id,
+      });
     sender.received = true;
   }
 

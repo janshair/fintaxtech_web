@@ -1,3 +1,4 @@
+import { trackOnce } from '../lib/analytics';
 import { formatMoney, currencyFromPath } from '../lib/estimate-currency';
 import { brandingEstimateCopy as c } from '../content/branding-estimate';
 import {
@@ -198,6 +199,7 @@ function init(root: HTMLElement) {
     host.append(form);
   }
   function renderReview() {
+    trackOnce('estimate_completed', { service: 'branding' });
     host.append(el('h2', c.review), el('p', c.reviewHelp));
     const progressText = c.progress(
       visibleQuestions(answers).length + 1,
@@ -403,6 +405,7 @@ function init(root: HTMLElement) {
   begin.hidden = false;
   begin.addEventListener('click', () => {
     root.querySelector<HTMLElement>('[data-estimate-intro]')!.hidden = true;
+    trackOnce('estimate_started', { service: 'branding' });
     host.hidden = false;
     render();
   });

@@ -8,6 +8,8 @@ import { deniedConsent } from '../content/google-tag';
     window.dataLayer.push(arguments);
   };
   window.gtag('consent', 'default', deniedConsent);
+  // Leaves ad click IDs out of advertising requests unless advertising is allowed.
+  window.gtag('set', 'ads_data_redaction', true);
 </script>
 <script>
   import { initAnalytics } from '../lib/analytics';

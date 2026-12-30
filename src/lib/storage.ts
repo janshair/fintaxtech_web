@@ -1,4 +1,5 @@
-// Only non-personal preferences and a one-use campaign flag cross page boundaries.
+// Only preferences, a one-use campaign flag and, when switched on, campaign attribution cross
+// page boundaries. Never an answer or a contact detail.
 export function readPreference(key: string): string | null {
   try {
     return localStorage.getItem(`ftt:${key}`);
@@ -11,6 +12,13 @@ export function writePreference(key: string, value: string): void {
     localStorage.setItem(`ftt:${key}`, value);
   } catch {
     /* In-memory UI still works. */
+  }
+}
+export function removePreference(key: string): void {
+  try {
+    localStorage.removeItem(`ftt:${key}`);
+  } catch {
+    /* Nothing was saved. */
   }
 }
 export function setPromoIntent(): boolean {

@@ -32,7 +32,7 @@ for (const theme of ['light', 'dark'] as const) {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.addInitScript((theme) => {
       localStorage.setItem('ftt:theme', theme);
-      localStorage.setItem('ftt:consent', 'accepted-v2');
+      localStorage.setItem('ftt:consent', 'accepted-v3');
     }, theme);
     const outgoing: string[] = [];
     await page.route('**/*', (route) => {
