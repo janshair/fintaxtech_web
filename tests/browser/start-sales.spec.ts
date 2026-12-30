@@ -2,6 +2,9 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { services } from '../../src/content/services';
 import { selectorCopy } from '../../src/content/site';
+import { instantScroll } from './enquiry-settled';
+
+test.beforeEach(({ page }) => instantScroll(page));
 for (const theme of ['light', 'dark'] as const) {
   test(`indexable sales page and noindex journey in ${theme}`, async ({
     page,

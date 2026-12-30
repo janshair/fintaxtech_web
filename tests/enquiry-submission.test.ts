@@ -13,6 +13,8 @@ const enquiry: ProjectEnquiry = {
   email: 'private@example.com',
   phone: '',
   service: 'Website Design and Development',
+  form: 'websites-1',
+  answers: '{"websites-1-1":"private answer"}',
   message: 'One: a\nTwo: b\nThree: private answer',
 };
 const changed = { ...enquiry, message: enquiry.message + ' changed' };
@@ -37,7 +39,9 @@ async function setup(consent: boolean) {
   const { setAnalyticsConsent } = await import('../src/lib/analytics');
   const { createSubmitter } = await import('../src/lib/enquiry-submission');
   setAnalyticsConsent(consent);
-  const send = vi.fn(async (_enquiry: unknown, _id: string) => {});
+  const send = vi.fn(
+    async (_enquiry: unknown, _id: string): Promise<'saved' | 'repeated'> => 'saved',
+  );
   return { send, submitter: createSubmitter(send) };
 }
 
@@ -80,6 +84,36 @@ it('uses a new ID for changed answers, and the first ID when they are changed ba
   submitter.reset();
   await submitter.submit(changed);
   expect(send.mock.calls[3][1]).not.toBe(second);
+  expect(leads()).toHaveLength(2);
+});
+
+it('does not count an enquiry that was already saved before the page was reloaded', async () => {
+  const { send, submitter } = await setup(true);
+  send.mockResolvedValueOnce('repeated');
+  await submitter.submit(enquiry);
+  expect(submitter.received(enquiry)).toBe(true);
+  await submitter.submit(changed);
+  expect(leads()).toHaveLength(0);
+  submitter.reset();
+  await submitter.submit(changed);
+  expect(leads()).toHaveLength(1);
+});
+
+it('keeps requests for different enquiries apart', async () => {
+  const { send, submitter } = await setup(true);
+  let finish = (_result: 'saved') => {};
+  send.mockImplementationOnce(() => new Promise((resolve) => (finish = resolve)));
+  const first = submitter.submit(enquiry);
+  await submitter.submit(changed);
+  expect(send).toHaveBeenCalledTimes(2);
+  expect(submitter.received(changed)).toBe(true);
+  expect(submitter.received(enquiry)).toBe(false);
+  // A late answer for a journey that was left does not count against the next one.
+  submitter.reset();
+  finish('saved');
+  await first;
+  expect(submitter.anyReceived()).toBe(false);
+  await submitter.submit({ ...enquiry, message: 'Another project' });
   expect(leads()).toHaveLength(2);
 });
 

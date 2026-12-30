@@ -89,7 +89,7 @@ import '../styles/contact-fields.css';
     submitBtn.textContent = 'Sending…';
 
     try {
-      await sendEnquiry(
+      const result = await sendEnquiry(
         {
           type: 'contact',
           name: value('name'),
@@ -101,7 +101,7 @@ import '../styles/contact-fields.css';
         },
         submissionId,
       );
-      track('generate_lead');
+      if (result === 'saved') track('generate_lead');
       form.hidden = true;
       successBox.hidden = false;
       successBox.focus();

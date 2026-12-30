@@ -755,6 +755,7 @@ textarea {
 }
 .review-row .button {
   align-self: start;
+  flex: none;
   font-size: var(--small);
 }
 .quiz-actions {

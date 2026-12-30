@@ -24,6 +24,7 @@ import {
 } from '../lib/validation';
 import { emailHref, whatsappHref, download, canShare, share } from '../lib/sharing';
 import { track } from '../lib/analytics';
+import { EnquiryRefused } from '../lib/enquiry-delivery';
 import {
   companyDetailsMissing,
   createSubmitter,
@@ -58,6 +59,11 @@ let assetDecision = false;
 const emptyCustomer: Customer = { name: '', company: '', email: '', phone: '', companyNumber: '' };
 let customer = { ...emptyCustomer };
 const submitter = createSubmitter();
+/** True once the script has confirmed exactly these answers and contact details. */
+const received = () =>
+  !partial &&
+  !missingPart(journey, customer) &&
+  submitter.received(projectEnquiry(journey, customer));
 let screen = 'selection';
 const customerLabels: Record<keyof Customer, string> = {
   name: c.name,
@@ -495,7 +501,7 @@ function details() {
     const label = el('label', undefined, 'field');
     label.append(el('span', labelText));
     const input = el('input');
-    input.type = key === 'email' ? 'email' : 'text';
+    input.type = key === 'email' ? 'email' : key === 'phone' ? 'tel' : 'text';
     input.name = key;
     input.maxLength = key === 'companyNumber' ? 8 : 150;
     input.value = customer[key];
@@ -509,7 +515,11 @@ function details() {
             : key === 'company'
               ? 'organization'
               : 'off';
-    input.addEventListener('input', () => (customer[key] = input.value));
+    input.addEventListener('input', () => {
+      customer[key] = input.value;
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-describedby');
+    });
     label.append(input);
     form.append(label);
   }
@@ -518,20 +528,26 @@ function details() {
   form.append(submit);
   root.append(form);
   const error = errorNode();
+  const invalid = (key: keyof Customer, message: string) => {
+    const input = form.querySelector(`[name="${key}"]`)!;
+    input.setAttribute('aria-invalid', 'true');
+    input.setAttribute('aria-describedby', error.id);
+    showError(error, message);
+  };
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     if (motion.enabled && (motion.active || !form.isConnected)) return;
     if (!hasContact && customer.email.trim() && !validContactEmail(customer.email)) {
-      showError(error, c.emailError);
+      invalid('email', c.emailError);
       return;
     }
     if (!hasContact && customer.phone.trim() && !validWhatsAppNumber(customer.phone)) {
-      showError(error, c.phoneError);
+      invalid('phone', c.phoneError);
       return;
     }
     // An unfinished summary can be saved before the company details are known.
     if (!partial && companyDetailsMissing(journey, customer)) {
-      showError(error, c.companyError);
+      invalid(customer.company.trim() ? 'companyNumber' : 'company', c.companyError);
       return;
     }
     motion.go(() => review(partial));
@@ -628,7 +644,7 @@ function submission(controls: HTMLElement, error: HTMLElement) {
   status.id = 'submission-status';
   status.setAttribute('role', 'status');
   controls.before(status);
-  if (!missing && submitter.received(enquiry)) {
+  if (received()) {
     status.textContent = c.alreadyReceived;
     return;
   }
@@ -640,9 +656,10 @@ function submission(controls: HTMLElement, error: HTMLElement) {
   const submit = button(c.submit, () => void send(), 'button primary');
   submit.disabled = !!missing;
   submit.setAttribute('aria-describedby', status.id);
-  controls.append(submit);
+  // The main action comes first, for the keyboard as well as on a narrow screen.
+  const main = [submit];
   if (missing)
-    controls.append(
+    main.push(
       button(c.completeMissing[missing], () =>
         motion.go(() => {
           const question = firstIncompleteQuestion(journey);
@@ -651,6 +668,7 @@ function submission(controls: HTMLElement, error: HTMLElement) {
         }, 'back'),
       ),
     );
+  controls.prepend(...main);
   async function send() {
     const unlock = lockButtons();
     error.textContent = '';
@@ -660,12 +678,12 @@ function submission(controls: HTMLElement, error: HTMLElement) {
     try {
       await submitter.submit(enquiry);
       submitted();
-    } catch {
+    } catch (reason) {
       unlock();
       status.hidden = true;
       submit.textContent = c.submitRetry;
       submit.setAttribute('aria-describedby', error.id);
-      error.textContent = c.submitFailed;
+      error.textContent = reason instanceof EnquiryRefused ? c.submitRefused : c.submitFailed;
       offerContactLinks();
       submit.focus();
     }
@@ -703,7 +721,12 @@ async function generate(error: HTMLElement) {
   track('pdf_generation_started');
   try {
     const { createPDF } = await import('../lib/pdf');
-    pdf = await createPDF({ journey, customer: customerRows(), partial: draft });
+    pdf = await createPDF({
+      journey,
+      customer: customerRows(),
+      partial: draft,
+      submitted: received(),
+    });
     track('pdf_generated');
     ready(draft);
     downloadPDF();
@@ -722,13 +745,16 @@ const downloadPDF = () => download(pdf!, pdfFilename());
 function ready(draft: boolean) {
   clear('ready');
   confirmedTitle(draft ? c.readyDraft : c.ready);
-  paragraph(draft ? c.readyDraftText : c.readyText, 'lead');
-  paragraph(c.memory, 'notice');
+  const sent = received();
+  paragraph(draft ? c.readyDraftText : sent ? c.readyReceivedText : c.readyText, 'lead');
+  if (!sent) paragraph(c.readyMemory, 'notice');
   const error = errorNode();
   const controls = actions();
   if (partial) controls.append(button(c.resume, () => motion.go(resume, 'back'), 'button primary'));
   else submission(controls, error);
-  controls.append(button(c.downloadAgain, downloadPDF), ...contactLinks());
+  controls.append(button(c.downloadAgain, downloadPDF));
+  // Someone whose enquiry has arrived should not be asked to send it again.
+  if (!sent) controls.append(...contactLinks());
   const file = new File([pdf!], pdfFilename(), { type: 'application/pdf' });
   if (canShare(file))
     controls.append(

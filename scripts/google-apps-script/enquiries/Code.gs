@@ -1,6 +1,8 @@
 // Website messages, project enquiries and bookings: one row in the sheet, one email.
 // It also lists free times and creates the calendar event for a booking.
 // Script Properties: SHEET_ID, SHEET_TAB_ID, BUSINESS_INBOX, BOOKING_CALENDAR, BOOKINGS_SINCE.
+// Increase this whenever the request or its checks change.
+const VERSION = 3;
 const TAB_TITLE = 'Fintaxtech Enquiries';
 const TABLE = "'" + TAB_TITLE + "'!A:K";
 const HEADERS = [
@@ -22,16 +24,111 @@ const TYPES = { contact: 'Contact form', project: 'Project enquiry' };
 const BOOKING = 'Booking';
 // Only a finished questionnaire that the visitor chose to submit has this status.
 const COMPLETE = 'complete';
-// The service names in src/content/services.ts. Deploy a new version here before adding one there.
-const PROJECT_SERVICES = [
-  'Branding and Graphic Design',
-  'Website Design and Development',
-  'Mobile App Development',
-  'Software Automation',
-  'SEO, AEO & GEO',
-];
-// Every finished questionnaire has at least this many answers besides the contact details.
+// What a finished questionnaire must contain. The website sends the form name and its answers by
+// question ID, so wording can change freely. "when" adds the questions that follow a choice.
+// A unit test compares this list with the website's questions. If a required question is removed
+// or renamed, deploy this script first. If one is added, publish the website first.
+const FORMS = {
+  'branding-1': {
+    service: 'Branding and Graphic Design',
+    required: 'branding-1-2 branding-1-design branding-1-4',
+  },
+  'branding-2': {
+    service: 'Branding and Graphic Design',
+    required:
+      'branding-2-1 branding-2-2 branding-2-3 branding-2-4 branding-2-5 branding-2-6 ' +
+      'branding-2-7 branding-2-8 branding-2-9 branding-2-10',
+  },
+  'branding-short': {
+    service: 'Branding and Graphic Design',
+    required: 'branding-2-1 branding-2-2 branding-2-3 branding-2-4 branding-2-5',
+  },
+  'websites-1': {
+    service: 'Website Design and Development',
+    required: 'websites-1-1 websites-1-2 websites-1-4',
+  },
+  'websites-2': {
+    service: 'Website Design and Development',
+    required:
+      'websites-1-1 websites-2-1 websites-2-2 websites-2-3 websites-2-4 websites-2-5 ' +
+      'websites-2-6 websites-2-7 websites-2-8 websites-2-10',
+    when: [['websites-1-1', ['Complete redesign and rebuild'], 'websites-2-9']],
+  },
+  'mobile-apps-1': {
+    service: 'Mobile App Development',
+    required: 'mobile-apps-1-1 mobile-apps-1-2 mobile-apps-1-4 mobile-apps-1-5',
+    when: [
+      [
+        'mobile-apps-1-5',
+        ['Other'],
+        'mobile-apps-1-5-other-name mobile-apps-1-5-other-description',
+      ],
+    ],
+  },
+  'mobile-apps-2': {
+    service: 'Mobile App Development',
+    required:
+      'mobile-apps-2-1 mobile-apps-2-2 mobile-apps-2-3 mobile-apps-2-4 mobile-apps-2-5 ' +
+      'mobile-apps-2-6 mobile-apps-2-7 mobile-apps-2-8 mobile-apps-2-9',
+  },
+  'ai-automation-1': {
+    service: 'Software Automation',
+    required: 'ai-automation-1-kind ai-automation-1-3 ai-automation-1-8',
+    when: [['ai-automation-1-kind', ['Other'], 'ai-automation-1-kind-other']],
+  },
+  'ai-automation-2': {
+    service: 'Software Automation',
+    required: 'ai-automation-2-kind',
+    when: [
+      ['ai-automation-2-kind', ['Other'], 'ai-automation-2-kind-other'],
+      [
+        'ai-automation-2-kind',
+        ['Content or document processing'],
+        'ai-automation-2-1 ai-automation-2-2 ai-automation-2-3 ai-automation-2-4 ' +
+          'ai-automation-2-5 ai-automation-2-6 ai-automation-2-7 ai-automation-2-8 ' +
+          'ai-automation-2-9 ai-automation-2-10 ai-automation-2-11',
+      ],
+      [
+        'ai-automation-2-kind',
+        [
+          'Data extraction or classification',
+          'Repetitive administrative workflow',
+          'AI assistant or knowledge helper',
+          'Connection between business systems',
+          'Not sure',
+          'Other',
+        ],
+        'ai-automation-2-process ai-automation-2-trigger ai-automation-2-inputs ' +
+          'ai-automation-2-steps ai-automation-2-systems ai-automation-2-access ' +
+          'ai-automation-2-output ai-automation-2-frequency ai-automation-2-volume ' +
+          'ai-automation-2-approval ai-automation-2-exceptions ai-automation-2-sensitivity',
+      ],
+      ['ai-automation-2-kind', ['AI assistant or knowledge helper'], 'ai-automation-2-knowledge'],
+      [
+        'ai-automation-2-kind',
+        ['Connection between business systems'],
+        'ai-automation-2-connection',
+      ],
+    ],
+  },
+  'seo-1': {
+    service: 'SEO, AEO & GEO',
+    required: 'seo-1-1 seo-1-2 seo-1-3 seo-1-4 seo-1-5',
+  },
+  'seo-2': {
+    service: 'SEO, AEO & GEO',
+    required: 'seo-2-1 seo-2-2 seo-2-3 seo-2-4 seo-2-5',
+  },
+};
+// The launch promotion adds these to a website questionnaire.
+const PROMO = '-promo';
+const PROMO_REQUIRED = 'promo-uk promo-recent promo-website company company-number';
+// The website published on 30 December 2026 sends no form or answers, only one "Question: answer"
+// line for each answer. Its page checks that the questionnaire is finished. Delete this constant
+// and labelledAnswers_() once the next version of the website has been live for a week.
 const MINIMUM_ANSWERS = 3;
+// The same enquiry sent again within this time, from a reloaded page for example, is one entry.
+const REPEAT_WINDOW = 24 * 60 * 60 * 1000;
 // A sheet cell holds at most 50,000 characters.
 const MESSAGE_LIMIT = 45000;
 const HOUR = 60 * 60 * 1000;
@@ -55,6 +152,9 @@ function doGet(event) {
       return reply_({ slots: null });
     }
   }
+  // Shows which version is deployed without sending an enquiry. See the README.
+  if (event && event.parameter && event.parameter.view === 'version')
+    return reply_({ version: VERSION });
   return ContentService.createTextOutput('Contact FinTaxTech at https://fintaxtech.co.uk/contact/');
 }
 
@@ -84,30 +184,97 @@ function validEmail_(email) {
   );
 }
 
-// Accepts every number that validWhatsAppNumber() in src/lib/validation.ts accepts.
+// Accepts exactly the numbers that validWhatsAppNumber() in src/lib/validation.ts accepts.
 function validPhone_(phone) {
   if (phone.length > 32 || !/^[+0-9 ()-]+$/.test(phone)) return false;
+  if (phone.split('(').length !== phone.split(')').length) return false;
   const number = phone.replace(/[ ()-]/g, '').replace(/^00/, '+');
   if (number.startsWith('+44')) return /^\+44[1-9]\d{9}$/.test(number);
   if (number.startsWith('+')) return /^\+[1-9]\d{7,14}$/.test(number);
   return /^0[1-9]\d{9}$/.test(number);
 }
 
-// The questionnaire sends one "Question: answer" line for each answer.
-function answerCount_(message) {
-  return message
+// Accepts exactly what validContactEmail() in src/lib/email.ts accepts.
+function contactableEmail_(email) {
+  return (
+    validEmail_(email) &&
+    /^(?!\.)[^@]{1,64}(?<!\.)@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]+)$/i.test(
+      email,
+    ) &&
+    !email.includes('..')
+  );
+}
+
+// The same rule as meaningful() in src/lib/validation.ts.
+function meaningful_(value) {
+  return (
+    typeof value === 'string' && /[\p{L}\p{N}]/u.test(value) && !/^\s*not provided\s*$/i.test(value)
+  );
+}
+
+// The questionnaire's answers as { questionId: [values] }, or null if they are malformed.
+function answers_(json) {
+  let answers;
+  try {
+    answers = JSON.parse(json);
+  } catch (error) {
+    return null;
+  }
+  if (!answers || typeof answers !== 'object' || Array.isArray(answers)) return null;
+  return Object.fromEntries(
+    Object.entries(answers).map(([id, value]) => [id, Array.isArray(value) ? value : [value]]),
+  );
+}
+
+// Every question that the visitor had to answer has a real answer.
+function finished_(data) {
+  const promo = data.form.endsWith(PROMO);
+  const name = promo ? data.form.slice(0, -PROMO.length) : data.form;
+  const form = Object.prototype.hasOwnProperty.call(FORMS, name) && FORMS[name];
+  const answers = answers_(data.answers);
+  if (!form || !answers || data.service !== form.service) return false;
+  if (promo && !name.startsWith('websites-')) return false;
+  const values = (id) => (Object.prototype.hasOwnProperty.call(answers, id) ? answers[id] : []);
+  const required = [
+    form.required,
+    ...(form.when || [])
+      .filter(([id, choices]) => values(id).some((value) => choices.includes(value)))
+      .map(([, , ids]) => ids),
+    ...(promo ? [PROMO_REQUIRED] : []),
+  ].flatMap((ids) => ids.split(' '));
+  return (
+    required.every((id) => values(id).length > 0 && values(id).every(meaningful_)) &&
+    (!promo || validCompanyNumber_(values('company-number')[0]))
+  );
+}
+
+// The same rule as validCompanyNumber() in src/lib/validation.ts.
+function validCompanyNumber_(value) {
+  return /^(?:\d{8}|[A-Z]{2}\d{6})$/.test(value.toUpperCase().replace(/\s/g, ''));
+}
+
+// For MINIMUM_ANSWERS only. A repeated question, the company details and "Not provided" do not
+// count. The last answer can run over several lines, so this is weaker than finished_().
+function labelledAnswers_(message) {
+  const labels = message
     .split('\n')
-    .filter((line) => /\S:\s+\S/.test(line) && !/:\s+Not provided$/i.test(line)).length;
+    .map((line) => line.match(/^(.*?\S):\s+(\S.*)$/))
+    .filter((match) => match && meaningful_(match[2]))
+    .map(([, label]) => label.trim().toLowerCase())
+    .filter((label) => !['company name', 'uk company number'].includes(label));
+  return new Set(labels).size;
 }
 
 function validProject_(data) {
+  if (data.status !== COMPLETE) return false;
+  // One contact method is enough, but anything given must be usable.
+  if (!data.email && !data.phone) return false;
+  if (data.email && !contactableEmail_(data.email)) return false;
+  if (data.phone && !validPhone_(data.phone)) return false;
+  if (data.form !== undefined) return finished_(data);
   return (
-    data.status === COMPLETE &&
-    PROJECT_SERVICES.includes(data.service) &&
-    // The email address has already been checked. One contact method is enough.
-    Boolean(data.email || data.phone) &&
-    (!data.phone || validPhone_(data.phone)) &&
-    answerCount_(data.message) >= MINIMUM_ANSWERS
+    Object.values(FORMS).some(({ service }) => service === data.service) &&
+    labelledAnswers_(data.message) >= MINIMUM_ANSWERS
   );
 }
 
@@ -117,7 +284,12 @@ function validate_(event) {
   const type = String(params.type).trim();
   const booking = type === 'booking';
   const project = type === 'project';
-  const fields = [...FIELDS, ...(booking ? ['start'] : []), ...(project ? ['status'] : [])];
+  const fields = [
+    ...FIELDS,
+    ...(booking ? ['start'] : []),
+    ...(project ? ['status'] : []),
+    ...(project && params.form ? ['form', 'answers'] : []),
+  ];
   if (Object.keys(params).length !== fields.length) return null;
   const data = {};
   for (const field of fields) {
@@ -180,15 +352,23 @@ function saveSubmission_(data) {
   const config = settings_();
   const rows = rows_(config);
   const fields = [data.name, data.email, data.phone, data.service, data.message];
+  const same = (row) => fields.every((value, index) => (row[COLUMN.Name + index] || '') === value);
   const existing = rows.find((row) => row[0] === data.submissionId);
-  if (existing) {
-    const same = fields.every((value, index) => (existing[COLUMN.Name + index] || '') === value);
-    return same
+  if (existing)
+    return same(existing)
       ? { saved: true, reference: existing[COLUMN.Reference] }
       : { saved: false, reason: 'conflict' };
-  }
 
   const now = Date.now();
+  // A page that was reloaded has lost its submission ID, but the content is still the same.
+  const repeated = rows.find(
+    (row) =>
+      row[COLUMN.Type] === TYPES[data.type] &&
+      now - Date.parse(row[COLUMN['Received (UTC)']]) < REPEAT_WINDOW &&
+      same(row),
+  );
+  if (repeated) return { saved: true, reference: repeated[COLUMN.Reference], repeated: true };
+
   const recent = rows
     .slice(1)
     .filter((row) => row[COLUMN.Type] !== BOOKING && now - Date.parse(row[2]) < 600000);

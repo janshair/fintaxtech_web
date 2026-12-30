@@ -8,11 +8,16 @@ export function exclusive(value: string) {
     value,
   );
 }
+/** Has a letter or number, and is not our own "Not provided". The script applies the same rule. */
+export function meaningful(value: string) {
+  return /[\p{L}\p{N}]/u.test(value) && value.trim().toLowerCase() !== c.notProvided.toLowerCase();
+}
 export function validateAnswer(q: Question, a: Answer | undefined): string | null {
   if (a === undefined || a.length === 0 || (typeof a === 'string' && !a.trim())) {
-    return q.optional ? null : c.errorRequired;
+    return q.optional ? null : q.type === 'text' ? c.errorRequiredText : c.errorRequired;
   }
   if (q.type === 'text') {
+    if (!q.optional && typeof a === 'string' && !meaningful(a)) return c.errorRequiredText;
     return typeof a !== 'string' || a.length > 2000 ? c.errorLength : null;
   }
   if (q.type === 'contact' && typeof a !== 'string') return c.errorRequired;

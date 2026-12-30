@@ -1,6 +1,9 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { logoStyles } from '../../src/content/branding-gallery';
+import { instantScroll } from './enquiry-settled';
+
+test.beforeEach(({ page }) => instantScroll(page));
 
 test('branding design image grid validates, preserves Back and review edits, and downloads a PDF', async ({
   page,

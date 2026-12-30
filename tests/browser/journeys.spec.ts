@@ -1,8 +1,10 @@
-import { enquirySettled } from './enquiry-settled';
+import { enquirySettled, instantScroll, restColours } from './enquiry-settled';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { mkdir } from 'node:fs/promises';
 import { promoCopy, promoStatus } from '../../src/content/promo';
+
+test.beforeEach(({ page }) => instantScroll(page));
 test.beforeEach(async ({ page }, testInfo) => {
   if (testInfo.title.startsWith('consent')) return;
   await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
@@ -127,23 +129,6 @@ test('promo status, sitemap and static fallbacks', async ({ page, request }) => 
   ).toBeVisible();
   expect(await page.locator('body').innerText()).not.toContain('£999');
 });
-// Contrast is only meaningful at rest: theme colours cross-fade for 160ms, and the logo
-// wordmark fades its letters in a loop. Audit the finished colours and the full wordmark.
-async function restColours(page) {
-  await page.evaluate(async () => {
-    const wordmark = document.querySelector('.site-header .wordmark')!;
-    for (const animation of wordmark.getAnimations({ subtree: true })) {
-      animation.pause();
-      animation.currentTime = 0;
-    }
-    await Promise.allSettled(
-      document
-        .getAnimations()
-        .filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity)
-        .map((animation) => animation.finished),
-    );
-  });
-}
 test('desktop and mobile themes, keyboard and accessibility', async ({ page }, testInfo) => {
   await mkdir('docs/visual-checks', { recursive: true });
   // The assistant invitation floats over the page ten seconds into a session, so a slow run would

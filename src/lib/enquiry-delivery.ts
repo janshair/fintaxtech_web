@@ -20,13 +20,17 @@ export interface ContactEnquiry extends EnquiryFields {
   type: 'contact';
 }
 /**
- * A finished questionnaire that the visitor chose to submit. The script rejects project enquiries
- * without this status, so an unfinished one is never recorded. Give an email address, a phone
- * number or both. The message has one "Question: answer" line for each answer.
+ * A finished questionnaire that the visitor chose to submit. Give an email address, a phone number
+ * or both. The message is for people to read. The script checks `answers` instead: it rejects an
+ * enquiry unless every question that `form` requires has a real answer.
  */
 export interface ProjectEnquiry extends EnquiryFields {
   type: 'project';
   status: 'complete';
+  /** Which set of questions was used, such as "websites-1". See FORMS in Code.gs. */
+  form: string;
+  /** JSON of the answers by question ID. */
+  answers: string;
 }
 export type Enquiry = ContactEnquiry | ProjectEnquiry;
 
@@ -40,6 +44,9 @@ export interface Booking {
   website?: string;
 }
 
+/** The script refused the request, so nothing was saved and an immediate retry would not help. */
+export class EnquiryRefused extends Error {}
+
 async function post(fields: Record<string, string>, fetcher: typeof fetch) {
   const response = await fetcher(enquiryURL, {
     method: 'POST',
@@ -50,7 +57,11 @@ async function post(fields: Record<string, string>, fetcher: typeof fetch) {
     signal: AbortSignal.timeout(45_000),
   });
   if (!response.ok) throw new Error('No answer from the enquiry script');
-  return (await response.json()) as { saved?: boolean; reason?: string } | null;
+  return (await response.json()) as {
+    saved?: boolean;
+    repeated?: boolean;
+    reason?: string;
+  } | null;
 }
 
 /** Free meeting times, in order, as ISO strings. */
@@ -80,12 +91,15 @@ export async function bookSlot(
   throw new Error('Booking was not confirmed');
 }
 
-/** Resolves only once the script confirms the entry. Reuse the ID to retry without a duplicate. */
+/**
+ * Resolves only once the script confirms the entry. Reuse the ID to retry without a duplicate.
+ * "repeated" means the same enquiry was already saved under another ID, so it is not a new lead.
+ */
 export async function sendEnquiry(
   enquiry: Enquiry,
   submissionId: string,
   fetcher: typeof fetch = fetch,
-) {
+): Promise<'saved' | 'repeated'> {
   const message = enquiry.message.trim();
   const result = await post(
     {
@@ -98,5 +112,8 @@ export async function sendEnquiry(
     },
     fetcher,
   );
-  if (result?.saved !== true) throw new Error('Enquiry was not saved');
+  if (result?.saved === true) return result.repeated === true ? 'repeated' : 'saved';
+  if (['invalid', 'limited', 'conflict'].includes(result?.reason ?? ''))
+    throw new EnquiryRefused('Enquiry was refused');
+  throw new Error('Enquiry was not confirmed');
 }

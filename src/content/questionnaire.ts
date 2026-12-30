@@ -29,6 +29,7 @@ export const quizCopy = {
     'Required. Describe the process without personal data or credentials. If unknown, say Not sure.',
   optional: 'Optional. Please avoid passwords or unnecessary sensitive information.',
   errorRequired: 'Choose an answer to continue.',
+  errorRequiredText: 'Enter an answer to continue. If you do not know yet, write “Not sure”.',
   errorLimit: (n: number) => `Choose no more than ${n} answers.`,
   errorExclusive: 'Choose either “None” / “Not sure”, or the applicable options.',
   errorLength: 'Keep this answer within 2,000 characters.',
@@ -40,6 +41,9 @@ export const quizCopy = {
   ready: 'Your project enquiry PDF is ready',
   readyText:
     'The PDF was created on your device and your download has been requested. Downloading it does not submit your enquiry. You can also attach the PDF to an email or WhatsApp message yourself.',
+  readyReceivedText:
+    'The PDF was created on your device and your download has been requested. We already have this enquiry, so you do not need to send us the PDF.',
+  readyMemory: 'Closing or reloading this page clears your answers.',
   readyDraft: 'Your unfinished summary PDF is ready',
   readyDraftText:
     'The PDF was created on your device and your download has been requested. It has not been submitted to FinTaxTech. You can return to the questions and continue while this page stays open.',
@@ -49,7 +53,7 @@ export const quizCopy = {
   submitting: 'Submitting enquiry…',
   submitRetry: 'Retry submission',
   submitReady:
-    'Ready to submit. Submit Enquiry sends your answers and contact details to FinTaxTech. The PDF itself is not sent.',
+    'Ready to submit. We aim to reply within two UK business days. Downloading a PDF first is optional.',
   submitChanged:
     'Your answers have changed since you submitted. We have your earlier enquiry. Submit Enquiry sends this version as well.',
   submitMissing: {
@@ -67,6 +71,8 @@ export const quizCopy = {
   submittingText: 'Submitting enquiry. Please keep this page open.',
   submitFailed:
     'We could not confirm that your enquiry was received. Your answers are still here. You can retry safely: it will not create a duplicate. You can also download your PDF and send it by email or WhatsApp.',
+  submitRefused:
+    'Your enquiry was not accepted and nothing was saved. Your answers are still here. Please try again in ten minutes, or contact us by email or WhatsApp and attach your PDF.',
   submitted: 'Enquiry successfully received',
   submittedText:
     'Thank you. FinTaxTech has saved your answers and contact details. We aim to reply within two UK business days.',
@@ -142,6 +148,8 @@ export const quizCopy = {
     'Unfinished summary — some questions have not been answered. Creating this PDF did not submit an enquiry.',
   pdfNextText:
     'Creating this PDF does not submit an enquiry. Submit your completed enquiry on our website, or share this PDF with ask@fintaxtech.co.uk or +44 7442 906018. We aim to reply within two UK business days. Scope and any quotation are confirmed manually. This PDF does not create a contract or reserve capacity.',
+  pdfNextSubmitted:
+    'You submitted this enquiry on our website, so you do not need to send us this PDF. We aim to reply within two UK business days. Questions? Contact ask@fintaxtech.co.uk or +44 7442 906018. Scope and any quotation are confirmed manually. This PDF does not create a contract or reserve capacity.',
   pdfFooter: 'Fintaxtech Ltd · SC807896 · fintaxtech.co.uk/terms/',
   pdfFilename: 'FinTaxTech-project-enquiry.pdf',
   shareSubject: 'Project enquiry',

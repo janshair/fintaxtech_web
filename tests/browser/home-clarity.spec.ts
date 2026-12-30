@@ -107,6 +107,8 @@ test('the booking page leads to the contact form and guided requirements', async
   await contact.press('Enter');
   await expect(page).toHaveURL('/contact/');
   const submit = page.getByRole('button', { name: 'Send message' });
+  // Disabled until the form's script is ready.
+  await expect(submit).toBeEnabled();
   await submit.press('Enter');
   const name = page.getByRole('textbox', { name: 'Your name' });
   await expect(name).toBeFocused();

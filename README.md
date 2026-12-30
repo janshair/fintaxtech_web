@@ -238,6 +238,8 @@ Set `GA4_ID` and `ADS_ID` in `src/content/google-tag.ts`, then rebuild. Visitors
 
 Before enabling the property, disable Enhanced Measurement, Google signals and advertising features in Google Analytics so only the approved manual events are collected. Check provider disclosures and cookie wording against the actual configuration. Basic Consent Mode loads nothing before acceptance. Reject and Manage are always available; consent can be changed from the footer.
 
+`generate_lead` means the enquiry script confirmed a new contact message, project enquiry or booking. PDF, email and WhatsApp actions have their own events. Events go to `GA4_ID` only, so for Google Ads link the two accounts and import `generate_lead` as the conversion; setting `ADS_ID` alone records no conversions. Do not import `email_click`, `whatsapp_click` or `questionnaire_completed` as leads.
+
 `track()` accepts only a named event and no payload. Do not extend it to receive form answers, names, contact details, filenames, prices or PDF contents. Page queries and referring URLs are excluded from our event calls. Review reporting weekly in the first month and monthly thereafter. An email-click event cannot prove that an enquiry was sent.
 
 ## Campaign changes
@@ -600,7 +602,7 @@ Run `pnpm verify` and `pnpm exec playwright test tests/browser/proposal-routes.s
 The contact form, the `/enquiry/` questionnaire and the `/book/` page all add a row to the `Fintaxtech Enquiries` tab of the private FinTaxTech Sales CRM workbook and send an email to the business inbox. The Google Apps Script project is **FinTaxTech Enquiries**. Its source is [Code.gs](scripts/google-apps-script/enquiries/Code.gs) and [appsscript.json](scripts/google-apps-script/enquiries/appsscript.json).
 
 - **Forms** post to the web app address in [enquiry-delivery.ts](src/lib/enquiry-delivery.ts). The address is public configuration, so GitHub needs no secret. The page confirms a message only after the row is saved. Each request has an ID, so a repeat is not saved twice.
-- **Project enquiries** are sent only by Submit Enquiry on a finished questionnaire. Creating or downloading a PDF never sends anything. [enquiry-submission.ts](src/lib/enquiry-submission.ts) decides when an enquiry is complete, keeps one ID for the same content across retries, and records `generate_lead` once after the script confirms the row. The request has the contact form's fields plus `status=complete`. The script rejects a project enquiry without that status, a known service name, a valid email address or phone number, and at least three `Question: answer` lines. If you add or rename a service, also update `PROJECT_SERVICES` in `Code.gs`; a unit test compares the two lists.
+- **Project enquiries** are sent only by Submit Enquiry on a finished questionnaire. Creating or downloading a PDF never sends anything. [enquiry-submission.ts](src/lib/enquiry-submission.ts) decides when an enquiry is complete. The request has the contact form's fields plus `status=complete`, `form` (the set of questions, such as `websites-1`, `branding-short` or `websites-1-promo`) and `answers` (JSON by question ID, used only for checking). The script looks up `form` in `FORMS` in `Code.gs` and saves nothing unless the service matches, every required question has a real answer, including the questions that follow a choice, and there is a valid email address or phone number. A promotion also needs the company name and number. Blank text, punctuation alone and "Not provided" are not answers; "Not sure" is.
 - **Bookings** on `/book/` use the same script. It lists free times, checks the chosen time again, creates a 30-minute event with a Google Meet link in the booking calendar, and Google emails the invitation. The bookable UK hours, 24 hours' notice and 60-day limit are `BOOKING_HOURS`, `NOTICE` and `DAYS_AHEAD` at the top of `Code.gs`. To block other times, such as a holiday, add an event marked **Busy** to the booking calendar.
 - **Google's appointment page** is the fallback link when the times cannot load. It cannot call a script, so a time trigger runs `syncBookings` every five minutes and adds bookings created since `BOOKINGS_SINCE`. Its hours are set separately in Google Calendar; keep them the same. No row is updated when a booking is later moved or cancelled.
 - **Emails** come from the Google account that owns the script and reply to the visitor. `Notification` shows `SENT`, `FAILED` (tried again on the next run) or `SENDING` (unconfirmed: check the inbox, then change it to `FAILED` to send it again).
@@ -614,14 +616,43 @@ Keep the header row, the column order and the tab name. Text is stored as writte
 3. Run `setup` once, then add a time-driven trigger for `syncBookings`, every five minutes.
 4. Deploy as a web app that runs as the owner, with access set to **Anyone**. For later changes, deploy a new version of the **existing** deployment so the address stays the same.
 
+#### Changing the questions
+
+`FORMS` lists question IDs only, so labels, help text and the order can change without a script update. A unit test fails when `FORMS` and the questions differ. The option texts in `when`, such as "Other", must also match. The website and the script are deployed separately, so:
+
+- **Removing or renaming** a required question, or making it optional: deploy the script first.
+- **Adding** a required question, or making one required: publish the website first, then the script the next day, when open tabs have closed.
+- **Adding a service or questionnaire**: deploy the script first.
+
+#### Repeated and corrected enquiries
+
+- The website keeps one submission ID for the same content while the page is open. A double click shares one request, and a retry sends the same ID, so the script answers with the existing row.
+- Reloading the page loses that ID, because nothing personal is kept in browser storage. The script therefore also compares the content: an identical contact message or project enquiry within 24 hours (`REPEAT_WINDOW`) returns the first reference with `repeated: true` and adds no row, email or lead.
+- A corrected enquiry is a separate row and email, so the original is never overwritten and nobody can change a saved enquiry from the public address. It is not another lead. Changing the answers back shows the enquiry as already received.
+- `generate_lead` is recorded once per enquiry, after the script confirms a new row. Start another enquiry, choosing a service again or reloading the page begins a new one.
+- If the script's reply is lost and the visitor then reloads the page and sends the same content again, there is one row but no lead is counted. The script cannot tell this from a duplicate.
+
 #### Deployment order
 
-GitHub Pages and the script are deployed separately. When a change affects the project enquiry request, as adding `status` did:
+GitHub Pages and the script are deployed separately. `https://…/exec?view=version` shows which script is live without sending anything. The address is `enquiryURL` in [enquiry-delivery.ts](src/lib/enquiry-delivery.ts).
 
-1. Deploy the new version of the script first.
-2. Publish the website straight afterwards.
+| Website                                                     | Script before version 2         | Version 2                       | Version 3 |
+| ----------------------------------------------------------- | ------------------------------- | ------------------------------- | --------- |
+| Before 30 December 2026: sends on PDF creation, no `status` | Saved, even unfinished          | Refused                         | Refused   |
+| `576562d`: `status=complete`, no `answers`                  | Refused, with a visible message | Saved                           | Saved     |
+| Current: `form` and `answers`                               | Refused, with a visible message | Refused, with a visible message | Saved     |
 
-The contact form and bookings use the same request in both versions, so they keep working throughout. Between the two steps, and in tabs that were already open, the old questionnaire page still sends its request without `status`. The new script rejects it, so unfinished enquiries stop at once, but so do finished ones, and the old page does not report this. Keep the gap short. If the website is published first, new enquiries fail with a visible retry message until the script is updated. To roll back, publish the old website and then select the previous script version.
+Only version 3 and later show a version; earlier ones answer with a line of text. The contact form and bookings use the same request in every version.
+
+1. Deploy the script first. In Apps Script, replace `Code.gs`, then use **Deploy → Manage deployments**, edit the existing deployment, choose **New version** and **Deploy**. Leave `appsscript.json`, the Script Properties, the sheet and the trigger alone.
+2. Open the address with `?view=version` and check that it shows `{"version":3}`.
+3. Publish the website. There is no gap: version 3 accepts the previous page too, so open tabs keep working.
+4. Submit one real enquiry on the live site. Check the row, the email and that Submit Enquiry disappears on the review page. Send a contact message too, then delete both rows.
+5. Once the website has been live for a week, delete `MINIMUM_ANSWERS`, `labelledAnswers_()` and the code that calls it from `Code.gs`, with its test, and deploy again. Until then a hand-made request can still use the weaker check for `576562d`.
+
+A page opened before 30 December 2026 sends when a PDF is created, finished or not, and does not show that it was refused. The script cannot tell those apart from an intended enquiry, so it refuses them. Only tabs left open since then are affected.
+
+To roll back the website, publish the previous version and leave the script alone. To roll back the script as well, do the website first, then choose the earlier version in **Manage deployments**. Never put an older script behind the current website.
 
 Browser tests build with `PUBLIC_ENQUIRY_URL` set to an address that never resolves, so they cannot reach the sheet, calendar or inbox. A form or booking sent from `pnpm dev` is real unless you set that variable in `.env`.
 

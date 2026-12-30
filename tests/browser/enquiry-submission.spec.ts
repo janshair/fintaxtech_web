@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { enquirySettled } from './enquiry-settled';
+import { enquirySettled, instantScroll, restColours } from './enquiry-settled';
 import { quizCopy as c } from '../../src/content/questionnaire';
 import { services } from '../../src/content/services';
 import { promoStatus } from '../../src/content/promo';
@@ -30,7 +30,10 @@ async function begin(page: Page, query = 'service=websites') {
   await click(page, 'Begin');
 }
 /** Answers every question in order, with the first option each time. */
-async function answerAll(page: Page, contact: { email?: string; whatsapp?: string } = {}) {
+async function answerAll(
+  page: Page,
+  contact: { email?: string; whatsapp?: string; text?: string } = {},
+) {
   for (let i = 0; i < 40 && (await heading(page).textContent()) !== c.customerTitle; i++) {
     const choices = page.locator('#active-question :is(input[type=radio], input[type=checkbox])');
     if (contact.whatsapp && (await heading(page).textContent()) === 'How should we contact you?') {
@@ -38,7 +41,7 @@ async function answerAll(page: Page, contact: { email?: string; whatsapp?: strin
       await page.getByLabel(c.whatsappNumberLabel, { exact: true }).fill(contact.whatsapp);
     } else if (await choices.count()) await choices.first().check();
     const text = page.locator('#active-question textarea');
-    if (await text.count()) await text.fill('Example answer');
+    if (await text.count()) await text.fill(contact.text ?? 'Example answer');
     const email = page.locator('#active-question input[type=email]');
     if (await email.count()) await email.fill(contact.email ?? 'client@example.com');
     await click(page, 'Continue');
@@ -56,6 +59,7 @@ async function downloadPDF(page: Page, name = c.download) {
 }
 
 test.beforeEach(async ({ page }) => {
+  await instantScroll(page);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
   page.on('dialog', (dialog) => dialog.accept());
@@ -136,14 +140,26 @@ test('a finished enquiry is sent once, by Submit Enquiry only', async ({ page })
     email: 'client@example.com',
     phone: '',
     service: 'Website Design and Development',
+    form: 'websites-1',
+    answers: expect.any(String),
     message: expect.stringMatching(/: New business website\n[\s\S]*Example answer$/),
     website: '',
     submissionId: expect.stringMatching(/^[0-9a-f-]{36}$/),
   });
 
-  // Neither the PDF nor a return to the review offers the same enquiry again.
+  expect(JSON.parse(submissions[0].answers)).toEqual({
+    'websites-1-1': 'New business website',
+    'websites-1-2': ['Generate enquiries'],
+    'websites-1-4': ['Contact links'],
+    'websites-1-9': 'Example answer',
+  });
+
+  // Neither the PDF nor a return to the review offers the same enquiry again, or asks for the PDF.
   await downloadPDF(page);
   await expect(page.getByRole('status')).toHaveText(c.alreadyReceived);
+  await expect(page.locator('#questionnaire')).toContainText(c.readyReceivedText);
+  await expect(page.locator('#questionnaire a[href^="mailto:"]')).toHaveCount(0);
+  await expect(page.locator('#questionnaire a[href*="wa.me"]')).toHaveCount(0);
   await expect(button(page, c.submit)).toHaveCount(0);
   await click(page, c.reviewTitle);
   await expect(page.getByRole('status')).toHaveText(c.alreadyReceived);
@@ -159,6 +175,15 @@ test('a finished enquiry is sent once, by Submit Enquiry only', async ({ page })
   await expect(heading(page)).toHaveText(c.submitted);
   expect(submissions).toHaveLength(2);
   expect(submissions[1].submissionId).not.toBe(submissions[0].submissionId);
+
+  // Restoring the first answers restores the enquiry that was already received.
+  await click(page, c.reviewTitle);
+  await click(page, 'Edit: Anything else we should know?');
+  await page.getByRole('textbox').fill('Example answer ');
+  await click(page, c.reviewTitle);
+  await expect(page.getByRole('status')).toHaveText(c.alreadyReceived);
+  await expect(button(page, c.submit)).toHaveCount(0);
+  expect(submissions).toHaveLength(2);
   expect(
     await page.evaluate(() => [...Object.keys(localStorage), ...Object.keys(sessionStorage)]),
   ).toEqual(['ftt:consent']);
@@ -206,6 +231,40 @@ test('the button is locked while submitting, and a failed submission keeps the a
   expect(submissions[2]).toEqual(submissions[0]);
 });
 
+test('a refused enquiry is not described as safe to retry at once', async ({ page }) => {
+  const submissions = await mockScript(page, (count) =>
+    count === 1 ? { saved: false, reason: 'limited' } : saved,
+  );
+  await begin(page);
+  await answerAll(page);
+  await toReview(page);
+  await button(page, c.submit).click();
+  await expect(page.getByRole('alert')).toHaveText(c.submitRefused);
+  await expect(button(page, c.submitRetry)).toBeFocused();
+  await expect(page.getByRole('link', { name: c.email })).toHaveCount(1);
+  await button(page, c.submitRetry).click();
+  await expect(heading(page)).toHaveText(c.submitted);
+  expect(submissions[1]).toEqual(submissions[0]);
+});
+
+test('a required text answer needs words, and the message says what to enter', async ({ page }) => {
+  await mockScript(page);
+  await begin(page, 'service=seo');
+  for (let i = 0; i < 2; i++) {
+    await page.locator('#active-question input').first().check();
+    await click(page, 'Continue');
+  }
+  for (const value of ['', '   ', '-', 'Not provided']) {
+    await page.getByRole('textbox').fill(value);
+    await button(page, 'Continue').click();
+    await expect(page.getByRole('alert')).toHaveText(c.errorRequiredText);
+    await expect(page.getByRole('alert')).toBeFocused();
+  }
+  await page.getByRole('textbox').fill('Not sure');
+  await click(page, 'Continue');
+  await expect(page.getByRole('progressbar')).toHaveAttribute('value', '4');
+});
+
 test('WhatsApp alone is enough, and a number that stops being valid blocks submission', async ({
   page,
 }) => {
@@ -247,10 +306,14 @@ test('the detailed questionnaire needs one valid contact method before it can be
   await email.fill('not-an-email');
   await click(page, c.contactContinue);
   await expect(page.getByRole('alert')).toHaveText(c.emailError);
+  await expect(email).toHaveAttribute('aria-invalid', 'true');
+  await expect(email).toHaveAccessibleDescription(c.emailError);
   await email.fill('');
   await phone.fill('12345');
   await click(page, c.contactContinue);
   await expect(page.getByRole('alert')).toHaveText(c.phoneError);
+  await expect(email).not.toHaveAttribute('aria-invalid');
+  await expect(phone).toHaveAttribute('aria-invalid', 'true');
   await phone.fill('+44 7700 900123');
   await toReview(page);
   await button(page, c.submit).click();
@@ -319,21 +382,50 @@ test('starting another enquiry clears the answers and the submitted state', asyn
   expect(submissions).toHaveLength(1);
 });
 
-for (const width of [320, 768, 1440])
-  test(`review, PDF and confirmation screens fit and stay accessible at ${width}px`, async ({
+for (const width of [320, 375, 390, 430, 768, 1024, 1440])
+  test(`review, failure, PDF and confirmation screens fit and stay accessible at ${width}px`, async ({
     page,
   }, info) => {
-    await mockScript(page);
+    test.setTimeout(120000);
+    await mockScript(page, (count) => (count === 1 ? 'lost' : saved));
     await page.setViewportSize({ width, height: 900 });
     await begin(page);
-    await answerAll(page);
+    await answerAll(page, {
+      email: `${'long.address.'.repeat(4)}name@${'subdomain.'.repeat(8)}example.com`,
+      text: `A long answer. ${'x'.repeat(200)}\nhttps://example.com/${'path/'.repeat(40)}`,
+    });
+    await page.getByLabel(c.company, { exact: true }).fill('W'.repeat(150));
     await toReview(page);
     const check = async (screen: string) => {
       for (const theme of ['light', 'dark']) {
         await page.evaluate((value) => (document.documentElement.dataset.theme = value), theme);
-        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
-          true,
-        );
+        await restColours(page);
+        const problems = await page.locator('#questionnaire').evaluate((root) => {
+          const overflow = [...root.querySelectorAll<HTMLElement>('*')].filter((node) => {
+            const box = node.getBoundingClientRect();
+            return box.width && (box.left < -0.5 || box.right > innerWidth + 0.5);
+          });
+          const targets = [...root.querySelectorAll<HTMLElement>('button, a.button')];
+          const wrapped = [...root.querySelectorAll('.review-row .button')].filter(
+            (node) => node.getBoundingClientRect().height > 60,
+          );
+          const small = targets.filter((node) => {
+            const box = node.getBoundingClientRect();
+            return box.width < 44 || box.height < 44;
+          });
+          return {
+            page: document.documentElement.scrollWidth > innerWidth,
+            overflow: overflow.map((node) => node.outerHTML.slice(0, 80)),
+            small: small.map((node) => node.textContent),
+            wrapped: wrapped.length,
+          };
+        });
+        expect(problems, `${screen}, ${theme}`).toEqual({
+          page: false,
+          overflow: [],
+          small: [],
+          wrapped: 0,
+        });
         expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
         await page.screenshot({
           path: info.outputPath(`${screen}-${width}-${theme}.png`),
@@ -341,8 +433,21 @@ for (const width of [320, 768, 1440])
         });
       }
     };
+    // Submit Enquiry is the one filled button; the PDF is the secondary choice.
+    const onePrimary = async (name: string) => {
+      await expect(page.locator('#questionnaire .button.primary')).toHaveText([name]);
+      await expect(
+        page.locator('#questionnaire .quiz-actions').first().locator('.button').first(),
+      ).toHaveText(name);
+    };
+    await onePrimary(c.submit);
     await check('review');
+    await button(page, c.submit).click();
+    await expect(page.getByRole('alert')).toHaveText(c.submitFailed);
+    await onePrimary(c.submitRetry);
+    await check('failed');
     await downloadPDF(page);
+    await onePrimary(c.submit);
     await check('ready');
     await button(page, c.submit).click();
     await expect(heading(page)).toHaveText(c.submitted);

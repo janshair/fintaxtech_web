@@ -12,10 +12,17 @@ export interface PDFInput {
   journey: Journey;
   customer: SummaryRow[];
   partial?: boolean;
+  /** The script has confirmed this enquiry, so the PDF must not ask the customer to send it. */
+  submitted?: boolean;
 }
 // jsPDF 4.2.1 exposes 40-bit RC4, not modern secure PDF encryption. Never offer it as protection.
 export const supportsSecurePasswordProtection = false;
-export async function createPDF({ journey, customer, partial = false }: PDFInput): Promise<Blob> {
+export async function createPDF({
+  journey,
+  customer,
+  partial = false,
+  submitted = false,
+}: PDFInput): Promise<Blob> {
   const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
   await loadPDFFont(doc);
   const summary = visibleSummary(journey);
@@ -96,7 +103,7 @@ export async function createPDF({ journey, customer, partial = false }: PDFInput
     text(promoCopy.pdfNotice);
   }
   heading(c.pdfNext);
-  text(c.pdfNextText);
+  text(submitted ? c.pdfNextSubmitted : c.pdfNextText);
   const count = doc.getNumberOfPages();
   for (let i = 1; i <= count; i++) {
     doc.setPage(i);

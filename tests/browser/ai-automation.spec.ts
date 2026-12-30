@@ -3,9 +3,11 @@ import AxeBuilder from '@axe-core/playwright';
 import { automationCopy as c, contentAutomation } from '../../src/content/ai-automation';
 import { promptBriefCopy, promptBriefSections } from '../../src/content/prompt-brief';
 import { automationService } from '../../src/content/services';
+import { instantScroll } from './enquiry-settled';
 
 const secret = 'LOCAL-WORKFLOW-EXAMPLE-3829';
 test.beforeEach(async ({ page }) => {
+  await instantScroll(page);
   await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
   page.on('dialog', (d) => d.accept());
   await page.route('https://hooks.slack.com/**', (r) => r.fulfill({ status: 200, body: 'ok' }));

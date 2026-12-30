@@ -1,4 +1,4 @@
-import { enquirySettled } from './enquiry-settled';
+import { enquirySettled, instantScroll, restColours } from './enquiry-settled';
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
@@ -18,6 +18,7 @@ async function continueToContact(page: Page) {
   throw new Error('The short enquiry did not reach its contact question');
 }
 test.beforeEach(async ({ page }) => {
+  await instantScroll(page);
   await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
   page.on('dialog', (dialog) => dialog.accept());
   await page.route('https://enquiries.invalid/**', (route) =>
@@ -76,12 +77,17 @@ for (const service of ['branding', 'websites', 'mobile-apps', 'ai-automation'])
     await whatsappInput.fill(phone);
     if (service === 'branding') {
       await expect(root.locator('.enquiry-conditional')).toHaveAttribute('data-settled', 'true');
-      const choices = await root.locator('.choices').boundingBox();
-      const field = await root.locator('.quiz-contact .field').boundingBox();
-      expect(field!.y).toBeGreaterThan(choices!.y + choices!.height);
+      // Measured together, because the page can still be scrolling to the focused field.
+      const gap = await root.evaluate(
+        (node) =>
+          node.querySelector('.quiz-contact .field')!.getBoundingClientRect().top -
+          node.querySelector('.choices')!.getBoundingClientRect().bottom,
+      );
+      expect(gap).toBeGreaterThan(0);
       for (const theme of ['light', 'dark']) {
         await page.evaluate((theme) => (document.documentElement.dataset.theme = theme), theme);
         await page.setViewportSize({ width: 320, height: 780 });
+        await restColours(page);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
           true,
         );

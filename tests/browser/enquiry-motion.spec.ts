@@ -3,6 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { questionSets } from '../../src/content/questions';
 import { quizCopy } from '../../src/content/questionnaire';
 import { services } from '../../src/content/services';
+import { instantScroll } from './enquiry-settled';
 
 const root = (page: Page) => page.locator('#questionnaire');
 async function settled(page: Page) {
@@ -44,6 +45,7 @@ async function finish(page: Page) {
   await settled(page);
 }
 test.beforeEach(async ({ page }) => {
+  await instantScroll(page);
   await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
   await page.route('https://enquiries.invalid/**', (route) =>
     route.fulfill({ status: 200, body: '{"saved":true}' }),
@@ -380,14 +382,10 @@ test('motion geometry reverses, stays within 240ms CSS timing, and preference ch
             forms: number;
             contained: boolean;
           }[] = [];
-          button.click();
-          const frame = () => {
+          const sample = () => {
+            if (!node.dataset.enquiryPhase) return;
             const style = getComputedStyle(node),
               matrix = new DOMMatrixReadOnly(style.transform);
-            if (!node.dataset.enquiryPhase) {
-              resolve(samples);
-              return;
-            }
             samples.push({
               phase: node.dataset.enquiryPhase,
               x: matrix.m41,
@@ -398,7 +396,18 @@ test('motion geometry reverses, stays within 240ms CSS timing, and preference ch
               forms: node.querySelectorAll('#active-question').length,
               contained: document.documentElement.scrollWidth <= innerWidth,
             });
-            requestAnimationFrame(frame);
+          };
+          // Every phase is sampled as it starts, even if a busy browser draws no frame during it.
+          const phases = new MutationObserver(sample);
+          phases.observe(node, { attributeFilter: ['data-enquiry-phase'] });
+          button.click();
+          const frame = () => {
+            sample();
+            if (node.dataset.enquiryPhase) requestAnimationFrame(frame);
+            else {
+              phases.disconnect();
+              resolve(samples);
+            }
           };
           requestAnimationFrame(frame);
         }),
@@ -421,6 +430,8 @@ test('motion geometry reverses, stays within 240ms CSS timing, and preference ch
       true,
     );
   }
+  // Far longer than any wait here, so only the changed preference can end this transition.
+  await root(page).evaluate((node) => node.style.setProperty('--motion-duration', '300s'));
   await page
     .getByRole('button', { name: 'Continue', exact: true })
     .evaluate((button: HTMLButtonElement) => button.click());

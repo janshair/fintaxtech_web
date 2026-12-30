@@ -3,6 +3,7 @@ import { contactField } from './enquiry-contact';
 import { sendEnquiry, type ProjectEnquiry } from './enquiry-delivery';
 import { questionSummary, visibleQuestions } from './rules';
 import {
+  meaningful,
   validCompanyNumber,
   validContactEmail,
   validWhatsAppNumber,
@@ -29,7 +30,9 @@ export function hasContactQuestion(journey: Journey): boolean {
 }
 
 export function companyDetailsMissing(journey: Journey, customer: Customer): boolean {
-  return journey.promo && (!customer.company.trim() || !validCompanyNumber(customer.companyNumber));
+  return (
+    journey.promo && (!meaningful(customer.company) || !validCompanyNumber(customer.companyNumber))
+  );
 }
 
 /** Where the visitor can be reached: the contact question if there is one, or the details form. */
@@ -61,19 +64,38 @@ export function missingPart(journey: Journey, customer: Customer): Missing | nul
   return validContact(contactDetails(journey, customer)) ? null : 'contact';
 }
 
+/** The name of this set of questions. The script lists what each one requires. */
+export function formName(journey: Journey): string {
+  const variant = journey.short ? 'short' : journey.stage;
+  return `${journey.service}-${variant}${journey.promo ? '-promo' : ''}`;
+}
+
 /** The request for a completed enquiry. Call it only when missingPart() returns null. */
 export function projectEnquiry(journey: Journey, customer: Customer): ProjectEnquiry {
+  const questions = visibleQuestions(journey).filter((question) => question.type !== 'contact');
+  const answers = Object.fromEntries(
+    questions
+      .map(({ id }) => [id, journey.answers[id]] as const)
+      // Trimmed like the message, so a stray space does not make a different enquiry.
+      .map(([id, answer]) => [id, typeof answer === 'string' ? answer.trim() : answer] as const)
+      .filter(([, answer]) => answer?.length),
+  );
+  if (journey.promo)
+    Object.assign(answers, {
+      company: customer.company.trim(),
+      'company-number': customer.companyNumber.trim(),
+    });
   // Name, email and phone have their own columns. Unanswered optional questions are left out.
   const rows = [
     { label: c.company, value: customer.company },
     ...(journey.promo ? [{ label: c.companyNumber, value: customer.companyNumber }] : []),
-    ...visibleQuestions(journey)
-      .filter((question) => question.type !== 'contact')
-      .flatMap((question) => questionSummary(question, journey.answers)),
+    ...questions.flatMap((question) => questionSummary(question, journey.answers)),
   ];
   return {
     type: 'project',
     status: 'complete',
+    form: formName(journey),
+    answers: JSON.stringify(answers),
     name: customer.name.trim(),
     ...contactDetails(journey, customer),
     service: services.find(({ id }) => id === journey.service)!.name,
@@ -84,37 +106,48 @@ export function projectEnquiry(journey: Journey, customer: Customer): ProjectEnq
   };
 }
 
+interface Attempt {
+  id: string;
+  received: boolean;
+  pending?: Promise<void>;
+}
+
 /**
  * Sends each distinct enquiry once. The same content always keeps the same ID, so a retry cannot
  * create a second entry. Everything stays in this page's memory.
  */
 export function createSubmitter(send: typeof sendEnquiry = sendEnquiry) {
-  const attempts = new Map<string, { id: string; received: boolean }>();
-  let pending: Promise<void> | undefined;
-  let counted = false;
+  const newJourney = () => ({ attempts: new Map<string, Attempt>(), received: false });
+  let journey = newJourney();
   const key = (enquiry: ProjectEnquiry) => JSON.stringify(enquiry);
 
-  async function deliver(enquiry: ProjectEnquiry) {
-    const attempt = attempts.get(key(enquiry)) ?? { id: crypto.randomUUID(), received: false };
-    attempts.set(key(enquiry), attempt);
-    if (attempt.received) return;
-    await send(enquiry, attempt.id);
+  async function deliver(enquiry: ProjectEnquiry, attempt: Attempt, sender: typeof journey) {
+    const result = await send(enquiry, attempt.id);
     attempt.received = true;
-    // A corrected version of the same enquiry is not another lead.
-    if (!counted) track('generate_lead');
-    counted = true;
+    // A corrected version, or one already saved before the page was reloaded, is not another lead.
+    if (!sender.received && result === 'saved') track('generate_lead');
+    sender.received = true;
   }
 
   return {
-    received: (enquiry: ProjectEnquiry) => attempts.get(key(enquiry))?.received ?? false,
-    anyReceived: () => counted,
-    busy: () => !!pending,
+    received: (enquiry: ProjectEnquiry) => journey.attempts.get(key(enquiry))?.received ?? false,
+    anyReceived: () => journey.received,
+    busy: () => [...journey.attempts.values()].some(({ pending }) => pending),
     /** Resolves only once the enquiry is confirmed as saved. A double click shares one request. */
-    submit: (enquiry: ProjectEnquiry) =>
-      (pending ??= deliver(enquiry).finally(() => (pending = undefined))),
+    submit(enquiry: ProjectEnquiry): Promise<void> {
+      const attempt = journey.attempts.get(key(enquiry)) ?? {
+        id: crypto.randomUUID(),
+        received: false,
+      };
+      journey.attempts.set(key(enquiry), attempt);
+      if (attempt.received) return Promise.resolve();
+      return (attempt.pending ??= deliver(enquiry, attempt, journey).finally(
+        () => (attempt.pending = undefined),
+      ));
+    },
+    /** Starts a new enquiry, which can be a new lead. */
     reset() {
-      attempts.clear();
-      counted = false;
+      journey = newJourney();
     },
   };
 }

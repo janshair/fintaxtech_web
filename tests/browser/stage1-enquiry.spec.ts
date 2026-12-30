@@ -1,4 +1,4 @@
-import { enquirySettled } from './enquiry-settled';
+import { enquirySettled, instantScroll } from './enquiry-settled';
 import { test, expect, type Page } from '@playwright/test';
 
 const root = (page: Page) => page.locator('#questionnaire');
@@ -40,6 +40,7 @@ async function pdf(page: Page, filename: string) {
   ).toBeVisible();
 }
 test.beforeEach(async ({ page }) => {
+  await instantScroll(page);
   await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
   await page.route('https://enquiries.invalid/**', (route) =>
     route.fulfill({ status: 200, body: '{"saved":true}' }),

@@ -8,10 +8,18 @@ import {
   messageLimit,
   sendEnquiry,
   type Booking,
+  EnquiryRefused,
   type ContactEnquiry,
   type ProjectEnquiry,
 } from '../src/lib/enquiry-delivery';
-import { missingPart, projectEnquiry, type Customer } from '../src/lib/enquiry-submission';
+import {
+  formName,
+  missingPart,
+  projectEnquiry,
+  type Customer,
+} from '../src/lib/enquiry-submission';
+import { meaningful, validContactEmail, validWhatsAppNumber } from '../src/lib/validation';
+import { promoQuestions } from '../src/content/questionnaire';
 import { contactField } from '../src/lib/enquiry-contact';
 import { visibleQuestions } from '../src/lib/rules';
 import { services } from '../src/content/services';
@@ -47,8 +55,18 @@ const project: ProjectEnquiry = {
   type: 'project',
   status: 'complete',
   service: 'Website Design and Development',
+  form: 'websites-1',
+  answers: JSON.stringify({
+    'websites-1-1': 'Not sure',
+    'websites-1-2': ['Generate enquiries'],
+    'websites-1-4': ['Forms', 'Bookings'],
+  }),
   message: 'Goal?: Enquiries\nPages?: Five\nFeatures?: Forms',
 };
+/** The project request of the website published on 30 December 2026. */
+function labelled({ form: _form, answers: _answers, ...request }: ProjectEnquiry) {
+  return request as ProjectEnquiry;
+}
 
 function fakeAppsScript() {
   const rows: string[][] = [headers.slice()];
@@ -94,7 +112,7 @@ function fakeAppsScript() {
   };
   const script = runInNewContext(
     readFileSync('scripts/google-apps-script/enquiries/Code.gs', 'utf8') +
-      '\n({ doGet, doPost, syncBookings, setup });',
+      '\n({ doGet, doPost, syncBookings, setup, FORMS, PROMO_REQUIRED, validPhone_, contactableEmail_, meaningful_ });',
     {
       Date: class extends Date {
         constructor(value: string | number = now) {
@@ -171,6 +189,7 @@ function fakeAppsScript() {
     batchUpdate,
     append,
     post,
+    script,
     sync: script.syncBookings as () => void,
     setup: script.setup as () => void,
     advance(ms: number) {
@@ -253,32 +272,289 @@ describe('website enquiries', () => {
     expect(gs.sendEmail.mock.calls[0][0]).not.toHaveProperty('replyTo');
   });
 
+  const refuses = (gs: ReturnType<typeof fakeAppsScript>, requests: object[]) => {
+    for (const fields of requests)
+      expect(gs.post(fields as Record<string, string>), JSON.stringify(fields)).toEqual({
+        saved: false,
+        reason: 'invalid',
+      });
+    expect(gs.append).not.toHaveBeenCalled();
+    expect(gs.sendEmail).not.toHaveBeenCalled();
+  };
+
   it('rejects a project enquiry that is unfinished, empty or cannot be answered', () => {
     const gs = fakeAppsScript();
     const valid = { ...project, website: '', submissionId: randomUUID() };
-    const { status: _status, ...oldRequest } = valid;
-    for (const fields of [
-      oldRequest,
+    const { status: _status, ...noStatus } = valid;
+    const { answers: _answers, ...noAnswers } = valid;
+    const complete = JSON.parse(project.answers);
+    const answers = (changes: object) => ({
+      ...valid,
+      answers: JSON.stringify({ ...complete, ...changes }),
+    });
+    refuses(gs, [
+      noStatus,
+      noAnswers,
       { ...valid, type: 'project ', status: 'draft' },
       { ...valid, status: 'draft' },
       { ...valid, status: '' },
       { ...valid, email: '', phone: '' },
       { ...valid, email: '', phone: '12345' },
+      { ...valid, email: '', phone: '07700 900123 (home' },
       { ...valid, email: 'not-an-email' },
+      { ...valid, email: 'name@example.c' },
+      { ...valid, email: '.name@example.com' },
       { ...valid, phone: 'call me' },
+      { ...valid, message: '' },
+      // The service and the questions must belong together.
       { ...valid, service: '' },
       { ...valid, service: 'Consultation' },
-      { ...valid, message: '' },
-      { ...valid, message: 'Hello' },
-      { ...valid, message: 'Goal?: Not provided\nPages?: Not provided\nFeatures?: Not provided' },
-      { ...valid, message: 'Goal?: Enquiries\nPages?: Five\nFeatures?: Not provided' },
-      // Only project enquiries have a status.
+      { ...valid, service: 'Mobile App Development' },
+      { ...valid, form: 'websites-3' },
+      { ...valid, form: 'constructor' },
+      { ...valid, form: 'websites-2' },
+      // Contact details, a long message and an optional answer are not requirements.
+      { ...valid, answers: '{}' },
+      {
+        ...valid,
+        answers: JSON.stringify({ 'websites-1-9': 'One: a\nTwo: b\nThree: c\nFour: d' }),
+      },
+      { ...valid, answers: '' },
+      { ...valid, answers: 'null' },
+      { ...valid, answers: '["websites-1-1"]' },
+      { ...valid, answers: 'websites-1-1: Not sure' },
+      // One required question at a time is missing, blank or a placeholder.
+      ...Object.keys(complete).flatMap((id) =>
+        [
+          undefined,
+          '',
+          '  \n\t ',
+          '-',
+          '...',
+          'Not provided',
+          ' NOT PROVIDED ',
+          [],
+          [''],
+          null,
+          5,
+          {},
+          ['Forms', ' '],
+        ].map((value) => answers({ [id]: value })),
+      ),
+      // Only project enquiries have a status, a form and answers.
       { ...valid, type: 'contact' },
-    ] as Record<string, string>[])
-      expect(gs.post(fields), JSON.stringify(fields)).toEqual({ saved: false, reason: 'invalid' });
-    expect(gs.append).not.toHaveBeenCalled();
-    expect(gs.sendEmail).not.toHaveBeenCalled();
+      { ...message, website: '', submissionId: randomUUID(), form: 'websites-1', answers: '{}' },
+    ]);
     expect(gs.post(valid)).toMatchObject({ saved: true });
+  });
+
+  it('requires the questions that follow a choice, and the promotion’s company details', () => {
+    const gs = fakeAppsScript();
+    const request = (form: string, service: string, answers: object) => ({
+      ...project,
+      form,
+      service,
+      answers: JSON.stringify(answers),
+      website: '',
+      submissionId: randomUUID(),
+    });
+    const app = {
+      'mobile-apps-1-1': 'New app',
+      'mobile-apps-1-2': 'Not sure',
+      'mobile-apps-1-4': 'Customers',
+      'mobile-apps-1-5': ['Accounts', 'Other'],
+    };
+    const appRequest = (extra: object) =>
+      request('mobile-apps-1', 'Mobile App Development', { ...app, ...extra });
+    const promo = {
+      ...JSON.parse(project.answers),
+      'promo-uk': 'Yes',
+      'promo-recent': 'No',
+      'promo-website': 'Not sure',
+      company: 'Example Ltd',
+      'company-number': 'sc 123456',
+    };
+    const promoRequest = (extra: object) =>
+      request('websites-1-promo', project.service, { ...promo, ...extra });
+    refuses(gs, [
+      appRequest({}),
+      appRequest({ 'mobile-apps-1-5-other-name': 'Loyalty' }),
+      ...['promo-uk', 'promo-recent', 'promo-website', 'company', 'company-number'].map((id) =>
+        promoRequest({ [id]: undefined }),
+      ),
+      promoRequest({ company: ' ' }),
+      promoRequest({ 'company-number': '1234' }),
+      request('branding-1-promo', 'Branding and Graphic Design', {
+        ...promo,
+        'branding-1-2': ['Logo'],
+        'branding-1-design': ['Minimal'],
+        'branding-1-4': 'New business',
+      }),
+    ]);
+    expect(
+      gs.post(
+        appRequest({
+          'mobile-apps-1-5-other-name': 'Loyalty',
+          'mobile-apps-1-5-other-description': 'Points',
+        }),
+      ),
+    ).toMatchObject({ saved: true });
+    expect(gs.post(promoRequest({}))).toMatchObject({ saved: true });
+  });
+
+  it('lists exactly the questions that the website requires', () => {
+    const { FORMS, PROMO_REQUIRED } = fakeAppsScript().script;
+    const required = (journey: Journey) =>
+      visibleQuestions(journey)
+        .filter((question) => !question.optional && question.type !== 'contact')
+        .map(({ id }) => id);
+    const journeys: Journey[] = services.flatMap(({ id }) =>
+      (['1', '2'] as const).map((stage) => ({
+        service: id,
+        stage,
+        answers: {},
+        promo: false,
+        short: false,
+      })),
+    );
+    journeys.push({ service: 'branding', stage: '2', answers: {}, promo: false, short: true });
+    expect(Object.keys(FORMS).sort()).toEqual(journeys.map(formName).sort());
+    for (const journey of journeys) {
+      const name = formName(journey);
+      const form = FORMS[name];
+      expect(form.service, name).toBe(services.find(({ id }) => id === journey.service)!.name);
+      const base = form.required.split(' ');
+      expect([...base].sort(), name).toEqual(required(journey).sort());
+      // Choosing any option must add the same questions on both sides.
+      for (const question of visibleQuestions(journey))
+        for (const option of question.type === 'contact' ? [] : (question.options ?? [])) {
+          const answers = { [question.id]: question.type === 'multi' ? [option] : option };
+          const added = ((form.when ?? []) as [string, string[], string][])
+            .filter(([id, choices]) => id === question.id && choices.includes(option))
+            .flatMap(([, , ids]) => ids.split(' '));
+          expect([...base, ...added].sort(), `${name}: ${option}`).toEqual(
+            required({ ...journey, answers }).sort(),
+          );
+        }
+    }
+    expect(PROMO_REQUIRED.split(' ')).toEqual([
+      ...promoQuestions.map(({ id }) => id),
+      'company',
+      'company-number',
+    ]);
+  });
+
+  it('agrees with the website about contact details and empty answers', () => {
+    const { validPhone_, contactableEmail_, meaningful_ } = fakeAppsScript().script;
+    for (const email of [
+      'name@example.com',
+      "o'brien+work@mail.example.co.uk",
+      'NAME@EXAMPLE.COM',
+      'a@xn--bcher-kva.example',
+      'a@example.xn--p1ai',
+      'a@b.c',
+      '.a@example.com',
+      'a.@example.com',
+      'a..b@example.com',
+      'a@-example.com',
+      'a@example',
+      'a@example.123',
+      'a b@example.com',
+      `${'a'.repeat(65)}@example.com`,
+      `a@${'b'.repeat(64)}.com`,
+      'a@@example.com',
+      'name@example.com, other@example.com',
+    ])
+      expect(contactableEmail_(email), email).toBe(validContactEmail(email));
+    for (const phone of [
+      '07700 900123',
+      '+44 7700 900123',
+      '0044 7700 900123',
+      '+44 (0)7700 900123',
+      '(020) 7946 0000',
+      '+92 300 1234567',
+      '+1 (415) 555-0100',
+      '12345',
+      '7700900123',
+      '(07700 900123',
+      '+0 1234567890',
+      '07700 900123 ext 4',
+    ])
+      expect(validPhone_(phone), phone).toBe(validWhatsAppNumber(phone));
+    for (const answer of [
+      '5',
+      'no',
+      'Not sure',
+      'نعم',
+      'Not provided yet',
+      'Not provided',
+      '-',
+      ' ',
+      '👍',
+    ])
+      expect(meaningful_(answer), answer).toBe(meaningful(answer));
+  });
+
+  it('still accepts a finished enquiry from the previous website version', async () => {
+    const gs = fakeAppsScript();
+    await sendEnquiry(labelled(project), randomUUID(), gs.fetcher);
+    expect(gs.rows).toHaveLength(2);
+    const old = { ...labelled(project), website: '', submissionId: randomUUID() };
+    const { status: _status, ...oldest } = old;
+    gs.append.mockClear();
+    gs.sendEmail.mockClear();
+    refuses(gs, [
+      oldest,
+      { ...old, status: 'draft' },
+      { ...old, service: 'Consultation' },
+      { ...old, message: 'Hello' },
+      { ...old, message: 'Goal?: Enquiries\nPages?: Five\nFeatures?: Not provided' },
+      { ...old, message: 'Goal?: One\nGoal?: Two\ngoal?: Three' },
+      { ...old, message: 'Company name: A Ltd\nUK company number: SC123456\nGoal?: One' },
+    ]);
+  });
+
+  it('records the same enquiry once, even with a new ID after a reload', async () => {
+    const gs = fakeAppsScript();
+    const send = (enquiry = project, id = randomUUID()) => sendEnquiry(enquiry, id, gs.fetcher);
+    const id = randomUUID();
+    expect(await send(project, id)).toBe('saved');
+    // The first answer may have been lost, so the same ID still counts as this lead.
+    expect(await send(project, id)).toBe('saved');
+    for (let i = 0; i < 8; i++) expect(await send()).toBe('repeated');
+    expect(await send(labelled(project))).toBe('repeated');
+    expect(gs.rows).toHaveLength(2);
+    expect(gs.sendEmail).toHaveBeenCalledOnce();
+    // Different content, or the same content sent on another day, is a separate entry.
+    expect(await send({ ...project, message: project.message + '\nMore?: Yes' })).toBe('saved');
+    expect(await send({ ...project, email: 'other@example.com' })).toBe('saved');
+    expect(await send({ ...message, message: project.message } as never)).toBe('saved');
+    gs.advance(25 * 60 * 60 * 1000);
+    expect(await send()).toBe('saved');
+    expect(gs.rows).toHaveLength(6);
+  });
+
+  it('tells a refusal apart from an unconfirmed answer', async () => {
+    const gs = fakeAppsScript();
+    await expect(
+      sendEnquiry({ ...project, answers: '{}' }, randomUUID(), gs.fetcher),
+    ).rejects.toBeInstanceOf(EnquiryRefused);
+    gs.append.mockImplementationOnce(() => {
+      throw new Error('Sheets is unavailable');
+    });
+    const id = randomUUID();
+    const failure = await sendEnquiry(project, id, gs.fetcher).catch((error) => error);
+    expect(failure).toBeInstanceOf(Error);
+    expect(failure).not.toBeInstanceOf(EnquiryRefused);
+    expect(await sendEnquiry(project, id, gs.fetcher)).toBe('saved');
+    expect(gs.rows).toHaveLength(2);
+  });
+
+  it('shows the deployed version without reading or writing anything', () => {
+    const gs = fakeAppsScript();
+    expect(JSON.parse(gs.script.doGet({ parameter: { view: 'version' } }))).toEqual({ version: 3 });
+    expect(gs.listEvents).not.toHaveBeenCalled();
+    expect(gs.append).not.toHaveBeenCalled();
   });
 
   it('saves the shortest finished questionnaire for every service, and only when finished', async () => {
@@ -292,45 +568,66 @@ describe('website enquiries', () => {
       { service: 'websites', stage: '1', short: false, promo: true },
       { service: 'websites', stage: '2', short: false, promo: true },
     );
-    for (const variant of variants)
-      for (const method of ['Email', 'WhatsApp'] as const) {
-        const label = JSON.stringify({ ...variant, method });
-        const journey: Journey = { ...variant, answers: {} };
+    const { FORMS } = fakeAppsScript().script;
+    // Each choice that adds more questions, as well as the first option throughout.
+    const branches = (variant: (typeof variants)[number]) => {
+      const name = formName({ ...variant, answers: {}, promo: false });
+      const when: [string, string[], string][] = FORMS[name].when ?? [];
+      const choices = when.flatMap(([id, options]) => options.map((option) => ({ [id]: option })));
+      return [{}, ...choices] as Record<string, string>[];
+    };
+    for (const [variant, chosen, method] of variants.flatMap((variant) =>
+      branches(variant).flatMap((chosen) =>
+        (['Email', 'WhatsApp'] as const).map((method) => [variant, chosen, method] as const),
+      ),
+    )) {
+      const label = JSON.stringify({ ...variant, chosen, method });
+      const journey: Journey = { ...variant, answers: {} };
+      expect(missingPart(journey, nobody), label).toBe('answers');
+      // Answer only what is required, following the branches that appear.
+      for (let i = 0; i < visibleQuestions(journey).length; i++) {
+        const question = visibleQuestions(journey)[i];
+        if (question.optional) continue;
+        const option =
+          question.type === 'contact' ? method : (chosen[question.id] ?? question.options?.[0]);
+        journey.answers[question.id] = question.type === 'multi' ? [option!] : (option ?? 'Text');
+        const field = contactField(question, journey.answers);
+        if (!field) continue;
         expect(missingPart(journey, nobody), label).toBe('answers');
-        // Answer only what is required, following the branches that appear.
-        for (let i = 0; i < visibleQuestions(journey).length; i++) {
-          const question = visibleQuestions(journey)[i];
-          if (question.optional) continue;
-          const option = question.type === 'contact' ? method : question.options?.[0];
-          journey.answers[question.id] = question.type === 'multi' ? [option!] : (option ?? 'Text');
-          const field = contactField(question, journey.answers);
-          if (!field) continue;
-          expect(missingPart(journey, nobody), label).toBe('answers');
-          journey.answers[field.id] = method === 'Email' ? 'client@example.com' : '07700 900123';
-        }
-        const customer = { ...nobody };
-        if (variant.promo) {
-          expect(missingPart(journey, customer), label).toBe('company');
-          Object.assign(customer, { company: 'Example Ltd', companyNumber: 'SC123456' });
-        }
-        if (!visibleQuestions(journey).some(({ type }) => type === 'contact')) {
-          expect(missingPart(journey, customer), label).toBe('contact');
-          expect(missingPart(journey, { ...customer, email: 'invalid' }), label).toBe('contact');
-          expect(missingPart(journey, { ...customer, phone: '12345' }), label).toBe('contact');
-          if (method === 'Email') customer.email = 'client@example.com';
-          else customer.phone = '07700 900123';
-        }
-        expect(missingPart(journey, customer), label).toBeNull();
-        const gs = fakeAppsScript();
-        await sendEnquiry(projectEnquiry(journey, customer), randomUUID(), gs.fetcher);
-        expect(gs.rows, label).toHaveLength(2);
-        expect(gs.rows[1].slice(5, 8), label).toEqual([
-          method === 'Email' ? 'client@example.com' : '',
-          method === 'Email' ? '' : '07700 900123',
-          services.find(({ id }) => id === variant.service)!.name,
-        ]);
-        expect(gs.sendEmail).toHaveBeenCalledOnce();
+        journey.answers[field.id] = method === 'Email' ? 'client@example.com' : '07700 900123';
       }
+      const customer = { ...nobody };
+      if (variant.promo) {
+        expect(missingPart(journey, customer), label).toBe('company');
+        Object.assign(customer, { company: 'Example Ltd', companyNumber: 'SC123456' });
+      }
+      if (!visibleQuestions(journey).some(({ type }) => type === 'contact')) {
+        expect(missingPart(journey, customer), label).toBe('contact');
+        expect(missingPart(journey, { ...customer, email: 'invalid' }), label).toBe('contact');
+        expect(missingPart(journey, { ...customer, phone: '12345' }), label).toBe('contact');
+        if (method === 'Email') customer.email = 'client@example.com';
+        else customer.phone = '07700 900123';
+      }
+      expect(missingPart(journey, customer), label).toBeNull();
+      if (variant.promo)
+        expect(missingPart(journey, { ...customer, company: '-' }), label).toBe('company');
+      const previous = fakeAppsScript();
+      await sendEnquiry(
+        labelled(projectEnquiry(journey, customer)),
+        randomUUID(),
+        previous.fetcher,
+      );
+      expect(previous.rows, label).toHaveLength(2);
+      const gs = fakeAppsScript();
+      await sendEnquiry(projectEnquiry(journey, customer), randomUUID(), gs.fetcher);
+      expect(gs.rows, label).toHaveLength(2);
+      expect(gs.rows[1].slice(5, 8), label).toEqual([
+        method === 'Email' ? 'client@example.com' : '',
+        method === 'Email' ? '' : '07700 900123',
+        services.find(({ id }) => id === variant.service)!.name,
+      ]);
+      expect(gs.sendEmail).toHaveBeenCalledOnce();
+    }
   });
 
   it('rejects spam and malformed requests without writing or emailing', () => {
@@ -356,7 +653,9 @@ describe('website enquiries', () => {
 
   it('limits floods and recovers after ten minutes', async () => {
     const gs = fakeAppsScript();
-    const send = () => sendEnquiry(message, randomUUID(), gs.fetcher);
+    let count = 0;
+    const send = () =>
+      sendEnquiry({ ...message, message: `Message ${++count}` }, randomUUID(), gs.fetcher);
     for (let i = 0; i < 5; i++) await send();
     await expect(send()).rejects.toThrow();
     gs.advance(11 * 60 * 1000);
