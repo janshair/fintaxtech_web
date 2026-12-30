@@ -128,13 +128,36 @@ test('promo status, sitemap and static fallbacks', async ({ page, request }) => 
   ).toBeVisible();
   expect(await page.locator('body').innerText()).not.toContain('£999');
 });
+// Contrast is only meaningful at rest: theme colours cross-fade for 160ms, and the logo
+// wordmark fades its letters in a loop. Audit the finished colours and the full wordmark.
+async function restColours(page) {
+  await page.evaluate(async () => {
+    const wordmark = document.querySelector('.site-header .wordmark')!;
+    for (const animation of wordmark.getAnimations({ subtree: true })) {
+      animation.pause();
+      animation.currentTime = 0;
+    }
+    await Promise.allSettled(
+      document
+        .getAnimations()
+        .filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity)
+        .map((animation) => animation.finished),
+    );
+  });
+}
 test('desktop and mobile themes, keyboard and accessibility', async ({ page }, testInfo) => {
   await mkdir('docs/visual-checks', { recursive: true });
+  // The assistant invitation floats over the page ten seconds into a session, so a slow run would
+  // audit a different page. project-assistant.spec.ts audits the invitation itself.
+  await page.addInitScript(() =>
+    sessionStorage.setItem('ftt:project-assistant-invitation', 'handled'),
+  );
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto('/');
     for (const theme of ['light', 'dark']) {
       await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
+      await restColours(page);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
       );
@@ -177,7 +200,7 @@ test('marketing navigation works without JavaScript', async ({ browser }) => {
   const page = await context.newPage();
   await page.goto('http://localhost:4323/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText(
-    'Branding, websites, mobile apps and software automation.',
+    'Technology That Connects Your Business and Powers Growth.',
   );
   await page.goto('http://localhost:4323/start/');
   await expect(page.locator('.service-card')).toHaveCount(5);

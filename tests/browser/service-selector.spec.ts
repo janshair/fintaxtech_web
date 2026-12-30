@@ -91,6 +91,13 @@ for (const width of [1024, 1280, 1440, 320, 390]) {
         await expect(selector.locator('.service-card')).toHaveCount(7);
         await expect(selector.getByRole('link', { name: ui.notSure, exact: true })).toBeVisible();
         await expect(selector.getByRole('button')).toHaveCount(0);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+          true,
+        );
+        // Only the canonical homepage adds local discovery links. Everything else is shared.
+        const discovery = selector.locator('[data-home-local-discovery]');
+        await expect(discovery).toHaveCount(name === 'home' ? 4 : 0);
+        await discovery.evaluateAll((nodes) => nodes.forEach((node) => node.remove()));
         results.push(await selectorMetrics(page));
         expect(results.at(-1)!.overflow).toBe(false);
         if (testInfo.project.name === 'chromium') {
@@ -152,7 +159,8 @@ test('shared card links preserve keyboard activation and questionnaire back navi
   const grid = await page.locator('.service-selector .service-grid').boundingBox();
   expect(notice!.x).toBeCloseTo(grid!.x);
   expect(notice!.width).toBeCloseTo(grid!.width);
-  expect(notice!.y + notice!.height).toBeLessThan(grid!.y);
+  // The notes follow the service choices, which come first on the page.
+  expect(notice!.y).toBeGreaterThan(grid!.y + grid!.height);
   for (const [index, service] of services.entries()) {
     const card = page.locator(`.service-card[data-start-service="${service.id}"]`);
     await page.locator('#start-title').focus();

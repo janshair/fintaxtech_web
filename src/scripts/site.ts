@@ -35,7 +35,8 @@ if (menu && nav) {
   menu.addEventListener('click', (event) => {
     const open = menu.getAttribute('aria-expanded') !== 'true';
     setMenuOpen(open);
-    if (open && event.detail === 0) nav.querySelector('a')?.focus();
+    // Safari does not focus a clicked button, so focus it here or Escape never reaches the header.
+    if (open) (event.detail === 0 ? nav.querySelector('a') : menu)?.focus();
   });
   menu.closest('header')?.addEventListener('keydown', (event) => {
     if (

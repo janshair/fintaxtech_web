@@ -16,7 +16,10 @@ test('every service offer a consultation and a written enquiry in the static HTM
 });
 
 for (const { id, name } of services) {
-  test(`${id} consultation and enquiry links work from the keyboard`, async ({ page }) => {
+  test(`${id} consultation and enquiry links work from the keyboard`, async ({
+    page,
+    browserName,
+  }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`/services/${id}/`);
 
@@ -25,7 +28,8 @@ for (const { id, name } of services) {
     const enquiry = section.getByRole('link', { name: /Prepare (?:a|an) .* enquiry/ });
     await book.focus();
     await expect(book).toBeFocused();
-    await page.keyboard.press('Tab');
+    // Safari only moves focus to links with Option+Tab by default.
+    await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
     await expect(enquiry).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(`/enquiry/?service=${id}`);

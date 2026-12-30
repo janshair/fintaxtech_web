@@ -75,29 +75,51 @@ for (const service of ['branding', 'websites', 'mobile-apps', 'ai-automation', '
     await expect(answer).toBeChecked();
     const initialRatio = await root(page).locator('.enquiry-progress-fill').getAttribute('style');
     // Dispatch to the same valid control repeatedly, including events after it becomes stale.
-    await page
+    // The two 120ms halves can finish between browser calls, so observe them inside the page.
+    const motion = await page
       .getByRole('button', { name: 'Continue', exact: true })
-      .evaluate((button: HTMLButtonElement) => {
+      .evaluate(async (button: HTMLButtonElement) => {
+        const node = document.querySelector<HTMLElement>('#questionnaire')!;
+        const state = () => ({
+          phase: node.dataset.enquiryPhase,
+          direction: node.dataset.enquiryDirection,
+          screen: node.dataset.enquiryScreen,
+          inert: node.inert,
+          hidden: node.getAttribute('aria-hidden'),
+        });
+        const phases: ReturnType<typeof state>[] = [];
+        const finished = new Promise<void>((resolve) => {
+          const observer = new MutationObserver(() => {
+            if (!node.dataset.enquiryPhase) {
+              observer.disconnect();
+              resolve();
+            } else phases.push(state());
+          });
+          observer.observe(node, { attributeFilter: ['data-enquiry-phase'] });
+        });
         button.click();
         button.click();
         button.click();
+        const clicked = state();
+        // Read the outgoing movement at its midpoint, then let it run from the start.
+        const slide = node
+          .getAnimations()
+          .find((a) => a instanceof CSSTransition && a.transitionProperty === 'transform')!;
+        slide.currentTime = Number(slide.effect!.getComputedTiming().duration) / 2;
+        const x = new DOMMatrixReadOnly(getComputedStyle(node).transform).m41;
+        slide.currentTime = 0;
+        await finished;
+        return { clicked, x, phases };
       });
-    await expect(root(page)).toHaveAttribute('data-enquiry-direction', 'forward');
-    await expect(root(page)).toHaveAttribute('inert');
-    await expect(root(page)).toHaveAttribute('aria-hidden', 'true');
-    await expect(root(page).getByRole('textbox')).toHaveCount(0);
-    await expect
-      .poll(() => root(page).evaluate((node) => getComputedStyle(node).transform))
-      .not.toBe('none');
-    const outgoing = await root(page).evaluate((node) => ({
-      x: new DOMMatrixReadOnly(getComputedStyle(node).transform).m41,
-      screen: node.dataset.enquiryScreen,
-    }));
-    if (
-      outgoing.screen === 'question' &&
-      (await root(page).getAttribute('data-enquiry-phase')) === 'out'
-    )
-      expect(outgoing.x).toBeLessThanOrEqual(0);
+    const locked = { direction: 'forward', screen: 'question', inert: true, hidden: 'true' };
+    expect(motion.clicked).toEqual({ phase: 'out', ...locked });
+    expect(motion.x).toBeLessThan(0);
+    expect(motion.x).toBeGreaterThan(-20);
+    // Nothing is operable or exposed to assistive technology until both halves have finished.
+    expect(motion.phases).toEqual([
+      { phase: 'out', ...locked },
+      { phase: 'in', ...locked },
+    ]);
     await settled(page);
     await expect(root(page).getByRole('progressbar')).toHaveAttribute('value', '2');
     await expect(root(page).locator('h1')).toBeFocused();

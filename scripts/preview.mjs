@@ -38,6 +38,8 @@ app.server.on('request', (request, response) => {
     for (const listener of listeners) listener.call(app.server, request, response);
   });
 });
-app.server.maxConnections = 64;
+// Local preview only. Three parallel Firefox workers alone hold over 100 keep-alive connections,
+// and Node resets every connection above this limit.
+app.server.maxConnections = 512;
 app.server.requestTimeout = 10000;
 app.server.headersTimeout = 10000;

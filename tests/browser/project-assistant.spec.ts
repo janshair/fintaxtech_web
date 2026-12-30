@@ -228,6 +228,9 @@ test('fits a compact mobile viewport and passes light and dark accessibility sca
   for (const theme of ['light', 'dark']) {
     if (theme === 'dark') await page.getByRole('button', { name: 'Switch colour theme' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+    expect(
+      (await new AxeBuilder({ page }).include('[data-assistant-invitation]').analyze()).violations,
+    ).toEqual([]);
     await invitation(page).click();
     const dialog = panel(page);
     const box = (await dialog.boundingBox())!;
