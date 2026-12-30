@@ -189,6 +189,6 @@ If the last question makes you uneasy, the scope isn't too small. The standard i
 
 FinTaxTech designs and develops new mobile products and complete app redesigns for clients worldwide. We do not take on isolated repairs to poor-quality legacy code.
 
-Our guided questionnaire works through your goals, users, scope, data and integrations. Your answers remain on your device unless you choose to share the generated document with us. We will review the requirements and recommend whether a focused MVP or fuller first release is the sounder starting point before preparing an individual quotation.
+Our guided questionnaire works through your goals, users, scope, data and integrations. Your answers stay in your browser unless you submit your enquiry or share the PDF with us. We will review the requirements and recommend whether a focused MVP or fuller first release is the sounder starting point before preparing an individual quotation.
 
 **[Plan your mobile app with FinTaxTech →](/start/)**

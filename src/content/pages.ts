@@ -17,8 +17,8 @@ export const pages: Record<string, InfoPage> = {
         'Choose a service and answer short questions. Your answers remain in this page’s memory and are lost when the page closes or reloads.',
       ],
       [
-        '02 · Your enquiry PDF',
-        'Review your answers, create the PDF locally, and choose how to share it. Attach the file yourself when using email or WhatsApp.',
+        '02 · Your enquiry',
+        'Review your answers, then choose Submit Enquiry to send them to FinTaxTech. You can also download a PDF. It is created on your device and is not sent to us, so attach the file yourself if you prefer email or WhatsApp.',
       ],
       [
         '03 · FinTaxTech review',
@@ -133,7 +133,7 @@ export const pages: Record<string, InfoPage> = {
       ['Working hours', `${company.hours}. ${company.response}`],
       [
         'Sharing your requirements',
-        'Download your enquiry PDF and attach it in your email or WhatsApp app; the PDF is never sent automatically. The contact form on this page confirms on screen when your message has been delivered.',
+        'Complete the guided requirements and choose Submit Enquiry, or download the PDF and attach it in your email or WhatsApp app. The PDF is never sent automatically. The contact form on this page confirms on screen when your message has been delivered.',
       ],
     ],
   },
@@ -144,7 +144,7 @@ export const pages: Record<string, InfoPage> = {
     sections: [
       [
         'Questionnaire processing and submission',
-        'Draft answers and generated PDFs stay in memory on your device. On the logo brief, reviewing sends nothing; clicking Submit brief securely sends your reviewed answers, image filenames and explanations to FinTaxTech. Images remain in your browser and PDF until you share that PDF with us. On the website production brief review screen, Download PDF, Open email and Open WhatsApp send the reviewed text to FinTaxTech through Slack, as explained before those actions. The PDF is downloaded locally and is not uploaded to Slack. The submission server temporarily tracks delivery in memory; submitted briefs are not stored in a database and no resumable browser storage is used. Slack retains received messages under our workspace settings. Reloading or closing clears local answers, not messages already delivered. Answers are excluded from analytics and page addresses.',
+        'Draft answers and generated PDFs stay in memory on your device. On the project enquiry questionnaire, creating or downloading a PDF sends nothing, whether or not your answers are finished. Clicking Submit Enquiry sends your answers and contact details to FinTaxTech, but not the PDF. On the logo brief, reviewing sends nothing; clicking Submit brief securely sends your reviewed answers, image filenames and explanations to FinTaxTech. Images remain in your browser and PDF until you share that PDF with us. On the website production brief review screen, Download PDF, Open email and Open WhatsApp send the reviewed text to FinTaxTech through Slack, as explained before those actions. The PDF is downloaded locally and is not uploaded to Slack. The submission server temporarily tracks delivery in memory; submitted briefs are not stored in a database and no resumable browser storage is used. Slack retains received messages under our workspace settings. Reloading or closing clears local answers, not messages already delivered. Answers are excluded from analytics and page addresses.',
       ],
       [
         'Preferences and analytics',
@@ -152,7 +152,7 @@ export const pages: Record<string, InfoPage> = {
       ],
       [
         'When you contact us',
-        'Email and WhatsApp handoffs open third-party services. We receive information when you submit a brief or send it through your chosen contact service. When you send the contact form, create a project enquiry PDF or book an appointment, your contact details, answers and appointment time are saved in our private Google Sheets enquiry register and emailed to our team through Google. A booking creates a Google Calendar event with a Google Meet link, and Google emails you the invitation. We use enquiry information to respond and prepare a proposal; agreed work is processed to fulfil the contract and relevant legal obligations.',
+        'Email and WhatsApp handoffs open third-party services. We receive information when you submit a brief or send it through your chosen contact service. When you send the contact form, submit a project enquiry or book an appointment, your contact details, answers and appointment time are saved in our private Google Sheets enquiry register and emailed to our team through Google. A booking creates a Google Calendar event with a Google Meet link, and Google emails you the invitation. We use enquiry information to respond and prepare a proposal; agreed work is processed to fulfil the contract and relevant legal obligations.',
       ],
       [
         'Retention',
@@ -206,7 +206,7 @@ export const pages: Record<string, InfoPage> = {
       ],
       [
         'Enquiries are not contracts',
-        'Creating or sharing an enquiry PDF does not establish a contract or reserve capacity. A project starts only after written acceptance and the agreed initial payment clears.',
+        'Submitting an enquiry, or creating or sharing an enquiry PDF, does not establish a contract or reserve capacity. A project starts only after written acceptance and the agreed initial payment clears.',
       ],
       [
         'Content and availability',
@@ -303,7 +303,7 @@ export const pages: Record<string, InfoPage> = {
     sections: [
       [
         'Before acceptance',
-        'Generating a PDF creates no payment obligation or reservation. Project terms are provided with your written proposal.',
+        'Submitting an enquiry or generating a PDF creates no payment obligation or reservation. Project terms are provided with your written proposal.',
       ],
       [
         'After acceptance',

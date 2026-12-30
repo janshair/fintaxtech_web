@@ -41,7 +41,9 @@ test('the canonical automation service works with the legacy redirect and shared
     'href',
     'https://fintaxtech.co.uk/services/ai-automation/',
   );
-  await expect(page.getByRole('heading', { name: 'How we design reliable workflows' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'How we design reliable workflows' }),
+  ).toBeVisible();
   const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').innerText())[
     '@graph'
   ];
@@ -115,15 +117,12 @@ for (const stage of ['2'])
     await completePublic(page);
     await expect(page.locator('#questionnaire')).not.toContainText('What is the primary output?');
     await expect(page.locator('#questionnaire')).toContainText(c.knowledgeLabel);
-    await page.getByRole('button', { name: 'Create PDF', exact: true }).click();
     const downloading = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
     const pdf = await downloading;
     expect(pdf.suggestedFilename()).toBe(c.pdfFilename);
     await pdf.saveAs(info.outputPath(`automation-enquiry-${stage}.pdf`));
-    const notificationHosts = ['https://hooks.slack.com/', 'https://enquiries.invalid/'];
-    const nonNotification = requests.filter((r) => !notificationHosts.some((h) => r.includes(h)));
-    expect(nonNotification.join('\n')).not.toContain(secret);
+    expect(requests.join('\n')).not.toContain(secret);
     expect(await page.evaluate(() => Object.keys(sessionStorage))).toEqual([]);
   });
 test('existing client URL supports workflow branches, review and local PDF in both themes', async ({

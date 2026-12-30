@@ -332,8 +332,8 @@ assert.equal(text(elements(start, 'h1')[0]), 'What would you like FinTaxTech to 
 assert.equal(elements(start, 'a').filter((n) => attr(n, 'class') === 'service-card').length, 5);
 for (const phrase of [
   'structured questions',
-  'Generating your enquiry PDF',
-  'send FinTaxTech your contact details and answers',
+  'Submit Enquiry sends FinTaxTech your contact details and answers',
+  'Creating or downloading it sends nothing to us',
 ])
   assert(text(start).includes(phrase));
 const broken = [];

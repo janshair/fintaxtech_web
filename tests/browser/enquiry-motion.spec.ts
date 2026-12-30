@@ -142,14 +142,13 @@ for (const service of ['branding', 'websites', 'mobile-apps', 'ai-automation', '
     await expect(root(page).locator(`input[value="${firstAnswer}"]`)).toBeChecked();
     await page.getByRole('button', { name: 'Review your requirements', exact: true }).click();
     await settled(page);
-    await page.getByRole('button', { name: 'Create PDF', exact: true }).click();
+    const downloading = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
     await expect(
       root(page).getByRole('heading', { name: 'Your project enquiry PDF is ready', exact: true }),
     ).toBeVisible();
     await expect(root(page).locator('.enquiry-confirm')).toHaveCount(1);
     await expect(root(page).locator('.enquiry-confirm')).toHaveAttribute('aria-hidden', 'true');
-    const downloading = page.waitForEvent('download');
-    await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
     expect(await (await downloading).failure()).toBeNull();
   });
 }
@@ -285,14 +284,14 @@ for (const service of ['branding', 'websites', 'mobile-apps', 'ai-automation', '
     expect(await root(page).evaluate((node) => node.getAnimations({ subtree: true }).length)).toBe(
       0,
     );
-    await page.getByRole('button', { name: 'Create PDF', exact: true }).click();
+    await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
     await expect(root(page)).toHaveAttribute('data-enquiry-screen', 'ready');
     expect(await root(page).evaluate((node) => node.getAnimations({ subtree: true }).length)).toBe(
       0,
     );
   });
 
-test('keyboard-only enquiry reaches a PDF and retains focus rings', async ({
+test('keyboard-only enquiry reaches a PDF and submission, and retains focus rings', async ({
   page,
   browserName,
 }) => {
@@ -338,13 +337,15 @@ test('keyboard-only enquiry reaches a PDF and retains focus rings', async ({
   await page.keyboard.press('Enter');
   await settled(page);
   await expect(root(page)).toContainText('A keyboard-only enquiry.');
-  await tabTo(page.getByRole('button', { name: 'Create PDF', exact: true }));
-  await page.keyboard.press('Enter');
-  await expect(root(page)).toHaveAttribute('data-enquiry-screen', 'ready');
   await tabTo(page.getByRole('button', { name: 'Download PDF', exact: true }));
   const downloading = page.waitForEvent('download');
   await page.keyboard.press('Enter');
   expect(await (await downloading).failure()).toBeNull();
+  await expect(root(page)).toHaveAttribute('data-enquiry-screen', 'ready');
+  await tabTo(page.getByRole('button', { name: 'Submit Enquiry', exact: true }));
+  await page.keyboard.press('Enter');
+  await expect(root(page)).toHaveAttribute('data-enquiry-screen', 'submitted');
+  await expect(root(page).locator('h1')).toBeFocused();
 });
 
 test('motion geometry reverses, stays within 240ms CSS timing, and preference changes release inert state', async ({

@@ -235,7 +235,7 @@ If the answers point to controlled, occasional changes handled through an agreed
 
 FinTaxTech creates new websites and complete redesigns for clients worldwide. We do not take on isolated repairs to poor-quality legacy code.
 
-Our guided website questionnaire covers content, editors, publishing frequency and integrations. Your answers remain on your device unless you choose to share the generated document with us. We will recommend the smallest process your team can operate confidently, whether that means a CMS or a managed file-based workflow, before preparing an individual quotation.
+Our guided website questionnaire covers content, editors, publishing frequency and integrations. Your answers stay in your browser unless you submit your enquiry or share the PDF with us. We will recommend the smallest process your team can operate confidently, whether that means a CMS or a managed file-based workflow, before preparing an individual quotation.
 
 Planning a new website or complete redesign? Tell FinTaxTech what your users need to accomplish.
 

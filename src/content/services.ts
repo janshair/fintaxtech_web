@@ -240,7 +240,7 @@ export const serviceCopy = {
   ownership: 'Ownership and your part in the project',
   process: 'How we work together',
   processText:
-    'Describe your requirements, share your enquiry PDF, and agree a written proposal. We produce the work, gather consolidated feedback, and deliver after approval and full payment.',
+    'Describe your requirements, submit your enquiry, and agree a written proposal. We produce the work, gather consolidated feedback, and deliver after approval and full payment.',
   lead: 'Start a project enquiry',
   brief: 'Complete a detailed brief',
   briefText: 'Already discussing the project with us? Use the detailed requirements brief.',

@@ -1,6 +1,6 @@
 export const startCopy = {
   process:
-    'Tell us what you want to achieve so a person can review your requirements. Generating your enquiry PDF can also send FinTaxTech your contact details and answers. You can download the PDF and share a copy by email or WhatsApp.',
+    'Tell us what you want to achieve so a person can review your requirements. When you finish the questions, Submit Enquiry sends FinTaxTech your contact details and answers. You can also download a PDF. Creating or downloading it sends nothing to us.',
   privacy:
-    'Your answers stay in memory while the questionnaire is open. Closing or reloading it clears them; download the PDF if you want to keep a copy. Preparing an enquiry creates no contract or payment obligation.',
+    'Your answers stay in this page’s memory until you submit them. Closing or reloading the questionnaire clears them, so download the PDF if you want to keep a copy. Preparing or submitting an enquiry creates no contract or payment obligation.',
 };

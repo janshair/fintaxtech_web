@@ -38,7 +38,7 @@
 
 - [How it works](https://fintaxtech.co.uk/how-it-works/): the steps from guided requirements to a written proposal, production, review, handover and a 30-day defect warranty.
 - [Discuss Your Requirements](https://fintaxtech.co.uk/book/): book a Google Meet consultation to discuss what you need.
-- [Prepare project requirements](https://fintaxtech.co.uk/start/): complete a questionnaire and generate a PDF to download. Generating the PDF can also send your contact details and answers to FinTaxTech for review.
+- [Prepare project requirements](https://fintaxtech.co.uk/start/): complete a questionnaire and choose Submit Enquiry to send your contact details and answers to FinTaxTech for review. You can also download a PDF, which is created on your device and sends nothing.
 - [Contact FinTaxTech](https://fintaxtech.co.uk/contact/): use the contact form, email or WhatsApp.
 
 Normally 50% is paid before work begins and 50% at final approval, before launch or unrestricted delivery. Business accounts remain in the customer's name. Ownership of agreed final deliverables transfers after full payment, subject to licences and the written proposal. FinTaxTech retains its internal prompts, workflows and methods.
@@ -57,6 +57,6 @@ Normally 50% is paid before work begins and 50% at final approval, before launch
 
 ## Enquiry forms and privacy
 
-Client briefs and enquiry forms are noindex utility pages. Search indexing settings are not access control. Creating an enquiry PDF, or submitting, downloading or sharing a client brief, can send the answers to FinTaxTech, in some cases through Slack. The [privacy notice](https://fintaxtech.co.uk/privacy/) explains what each action sends and how long enquiries are kept.
+Client briefs and enquiry forms are noindex utility pages. Search indexing settings are not access control. Creating or downloading a project enquiry PDF sends nothing; only Submit Enquiry sends the answers. Client briefs work differently: submitting, downloading or sharing one can send the answers to FinTaxTech, in some cases through Slack. The [privacy notice](https://fintaxtech.co.uk/privacy/) explains what each action sends and how long enquiries are kept.
 
 {{OPTIONAL}}

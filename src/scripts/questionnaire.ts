@@ -19,13 +19,20 @@ import {
 import {
   validateQuestion,
   validContactEmail,
-  validEmail,
-  validCompanyNumber,
+  validWhatsAppNumber,
   exclusive,
 } from '../lib/validation';
 import { emailHref, whatsappHref, download, canShare, share } from '../lib/sharing';
 import { track } from '../lib/analytics';
-import { sendEnquiry } from '../lib/enquiry-delivery';
+import {
+  companyDetailsMissing,
+  createSubmitter,
+  firstIncompleteQuestion,
+  hasContactQuestion,
+  missingPart,
+  projectEnquiry,
+  type Customer,
+} from '../lib/enquiry-submission';
 import type { Journey, ServiceId, SummaryRow } from '../lib/types';
 const root = document.querySelector<HTMLElement>('#questionnaire')!;
 const selectionView = document.querySelector<HTMLElement>('#start-selection')!;
@@ -45,17 +52,20 @@ const motion = createEnquiryMotion(root, journey.stage === '1');
 let position = 0;
 let editing = false;
 let pdf: Blob | undefined;
+// True while the visitor is saving an unfinished summary, which can never be submitted.
 let partial = false;
-let busy = false;
 let assetDecision = false;
-let customer: Record<string, string> = {
-  name: '',
-  company: '',
-  email: '',
-  phone: '',
-  companyNumber: '',
-};
+const emptyCustomer: Customer = { name: '', company: '', email: '', phone: '', companyNumber: '' };
+let customer = { ...emptyCustomer };
+const submitter = createSubmitter();
 let screen = 'selection';
+const customerLabels: Record<keyof Customer, string> = {
+  name: c.name,
+  company: c.company,
+  email: c.emailLabel,
+  phone: c.phone,
+  companyNumber: c.companyNumber,
+};
 // Text is always assigned with textContent, never interpreted as HTML.
 function el<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -109,6 +119,25 @@ function errorNode() {
   root.append(p);
   return p;
 }
+/** Disables the buttons in use on this screen. Call the result to enable them again. */
+function lockButtons() {
+  const buttons = [...root.querySelectorAll('button')].filter((b) => !b.disabled);
+  buttons.forEach((b) => (b.disabled = true));
+  return () => buttons.forEach((b) => (b.disabled = false));
+}
+function contactLinks() {
+  const email = link(c.email, emailHref());
+  email.addEventListener('click', () => track('email_selected'));
+  const whatsapp = link(c.whatsapp, whatsappHref());
+  whatsapp.target = '_blank';
+  whatsapp.rel = 'noopener noreferrer';
+  whatsapp.addEventListener('click', () => track('whatsapp_selected'));
+  return [email, whatsapp];
+}
+// The other ways to reach us, shown once after a problem.
+function offerContactLinks() {
+  if (!root.querySelector('a[href^="mailto:"]')) actions().append(...contactLinks());
+}
 function showError(node: HTMLElement, message: string) {
   node.textContent = message;
   node.tabIndex = -1;
@@ -160,6 +189,9 @@ function start(service: ServiceId) {
     answers: {},
   };
   position = 0;
+  partial = false;
+  editing = false;
+  submitter.reset();
   track('service_selected');
   intro();
 }
@@ -303,7 +335,8 @@ function question() {
               error.textContent = c.errorLimit(q.max);
               return;
             }
-            chosen.push(option);
+            // Keep the listed order, so choosing in another order is not a different enquiry.
+            chosen = q.options!.filter((x) => x === option || chosen.includes(x));
           } else chosen = chosen.filter((x) => x !== option);
           journey.answers[q.id] = chosen;
           for (const group of [choices, otherChoices])
@@ -375,8 +408,7 @@ function question() {
     button(c.back, () =>
       motion.go(() => {
         if (editing) {
-          editing = false;
-          review();
+          review(partial);
         } else if (position > 0) {
           position--;
           question();
@@ -384,11 +416,7 @@ function question() {
       }, 'back'),
     ),
   );
-  const next = el(
-    'button',
-    editing ? c.reviewTitle : position === questions.length - 1 ? c.continue : c.continue,
-    'button primary',
-  );
+  const next = el('button', editing ? c.reviewTitle : c.continue, 'button primary');
   next.type = 'submit';
   form.id = 'active-question';
   next.setAttribute('form', 'active-question');
@@ -418,14 +446,16 @@ function question() {
 }
 function advance() {
   if (editing) {
-    editing = false;
-    review();
+    review(partial);
     return;
   }
   if (position < visibleQuestions(journey).length - 1) {
     position++;
     question();
-  } else details();
+  } else {
+    partial = false;
+    details();
+  }
 }
 function assetBranch() {
   clear('assets');
@@ -452,21 +482,14 @@ function assetBranch() {
 function details() {
   clear('details');
   title(c.customerTitle);
-  const hasContact = visibleQuestions(journey).some((question) => question.type === 'contact');
+  const hasContact = hasContactQuestion(journey);
   paragraph(
     journey.promo ? c.promoFieldIntro : hasContact ? c.contactDetailsIntro : c.customerIntro,
     'lead',
   );
   const form = el('form');
   form.noValidate = true;
-  const labels: Record<string, string> = {
-    name: c.name,
-    company: c.company,
-    email: c.emailLabel,
-    phone: c.phone,
-    companyNumber: c.companyNumber,
-  };
-  for (const [key, labelText] of Object.entries(labels)) {
+  for (const [key, labelText] of Object.entries(customerLabels) as [keyof Customer, string][]) {
     if (key === 'companyNumber' && !journey.promo) continue;
     if (hasContact && (key === 'email' || key === 'phone')) continue;
     const label = el('label', undefined, 'field');
@@ -498,22 +521,25 @@ function details() {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     if (motion.enabled && (motion.active || !form.isConnected)) return;
-    if (!hasContact && !validEmail(customer.email)) {
+    if (!hasContact && customer.email.trim() && !validContactEmail(customer.email)) {
       showError(error, c.emailError);
       return;
     }
-    if (
-      journey.promo &&
-      (!customer.company.trim() || !validCompanyNumber(customer.companyNumber))
-    ) {
+    if (!hasContact && customer.phone.trim() && !validWhatsAppNumber(customer.phone)) {
+      showError(error, c.phoneError);
+      return;
+    }
+    // An unfinished summary can be saved before the company details are known.
+    if (!partial && companyDetailsMissing(journey, customer)) {
       showError(error, c.companyError);
       return;
     }
-    motion.go(review);
+    motion.go(() => review(partial));
   });
   actions().append(
     button(c.back, () =>
       motion.go(() => {
+        if (partial) return review(true);
         position = visibleQuestions(journey).length - 1;
         question();
       }, 'back'),
@@ -521,25 +547,28 @@ function details() {
   );
 }
 function customerRows(): SummaryRow[] {
-  const hasContact = visibleQuestions(journey).some((question) => question.type === 'contact');
-  const labels: Record<string, string> = {
-    name: c.name,
-    company: c.company,
-    email: c.emailLabel,
-    phone: c.phone,
-    companyNumber: c.companyNumber,
-  };
-  return Object.entries(customer)
+  const hasContact = hasContactQuestion(journey);
+  return (Object.entries(customer) as [keyof Customer, string][])
     .filter(
       ([key, value]) =>
         value.trim() &&
         (key !== 'companyNumber' || journey.promo) &&
         !(hasContact && (key === 'email' || key === 'phone')),
     )
-    .map(([key, value]) => ({ label: labels[key], value }));
+    .map(([key, value]) => ({ label: customerLabels[key], value }));
+}
+function editQuestion(id: string) {
+  position = visibleQuestions(journey).findIndex((q) => q.id === id);
+  editing = true;
+  question();
+}
+function resume() {
+  partial = false;
+  question();
 }
 function review(unfinished = false) {
   partial = unfinished;
+  editing = false;
   clear('review');
   title(unfinished ? c.partial : c.reviewTitle);
   paragraph(unfinished ? c.partialText : c.reviewIntro, 'lead');
@@ -554,13 +583,7 @@ function review(unfinished = false) {
     const rows = questionSummary(q, journey.answers);
     if (!rows.length) rows.push({ label: q.label, value: c.notProvided });
     for (const row of rows) content.append(el('strong', row.label), el('p', row.value));
-    const edit = button(c.edit, () =>
-      motion.go(() => {
-        position = visibleQuestions(journey).findIndex((x) => x.id === q.id);
-        editing = true;
-        question();
-      }, 'back'),
-    );
+    const edit = button(c.edit, () => motion.go(() => editQuestion(q.id), 'back'));
     edit.setAttribute('aria-label', `${c.edit}: ${q.label}`);
     row.append(content, edit);
     root.append(row);
@@ -587,81 +610,126 @@ function review(unfinished = false) {
   note.id = 'protection-note';
   root.append(note);
   const error = errorNode();
-  actions().append(
-    button(c.resume, () =>
-      motion.go(() => {
-        editing = false;
-        question();
-      }, 'back'),
-    ),
-    button(c.create, () => generate(error), 'button primary'),
+  const controls = actions();
+  controls.append(
+    button(c.resume, () => motion.go(resume, 'back')),
+    button(c.download, () => void generate(error), unfinished ? 'button primary' : 'button'),
   );
-  if (!unfinished) track('questionnaire_completed');
-}
-async function generate(error: HTMLElement) {
-  if (busy) return;
-  journey.promo = promoAllowed(promoStatus, journey.promo);
-  if (!partial) {
-    const invalid = visibleQuestions(journey).find((q) => validateQuestion(q, journey.answers));
-    if (invalid) {
-      motion.go(() => {
-        position = visibleQuestions(journey).indexOf(invalid);
-        editing = true;
-        question();
-      }, 'back');
-      return;
-    }
+  if (!unfinished) {
+    submission(controls, error);
+    if (!firstIncompleteQuestion(journey)) track('questionnaire_completed');
   }
-  if (journey.promo && (!customer.company.trim() || !validCompanyNumber(customer.companyNumber))) {
-    details();
+}
+// The only place that sends an enquiry, and only when the visitor chooses Submit Enquiry.
+function submission(controls: HTMLElement, error: HTMLElement) {
+  const missing = missingPart(journey, customer);
+  const enquiry = projectEnquiry(journey, customer);
+  const status = el('p', undefined, 'notice');
+  status.id = 'submission-status';
+  status.setAttribute('role', 'status');
+  controls.before(status);
+  if (!missing && submitter.received(enquiry)) {
+    status.textContent = c.alreadyReceived;
     return;
   }
-  busy = true;
+  status.textContent = missing
+    ? c.submitMissing[missing]
+    : submitter.anyReceived()
+      ? c.submitChanged
+      : c.submitReady;
+  const submit = button(c.submit, () => void send(), 'button primary');
+  submit.disabled = !!missing;
+  submit.setAttribute('aria-describedby', status.id);
+  controls.append(submit);
+  if (missing)
+    controls.append(
+      button(c.completeMissing[missing], () =>
+        motion.go(() => {
+          const question = firstIncompleteQuestion(journey);
+          if (question) editQuestion(question.id);
+          else details();
+        }, 'back'),
+      ),
+    );
+  async function send() {
+    const unlock = lockButtons();
+    error.textContent = '';
+    status.hidden = false;
+    status.textContent = c.submittingText;
+    submit.textContent = c.submitting;
+    try {
+      await submitter.submit(enquiry);
+      submitted();
+    } catch {
+      unlock();
+      status.hidden = true;
+      submit.textContent = c.submitRetry;
+      submit.setAttribute('aria-describedby', error.id);
+      error.textContent = c.submitFailed;
+      offerContactLinks();
+      submit.focus();
+    }
+  }
+}
+function confirmedTitle(text: string) {
+  title(text);
+  if (!motion.enabled) return;
+  const heading = root.querySelector<HTMLHeadingElement>('h1')!;
+  const confirmation = el('div', undefined, 'enquiry-ready-title');
+  const tick = el('span', '✓', 'enquiry-confirm');
+  tick.setAttribute('aria-hidden', 'true');
+  heading.before(confirmation);
+  confirmation.append(tick, heading);
+}
+function submitted() {
+  clear('submitted');
+  confirmedTitle(c.submitted);
+  paragraph(c.submittedText, 'lead');
+  paragraph(c.submittedCopy, 'notice');
+  const error = errorNode();
+  actions().append(
+    button(c.download, () => void generate(error), 'button primary'),
+    button(c.reviewTitle, () => motion.go(review)),
+    button(c.newProject, exit),
+  );
+}
+// Creates and downloads the PDF in this browser. It never sends anything.
+async function generate(error: HTMLElement) {
+  const unlock = lockButtons();
+  const draft =
+    partial || !!firstIncompleteQuestion(journey) || companyDetailsMissing(journey, customer);
   root.setAttribute('aria-busy', 'true');
-  root.querySelectorAll('button').forEach((b) => (b.disabled = true));
   error.textContent = c.creating;
   track('pdf_generation_started');
   try {
     const { createPDF } = await import('../lib/pdf');
-    pdf = await createPDF({ journey, customer: customerRows(), partial });
+    pdf = await createPDF({ journey, customer: customerRows(), partial: draft });
     track('pdf_generated');
-    ready();
-    sendNotifications();
+    ready(draft);
+    downloadPDF();
   } catch {
     track('pdf_generation_failed');
     error.textContent = c.pdfFailed;
-    root.querySelectorAll('button').forEach((b) => (b.disabled = false));
-    actions().append(link(c.email, emailHref()), link(c.whatsapp, whatsappHref()));
+    unlock();
+    offerContactLinks();
   } finally {
-    busy = false;
     root.removeAttribute('aria-busy');
   }
 }
-function ready() {
+const pdfFilename = () =>
+  journey.service === 'ai-automation' ? automationCopy.pdfFilename : c.pdfFilename;
+const downloadPDF = () => download(pdf!, pdfFilename());
+function ready(draft: boolean) {
   clear('ready');
-  title(c.ready);
-  if (motion.enabled) {
-    const heading = root.querySelector<HTMLHeadingElement>('h1')!;
-    const confirmation = el('div', undefined, 'enquiry-ready-title');
-    const tick = el('span', '✓', 'enquiry-confirm');
-    tick.setAttribute('aria-hidden', 'true');
-    heading.before(confirmation);
-    confirmation.append(tick, heading);
-  }
-  paragraph(c.readyText, 'lead');
+  confirmedTitle(draft ? c.readyDraft : c.ready);
+  paragraph(draft ? c.readyDraftText : c.readyText, 'lead');
   paragraph(c.memory, 'notice');
   const error = errorNode();
   const controls = actions();
-  const filename = journey.service === 'ai-automation' ? automationCopy.pdfFilename : c.pdfFilename;
-  controls.append(button(c.download, () => download(pdf!, filename), 'button primary'));
-  const email = link(c.email, emailHref());
-  email.addEventListener('click', () => track('email_selected'));
-  const wa = link(c.whatsapp, whatsappHref());
-  wa.target = '_blank';
-  wa.rel = 'noopener noreferrer';
-  wa.addEventListener('click', () => track('whatsapp_selected'));
-  controls.append(email, wa);
-  const file = new File([pdf!], filename, { type: 'application/pdf' });
+  if (partial) controls.append(button(c.resume, () => motion.go(resume, 'back'), 'button primary'));
+  else submission(controls, error);
+  controls.append(button(c.downloadAgain, downloadPDF), ...contactLinks());
+  const file = new File([pdf!], pdfFilename(), { type: 'application/pdf' });
   if (canShare(file))
     controls.append(
       button(c.share, async () => {
@@ -687,52 +755,17 @@ document.querySelector('#exit-stay')?.addEventListener('click', () => exitDialog
 document.querySelector('#exit-confirm')?.addEventListener('click', () => {
   journey.answers = {};
   journey.promo = false;
-  customer = { name: '', company: '', email: '', phone: '', companyNumber: '' };
+  customer = { ...emptyCustomer };
   pdf = undefined;
+  submitter.reset();
   exitDialog.close();
   selection();
 });
 window.addEventListener('beforeunload', (event) => {
-  if (Object.keys(journey.answers).length && screen !== 'ready') {
-    event.preventDefault();
-  }
+  // Nothing is lost once the PDF has been downloaded or the enquiry has been received.
+  const saved = ['ready', 'submitted'].includes(screen) && !submitter.busy();
+  if (Object.keys(journey.answers).length && !saved) event.preventDefault();
 });
-function sendNotifications() {
-  const serviceName = services.find((s) => s.id === journey.service)?.name ?? journey.service;
-  const questions = visibleQuestions(journey);
-  const answerLines = questions
-    .flatMap((q) => {
-      const rows = questionSummary(q, journey.answers);
-      return rows.length ? rows : [{ label: q.label, value: c.notProvided }];
-    })
-    .map((row) => `${row.label}: ${row.value}`)
-    .join('\n');
-  const selectedContact = questions
-    .map((q) => contactField(q, journey.answers))
-    .find((field) => field);
-  const contactValue = (type: 'email' | 'tel', other: string) =>
-    selectedContact
-      ? selectedContact.type === type
-        ? String(journey.answers[selectedContact.id] ?? '').trim()
-        : ''
-      : other;
-  const replyEmail = contactValue('email', customer.email);
-  const contactLines = customerRows()
-    .map((r) => `${r.label}: ${r.value}`)
-    .join('\n');
-
-  sendEnquiry({
-    type: 'project',
-    name: customer.name,
-    // An address that cannot receive a reply still appears in the message.
-    email: validContactEmail(replyEmail) ? replyEmail : '',
-    phone: contactValue('tel', customer.phone),
-    service: serviceName,
-    message: `${contactLines}\n\n${answerLines}`,
-  })
-    .then(() => track('generate_lead'))
-    .catch(() => {});
-}
 // URLs accept only non-personal routing values; no answers, campaign marker or customer fields.
 const requestedService = normalizeService(params.get('service')) ?? null;
 if (journey.promo) start('websites');

@@ -267,6 +267,6 @@ FinTaxTech designs and develops [new mobile products and complete app redesigns]
 
 If your business is based in Scotland, explore our [app development services in Scotland](/services/mobile-apps/scotland/) and use the [mobile app estimate calculator](/estimate/mobile/) to prepare for a consultation.
 
-Our guided questionnaire helps us understand the outcome, users, scope and technical needs of your app. Your answers remain on your device unless you choose to share the generated document with us. If you request a quotation, we will assess the requirements individually rather than forcing the project into a generic package.
+Our guided questionnaire helps us understand the outcome, users, scope and technical needs of your app. Your answers stay in your browser unless you submit your enquiry or share the PDF with us. If you request a quotation, we will assess the requirements individually rather than forcing the project into a generic package.
 
 **[Plan your mobile app with FinTaxTech →](/start/)**

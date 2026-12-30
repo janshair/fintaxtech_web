@@ -8,8 +8,14 @@ import {
   messageLimit,
   sendEnquiry,
   type Booking,
-  type Enquiry,
+  type ContactEnquiry,
+  type ProjectEnquiry,
 } from '../src/lib/enquiry-delivery';
+import { missingPart, projectEnquiry, type Customer } from '../src/lib/enquiry-submission';
+import { contactField } from '../src/lib/enquiry-contact';
+import { visibleQuestions } from '../src/lib/rules';
+import { services } from '../src/content/services';
+import type { Journey } from '../src/lib/types';
 import { groupByDay, monthDays, timeLabel } from '../src/lib/booking-days';
 
 // A Saturday.
@@ -28,13 +34,20 @@ const headers = [
   'Appointment (UK time)',
   'Notification',
 ];
-const message: Enquiry = {
+const message: ContactEnquiry = {
   type: 'contact',
   name: 'Test Visitor',
   email: 'visitor@example.com',
   phone: '+44 7700 900123',
   service: 'Not sure yet',
   message: '=1+1\nSecond line',
+};
+const project: ProjectEnquiry = {
+  ...message,
+  type: 'project',
+  status: 'complete',
+  service: 'Website Design and Development',
+  message: 'Goal?: Enquiries\nPages?: Five\nFeatures?: Forms',
 };
 
 function fakeAppsScript() {
@@ -225,17 +238,99 @@ describe('website enquiries', () => {
     expect(gs.sendEmail).toHaveBeenCalledOnce();
   });
 
-  it('accepts a questionnaire without contact details and shortens very long answers', async () => {
+  it('accepts a project enquiry with one contact method and shortens very long answers', async () => {
     const gs = fakeAppsScript();
     await sendEnquiry(
-      { ...message, type: 'project', name: '', email: '', phone: '', message: 'a'.repeat(90_000) },
+      { ...project, name: '', email: '', message: project.message + 'a'.repeat(90_000) },
       randomUUID(),
       gs.fetcher,
     );
+    await sendEnquiry({ ...project, name: '', phone: '' }, randomUUID(), gs.fetcher);
+    expect(gs.rows).toHaveLength(3);
     expect(gs.rows[1][3]).toBe('Project enquiry');
     expect(gs.rows[1][8]).toHaveLength(messageLimit);
     expect(gs.rows[1][8]).toContain('Shortened');
     expect(gs.sendEmail.mock.calls[0][0]).not.toHaveProperty('replyTo');
+  });
+
+  it('rejects a project enquiry that is unfinished, empty or cannot be answered', () => {
+    const gs = fakeAppsScript();
+    const valid = { ...project, website: '', submissionId: randomUUID() };
+    const { status: _status, ...oldRequest } = valid;
+    for (const fields of [
+      oldRequest,
+      { ...valid, type: 'project ', status: 'draft' },
+      { ...valid, status: 'draft' },
+      { ...valid, status: '' },
+      { ...valid, email: '', phone: '' },
+      { ...valid, email: '', phone: '12345' },
+      { ...valid, email: 'not-an-email' },
+      { ...valid, phone: 'call me' },
+      { ...valid, service: '' },
+      { ...valid, service: 'Consultation' },
+      { ...valid, message: '' },
+      { ...valid, message: 'Hello' },
+      { ...valid, message: 'Goal?: Not provided\nPages?: Not provided\nFeatures?: Not provided' },
+      { ...valid, message: 'Goal?: Enquiries\nPages?: Five\nFeatures?: Not provided' },
+      // Only project enquiries have a status.
+      { ...valid, type: 'contact' },
+    ] as Record<string, string>[])
+      expect(gs.post(fields), JSON.stringify(fields)).toEqual({ saved: false, reason: 'invalid' });
+    expect(gs.append).not.toHaveBeenCalled();
+    expect(gs.sendEmail).not.toHaveBeenCalled();
+    expect(gs.post(valid)).toMatchObject({ saved: true });
+  });
+
+  it('saves the shortest finished questionnaire for every service, and only when finished', async () => {
+    const nobody: Customer = { name: '', company: '', email: '', phone: '', companyNumber: '' };
+    const variants = services.flatMap(({ id }) => [
+      { service: id, stage: '1', short: false, promo: false },
+      { service: id, stage: '2', short: false, promo: false },
+    ]) as Omit<Journey, 'answers'>[];
+    variants.push(
+      { service: 'branding', stage: '2', short: true, promo: false },
+      { service: 'websites', stage: '1', short: false, promo: true },
+      { service: 'websites', stage: '2', short: false, promo: true },
+    );
+    for (const variant of variants)
+      for (const method of ['Email', 'WhatsApp'] as const) {
+        const label = JSON.stringify({ ...variant, method });
+        const journey: Journey = { ...variant, answers: {} };
+        expect(missingPart(journey, nobody), label).toBe('answers');
+        // Answer only what is required, following the branches that appear.
+        for (let i = 0; i < visibleQuestions(journey).length; i++) {
+          const question = visibleQuestions(journey)[i];
+          if (question.optional) continue;
+          const option = question.type === 'contact' ? method : question.options?.[0];
+          journey.answers[question.id] = question.type === 'multi' ? [option!] : (option ?? 'Text');
+          const field = contactField(question, journey.answers);
+          if (!field) continue;
+          expect(missingPart(journey, nobody), label).toBe('answers');
+          journey.answers[field.id] = method === 'Email' ? 'client@example.com' : '07700 900123';
+        }
+        const customer = { ...nobody };
+        if (variant.promo) {
+          expect(missingPart(journey, customer), label).toBe('company');
+          Object.assign(customer, { company: 'Example Ltd', companyNumber: 'SC123456' });
+        }
+        if (!visibleQuestions(journey).some(({ type }) => type === 'contact')) {
+          expect(missingPart(journey, customer), label).toBe('contact');
+          expect(missingPart(journey, { ...customer, email: 'invalid' }), label).toBe('contact');
+          expect(missingPart(journey, { ...customer, phone: '12345' }), label).toBe('contact');
+          if (method === 'Email') customer.email = 'client@example.com';
+          else customer.phone = '07700 900123';
+        }
+        expect(missingPart(journey, customer), label).toBeNull();
+        const gs = fakeAppsScript();
+        await sendEnquiry(projectEnquiry(journey, customer), randomUUID(), gs.fetcher);
+        expect(gs.rows, label).toHaveLength(2);
+        expect(gs.rows[1].slice(5, 8), label).toEqual([
+          method === 'Email' ? 'client@example.com' : '',
+          method === 'Email' ? '' : '07700 900123',
+          services.find(({ id }) => id === variant.service)!.name,
+        ]);
+        expect(gs.sendEmail).toHaveBeenCalledOnce();
+      }
   });
 
   it('rejects spam and malformed requests without writing or emailing', () => {

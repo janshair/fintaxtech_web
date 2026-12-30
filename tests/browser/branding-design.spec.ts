@@ -120,11 +120,10 @@ test('branding design image grid validates, preserves Back and review edits, and
   await option('Typographic').check();
   await page.getByRole('button', { name: 'Review your requirements', exact: true }).click();
   await expect(page.locator('#questionnaire')).toContainText('Retro / Vintage, Typographic');
-  await page.getByRole('button', { name: 'Create PDF', exact: true }).click();
-  await expect(heading).toHaveText('Your project enquiry PDF is ready');
   const downloading = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
   const download = await downloading;
+  await expect(heading).toHaveText('Your project enquiry PDF is ready');
   expect(download.suggestedFilename()).toBe('FinTaxTech-project-enquiry.pdf');
   await download.saveAs(info.outputPath('branding-design.pdf'));
   expect(await download.failure()).toBeNull();

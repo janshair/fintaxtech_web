@@ -8,8 +8,7 @@ export const enquiryURL: string =
 export const messageLimit = 45_000;
 const shortened = '\n[Shortened. Ask the sender for the PDF.]';
 
-export interface Enquiry {
-  type: 'contact' | 'project';
+interface EnquiryFields {
   name: string;
   email: string;
   phone: string;
@@ -17,6 +16,19 @@ export interface Enquiry {
   message: string;
   website?: string;
 }
+export interface ContactEnquiry extends EnquiryFields {
+  type: 'contact';
+}
+/**
+ * A finished questionnaire that the visitor chose to submit. The script rejects project enquiries
+ * without this status, so an unfinished one is never recorded. Give an email address, a phone
+ * number or both. The message has one "Question: answer" line for each answer.
+ */
+export interface ProjectEnquiry extends EnquiryFields {
+  type: 'project';
+  status: 'complete';
+}
+export type Enquiry = ContactEnquiry | ProjectEnquiry;
 
 export interface Booking {
   name: string;
@@ -71,7 +83,7 @@ export async function bookSlot(
 /** Resolves only once the script confirms the entry. Reuse the ID to retry without a duplicate. */
 export async function sendEnquiry(
   enquiry: Enquiry,
-  submissionId: string = crypto.randomUUID(),
+  submissionId: string,
   fetcher: typeof fetch = fetch,
 ) {
   const message = enquiry.message.trim();

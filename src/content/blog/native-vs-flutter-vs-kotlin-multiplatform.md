@@ -187,7 +187,7 @@ Only then do we recommend an approach, in writing, with the trade-offs stated pl
 
 The right technology should follow the product requirements rather than personal preference. If you are planning [a new Android or iOS app, or a complete rebuild](/services/mobile-apps/), FinTaxTech can help you define those requirements before recommending an approach.
 
-Our structured mobile-app questionnaire asks about your users, platforms, key features, device capabilities, data, integrations and long-term support. Your answers remain in your browser until you generate a project-enquiry PDF and choose to share it with us.
+Our structured mobile-app questionnaire asks about your users, platforms, key features, device capabilities, data, integrations and long-term support. Your answers stay in your browser unless you submit your enquiry or share the PDF with us.
 
 We review the requirements ourselves. You will not receive an automatic technology recommendation or price from the website. If the project is a suitable fit, we will discuss the trade-offs with you and prepare a written proposal covering scope, delivery and cost.
 

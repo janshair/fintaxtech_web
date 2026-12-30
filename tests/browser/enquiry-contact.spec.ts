@@ -112,7 +112,10 @@ for (const service of ['branding', 'websites', 'mobile-apps', 'ai-automation'])
     if (service === 'branding') {
       await whatsappInput.fill('12345');
       await back();
-      await page.getByRole('button', { name: 'Create PDF', exact: true }).click();
+      await expect(
+        page.getByRole('button', { name: 'Submit Enquiry', exact: true }),
+      ).toBeDisabled();
+      await page.getByRole('button', { name: 'Complete missing answers', exact: true }).click();
       await expect(heading).toHaveText('How should we contact you?');
       await expect(whatsappInput).toHaveValue('12345');
       await page.getByRole('button', { name: 'Review your requirements', exact: true }).click();
@@ -125,11 +128,10 @@ for (const service of ['branding', 'websites', 'mobile-apps', 'ai-automation'])
     await expect(root).toContainText('WhatsApp number');
     await expect(root).toContainText('07700 900123');
     await expect(root).not.toContainText(email);
-    await page.getByRole('button', { name: 'Create PDF', exact: true }).click();
-    await expect(heading).toHaveText('Your project enquiry PDF is ready');
     const downloading = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
     const file = await downloading;
+    await expect(heading).toHaveText('Your project enquiry PDF is ready');
     expect(file.suggestedFilename()).toBe(
       service === 'ai-automation'
         ? 'FinTaxTech-software-automation-enquiry.pdf'

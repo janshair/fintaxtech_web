@@ -31,13 +31,13 @@ async function review(page: Page) {
   ).toBeVisible();
 }
 async function pdf(page: Page, filename: string) {
-  await page.getByRole('button', { name: 'Create PDF', exact: true }).click();
-  await expect(
-    root(page).getByRole('heading', { name: 'Your project enquiry PDF is ready', exact: true }),
-  ).toBeVisible();
+  await enquirySettled(page);
   const downloading = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
   expect((await downloading).suggestedFilename()).toBe(filename);
+  await expect(
+    root(page).getByRole('heading', { name: 'Your project enquiry PDF is ready', exact: true }),
+  ).toBeVisible();
 }
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
@@ -140,10 +140,7 @@ test('mobile Stage 1 only asks for Other feature details when selected and prese
   await expect(page.getByLabel('Other', { exact: true })).toBeChecked();
   await page.getByRole('button', { name: 'Review your requirements', exact: true }).click();
   await expect(root(page)).toContainText('Visit planner');
-  await page.getByRole('button', { name: 'Create PDF', exact: true }).click();
-  const downloading = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
-  expect((await downloading).suggestedFilename()).toBe('FinTaxTech-project-enquiry.pdf');
+  await pdf(page, 'FinTaxTech-project-enquiry.pdf');
 });
 
 test('mobile Not sure hides and removes custom-feature answers from review and PDF generation', async ({

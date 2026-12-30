@@ -22,7 +22,7 @@ export const blogCopy = {
   mobileCTA: {
     title: 'Plan your mobile app with FinTaxTech',
     description:
-      'Define your requirements, create a private enquiry PDF and choose when to share it with us for a personal review.',
+      'Define your requirements, then submit your enquiry for a personal review or download a private PDF to keep.',
     label: 'Start your mobile app requirements',
     href: '/enquiry/?service=mobile-apps',
   },

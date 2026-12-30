@@ -118,7 +118,7 @@ Stage 1 is the short default enquiry for preparing a first conversation: five br
 
 Public Stage 1 enquiries use `src/scripts/enquiry-motion.ts` and `src/styles/enquiry-motion.css` for the Phase 3 experience. They scale the shared Phase 1/2 motion tokens to 240ms, with a 20px directional question transition, a first-question fade/rise, contact-field expansion, dynamic progress announcements and a short review stagger. Navigation locks during transitions and focuses the new heading; outgoing content is inert and hidden from screen readers. Reduced motion applies immediately, including when changed mid-transition. The Stage 2 renderer bypasses this presentation layer; client briefs, question definitions and PDF generation remain independent. No animation library or browser-history entries are added.
 
-Check public enquiries with `pnpm exec playwright test tests/browser/enquiry-motion.spec.ts tests/browser/stage1-enquiry.spec.ts tests/browser/enquiry-contact.spec.ts tests/browser/branding-design.spec.ts tests/browser/journeys.spec.ts`. Coverage includes all services, routing, conditional totals and contact fields, forward/back/edit navigation, rapid clicks, keyboard-only PDF downloads, light/dark phone/tablet/desktop layouts, reduced motion and excluded Stage 2/client routes. Run `pnpm verify` for the existing type/content checks, unit tests, production build and static-output/SEO checks.
+Check public enquiries with `pnpm exec playwright test tests/browser/enquiry-submission.spec.ts tests/browser/enquiry-motion.spec.ts tests/browser/stage1-enquiry.spec.ts tests/browser/enquiry-contact.spec.ts tests/browser/branding-design.spec.ts tests/browser/journeys.spec.ts`. Coverage includes all services, routing, conditional totals and contact fields, forward/back/edit navigation, rapid clicks, keyboard-only PDF downloads, light/dark phone/tablet/desktop layouts, reduced motion and excluded Stage 2/client routes. Run `pnpm verify` for the existing type/content checks, unit tests, production build and static-output/SEO checks.
 
 ## Change colours, type or spacing
 
@@ -130,7 +130,7 @@ The F/π vector path lives in `src/design/brand.ts`. After editing it run `pnpm 
 
 ## Answers, PDF files and privacy
 
-Answers and generated PDF blobs stay in this page's memory. Refreshing or closing clears answers; a browser warning protects unfinished work where supported. “Save PDF for later” downloads an unfinished summary. It does not create a resumable account or store an enquiry. Downloaded files remain on the user's device until they delete them.
+Answers and generated PDF blobs stay in this page's memory. Refreshing or closing clears answers; a browser warning protects unfinished work where supported. “Save PDF for later” downloads an unfinished summary. No PDF action sends anything; only Submit Enquiry on a finished questionnaire does. “Save PDF for later” does not create a resumable account or store an enquiry. Downloaded files remain on the user's device until they delete them.
 
 The PDF package, font and print logo load only when PDF creation is requested. The PDF is always light A4, includes visible answers only and never includes a standard price or reference number. The font supports many scripts but not every Unicode character. Emoji that cannot be rendered safely are written as readable descriptions in square brackets using locally bundled Unicode CLDR 48 English labels (`src/content/pdf-emoji-labels.json`, licence in `public/licenses/unicode-cldr.txt`). A note explains this in PDFs containing those descriptions; original answers, review and submission text keep the exact emoji. Unsupported non-emoji characters still cause an explicit failure rather than a silently corrupted PDF. The readable HTML review remains available. Generated PDFs are not fully tagged accessible PDFs; the accessibility page explains the alternative.
 
@@ -600,6 +600,7 @@ Run `pnpm verify` and `pnpm exec playwright test tests/browser/proposal-routes.s
 The contact form, the `/enquiry/` questionnaire and the `/book/` page all add a row to the `Fintaxtech Enquiries` tab of the private FinTaxTech Sales CRM workbook and send an email to the business inbox. The Google Apps Script project is **FinTaxTech Enquiries**. Its source is [Code.gs](scripts/google-apps-script/enquiries/Code.gs) and [appsscript.json](scripts/google-apps-script/enquiries/appsscript.json).
 
 - **Forms** post to the web app address in [enquiry-delivery.ts](src/lib/enquiry-delivery.ts). The address is public configuration, so GitHub needs no secret. The page confirms a message only after the row is saved. Each request has an ID, so a repeat is not saved twice.
+- **Project enquiries** are sent only by Submit Enquiry on a finished questionnaire. Creating or downloading a PDF never sends anything. [enquiry-submission.ts](src/lib/enquiry-submission.ts) decides when an enquiry is complete, keeps one ID for the same content across retries, and records `generate_lead` once after the script confirms the row. The request has the contact form's fields plus `status=complete`. The script rejects a project enquiry without that status, a known service name, a valid email address or phone number, and at least three `Question: answer` lines. If you add or rename a service, also update `PROJECT_SERVICES` in `Code.gs`; a unit test compares the two lists.
 - **Bookings** on `/book/` use the same script. It lists free times, checks the chosen time again, creates a 30-minute event with a Google Meet link in the booking calendar, and Google emails the invitation. The bookable UK hours, 24 hours' notice and 60-day limit are `BOOKING_HOURS`, `NOTICE` and `DAYS_AHEAD` at the top of `Code.gs`. To block other times, such as a holiday, add an event marked **Busy** to the booking calendar.
 - **Google's appointment page** is the fallback link when the times cannot load. It cannot call a script, so a time trigger runs `syncBookings` every five minutes and adds bookings created since `BOOKINGS_SINCE`. Its hours are set separately in Google Calendar; keep them the same. No row is updated when a booking is later moved or cancelled.
 - **Emails** come from the Google account that owns the script and reply to the visitor. `Notification` shows `SENT`, `FAILED` (tried again on the next run) or `SENDING` (unconfirmed: check the inbox, then change it to `FAILED` to send it again).
@@ -612,6 +613,15 @@ Keep the header row, the column order and the tab name. Text is stored as writte
 2. The account that owns the booking calendar must share it with the script owner, with permission to **make changes to events**.
 3. Run `setup` once, then add a time-driven trigger for `syncBookings`, every five minutes.
 4. Deploy as a web app that runs as the owner, with access set to **Anyone**. For later changes, deploy a new version of the **existing** deployment so the address stays the same.
+
+#### Deployment order
+
+GitHub Pages and the script are deployed separately. When a change affects the project enquiry request, as adding `status` did:
+
+1. Deploy the new version of the script first.
+2. Publish the website straight afterwards.
+
+The contact form and bookings use the same request in both versions, so they keep working throughout. Between the two steps, and in tabs that were already open, the old questionnaire page still sends its request without `status`. The new script rejects it, so unfinished enquiries stop at once, but so do finished ones, and the old page does not report this. Keep the gap short. If the website is published first, new enquiries fail with a visible retry message until the script is updated. To roll back, publish the old website and then select the previous script version.
 
 Browser tests build with `PUBLIC_ENQUIRY_URL` set to an address that never resolves, so they cannot reach the sheet, calendar or inbox. A form or booking sent from `pnpm dev` is real unless you set that variable in `.env`.
 

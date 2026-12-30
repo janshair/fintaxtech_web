@@ -45,13 +45,12 @@ test('all services create local PDFs without sending answers', async ({ page }, 
     await expect(
       page.getByRole('checkbox', { name: 'Protect my PDF with a password' }),
     ).toBeDisabled();
-    await page.getByRole('button', { name: 'Create PDF', exact: true }).click();
-    await expect(
-      page.getByRole('heading', { name: 'Your project enquiry PDF is ready' }),
-    ).toBeVisible({ timeout: 30000 });
     const download = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
     const file = await download;
+    await expect(
+      page.getByRole('heading', { name: 'Your project enquiry PDF is ready' }),
+    ).toBeVisible();
     await file.saveAs(testInfo.outputPath(`${service}.pdf`));
     expect(
       await page.getByRole('link', { name: 'Continue by email' }).getAttribute('href'),
@@ -59,8 +58,8 @@ test('all services create local PDFs without sending answers', async ({ page }, 
     expect(await page.evaluate(() => Object.keys(localStorage))).toEqual(['ftt:consent']);
     expect(await page.evaluate(() => Object.keys(sessionStorage))).toEqual([]);
   }
-  const notificationHosts = ['https://hooks.slack.com/', 'https://enquiries.invalid/'];
-  expect(outgoing.filter((url) => !notificationHosts.some((h) => url.startsWith(h)))).toEqual([]);
+  // WebKit reports the download itself as a request for its local blob address.
+  expect(outgoing.filter((url) => !url.startsWith('blob:'))).toEqual([]);
 });
 test('required validation and no-assets separate tab preserve website answers', async ({
   page,
@@ -214,10 +213,6 @@ for (const service of ['branding', 'websites', 'mobile-apps', 'ai-automation', '
     test.setTimeout(90000);
     await begin(page, service, '&stage=2');
     await complete(page);
-    await page.getByRole('button', { name: 'Create PDF', exact: true }).click();
-    await expect(
-      page.getByRole('heading', { name: 'Your project enquiry PDF is ready' }),
-    ).toBeVisible({ timeout: 30000 });
     const download = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
     await (await download).saveAs(testInfo.outputPath(`${service}-detailed.pdf`));
@@ -231,13 +226,13 @@ test('partial PDF and generation failure preserve the readable review', async ({
   await expect(page.getByRole('heading', { name: 'Save an unfinished summary' })).toBeVisible();
   await expect(page.locator('.review-row')).toHaveCount(2);
   await page.route('**/fonts/DejaVuSans.ttf', (route) => route.abort());
-  await page.getByRole('button', { name: 'Create PDF', exact: true }).click();
+  await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('The PDF could not be created');
   await expect(page.locator('.review-row').first()).toContainText('New business website');
   await page.unroute('**/fonts/DejaVuSans.ttf');
-  await page.getByRole('button', { name: 'Create PDF', exact: true }).click();
+  await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
   await expect(
-    page.getByRole('heading', { name: 'Your project enquiry PDF is ready' }),
+    page.getByRole('heading', { name: 'Your unfinished summary PDF is ready' }),
   ).toBeVisible();
 });
 

@@ -60,7 +60,7 @@ export const ui = {
   process: 'How It Works',
   pricing: 'Packages',
   about: 'About',
-  nojs: 'The information on this site is available without JavaScript. To use the questionnaire and create a PDF, enable JavaScript or contact us by email or WhatsApp.',
+  nojs: 'The information on this site is available without JavaScript. To use the questionnaire, enable JavaScript or contact us by email or WhatsApp.',
 };
 export const booking = {
   route: '/book/',
@@ -126,7 +126,7 @@ export const home = {
   processTitle: 'From an idea to an agreed plan.',
   steps: ['Choose what you need', 'Answer straightforward questions', 'Receive a clear proposal'],
   pdfNotice:
-    'You can also save your answers as a PDF to share with us when you are ready. It is an optional way to explain your project, not a commitment to proceed.',
+    'You can submit your answers to us when you are ready, or save them as a PDF. Neither is a commitment to proceed.',
   priceTitle: 'Pricing follows the scope',
   priceText:
     'We review your requirements and prepare a written proposal. You know the deliverables, exclusions, timing, and cost before work starts.',
@@ -150,8 +150,8 @@ export const home = {
       'Our team makes the technical decisions and reviews the work against the agreed requirements. For software projects, we review the code and test key user journeys, including relevant accessibility and security checks, before delivery.',
     ],
     [
-      'What happens after I create the PDF?',
-      'You can download the PDF for your records or attach it to an email or WhatsApp message. When you generate a project enquiry PDF, the site can also send FinTaxTech your contact details and enquiry answers.',
+      'Does downloading the PDF send you my enquiry?',
+      'No. The PDF is created on your device and is not sent to us, even if some questions are unanswered. To send your answers and contact details to FinTaxTech, complete the questionnaire and choose Submit Enquiry. You can also attach the PDF to an email or WhatsApp message.',
     ],
   ],
 };

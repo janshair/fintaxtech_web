@@ -106,7 +106,7 @@ Email attachments are convenient, and they are also the easiest thing to send to
 
 The National Cyber Security Centre's [10 Steps to Cyber Security](https://www.ncsc.gov.uk/collection/10-steps) sets out the wider principles; it is written with larger organisations in mind, and the NCSC directs smaller ones to its Cyber Action Toolkit.
 
-Our own [enquiry questionnaire](/enquiry/) is deliberately built to keep you in control of what you send. It runs entirely in your browser and produces a PDF on your own device — there is no upload form and nothing is transmitted to us automatically, so you decide what to send and when. Where a project genuinely needs your documents, we agree a secure transfer route as part of the engagement rather than asking for files up front.
+Our own [enquiry questionnaire](/enquiry/) is deliberately built to keep you in control of what you send. It runs in your browser and can produce a PDF on your own device. It does not ask for file uploads, and we receive your answers only if you submit the enquiry or share the PDF, so you decide what to send and when. Where a project genuinely needs your documents, we agree a secure transfer route as part of the engagement rather than asking for files up front.
 
 ## An illustrative example
 

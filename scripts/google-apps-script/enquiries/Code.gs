@@ -20,6 +20,18 @@ const COLUMN = Object.fromEntries(HEADERS.map((heading, index) => [heading, inde
 const FIELDS = ['submissionId', 'type', 'name', 'email', 'phone', 'service', 'message', 'website'];
 const TYPES = { contact: 'Contact form', project: 'Project enquiry' };
 const BOOKING = 'Booking';
+// Only a finished questionnaire that the visitor chose to submit has this status.
+const COMPLETE = 'complete';
+// The service names in src/content/services.ts. Deploy a new version here before adding one there.
+const PROJECT_SERVICES = [
+  'Branding and Graphic Design',
+  'Website Design and Development',
+  'Mobile App Development',
+  'Software Automation',
+  'SEO, AEO & GEO',
+];
+// Every finished questionnaire has at least this many answers besides the contact details.
+const MINIMUM_ANSWERS = 3;
 // A sheet cell holds at most 50,000 characters.
 const MESSAGE_LIMIT = 45000;
 const HOUR = 60 * 60 * 1000;
@@ -72,11 +84,40 @@ function validEmail_(email) {
   );
 }
 
+// Accepts every number that validWhatsAppNumber() in src/lib/validation.ts accepts.
+function validPhone_(phone) {
+  if (phone.length > 32 || !/^[+0-9 ()-]+$/.test(phone)) return false;
+  const number = phone.replace(/[ ()-]/g, '').replace(/^00/, '+');
+  if (number.startsWith('+44')) return /^\+44[1-9]\d{9}$/.test(number);
+  if (number.startsWith('+')) return /^\+[1-9]\d{7,14}$/.test(number);
+  return /^0[1-9]\d{9}$/.test(number);
+}
+
+// The questionnaire sends one "Question: answer" line for each answer.
+function answerCount_(message) {
+  return message
+    .split('\n')
+    .filter((line) => /\S:\s+\S/.test(line) && !/:\s+Not provided$/i.test(line)).length;
+}
+
+function validProject_(data) {
+  return (
+    data.status === COMPLETE &&
+    PROJECT_SERVICES.includes(data.service) &&
+    // The email address has already been checked. One contact method is enough.
+    Boolean(data.email || data.phone) &&
+    (!data.phone || validPhone_(data.phone)) &&
+    answerCount_(data.message) >= MINIMUM_ANSWERS
+  );
+}
+
 function validate_(event) {
   const params = event && event.parameters;
   if (!params || event.queryString) return null;
-  const booking = String(params.type) === 'booking';
-  const fields = booking ? [...FIELDS, 'start'] : FIELDS;
+  const type = String(params.type).trim();
+  const booking = type === 'booking';
+  const project = type === 'project';
+  const fields = [...FIELDS, ...(booking ? ['start'] : []), ...(project ? ['status'] : [])];
   if (Object.keys(params).length !== fields.length) return null;
   const data = {};
   for (const field of fields) {
@@ -95,8 +136,9 @@ function validate_(event) {
   if (!data.message && !booking) return null;
   if (booking && !/^\d{4}-\d\d-\d\dT\d\d:\d\d:00\.000Z$/.test(data.start)) return null;
   if (data.email && !validEmail_(data.email)) return null;
-  // The questionnaire allows an enquiry without contact details. The other forms do not.
-  if (data.type !== 'project' && (!data.name || !data.email)) return null;
+  if (project && !validProject_(data)) return null;
+  // The questionnaire asks for one contact method. The other forms need a name and an email.
+  if (!project && (!data.name || !data.email)) return null;
   return data;
 }
 

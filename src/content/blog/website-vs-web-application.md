@@ -136,7 +136,7 @@ Crucially, a modern static site _can_ have a CMS. Content can be edited through 
 
 Three axes, not one. A static, CMS-managed marketing site alongside a separate secured application is one valid combination.
 
-FinTaxTech's own lead-generation website demonstrates another valid combination: a static Astro site hosted on GitHub Pages, with questionnaires that generate documents in the visitor's browser. The answers are not saved by the website and are shared only when the visitor chooses to send them.
+FinTaxTech's own lead-generation website demonstrates another valid combination: a static Astro site hosted on GitHub Pages, with questionnaires that generate documents in the visitor's browser. Draft answers stay in the browser and are shared only when the visitor chooses to submit or send them.
 
 ---
 
@@ -217,7 +217,7 @@ If the last item is a website and you're being quoted for an application, ask wh
 
 FinTaxTech creates [new websites and web applications](/services/websites/), as well as complete redesigns, for clients worldwide. We do not take on isolated repairs to poor-quality legacy code.
 
-Our guided questionnaire covers users, tasks, data and content. Your answers remain on your device unless you choose to share the generated document with us. Any quotation will be based on the requirements you provide rather than a generic package.
+Our guided questionnaire covers users, tasks, data and content. Your answers stay in your browser unless you submit your enquiry or share the PDF with us. Any quotation will be based on the requirements you provide rather than a generic package.
 
 Planning a new website or complete redesign? Tell FinTaxTech what your users need to accomplish.
 

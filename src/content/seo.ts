@@ -349,12 +349,12 @@ export const seoPages: Record<string, PageSEO> = {
   '/start/': {
     title: 'Start Your Brand, Website, App or Automation Project',
     description:
-      'Choose a FinTaxTech service and answer structured questions about your project. Prepare an enquiry for personal review and download a PDF for your records.',
+      'Choose a FinTaxTech service and answer structured questions about your project. Submit your enquiry for personal review or download a PDF for your records.',
   },
   '/enquiry/': {
     title: 'Prepare Your Private Project Enquiry',
     description:
-      'Prepare your project requirements locally, review your answers and download an enquiry PDF to share with FinTaxTech.',
+      'Answer questions about your project, review your answers and submit your enquiry to FinTaxTech, or download a PDF to keep.',
     noindex: true,
   },
   '/promo/': {
