@@ -549,11 +549,15 @@ test.describe('scroll scenes below the hero', () => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto(phone);
     await page.evaluate(() => (document.documentElement.style.scrollBehavior = 'auto'));
+    // Progress reads 1 until the first frame has been painted.
+    await expect.poll(() => page.evaluate(() => (window as any).gymMotion.progress)).toBe(0);
     const height = await page.evaluate(() => document.documentElement.scrollHeight);
     const rows: Record<string, number>[] = [];
     for (let y = 0; y <= height - 812; y += 20) {
       await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), y);
-      await page.waitForTimeout(20);
+      await page.evaluate(
+        () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))),
+      );
       rows.push(
         await page.evaluate((y) => {
           const motion = (window as any).gymMotion;

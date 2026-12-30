@@ -556,7 +556,7 @@ Run `node scripts/check-template-themes.mjs` against the local dev server (defau
 
 The official-theme gallery is `/templates/website/3d/`; its first demo is **Daybreak Blend**, ID **`juice-bar-05`**, at `/templates/website/3d/juice-bar-05/`. It uses a friendly-local cream/citrus/forest palette, a procedural smoothie cup and three equal scroll stages: ingredients fall, liquid fills, then lid/straw arrive and the finished drink turns forward. Coffee has a separate cup and subtle steam in the same renderer. The café, menu, prices, hours, loyalty card and ordering are explicitly fictional examples.
 
-`threeDTemplates` shares the existing card interface with `motionTemplates`; `allTemplates` combines them for SEO and global uniqueness tests. This keeps existing motion entries intact. IDs use one sequence across categories: inspect all entries and route folders before choosing the next numeric suffix. Both galleries are indexable; all registered demos are `noindex,nofollow`, outside the sitemap, with production-origin canonicals and social metadata.
+`threeDTemplates` shares the existing card interface with `motionTemplates`; `allTemplates` combines them for SEO and global uniqueness tests. This keeps existing motion entries intact. IDs use one sequence across categories: inspect all entries and route folders before choosing the next numeric suffix. Both galleries and all registered demos are indexable and in the sitemap, with production-origin canonicals and social metadata.
 
 Personalised link example:
 

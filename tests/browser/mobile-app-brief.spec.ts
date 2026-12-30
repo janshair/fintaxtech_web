@@ -1,10 +1,12 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { mobileAppBriefSections as sections } from '../../src/content/mobile-app-brief';
+import { instantScroll, restColours } from './page-settled';
 
 const route = '/client/mobile-app-brief/';
 const secret = 'LOCAL-MOBILE-DETAIL-7392';
 test.beforeEach(async ({ page }) => {
+  await instantScroll(page);
   await page.addInitScript(() => localStorage.setItem('ftt:consent', 'accepted'));
   page.on('dialog', (dialog) => dialog.accept());
   await page.goto(route);
@@ -151,6 +153,7 @@ test('repeatable features validate, enforce ten rows, edit/remove, and work on n
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
+    await restColours(page);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     await page.screenshot({
       path: info.outputPath(`features-${width}-${theme}.png`),
@@ -255,6 +258,7 @@ test('review, editing and PDF download stay local, include priorities and clear 
   await page.screenshot({ path: info.outputPath('review-desktop-light.png'), fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('#theme-toggle').click();
+  await restColours(page);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: info.outputPath('review-mobile-dark.png'), fullPage: true });

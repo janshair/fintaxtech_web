@@ -297,6 +297,12 @@ nav a:hover {
   margin-top: 23px;
   max-width: 42ch;
 }
+/* Sits below the hero, so the artwork and main action stay clear of the phone contact bar. */
+.template-intro p {
+  max-width: 44rem;
+  margin: 0;
+  color: var(--muted);
+}
 .hero-art {
   position: relative;
   align-self: stretch;

@@ -183,7 +183,8 @@ for (const width of [320, 768, 1440]) {
     const automationHeight = (await demo.boundingBox())!.height;
     let scenarioHeight = automationHeight;
     const assertStableLayout = async () => {
-      expect((await demo.boundingBox())!.height).toBe(scenarioHeight);
+      // Firefox rounds the same height differently as the page scrolls, by about 0.00001px.
+      expect((await demo.boundingBox())!.height).toBeCloseTo(scenarioHeight, 2);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
         width,
       );
@@ -269,6 +270,7 @@ test('the new service demonstrations progress automatically and respect the shar
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.clock.install();
+  await page.clock.pauseAt(new Date(Date.now() + 1000));
   await page.goto('/');
   const demo = page.locator('[data-hero-demo]');
   await demo.scrollIntoViewIfNeeded();
@@ -280,9 +282,9 @@ test('the new service demonstrations progress automatically and respect the shar
     ['Integrations', 'Validating record'],
   ]) {
     await demo.getByRole('tab', { name }).click();
-    await expect(demo.getByRole('heading', { name })).toHaveCount(0);
+    await expect(demo.getByRole('heading', { name: heading })).toHaveCount(0);
     await page.clock.fastForward(900);
-    await expect(demo.getByRole('heading', { name })).toBeVisible();
+    await expect(demo.getByRole('heading', { name: heading })).toBeVisible();
   }
   await demo.getByRole('button', { name: 'Pause demonstration' }).click();
   await page.clock.fastForward(1200);
@@ -383,7 +385,7 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     );
     for (const { subjectRight, categoryLeft, categoryRight } of categoryEdges) {
       expect(categoryLeft).toBeGreaterThan(subjectRight);
-      expect(categoryRight).toBe(categoryEdges[0].categoryRight);
+      expect(categoryRight).toBeCloseTo(categoryEdges[0].categoryRight, 2);
     }
     if (width < 768) {
       expect(organised.y).toBeGreaterThan(manual.y + manual.height);

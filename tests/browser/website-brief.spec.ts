@@ -3,10 +3,12 @@ import AxeBuilder from '@axe-core/playwright';
 import { websiteBriefSections as sections } from '../../src/content/website-brief';
 import { detailedWebsiteBrief } from '../fixtures/website-brief';
 import { mockWebsiteDelivery } from './website-delivery-helper';
+import { instantScroll, restColours } from './page-settled';
 
 const route = '/client/website-brief/';
 const secret = 'LOCAL-WEBSITE-DETAIL-5826';
 test.beforeEach(async ({ page }) => {
+  await instantScroll(page);
   await page.addInitScript(() => localStorage.setItem('ftt:consent', 'accepted'));
   page.on('dialog', (dialog) => dialog.accept());
   await mockWebsiteDelivery(page);
@@ -152,9 +154,11 @@ test('additional pages validate names, duplicates and ten-item limit with access
   await page.setViewportSize({ width: 320, height: 780 });
   await page.screenshot({ path: info.outputPath('pages-mobile-light.png'), fullPage: true });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await restColours(page);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.locator('#theme-toggle').click();
   await page.screenshot({ path: info.outputPath('pages-mobile-dark.png'), fullPage: true });
+  await restColours(page);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await next(page);
   await page.getByRole('button', { name: 'Back', exact: true }).click();
@@ -240,6 +244,7 @@ test('redesign review, Slack and PDF exclude stale answers and drafts clear on r
   await page.screenshot({ path: info.outputPath('review-desktop.png'), fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('#theme-toggle').click();
+  await restColours(page);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   const downloading = page.waitForEvent('download');
@@ -375,6 +380,7 @@ test('new production details and reference explanations reach review and PDF on 
   await page.setViewportSize({ width: 320, height: 780 });
   await page.locator('#theme-toggle').click();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await restColours(page);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.screenshot({
     path: info.outputPath('production-details-review-mobile.png'),

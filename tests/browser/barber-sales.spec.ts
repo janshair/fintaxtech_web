@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { barberDemo as copy } from '../../src/content/barber-demo';
+import { wheelDown } from './page-settled';
 const route = '/templates/website/motion/barber-01/';
 
 for (const width of [375, 768, 1440]) {
@@ -49,7 +50,7 @@ for (const width of [375, 768, 1440]) {
           );
           await expect(page.locator('[data-area]').first()).toHaveText('Your address here');
           // First scroll prompts once, then the default design remains usable.
-          await page.mouse.wheel(0, 120);
+          await wheelDown(page, 120);
           await expect(page.locator('#name-dialog')).toBeVisible();
           await page.getByRole('button', { name: 'Explore the sample first' }).click();
         }
@@ -95,6 +96,8 @@ for (const width of [375, 768, 1440]) {
 
 test('timed prompt appears once; manual naming makes a safe shareable URL', async ({ page }) => {
   await page.clock.install();
+  // Held still, so loading time cannot use up the five seconds before the prompt.
+  await page.clock.pauseAt(new Date(Date.now() + 1000));
   await page.goto(route + '?ref=TEST#home');
   await page.clock.fastForward(4900);
   await expect(page.locator('#name-dialog')).not.toBeVisible();

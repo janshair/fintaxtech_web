@@ -5,10 +5,12 @@ import {
   promptBriefCopy as c,
 } from '../../src/content/prompt-brief';
 import { completePromptBrief } from '../fixtures/prompt-brief';
+import { instantScroll, restColours } from './page-settled';
 
 const route = c.route;
 const secret = 'LOCAL-CONTENT-DETAIL-7392';
 test.beforeEach(async ({ page }) => {
+  await instantScroll(page);
   await page.addInitScript(() => localStorage.setItem('ftt:consent', 'accepted'));
   page.on('dialog', (dialog) => dialog.accept());
   await page.goto(route);
@@ -116,6 +118,7 @@ test('keyboard validation, Other and tone limit work in responsive light and dar
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
+    await restColours(page);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     await page.screenshot({ path: info.outputPath(`tone-${width}-${theme}.png`), fullPage: true });
   }
@@ -157,6 +160,7 @@ test('conditional language/deadline, review editing, PDF and source sharing stay
     await expect(review).toContainText(value);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('#theme-toggle').click();
+  await restColours(page);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: info.outputPath('review-mobile-dark.png'), fullPage: true });

@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { blogCopy } from '../../src/content/blog';
+import { restColours } from './page-settled';
 
 const path = '/blog/mvp-vs-full-mobile-app/';
 const canonical = `https://fintaxtech.co.uk${path}`;
@@ -76,6 +77,7 @@ for (const theme of ['light', 'dark']) {
         true,
       );
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+      await restColours(page);
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       if (testInfo.project.name === 'chromium') {
         await page.screenshot({

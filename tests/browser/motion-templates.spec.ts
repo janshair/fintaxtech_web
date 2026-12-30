@@ -7,6 +7,7 @@ import {
 } from '../../src/content/templates';
 import { motionIndustryPages } from '../../src/content/motion-industries';
 import { booking } from '../../src/content/site';
+import { restColours } from './page-settled';
 const demo = motionTemplates[0];
 
 test('gallery and demo have correct static metadata, assets and sitemap rules', async ({
@@ -82,6 +83,7 @@ for (const width of [320, 390, 768, 1440]) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
       );
+      await restColours(page);
       expect(
         (
           await new AxeBuilder({ page })

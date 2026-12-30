@@ -47,6 +47,8 @@
 
 /* Personalised prospect preview: preserve space for names and contain the mobile tool. */
 .footer-brand{flex:0 1 40%;min-width:0}.footer-brand [data-business]{flex:1;overflow-wrap:anywhere;word-break:normal}
+/* Sits below the hero, so the artwork and main action stay clear of the phone contact bar. */
+.template-intro{padding-bottom:65px}.template-intro p{max-width:44rem;font-size:14px;line-height:1.8;color:var(--muted)}
 .hero-business{font:22px/1.35 Georgia,serif;color: var(--accent-text);margin-top:18px;overflow-wrap:anywhere}
 .hero-business [data-hero-area]{color:var(--paper)}
 .booking-offer{display:block;text-align:center;line-height:1.6;overflow-wrap:anywhere}

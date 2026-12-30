@@ -359,6 +359,15 @@ h2 em {
   gap: 10px 24px;
   margin: 24px 0 14px;
 }
+/* Sits below the hero, so the artwork and main action stay clear of the phone contact bar. */
+.template-intro {
+  padding-block: 0 64px;
+}
+.template-intro p {
+  max-width: 44rem;
+  margin: 0;
+  color: var(--muted);
+}
 .hero-art {
   position: relative;
   min-width: 0;
@@ -1149,6 +1158,9 @@ html:not(.motion-ready) .timeline-dot {
 /* Reviews: a slow, elegant stagger */
 .reviews {
   background: var(--soft);
+}
+.reviews .section-heading {
+  margin-bottom: 0;
 }
 .review-grid {
   display: grid;

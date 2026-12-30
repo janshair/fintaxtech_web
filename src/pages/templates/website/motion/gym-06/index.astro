@@ -92,7 +92,6 @@ const asset = (file: string) => `${c.route}${file}`;
             <span>Your local gym in <span data-hero-area>{c.area}</span></span>
           </p>
           <h1>Stronger starts <span class="mark">round the corner.</span></h1>
-          <p>{motionTrades['gym-06'].intro}</p>
           <p class="lead">{c.hero.description}</p>
           <div class="hero-actions">
             <a class="button accent" href="#visit" data-book data-capture="demo"
@@ -131,6 +130,9 @@ const asset = (file: string) => `${c.route}${file}`;
           <span class="hero-sticker">Beginners<br />welcome</span>
         </div>
       </section>
+      <div class="template-intro wrap">
+        <p>{motionTrades['gym-06'].intro}</p>
+      </div>
       <div class="ticker" aria-label="Example highlights">
         <span>Open gym floor</span><span aria-hidden="true">●</span><span>Small group classes</span
         ><span aria-hidden="true">●</span><span>Personal training</span><span aria-hidden="true"
@@ -404,8 +406,10 @@ const asset = (file: string) => `${c.route}${file}`;
       </section>
       <section class="reviews section" aria-labelledby="reviews-title" data-capture="reviews">
         <div class="wrap">
-          <h2 id="reviews-title">Customer feedback</h2>
-          <p>Your own customer feedback can appear here.</p>
+          <header class="section-heading">
+            <h2 id="reviews-title">Customer feedback</h2>
+            <p>Your own customer feedback can appear here.</p>
+          </header>
         </div>
       </section>
       <section

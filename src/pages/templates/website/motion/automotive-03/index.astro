@@ -95,7 +95,6 @@ const examplePhone = c.visit.phone.trim().startsWith('+')
           <h1 class="hero-identity">
             <span class="headline-mask"><span data-business>{c.name}</span></span>
           </h1>
-          <p>{motionTrades['automotive-03'].intro}</p>
           <p class="lead">{c.hero.before}<span data-town>{c.area}</span>{c.hero.after}</p>
           <div class="hero-actions">
             <a class="button" href="#mot" data-hero-mot
@@ -118,6 +117,9 @@ const examplePhone = c.visit.phone.trim().startsWith('+')
           <p class="technical-label art-caption">{c.hero.artDetail}</p>
         </div>
       </section>
+      <div class="template-intro wrap">
+        <p>{motionTrades['automotive-03'].intro}</p>
+      </div>
       <section class="trust-strip" aria-label={c.trustLabel}>
         <ul class="wrap trust-list">
           {
@@ -336,8 +338,10 @@ const examplePhone = c.visit.phone.trim().startsWith('+')
       </section>
       <section class="reviews section" aria-labelledby="reviews-title" data-capture="reviews">
         <div class="wrap">
-          <h2 id="reviews-title">Customer feedback</h2>
-          <p>Your own customer feedback can appear here.</p>
+          <header class="section-heading">
+            <h2 id="reviews-title">Customer feedback</h2>
+            <p>Your own customer feedback can appear here.</p>
+          </header>
         </div>
       </section>
       <section class="visit paper section" id="quote" aria-labelledby="quote-title">

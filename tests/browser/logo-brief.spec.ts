@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { strFromU8, unzipSync } from 'fflate';
 import { createWebsiteBriefAPI } from '../../src/server/website-brief-api';
 import { logoBriefSections as sections } from '../../src/content/logo-brief';
+import { instantScroll, restColours } from './page-settled';
 
 const sectionIndex = (id: string) =>
   sections.findIndex((section) => section.fields.some((field) => field.id === id));
@@ -18,6 +19,7 @@ const image = async () => ({
     .toBuffer(),
 });
 test.beforeEach(async ({ page }) => {
+  await instantScroll(page);
   await page.addInitScript(() => localStorage.setItem('ftt:consent', 'accepted'));
   page.on('dialog', (dialog) => dialog.accept());
   await page.goto(route);
@@ -209,6 +211,7 @@ test('shortened sections, exact name, Other, maximum and shared design cards pre
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
       );
+      await restColours(page);
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
       await page.screenshot({
         path: info.outputPath(`designs-${width}-${theme}.png`),
@@ -315,6 +318,7 @@ test('review and local PDF preserve privacy, render on mobile, and clear on refr
   await page.screenshot({ path: info.outputPath('review-mobile-light.png'), fullPage: true });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.emulateMedia({ reducedMotion: 'reduce' });
+  await restColours(page);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   const downloading = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download PDF', exact: true }).click();
@@ -582,6 +586,7 @@ test('ZIP download preserves original attachments through replacement, removal a
       true,
     );
     await page.emulateMedia({ reducedMotion: 'reduce' });
+    await restColours(page);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     await page.screenshot({ path: info.outputPath(`zip-review-${theme}.png`), fullPage: true });
   }

@@ -39,6 +39,7 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;h
 @media(max-width:820px){.hero-mark{position:relative;right:auto;top:auto;transform:none;width:120px;margin-bottom:18px}}
 
 /* emergency */
+.template-intro{padding-block:36px}.template-intro p{max-width:44rem;margin:0;color:#4c6573}
 .emergency{background:var(--copper);color:#fff}
 .emergency .wrap{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px 20px;font-weight:700}
 .emergency a{background:#fff;color:var(--copper);text-decoration:none;padding:10px 16px;border-radius:12px;font-weight:900}

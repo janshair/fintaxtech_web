@@ -251,7 +251,9 @@ for (const template of allTemplates) {
       ...(extra.includes('type') ? { type: 'florist' } : {}),
     });
     expect(query.get('phone')?.replace(/\s/g, '')).toBe('07526699217');
-    await expect(page.locator('.brief-contact, .booking-contact').first()).toHaveAttribute(
+    // The motion demos and the 3D demos mark their "ask a question first" link differently.
+    const contact = page.locator('.brief-contact, .booking-contact, [data-agency-link]').first();
+    await expect(contact).toHaveAttribute(
       'href',
       /^(http:\/\/localhost:\d+)?\/contact\/(\?ref=L-TEST)?$/,
     );

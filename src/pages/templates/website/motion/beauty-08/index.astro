@@ -103,7 +103,6 @@ const assets = '/templates/website/motion/beauty-08/';
               ></span><span class="name-brush" aria-hidden="true"></span></span
             >
           </h1>
-          <p>{motionTrades['beauty-08'].intro}</p>
           <p class="tagline">{b.hero.tagline}</p>
           <p class="lead">{b.hero.description}</p>
           <div class="hero-actions">
@@ -124,6 +123,9 @@ const assets = '/templates/website/motion/beauty-08/';
           </div>
         </div>
       </section>
+      <div class="template-intro wrap">
+        <p>{motionTrades['beauty-08'].intro}</p>
+      </div>
       <section
         class="section wrap treatments"
         id="treatments"
@@ -334,8 +336,10 @@ const assets = '/templates/website/motion/beauty-08/';
       </section>
       <section class="reviews section" aria-labelledby="reviews-title" data-capture="reviews">
         <div class="wrap">
-          <h2 id="reviews-title">Customer feedback</h2>
-          <p>Your own customer feedback can appear here.</p>
+          <header class="section-heading">
+            <h2 id="reviews-title">Customer feedback</h2>
+            <p>Your own customer feedback can appear here.</p>
+          </header>
         </div>
       </section>
       <section class="section wrap policies" aria-labelledby="policies-title">
@@ -531,7 +535,7 @@ const assets = '/templates/website/motion/beauty-08/';
           }</select
         >
         <p id="book-price" class="book-price">
-          <span data-book-duration>{treatments[0].duration}</span> ·
+          <span data-book-duration>{treatments[0].duration}</span> ·{' '}
           <strong data-sample-price>{treatments[0].price}</strong>
         </p>
         <button class="button accent" type="submit"

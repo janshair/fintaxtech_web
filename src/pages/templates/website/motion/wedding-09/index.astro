@@ -129,7 +129,6 @@ const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
             <span data-type-label>{first.label}</span> · <span data-hero-area>{w.area}</span>
           </p>
           <h1><span data-business>{w.name}</span></h1>
-          <p>{motionTrades['wedding-09'].intro}</p>
           <p class="tagline">
             {types.map((k) => <span data-only={k}>{presets[k].hero.tagline}</span>)}
           </p>
@@ -163,6 +162,9 @@ const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
           </div>
         </div>
       </section>
+      <div class="template-intro wrap">
+        <p>{motionTrades['wedding-09'].intro}</p>
+      </div>
 
       <section class="story section" id="story" aria-labelledby="story-title">
         <div class="wrap">
@@ -379,8 +381,10 @@ const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
 
       <section class="reviews section" aria-labelledby="reviews-title" data-capture="reviews">
         <div class="wrap">
-          <h2 id="reviews-title">Customer feedback</h2>
-          <p>Your own customer feedback can appear here.</p>
+          <header class="section-heading">
+            <h2 id="reviews-title">Customer feedback</h2>
+            <p>Your own customer feedback can appear here.</p>
+          </header>
         </div>
       </section>
 

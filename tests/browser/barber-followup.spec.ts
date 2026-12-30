@@ -32,10 +32,7 @@ for (const width of [320, 375, 390, 768, 1440]) {
         'href',
         'https://fintaxtech.co.uk' + route,
       );
-      await expect(page.locator('meta[name=robots]')).toHaveAttribute(
-        'content',
-        'noindex,nofollow',
-      );
+      await expect(page.locator('meta[name=robots]')).toHaveCount(0);
       if (query.includes('area='))
         await expect(page.locator('.hero-business')).toHaveText('John Barber · London');
       if (query.includes('phone=')) {

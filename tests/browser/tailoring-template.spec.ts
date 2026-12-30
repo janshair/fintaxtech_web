@@ -2,10 +2,11 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { tailoringDemo as c } from '../../src/content/tailoring-demo';
 import { motionGallery, motionTemplates } from '../../src/content/templates';
+import { wheelDown } from './page-settled';
 const named = '?name=Test%20Business&area=Broughty%20Ferry&phone=01382%20000000&ref=LETTER02';
 
 for (const template of motionTemplates) {
-  test(`${template.id}: gallery discovery, metadata, assets and noindex`, async ({
+  test(`${template.id}: gallery discovery, metadata, assets and sitemap entry`, async ({
     page,
     request,
   }) => {
@@ -28,7 +29,7 @@ for (const template of motionTemplates) {
       expect((await request.get(template.route + file)).status()).toBe(200);
     const sitemap = await (await request.get('/sitemap.xml')).text();
     expect(sitemap).toContain(`<loc>https://fintaxtech.co.uk${motionGallery.route}</loc>`);
-    expect(sitemap).not.toContain(template.route);
+    expect(sitemap.split(`<loc>https://fintaxtech.co.uk${template.route}</loc>`)).toHaveLength(2);
   });
 }
 
@@ -65,7 +66,11 @@ for (const width of [320, 390, 768, 1440]) {
       await expect(page.locator('#name-dialog')).not.toBeVisible();
       for (const element of await page.locator('[data-business]').all())
         await expect(element).toHaveText(value.trim() || c.name);
-      await expect(page).toHaveTitle((value.trim() || c.name) + c.titleSuffix);
+      // Without a name the page keeps its search title.
+      const template = motionTemplates.find(({ id }) => id === c.id)!;
+      await expect(page).toHaveTitle(
+        value.trim() ? value.trim() + c.titleSuffix : template.seoTitle,
+      );
       await expect(page.locator('[data-business] img')).toHaveCount(0);
       await expect(page.locator('[data-phone-text]')).toHaveText('+44 1382 000000');
       await expect(page.locator('[data-call]').first()).toHaveAttribute(
@@ -117,6 +122,8 @@ test('missing/invalid parameters, delayed dialog, editing and history restoratio
   page,
 }) => {
   await page.clock.install();
+  // Held still, so loading time cannot use up the five seconds before the prompt.
+  await page.clock.pauseAt(new Date(Date.now() + 1000));
   await page.goto(c.route + '?ref=LETTER02');
   await expect(page.locator('.hero-identity [data-business]')).toHaveText(c.name);
   await page.clock.fastForward(4900);
@@ -135,6 +142,7 @@ test('missing/invalid parameters, delayed dialog, editing and history restoratio
   expect(new URL(page.url()).searchParams.has('name')).toBe(false);
   await page.clock.fastForward(6000);
   await expect(page.locator('#name-dialog')).not.toBeVisible();
+  await page.clock.resume();
   await page.goto(c.route + '?name=Alpha&area=London');
   await page.goto(c.route + '?name=Beta&area=Dundee');
   await page.goBack();
@@ -156,7 +164,7 @@ test('missing/invalid parameters, delayed dialog, editing and history restoratio
 test('first user scroll prompts once, keyboard closes and returns focus', async ({ page }) => {
   await page.goto(c.route);
   await expect(page.locator('#name-dialog')).not.toBeVisible();
-  await page.mouse.wheel(0, 180);
+  await wheelDown(page, 180);
   await expect(page.locator('#name-dialog')).toBeVisible();
   await page.keyboard.press('Escape');
   await page.mouse.wheel(0, 180);

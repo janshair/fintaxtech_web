@@ -258,6 +258,15 @@ svg {
   margin: 20px 0 0;
   max-width: 330px;
 }
+/* Sits below the hero, so the artwork and main action stay clear of the phone contact bar. */
+.template-intro {
+  padding-block: 0 64px;
+}
+.template-intro p {
+  max-width: 44rem;
+  margin: 0;
+  color: var(--muted);
+}
 .hero-art {
   position: relative;
   background: var(--mint);
@@ -982,6 +991,9 @@ dialog #restore-name {
   }
 }
 @media (max-width: 767px) {
+  .template-intro {
+    padding-bottom: 40px;
+  }
   html {
     scroll-padding-top: 12px;
   }

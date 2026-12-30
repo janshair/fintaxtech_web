@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { automotiveDemo as c } from '../../src/content/automotive-demo';
+import { wheelDown } from './page-settled';
 const named = '?name=Tayside%20Motorworks&area=Broughty%20Ferry&phone=01382%20000000&ref=LETTER03';
 const move = async (page: import('@playwright/test').Page, top: number) => {
   await page.evaluate((top) => scrollTo({ top, behavior: 'instant' }), top);
@@ -290,6 +291,8 @@ test('delayed prompt, edit, restore, first scroll, invalid inputs and history', 
   page,
 }) => {
   await page.clock.install();
+  // Held still, so loading time cannot use up the five seconds before the prompt.
+  await page.clock.pauseAt(new Date(Date.now() + 1000));
   await page.goto(c.route);
   await page.clock.fastForward(4900);
   await expect(page.locator('#name-dialog')).not.toBeVisible();
@@ -305,6 +308,7 @@ test('delayed prompt, edit, restore, first scroll, invalid inputs and history', 
   expect(new URL(page.url()).searchParams.has('name')).toBe(false);
   await page.clock.fastForward(6000);
   await expect(page.locator('#name-dialog')).not.toBeVisible();
+  await page.clock.resume();
   await page.goto(c.route + '?name=Alpha&area=Dundee');
   await page.goto(c.route + '?name=Beta&area=London');
   await page.goBack();
@@ -324,7 +328,7 @@ test('delayed prompt, edit, restore, first scroll, invalid inputs and history', 
     'http://localhost:4323/contact/',
   );
   await page.goto(c.route);
-  await page.mouse.wheel(0, 100);
+  await wheelDown(page, 100);
   await expect(page.locator('#name-dialog')).toBeVisible();
   await page.keyboard.press('Escape');
   await page.mouse.wheel(0, 100);

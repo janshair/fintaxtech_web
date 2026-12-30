@@ -353,6 +353,12 @@ h2 em {
   gap: 10px 24px;
   margin: 26px 0 16px;
 }
+/* Sits below the hero, so the artwork and main action stay clear of the phone contact bar. */
+.template-intro p {
+  max-width: 44rem;
+  margin: 0;
+  color: var(--muted);
+}
 .hero-art {
   position: relative;
   min-width: 0;
@@ -1101,6 +1107,9 @@ h2 em {
 }
 
 /* Example reviews */
+.reviews .section-heading {
+  margin-bottom: 0;
+}
 .review-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
