@@ -1,4 +1,5 @@
 ---
+import GoogleTag from '../../../../../components/GoogleTag.astro';
 import '@fontsource/archivo/latin-400.css';
 import '@fontsource/archivo/latin-600.css';
 import { templateTheme } from '../../../../../lib/template-theme';
@@ -59,6 +60,7 @@ const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
   data-custom-theme={theme.custom || undefined}
 >
   <head>
+    <GoogleTag />
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
     <meta name="theme-color" content={theme.pageBackground} />

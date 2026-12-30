@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   eventParameters,
@@ -131,6 +132,15 @@ describe('page types', () => {
     ['/constructor/', 'other', {}],
   ])('describes %s', (path, group, parameters) => {
     expect(measuredPage(path)).toMatchObject({ group, parameters });
+  });
+  it('puts the tag once on every page that has its own document', () => {
+    const pages = readdirSync('src/pages', { recursive: true, encoding: 'utf8' })
+      .filter((path) => path.endsWith('.astro'))
+      .map((path) => [path, readFileSync(`src/pages/${path}`, 'utf8')])
+      .filter(([, source]) => /<html\b/.test(source));
+    expect(pages.length).toBeGreaterThan(20);
+    for (const [path, source] of pages)
+      expect(source.match(/<GoogleTag \/>/g), path).toHaveLength(1);
   });
   it('knows private pages and the links to our own forms', () => {
     for (const path of ['/client/logo-brief', '/client/', '/unsub/', '/unsub', '/forms/'])
