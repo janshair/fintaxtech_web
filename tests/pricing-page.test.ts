@@ -8,8 +8,13 @@ import {
   pricingSummaryText,
   priceLabel,
   startingLabel,
+  startingNote,
 } from '../src/content/pricing';
+import { answersVisual } from '../src/content/home-motion';
+import { pages } from '../src/content/pages';
 import { seoPages } from '../src/content/seo';
+import { home, paymentStages } from '../src/content/site';
+import websiteCatalogue from '../src/content/website-estimate/pricing.json';
 import { structuredData } from '../src/lib/seo';
 
 const group = (id: string) => pricingGroups.find((g) => g.id === id)!;
@@ -99,6 +104,41 @@ describe('pricing page packages', () => {
       '£399 + VAT a month',
       '£699 + VAT a month',
     ]);
+  });
+
+  it('names what each starting price buys', () => {
+    expect(pricingGroups.map(startingNote)).toEqual([
+      'For the Design Set',
+      'For the Placeholder Website',
+      'For the Starter App',
+      'For the Starter Automation',
+      'For the Search Visibility Audit',
+    ]);
+  });
+
+  it('says which costs the website and app prices leave out', () => {
+    const notes = (id: string) => group(id).notes.join(' ');
+    expect(notes('websites')).toContain('Domain registration, hosting and ongoing maintenance');
+    expect(notes('websites')).toContain('You need an existing logo');
+    expect(notes('mobile-apps')).toMatch(/Publishing .* priced separately/);
+  });
+
+  it('gives the same website payment stages everywhere', () => {
+    const { paymentSchedule } = websiteCatalogue.commercialTerms;
+    const figures = paymentSchedule.map(({ percent }) => `${percent}%`);
+    expect(paymentStages.websites.match(/\d+%/g)).toEqual(figures);
+    expect(answersVisual.thread[1][1].match(/\d+%/g)).toEqual(figures);
+    expect(answersVisual.label).toContain(answersVisual.thread[1][1]);
+    const wording = [
+      JSON.stringify(home.faqs),
+      JSON.stringify(pages.pricing),
+      JSON.stringify(pages['service-payment-terms']),
+    ];
+    for (const text of wording) {
+      expect(text).toContain(paymentStages.websites);
+      expect(text).toContain(paymentStages.other);
+    }
+    expect(JSON.stringify(pages['how-it-works'])).toContain('30% is due after design approval');
   });
 
   it('links every service to its estimate and examples', () => {

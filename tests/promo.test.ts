@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { afterEach, expect, it, vi } from 'vitest';
 import { promoAllowed } from '../src/lib/rules';
 import { promoCopy } from '../src/content/promo';
@@ -23,3 +24,12 @@ it.each(['available', 'final-place', 'closed'] as const)(
     expect(indexablePaths).not.toContain('/enquiry/');
   },
 );
+
+it('is closed, and the Packages page says so where it links to the offer', async () => {
+  const { promoStatus } = await import('../src/content/promo');
+  expect(promoStatus).toBe('closed');
+  const page = readFileSync(new URL('../src/pages/[slug].astro', import.meta.url), 'utf8');
+  expect(page).toContain("promoStatus === 'closed' ?");
+  expect(promoCopy.closedLinkLabel).toContain('closed');
+  expect(promoCopy.closedTitle).toContain('closed');
+});

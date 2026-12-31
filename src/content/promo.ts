@@ -1,24 +1,25 @@
 export type PromoStatus = 'available' | 'final-place' | 'closed';
 // Owner changes this manually only after confirming the campaign and accepted payments.
-export const promoStatus: PromoStatus = 'available';
+export const promoStatus: PromoStatus = 'closed';
 export const promoCopy = {
   title: 'New Business Launch Promotion',
   seoTitle: 'New Business Branding & Website Promotion',
   seoDescription:
     'Explore FinTaxTech’s branding and static website offer for eligible new UK companies. Read the scope, exclusions and application terms.',
   closedSEODescription:
-    'The current FinTaxTech launch-offer allocation is closed. Review its eligibility and scope, or enquire about a standard branding and website project.',
+    'The FinTaxTech New Business Launch Promotion is closed. See what it covered, or enquire about a standard branding and website project.',
   linkLabel: 'New business launch promotion: offer and eligibility',
+  closedLinkLabel: 'New business launch promotion (closed)',
   termsLink: 'Read the service and payment terms',
   ongoing:
     'Our launch promotion is ongoing, with no scheduled expiry date. Places are limited and confirmed after we review your requirements.',
   changes:
     'Future allocations may have a different price or terms. FinTaxTech will confirm the applicable offer in writing before you make a payment. We confirm whether a place is available after review.',
-  intro:
-    'An agreed branding package and static website for eligible new UK businesses.',
-  closedTitle: 'The current promotional allocation is closed',
+  intro: 'An agreed branding package and static website for eligible new UK businesses.',
+  closedTitle: 'The New Business Launch Promotion is closed',
   closedText:
-    'The current offer is no longer accepting applications. Any future allocation and its terms will be published here. You can still start a standard project enquiry.',
+    'We are no longer accepting applications for this offer. We will publish any future offer and its terms here. You can still start a standard project enquiry.',
+  closedTerms: 'The details below describe the closed offer and are kept for reference.',
   available: 'FinTaxTech confirms availability after reviewing your requirements.',
   final:
     'The allocation is under manual review. No place is promised; ask FinTaxTech to confirm availability.',

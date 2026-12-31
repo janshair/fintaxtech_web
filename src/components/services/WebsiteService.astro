@@ -6,7 +6,7 @@ import ServiceFacts from './ServiceFacts.astro';
 import ServiceNextStep from './ServiceNextStep.astro';
 import ServiceHeroVisual from '../ServiceHeroVisual.astro';
 import WebsiteProjectShowcase from '../WebsiteProjectShowcase.astro';
-import { priceLabel, pricingGroups, startingLabel } from '../../content/pricing';
+import { priceLabel, pricingGroups, startingLabel, startingNote } from '../../content/pricing';
 import { seoService, websiteService } from '../../content/services';
 import { motionGallery, threeDGallery } from '../../content/templates';
 import { featuredWork } from '../../content/work';
@@ -135,6 +135,7 @@ const questions = [
       {
         label: 'Starting price',
         value: startingLabel(group),
+        note: startingNote(group),
         link: { href: '#website-packages', label: 'See packages and prices' },
       },
       {

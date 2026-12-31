@@ -6,7 +6,7 @@ import ServiceFacts from './ServiceFacts.astro';
 import ServiceNextStep from './ServiceNextStep.astro';
 import MobileAppShowcase from '../MobileAppShowcase.astro';
 import ServiceHeroVisual from '../ServiceHeroVisual.astro';
-import { priceLabel, pricingGroups, startingLabel } from '../../content/pricing';
+import { priceLabel, pricingGroups, startingLabel, startingNote } from '../../content/pricing';
 import { mobileAppService } from '../../content/services';
 import '../../styles/home-motion.css';
 
@@ -118,6 +118,7 @@ const questions = [
       {
         label: 'Starting price',
         value: startingLabel(group),
+        note: startingNote(group),
         link: { href: '#mobile-packages', label: 'See packages and prices' },
       },
       {

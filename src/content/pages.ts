@@ -1,4 +1,4 @@
-import { company } from './site';
+import { company, paymentStages } from './site';
 import { pricingCopy } from './pricing';
 
 export interface InfoPage {
@@ -38,7 +38,7 @@ export const pages: Record<string, InfoPage> = {
       ],
       [
         '07 · Final approval and balance',
-        'The final 50% is due at approval, before launch, source-file transfer, or unrestricted final delivery.',
+        'For websites, 30% is due after design approval and the final 20% before launch or handover. For other projects, the final 50% is due at approval, before launch, source-file transfer, or unrestricted final delivery.',
       ],
       [
         '08 · Launch or delivery',
@@ -79,8 +79,8 @@ export const pages: Record<string, InfoPage> = {
         'Your proposal sets out scope, deliverables, exclusions, customer responsibilities, revisions, timing, ownership, warranty, and charges. Proposals normally remain valid for 14 days.',
       ],
       [
-        'Two clear payment stages',
-        'Normally 50% before work begins and 50% at final approval, before launch or unrestricted delivery. Larger projects may use agreed milestones.',
+        'Clear payment stages',
+        `For websites, normally ${paymentStages.websites}. For other projects, normally ${paymentStages.other}. Larger projects may use agreed milestones.`,
       ],
       [
         'Third-party costs are separate',
@@ -234,7 +234,7 @@ export const pages: Record<string, InfoPage> = {
       ],
       [
         'Payment and delivery',
-        'Normally 50% is paid before work begins and 50% at final approval, before launch or unrestricted delivery. Work starts after cleared funds. Third-party fees are separate. International customers cover transfer and exchange costs.',
+        `For websites, payment is normally ${paymentStages.websites}. For other projects, it is normally ${paymentStages.other}. Work starts after cleared funds. Third-party fees are separate. International customers cover transfer and exchange costs.`,
       ],
       [
         'Approvals and changes',

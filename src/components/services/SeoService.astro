@@ -7,7 +7,13 @@ import ServiceFacts from './ServiceFacts.astro';
 import ServiceNextStep from './ServiceNextStep.astro';
 import ServiceVisual from '../ServiceVisual.astro';
 import workPreview from '../../assets/work/ask-appliance-repairs-desktop.webp';
-import { monthlyTerms, priceLabel, pricingGroups, startingLabel } from '../../content/pricing';
+import {
+  monthlyTerms,
+  priceLabel,
+  pricingGroups,
+  startingLabel,
+  startingNote,
+} from '../../content/pricing';
 import { seoService, websiteService } from '../../content/services';
 import { scotlandLinks, type ServiceLocationPage } from '../../content/service-locations';
 import { featuredWork as work } from '../../content/work';
@@ -129,6 +135,7 @@ const questions = [
       {
         label: 'Starting price',
         value: startingLabel(group),
+        note: startingNote(group),
         link: { href: '#seo-packages', label: 'See packages and prices' },
       },
       {

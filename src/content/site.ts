@@ -91,9 +91,15 @@ export const navigation = [
   ['/blog/', blogCopy.label],
   ['/contact/', 'Contact'],
 ];
+/** The normal payment stages. Website figures match the website estimate catalogue. */
+export const paymentStages = {
+  websites:
+    '50% before work starts, 30% after design approval and 20% before final launch or handover',
+  other: '50% before work begins and 50% at final approval, before launch or unrestricted delivery',
+};
 const paymentFaq = [
   'How do payments work?',
-  'Normally 50% before work begins and 50% at final approval, before launch or unrestricted delivery. Third-party costs are separate.',
+  `For websites, normally ${paymentStages.websites}. For other projects, normally ${paymentStages.other}. Third-party costs are separate.`,
 ];
 
 export const home = {

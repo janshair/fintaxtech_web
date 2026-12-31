@@ -243,8 +243,9 @@ export const pricingGroups: PricingGroup[] = [
       },
     ],
     notes: [
-      `We can agree extra pages or add a content management system to the Business Website.`,
-      `Optional hosting and care plans are discussed separately. The Placeholder Website and Single Landing Page are fixed-scope and do not include SEO services, forms beyond those listed, or hosting.`,
+      `We can agree extra pages or add a content management system to the Business Website at an extra cost.`,
+      `Domain registration, hosting and ongoing maintenance are not included in these prices. We can discuss optional hosting and care plans separately.`,
+      `The Placeholder Website and Single Landing Page have a fixed scope. You need an existing logo, and they do not include SEO services or forms beyond those listed.`,
     ],
     estimate: { href: '/estimate/website/', label: 'Get a website estimate' },
     examples: {
@@ -300,8 +301,8 @@ export const pricingGroups: PricingGroup[] = [
       },
     ],
     notes: [
-      `We scope features such as login, push notifications, payments and back-end services around your requirements.`,
-      `We can agree publishing support for the App Store and Google Play, as well as ongoing maintenance.`,
+      `Features such as login, push notifications, payments and back-end services are priced separately, around your requirements.`,
+      `Publishing to the App Store and Google Play and ongoing maintenance are optional and priced separately.`,
     ],
     estimate: { href: '/estimate/mobile/', label: 'Get a mobile app estimate' },
     examples: {
@@ -445,6 +446,11 @@ export const priceLabel = (pkg: PricingPackage) =>
     : `${pkg.from ? 'From ' : ''}${money(pkg.price)} ${vatSuffix}${pkg.monthly ? ' a month' : ''}`;
 export const startingLabel = (group: PricingGroup) =>
   `from ${money(group.startingPrice)} ${vatSuffix}`;
+/** Names what the starting price buys, so nobody takes it for a larger package. */
+export const startingNote = (group: PricingGroup) => {
+  const cheapest = group.packages.find(({ price }) => price === group.startingPrice)!;
+  return `For the ${cheapest.name}`;
+};
 
 export const pricingCopy = {
   title: 'Packages',

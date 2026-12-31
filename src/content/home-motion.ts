@@ -37,9 +37,12 @@ export const scopeVisual = {
 // "A little clarity, before you start": two of the FAQ answers as a short message thread.
 export const answersVisual = {
   label:
-    'A message thread. Do you work outside the UK? Yes, remotely, worldwide. How do payments work? 50% to start, 50% at final approval.',
+    'A message thread. Do you work outside the UK? Yes, remotely, worldwide. How do payments work? Websites: 50% to start, 30% after design approval, 20% before launch.',
   thread: [
     ['Do you work outside the UK?', 'Yes, remotely, worldwide.'],
-    ['How do payments work?', '50% to start, 50% at final approval.'],
+    [
+      'How do payments work?',
+      'Websites: 50% to start, 30% after design approval, 20% before launch.',
+    ],
   ],
 };

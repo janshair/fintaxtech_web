@@ -1,5 +1,5 @@
 ---
-import { promoCopy } from '../content/promo';
+import { promoCopy, promoStatus } from '../content/promo';
 import { seoCopy, seoPages, appPolicyPaths } from '../content/seo';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import FinalCTA from '../components/FinalCTA.astro';
@@ -56,11 +56,17 @@ const jobs = isContact ? await getActiveJobs() : [];
       }
     </div>
     {
-      Astro.params.slug === 'pricing' && (
-        <p>
-          {pricingCopy.promoLead} <a href="/promo/">{promoCopy.linkLabel}</a>
-        </p>
-      )
+      isPricing &&
+        (promoStatus === 'closed' ? (
+          // The offer page stays public, and every public page needs a link to it.
+          <p>
+            <a href="/promo/">{promoCopy.closedLinkLabel}</a>
+          </p>
+        ) : (
+          <p>
+            {pricingCopy.promoLead} <a href="/promo/">{promoCopy.linkLabel}</a>
+          </p>
+        ))
     }
     {
       jobs.length > 0 && (

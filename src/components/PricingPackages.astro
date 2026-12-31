@@ -1,5 +1,11 @@
 ---
-import { pricingCopy as c, pricingFaqs, pricingGroups, startingLabel } from '../content/pricing';
+import {
+  pricingCopy as c,
+  pricingFaqs,
+  pricingGroups,
+  startingLabel,
+  startingNote,
+} from '../content/pricing';
 import BusinessProof from './BusinessProof.astro';
 import PackageCards from './PackageCards.astro';
 import ServiceGlyph from './ServiceGlyph.astro';
@@ -19,6 +25,7 @@ import '../styles/home-motion.css';
       >
         <strong>{group.name}</strong>
         <span>{startingLabel(group)}</span>
+        <span class="price-for">{startingNote(group)}</span>
         <i aria-hidden="true">↗</i>
         <span class="sr-only">(opens in a new tab)</span>
       </a>
@@ -111,7 +118,13 @@ import '../styles/home-motion.css';
     transition: transform 200ms ease;
   }
   .price-summary strong {
+    /* Keeps long names clear of the arrow. */
+    padding-inline-end: var(--space-5);
     font-variant-numeric: tabular-nums;
+  }
+  .price-for {
+    color: var(--muted);
+    font-size: var(--small);
   }
   .price-head {
     display: flex;

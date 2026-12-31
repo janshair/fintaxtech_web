@@ -5,7 +5,7 @@ import ServiceActions from './ServiceActions.astro';
 import ServiceFacts from './ServiceFacts.astro';
 import ServiceNextStep from './ServiceNextStep.astro';
 import AIPracticeShowcase from '../AIPracticeShowcase.astro';
-import { priceLabel, pricingGroups, startingLabel } from '../../content/pricing';
+import { priceLabel, pricingGroups, startingLabel, startingNote } from '../../content/pricing';
 import { automationService } from '../../content/services';
 import { featuredWork } from '../../content/work';
 
@@ -77,6 +77,7 @@ const questions = [
         {
           label: 'Starting price',
           value: startingLabel(group),
+          note: startingNote(group),
           link: { href: '#automation-packages', label: 'See packages and prices' },
         },
         {
