@@ -59,6 +59,7 @@ const basicStyle = brand('branding.guidelines.basic');
 const fullGuidelines = brand('branding.guidelines.full');
 const designSet = brand('branding.stationery');
 const logoDays = brandingCatalogue.items['branding.logo'].estimatedDelivery;
+const logoDelivery = `${logoDays.minimumBusinessDays}–${logoDays.maximumBusinessDays} working days`;
 
 const onePlatform = app('architecture.ios');
 const bothPlatforms = app('architecture.both');
@@ -105,13 +106,14 @@ export const pricingGroups: PricingGroup[] = [
       {
         name: 'Logo Design',
         price: logo,
+        delivery: logoDelivery,
         summary: 'A professional logo with the files you need to use it anywhere.',
         includes: [
           'Three initial concept directions',
           'Three consolidated revision rounds on your chosen concept',
           'Final files in SVG, PNG, PDF and JPG',
           'Colour, black-and-white and transparent versions',
-          `Typical delivery ${logoDays.minimumBusinessDays}–${logoDays.maximumBusinessDays} working days`,
+          `Typical delivery ${logoDelivery}`,
         ],
       },
       {

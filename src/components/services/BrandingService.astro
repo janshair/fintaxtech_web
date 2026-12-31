@@ -1,9 +1,13 @@
 ---
 import BrandingProjectShowcase from '../BrandingProjectShowcase.astro';
+import PackageCards from '../PackageCards.astro';
+import ServiceFacts from './ServiceFacts.astro';
 import ServiceNextStep from './ServiceNextStep.astro';
 import ServiceHeroVisual from '../ServiceHeroVisual.astro';
+import { priceLabel, pricingGroups, startingLabel } from '../../content/pricing';
 import { brandingService } from '../../content/services';
 import { booking, home } from '../../content/site';
+import { featuredWork } from '../../content/work';
 import '../../styles/home-motion.css';
 
 import { scotlandLinks, type ServiceLocationPage } from '../../content/service-locations';
@@ -12,6 +16,9 @@ interface Props {
   location?: ServiceLocationPage;
 }
 const { location } = Astro.props;
+
+const group = pricingGroups.find(({ id }) => id === 'branding')!;
+const logoDesign = group.packages.find(({ delivery }) => delivery)!;
 
 const capabilities = [
   {
@@ -70,6 +77,10 @@ const questions = [
     <p class="eyebrow">Branding and graphic design</p>
     <h1>{location?.heading ?? brandingService.heading}</h1>
     <p class="lead">{brandingService.intro}</p>
+    <div class="actions service-hero-actions">
+      <a class="button primary" href={booking.route}>{home.contactLabel}</a>
+      <a class="text-link service-contact" href="/contact/">Contact us</a>
+    </div>
     <p class="muted service-region">
       {
         location?.intro ??
@@ -83,20 +94,47 @@ const questions = [
         </a>
       )
     }
-    <div class="actions service-hero-actions">
-      <a class="button primary" href={booking.route}>{home.contactLabel}</a>
-      {
-        location && (
-          <a class="text-link service-contact" href="/contact/">
-            Contact us
-          </a>
-        )
-      }
-    </div>
   </div>
+  <ServiceFacts
+    facts={[
+      {
+        label: 'Starting price',
+        value: startingLabel(group),
+        link: { href: '#branding-packages', label: 'See packages and prices' },
+      },
+      {
+        label: 'Typical delivery',
+        value: logoDesign.delivery!,
+        note: `For a ${logoDesign.name}, ${priceLabel(logoDesign)}`,
+      },
+      {
+        label: 'Client project',
+        value: featuredWork.name,
+        link: { href: '#branding-work-title', label: 'See what we designed' },
+      },
+    ]}
+  />
   <ServiceHeroVisual service="branding" />
 </header>
 <slot name="after-hero" />
+
+<section class="section branding-section" aria-labelledby="branding-packages">
+  <div class="container">
+    <h2 id="branding-packages">Branding packages and prices</h2>
+    <p class="muted">{group.intro}</p>
+    <PackageCards packages={group.packages} />
+    {group.notes.map((note) => <p class="muted package-note">{note}</p>)}
+    <p class="muted package-note">
+      The logo delivery time starts once you have approved the brief and paid in advance.
+    </p>
+    <p class="actions">
+      <a class="text-link" href={group.estimate.href}>
+        {group.estimate.label}
+        <span aria-hidden="true">→</span>
+      </a>
+    </p>
+  </div>
+</section>
 
 <BrandingProjectShowcase />
 
@@ -187,6 +225,13 @@ const questions = [
   }
   .service-region {
     margin-block-end: 0;
+    font-size: var(--small);
+  }
+  .service-hero-actions {
+    margin-block: var(--space-5) var(--space-4);
+  }
+  .package-note {
+    max-width: 68ch;
     font-size: var(--small);
   }
   .branding-service-hero :global([data-service-hero]) {

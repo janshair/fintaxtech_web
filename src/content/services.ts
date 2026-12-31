@@ -31,7 +31,7 @@ export const brandingService = {
   description:
     'Logo design and branding from a Dundee agency for UK businesses. Brand identity, guidelines and graphics for websites, social media and stationery.',
   intro:
-    'We design logos, visual identities and brand guidelines. We can also create graphics for your website, social channels and stationery so customers recognise your business wherever they find it.',
+    'We design logos, visual identities and brand guidelines for new businesses and those ready for a refresh. We can also create graphics for your website, social channels and stationery so customers recognise your business wherever they find it.',
 };
 
 export const websiteService = {

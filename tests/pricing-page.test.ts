@@ -52,7 +52,7 @@ describe('pricing page packages', () => {
     });
   });
 
-  it('gives a delivery time only where the website catalogue confirms one', () => {
+  it('gives a delivery time only where a catalogue confirms one', () => {
     const { packages } = group('websites');
     expect(
       Object.fromEntries(packages.flatMap((p) => (p.delivery ? [[p.name, p.delivery]] : []))),
@@ -63,6 +63,9 @@ describe('pricing page packages', () => {
     });
     for (const { delivery, includes } of packages)
       expect(includes.some((item) => item.startsWith('Typical delivery'))).toBe(!!delivery);
+    expect(group('branding').packages.flatMap(({ delivery }) => delivery ?? [])).toEqual([
+      '10–15 working days',
+    ]);
     // App schedules are only confirmed after a review, so none may be shown.
     expect(group('mobile-apps').packages.some((pkg) => pkg.delivery)).toBe(false);
   });

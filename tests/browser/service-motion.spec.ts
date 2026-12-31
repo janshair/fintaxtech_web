@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
+import { priceLabel, pricingGroups, startingLabel } from '../../src/content/pricing';
 import { brandingService, services } from '../../src/content/services';
 import { booking, company, home } from '../../src/content/site';
 import { serviceMotion } from '../../src/content/service-motion';
@@ -51,7 +52,14 @@ test('branding copy, project evidence and metadata are in the initial HTML', asy
   ]) {
     expect(mainText).toContain(phrase);
   }
-  expect(mainText).not.toMatch(/\b(?:price|pricing|payments?|deposits?|budgets?)\b/i);
+  expect(mainText).not.toMatch(/\b(?:pricing|payments?|deposits?|budgets?)\b/i);
+  // Prices come from the packages page's catalogue, so the two pages cannot disagree.
+  const group = pricingGroups.find(({ id }) => id === 'branding')!;
+  expect(mainText).toContain(startingLabel(group));
+  for (const pkg of group.packages) {
+    expect(mainText).toContain(pkg.name);
+    expect(mainText).toContain(priceLabel(pkg));
+  }
   expect(text(all.find(({ tagName }) => tagName === 'title')!)).toBe(brandingService.seoTitle);
   const canonical = company.url + brandingService.route;
   expect(
