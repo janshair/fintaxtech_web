@@ -68,6 +68,7 @@ const growthDesign = app('design.standard.6_10');
 const growthScreens = app('screens.6_10');
 
 const starter = automation.starter;
+const automationDelivery = `${starter.targetDeliveryWorkingDays.min}–${starter.targetDeliveryWorkingDays.max} working days`;
 const addOns = automation.addOns;
 
 const visibility = visibilityCatalogue.packages;
@@ -321,13 +322,14 @@ export const pricingGroups: PricingGroup[] = [
       {
         name: 'Starter Automation',
         price: starter.price,
+        delivery: automationDelivery,
         summary: 'One repetitive process turned into a reviewed workflow.',
         includes: [
           `${starter.includedWorkflows} workflow with up to ${starter.includedStandardSteps} standard steps`,
           `${starter.includedSupportedConnections} supported tool connections`,
           'Error notifications, logging, testing and deployment',
           `Documentation, handover and a ${starter.defectWarrantyDays}-day defect warranty`,
-          `Typical delivery ${starter.targetDeliveryWorkingDays.min}–${starter.targetDeliveryWorkingDays.max} working days`,
+          `Typical delivery ${automationDelivery}`,
         ],
       },
       {

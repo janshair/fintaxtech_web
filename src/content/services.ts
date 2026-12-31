@@ -82,7 +82,7 @@ export const automationService = {
   tagline: automationTagline,
   description: `AI agents and automation for UK businesses. ${automationTagline} Less manual work on enquiries, documents and data entry.`,
   intro:
-    'We help your team spend less time sorting enquiries, processing documents and re-entering information. Our software automation service includes AI automation. We connect your systems and use rules or AI where they fit, with clear steps for your team to review results and resolve exceptions.',
+    'We help businesses spend less time on enquiries, documents and repeated data entry. We connect your systems and use rules or AI where they fit.',
 };
 
 export const seoService = {

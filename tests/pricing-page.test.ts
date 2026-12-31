@@ -66,6 +66,9 @@ describe('pricing page packages', () => {
     expect(group('branding').packages.flatMap(({ delivery }) => delivery ?? [])).toEqual([
       '10–15 working days',
     ]);
+    expect(group('ai-automation').packages.flatMap(({ delivery }) => delivery ?? [])).toEqual([
+      '5–10 working days',
+    ]);
     // App schedules are only confirmed after a review, so none may be shown.
     expect(group('mobile-apps').packages.some((pkg) => pkg.delivery)).toBe(false);
   });

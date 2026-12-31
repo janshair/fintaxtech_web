@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from '@playwright/test';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
+import { priceLabel, pricingGroups, startingLabel } from '../../src/content/pricing';
 import { automationService } from '../../src/content/services';
 import { booking, company, home } from '../../src/content/site';
 import { featuredWork } from '../../src/content/work';
@@ -46,7 +47,9 @@ test('Software automation examples, evidence and SEO are in the initial HTML', a
   const main = byTag('main');
   const content = [...elements(main)];
   expect(content.filter((node) => node.tagName === 'h1').map(text)).toEqual([headline]);
-  expect(content.filter((node) => node.tagName === 'h3').map(text)).toEqual([
+  const group = pricingGroups.find(({ id }) => id === 'ai-automation')!;
+  expect(content.filter((node) => node.tagName === 'h3').map((node) => text(node).trim())).toEqual([
+    ...group.packages.map(({ name }) => name),
     ...examples,
     'Enquiry Management',
     'Document Processing',
@@ -60,8 +63,11 @@ test('Software automation examples, evidence and SEO are in the initial HTML', a
   expect(body).toContain('AI-generated outputs can contain errors.');
   expect(body).toContain(automationService.intro);
   expect(body).not.toMatch(
-    /\b(?:pricing|deposits?|budgets?|payment schedules?|full payment|detailed brief)\b|£/i,
+    /\b(?:pricing|deposits?|budgets?|payment schedules?|full payment|detailed brief)\b/i,
   );
+  // Prices come from the packages page's catalogue, so the two pages cannot disagree.
+  expect(body).toContain(startingLabel(group));
+  for (const pkg of group.packages) expect(body).toContain(priceLabel(pkg));
 
   const tablist = content.find((node) => attr(node, 'role') === 'tablist')!;
   expect(attr(tablist, 'hidden')).toBe('');

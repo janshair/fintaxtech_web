@@ -1,8 +1,12 @@
 ---
+import PackageCards from '../PackageCards.astro';
+import ServiceFacts from './ServiceFacts.astro';
 import ServiceNextStep from './ServiceNextStep.astro';
 import AIPracticeShowcase from '../AIPracticeShowcase.astro';
+import { priceLabel, pricingGroups, startingLabel } from '../../content/pricing';
 import { automationService } from '../../content/services';
 import { booking, home } from '../../content/site';
+import { featuredWork } from '../../content/work';
 
 import { scotlandLinks, type ServiceLocationPage } from '../../content/service-locations';
 
@@ -10,6 +14,9 @@ interface Props {
   location?: ServiceLocationPage;
 }
 const { location } = Astro.props;
+
+const group = pricingGroups.find(({ id }) => id === 'ai-automation')!;
+const starter = group.packages.find(({ delivery }) => delivery)!;
 
 const capabilities = [
   {
@@ -49,6 +56,10 @@ const questions = [
   <h1>{location?.heading ?? automationService.heading}</h1>
   <p class="automation-tagline">{automationService.tagline}</p>
   <p class="lead">{automationService.intro}</p>
+  <div class="actions service-hero-actions">
+    <a class="button primary" href={booking.route}>{home.contactLabel}</a>
+    <a class="text-link service-contact" href="/contact/">Contact us</a>
+  </div>
   <p class="muted service-region">
     {
       location?.intro ??
@@ -62,18 +73,55 @@ const questions = [
       </a>
     )
   }
-  <div class="actions service-hero-actions">
-    <a class="button primary" href={booking.route}>{home.contactLabel}</a>
-    <a class="text-link service-contact" href="/contact/">Contact us</a>
+  <div class="service-facts">
+    <ServiceFacts
+      facts={[
+        {
+          label: 'Starting price',
+          value: startingLabel(group),
+          link: { href: '#automation-packages', label: 'See packages and prices' },
+        },
+        {
+          label: 'Typical delivery',
+          value: starter.delivery!,
+          note: `For ${starter.name}, ${priceLabel(starter)}`,
+        },
+        {
+          label: 'Client project',
+          value: featuredWork.name,
+          link: { href: '#ai-practice-heading', label: 'See what we automated' },
+        },
+      ]}
+    />
   </div>
 </header>
 <slot name="after-hero" />
+
+<section class="section automation-section" aria-labelledby="automation-packages">
+  <div class="container">
+    <h2 id="automation-packages">Automation packages and prices</h2>
+    <p class="muted">{group.intro}</p>
+    <PackageCards packages={group.packages} />
+    {group.notes.map((note) => <p class="muted package-note">{note}</p>)}
+    <p class="muted package-note">
+      The delivery time is for a straightforward {starter.name} project. It starts once we have
+      confirmed the scope, access, required content and start date.
+    </p>
+    <p class="actions">
+      <a class="text-link" href={group.estimate.href}>
+        {group.estimate.label}
+        <span aria-hidden="true">→</span>
+      </a>
+    </p>
+  </div>
+</section>
 
 <AIPracticeShowcase />
 
 <section class="section automation-section" aria-labelledby="automation-capabilities">
   <div class="container">
     <h2 id="automation-capabilities">What we can automate</h2>
+    <p class="muted">Our software automation service includes AI automation.</p>
     <ul class="automation-capabilities" role="list">
       {
         capabilities.map(({ title, description }) => (
@@ -178,6 +226,16 @@ const questions = [
   }
   .service-region {
     margin-block-end: 0;
+    font-size: var(--small);
+  }
+  .service-hero-actions {
+    margin-block: var(--space-5) var(--space-4);
+  }
+  .service-facts {
+    margin-block-start: var(--space-5);
+  }
+  .package-note {
+    max-width: 68ch;
     font-size: var(--small);
   }
   .service-contact {
