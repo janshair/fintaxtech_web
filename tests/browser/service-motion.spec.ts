@@ -9,7 +9,7 @@ import { featuredWork as work } from '../../src/content/work';
 
 const brandAnchor = work.route + '#ask-appliance-brand';
 const diagramServices = services.filter(
-  ({ id }) => id !== 'ai-automation' && id !== 'seo',
+  ({ id }) => id === 'branding' || id === 'mobile-apps',
 );
 const assetNames = ['primary logo', 'brand guide cover', 'colour palette', 'typography'];
 

@@ -152,7 +152,7 @@ export const pages: Record<string, InfoPage> = {
       ],
       [
         'When you contact us',
-        `When you send the contact form, submit a project enquiry or book an appointment, we receive your contact details, your answers and any appointment time. They are saved in our private Google Sheets enquiry register and emailed to our team through Google. A booking also creates a Google Calendar event with a Google Meet link. The event holds the details you gave us, and Google emails you the invitation.
+        `When you send the contact form or a quote form, submit a project enquiry or book an appointment, we receive your contact details, your answers and any appointment time. They are saved in our private Google Sheets enquiry register and emailed to our team through Google. A booking also creates a Google Calendar event with a Google Meet link. The event holds the details you gave us, and Google emails you the invitation.
 
 If you email us or message us on WhatsApp, we receive what you send through that service. If you apply for a job by email, we receive your CV and message.
 

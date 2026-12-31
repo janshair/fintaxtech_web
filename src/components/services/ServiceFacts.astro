@@ -1,11 +1,13 @@
 ---
 interface Props {
   facts: { label: string; value: string; note?: string; link?: { href: string; label: string } }[];
+  /** Keeps the facts in one column, for a page with a form beside them. */
+  stacked?: boolean;
 }
-const { facts } = Astro.props;
+const { facts, stacked = false } = Astro.props;
 ---
 
-<dl class="hero-facts">
+<dl class:list={['hero-facts', { 'facts-across': !stacked }]}>
   {
     facts.map(({ label, value, note, link }) => (
       <div>
@@ -65,18 +67,18 @@ const { facts } = Astro.props;
   }
   /* Sits under both columns of the service page heading. */
   @media (--tablet) {
-    .hero-facts {
+    .facts-across {
       grid-column: 1 / -1;
       grid-row: 2;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--space-5);
     }
-    .hero-facts > div {
+    .facts-across > div {
       grid-template-columns: minmax(0, 1fr);
       align-content: start;
       gap: var(--space-1);
     }
-    .hero-facts > div + div {
+    .facts-across > div + div {
       border: 0;
     }
   }

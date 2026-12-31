@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { contactServices } from '../src/content/contact-services';
 import { pricingGroups } from '../src/content/pricing';
 import { quoteLinks, services } from '../src/content/services';
 import { booking, ui } from '../src/content/site';
@@ -33,6 +34,16 @@ describe('contact buttons', () => {
       ...Object.values(quoteLinks).map((q) => q.how),
     ];
     for (const text of wording) expect(text).not.toMatch(/\bfree\b/i);
+  });
+
+  it('puts the quote form at the top of every website page, with the service already chosen', () => {
+    const page = source('components/services/WebsiteService.astro');
+    expect(page).toContain('<ContactForm quoteFor="websites" />');
+    expect(page.indexOf('<ContactForm')).toBeLessThan(page.indexOf('</header>'));
+    // The label is saved with the enquiry, and the choice must exist to be sent.
+    expect(contactServices.map(({ id }) => id)).toContain('websites');
+    // The longer questions stay available at the end of the page.
+    expect(page).toContain('<ServiceNextStep service="websites" />');
   });
 
   it('labels the price calculators as estimates, because they send nothing', () => {

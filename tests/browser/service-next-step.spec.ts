@@ -13,9 +13,12 @@ test('every service offer a consultation and a written enquiry in the static HTM
     const links = [...html.matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>\s*([^<]*?)\s*<\/a>/g)].map(
       ([, href, label]) => [label, href],
     );
-    // Each pair is at the top of the page and again at the end.
-    for (const { href, label } of [{ href: booking.route, label: booking.label }, quoteLinks[id]])
-      expect(links.filter((link) => link[0] === label && link[1] === href)).toHaveLength(2);
+    const count = ({ href, label }: { href: string; label: string }) =>
+      links.filter((link) => link[0] === label && link[1] === href).length;
+    // Each pair is at the top of the page and again at the end. Website pages have a form at the top
+    // in place of the quote link.
+    expect(count({ href: booking.route, label: booking.label })).toBe(2);
+    expect(count(quoteLinks[id])).toBe(id === 'websites' ? 1 : 2);
     expect(html).toContain(company.response);
     for (const href of [
       '/contact/',

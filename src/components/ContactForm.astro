@@ -1,11 +1,23 @@
 ---
 import '../styles/contact-fields.css';
-import { contactServices } from '../content/contact-services';
+import { contactServices, type ContactServiceId } from '../content/contact-services';
 import { booking, company } from '../content/site';
 import ContactOptions from './ContactOptions.astro';
+
+interface Props {
+  /** On a service page the form asks for a quote for that service, so there is nothing to choose. */
+  quoteFor?: ContactServiceId;
+}
+const { quoteFor } = Astro.props;
+const choices = contactServices.filter(({ id }) => !quoteFor || id === quoteFor);
 ---
 
-<form id="contact-form" class="contact-fields" novalidate>
+<form
+  id="contact-form"
+  class:list={['contact-fields', { 'quote-form': quoteFor }]}
+  novalidate
+  data-message-missing={quoteFor ? 'Tell us what you need.' : 'Enter your message.'}
+>
   <div hidden>
     <label for="cf-website">Website</label>
     <input id="cf-website" name="website" type="text" autocomplete="off" tabindex="-1" />
@@ -22,27 +34,37 @@ import ContactOptions from './ContactOptions.astro';
     <label for="cf-phone">Phone number (optional)</label>
     <input id="cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="60" />
   </div>
-  <div class="form-row">
+  <div class="form-row" hidden={!!quoteFor}>
     <label for="cf-service">Service you are interested in</label>
     <select id="cf-service" name="service" required>
-      <option value="" disabled selected>Choose a service…</option>
-      {contactServices.map(({ id, label }) => <option data-service={id}>{label}</option>)}
+      {
+        !quoteFor && (
+          <option value="" disabled selected>
+            Choose a service…
+          </option>
+        )
+      }
+      {choices.map(({ id, label }) => <option data-service={id}>{label}</option>)}
     </select>
   </div>
   <div class="form-row">
-    <label for="cf-message">Message</label>
+    <label for="cf-message">{quoteFor ? 'What do you need?' : 'Message'}</label>
     <textarea
       id="cf-message"
       name="message"
       maxlength="10000"
       required
-      placeholder="Tell us a little about your project or question…"></textarea>
+      placeholder={quoteFor
+        ? 'For example, a new website for my plumbing business'
+        : 'Tell us a little about your project or question…'}></textarea>
   </div>
   <div id="cf-error" class="error" role="alert"></div>
   <div id="cf-alternatives" hidden><ContactOptions onContactPage /></div>
   <div class="form-row">
     <div>
-      <button type="submit" class="button primary" id="cf-submit" disabled>Send message</button>
+      <button type="submit" class="button primary" id="cf-submit" disabled>
+        {quoteFor ? 'Request my quote' : 'Send message'}
+      </button>
     </div>
     <p class="muted send-note">
       We use your details to answer your enquiry. Read our <a href="/privacy/">privacy notice</a>.
@@ -74,6 +96,7 @@ import ContactOptions from './ContactOptions.astro';
   import { requiredFields } from '../lib/required-fields';
   const form = document.querySelector<HTMLFormElement>('#contact-form')!;
   const submitBtn = document.querySelector<HTMLButtonElement>('#cf-submit')!;
+  const submitLabel = submitBtn.textContent;
   const errorBox = document.querySelector<HTMLElement>('#cf-error')!;
   const successBox = document.querySelector<HTMLElement>('#cf-success')!;
   const alternatives = document.querySelector<HTMLElement>('#cf-alternatives')!;
@@ -82,7 +105,7 @@ import ContactOptions from './ContactOptions.astro';
     name: 'Enter your name.',
     email: 'Enter your email address.',
     service: 'Choose a service.',
-    message: 'Enter your message.',
+    message: form.dataset.messageMissing!,
   });
   // Kept while the message is unchanged, so trying again cannot save it twice.
   let submissionId: string | undefined;
@@ -143,7 +166,7 @@ import ContactOptions from './ContactOptions.astro';
       alternatives.hidden = false;
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Send message';
+      submitBtn.textContent = submitLabel;
       if (document.activeElement === document.body && !form.hidden) submitBtn.focus();
     }
   });
@@ -153,5 +176,21 @@ import ContactOptions from './ContactOptions.astro';
 <style>
   #contact-form {
     padding-bottom: var(--space-8);
+  }
+  /* Sits in a card at the top of a service page. */
+  #contact-form.quote-form {
+    gap: var(--space-4);
+    padding-bottom: 0;
+  }
+  .quote-form textarea {
+    min-block-size: 6rem;
+  }
+  /* Takes no space until there is something to say, but stays announced. */
+  .quote-form .error:empty {
+    min-block-size: 0;
+    margin-block-start: calc(-1 * var(--space-4));
+  }
+  .quote-form ~ .contact-success {
+    margin-block: 0;
   }
 </style>

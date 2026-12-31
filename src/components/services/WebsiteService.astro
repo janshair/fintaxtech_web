@@ -1,13 +1,14 @@
 ---
 import CompanyCheck from '../CompanyCheck.astro';
+import ContactForm from '../ContactForm.astro';
 import PackageCards from '../PackageCards.astro';
 import ServiceActions from './ServiceActions.astro';
 import ServiceFacts from './ServiceFacts.astro';
 import ServiceNextStep from './ServiceNextStep.astro';
-import ServiceHeroVisual from '../ServiceHeroVisual.astro';
 import WebsiteProjectShowcase from '../WebsiteProjectShowcase.astro';
 import { priceLabel, pricingGroups, startingLabel, startingNote } from '../../content/pricing';
 import { seoService, websiteService } from '../../content/services';
+import { company } from '../../content/site';
 import { motionGallery, threeDGallery } from '../../content/templates';
 import { featuredWork } from '../../content/work';
 import '../../styles/home-motion.css';
@@ -111,26 +112,15 @@ const questions = [
       find your services, trust your business and send an enquiry with the right details, so your
       team spends less time repeating the basics.
     </p>
-    <ServiceActions service="websites" />
-    <p class="muted service-region">
-      {
-        location?.intro ??
-          'Based in Dundee, Scotland. We work remotely with businesses across the UK and worldwide.'
-      }
-    </p>
-    {
-      !location && (
-        <div class="hero-area-links">
-          {[localServiceLinks.dundeeWebsite, scotlandLinks.websites].map(({ href, label }) => (
-            <a class="text-link service-contact" href={href}>
-              {label}
-            </a>
-          ))}
-        </div>
-      )
-    }
+    <ServiceActions service="websites" besideForm />
   </div>
+  <section class="hero-quote" aria-labelledby="website-quote-title">
+    <h2 id="website-quote-title">Get a website quote</h2>
+    <p class="muted">Tell us what you need. {company.response}</p>
+    <ContactForm quoteFor="websites" />
+  </section>
   <ServiceFacts
+    stacked
     facts={[
       {
         label: 'Starting price',
@@ -150,7 +140,25 @@ const questions = [
       },
     ]}
   />
-  <ServiceHeroVisual service="websites" />
+  <div>
+    <p class="muted service-region">
+      {
+        location?.intro ??
+          'Based in Dundee, Scotland. We work remotely with businesses across the UK and worldwide.'
+      }
+    </p>
+    {
+      !location && (
+        <div class="hero-area-links">
+          {[localServiceLinks.dundeeWebsite, scotlandLinks.websites].map(({ href, label }) => (
+            <a class="text-link service-contact" href={href}>
+              {label}
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </div>
 </header>
 <slot name="after-hero" />
 
@@ -267,12 +275,27 @@ const questions = [
 </script>
 
 <style>
+  /* On a phone the form follows the introduction, before the prices. */
   .website-service-hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(var(--space-4), 4vw, var(--space-8));
-    padding-block: clamp(var(--space-6), 5vw, var(--space-9));
+    gap: var(--space-5) clamp(var(--space-5), 4vw, var(--space-8));
+    padding-block: var(--space-6) clamp(var(--space-6), 5vw, var(--space-9));
+  }
+  .hero-quote {
+    min-width: 0;
+    padding: clamp(var(--space-4), 2.5vw, var(--space-6));
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--surface);
+  }
+  .hero-quote h2 {
+    margin-block: 0 var(--space-2);
+    font-size: 1.5rem;
+  }
+  .hero-quote > p {
+    margin-block: 0 var(--space-4);
+    font-size: var(--small);
   }
   .website-service-hero h1 {
     max-width: 19ch;
@@ -319,10 +342,6 @@ const questions = [
   }
   .other-options span {
     white-space: nowrap;
-  }
-  .website-service-hero :global([data-service-hero]) {
-    width: min(100%, 24rem);
-    justify-self: center;
   }
   .website-section {
     padding-block: clamp(var(--space-7), 6vw, var(--space-9));
@@ -397,6 +416,11 @@ const questions = [
   @media (--tablet) {
     .website-service-hero {
       grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+    }
+    .hero-quote {
+      grid-area: 1 / 2 / -1;
+      align-self: start;
     }
     .other-options {
       grid-template-columns: repeat(3, minmax(0, 1fr));

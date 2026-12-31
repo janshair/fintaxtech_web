@@ -87,3 +87,30 @@ test('chooses the service of the page the visitor came from', async ({ page }) =
   await page.getByRole('link', { name: 'Send a short message instead' }).click();
   await expect(service).toHaveValue('Branding and Graphic Design');
 });
+
+test('requests a website quote from a service page', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
+  const submissions: Record<string, string>[] = [];
+  await page.route('https://enquiries.invalid/exec', (route) => {
+    submissions.push(route.request().postDataJSON());
+    return route.fulfill({ json: { saved: true, reference: 'FTT-TEST' } });
+  });
+  await page.goto('/services/websites/dundee/');
+  const form = page.getByRole('region', { name: 'Get a website quote' });
+  const button = form.getByRole('button', { name: 'Request my quote' });
+  await expect(form.getByLabel('Service you are interested in')).toBeHidden();
+  await form.getByRole('textbox', { name: 'Your name' }).fill('Preview visitor');
+  await form.getByRole('textbox', { name: 'Email address' }).fill('visitor@example.com');
+  await button.click();
+  const need = form.getByRole('textbox', { name: 'What do you need?' });
+  await expect(need).toHaveAccessibleDescription('Tell us what you need.');
+  await need.fill('Preview only');
+  await button.click();
+  await expect(form.getByRole('status')).toContainText('Your reference is FTT-TEST.');
+  expect(submissions).toHaveLength(1);
+  expect(submissions[0]).toMatchObject({
+    type: 'contact',
+    service: 'Website Design and Development',
+    message: 'Preview only',
+  });
+});

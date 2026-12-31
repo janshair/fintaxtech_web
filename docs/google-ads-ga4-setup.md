@@ -29,7 +29,7 @@ All three use the GA4 event `generate_lead`, with a `lead_type`:
 | `lead_type`            | Sent when                                                | `service` included |
 | ---------------------- | -------------------------------------------------------- | ------------------ |
 | `project_enquiry`      | A finished questionnaire is submitted and saved          | Yes                |
-| `contact_form`         | A contact message is saved                               | Yes                |
+| `contact_form`         | A contact message or website quote request is saved      | Yes                |
 | `consultation_booking` | A meeting on `/book/` is confirmed                       | No, it is not asked |
 
 ### Interactions
