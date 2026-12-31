@@ -6,8 +6,11 @@ test('validates and announces contact fields before sending, then confirms succe
 }) => {
   await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
   const submissions: Record<string, string>[] = [];
-  await page.route('https://enquiries.invalid/exec', (route) => {
+  let reply = () => {};
+  const waiting = new Promise<void>((resolve) => (reply = resolve));
+  await page.route('https://enquiries.invalid/exec', async (route) => {
     submissions.push(route.request().postDataJSON());
+    await waiting;
     // The first reply is lost, so the visitor has to try again.
     return submissions.length === 1
       ? route.abort()
@@ -48,7 +51,13 @@ test('validates and announces contact fields before sending, then confirms succe
 
   await email.fill('visitor@example.com');
   await button.press('Enter');
+  const sending = page.getByText('Sending your message…');
+  await expect(sending).toBeInViewport();
+  await expect(button).toBeHidden();
+  reply();
   await expect(page.locator('#cf-error')).toContainText('could not confirm');
+  await expect(sending).toHaveCount(0);
+  await expect(button).toBeFocused();
   await expect(page.locator('#cf-alternatives')).toBeVisible();
   await expect(button).toBeEnabled();
   await button.press('Enter');

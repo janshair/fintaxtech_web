@@ -12,81 +12,91 @@ const { quoteFor } = Astro.props;
 const choices = contactServices.filter(({ id }) => !quoteFor || id === quoteFor);
 ---
 
-<form
-  id="contact-form"
-  class:list={['contact-fields', { 'quote-form': quoteFor }]}
-  novalidate
-  data-message-missing={quoteFor ? 'Tell us what you need.' : 'Enter your message.'}
->
-  <div hidden>
-    <label for="cf-website">Website</label>
-    <input id="cf-website" name="website" type="text" autocomplete="off" tabindex="-1" />
-  </div>
-  <div class="form-row">
-    <label for="cf-name">Your name</label>
-    <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="200" required />
-  </div>
-  <div class="form-row">
-    <label for="cf-email">Email address</label>
-    <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" required />
-  </div>
-  <div class="form-row">
-    <label for="cf-phone">Phone number (optional)</label>
-    <input id="cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="60" />
-  </div>
-  <div class="form-row" hidden={!!quoteFor}>
-    <label for="cf-service">Service you are interested in</label>
-    <select id="cf-service" name="service" required>
-      {
-        !quoteFor && (
-          <option value="" disabled selected>
-            Choose a service…
-          </option>
-        )
-      }
-      {choices.map(({ id, label }) => <option data-service={id}>{label}</option>)}
-    </select>
-  </div>
-  <div class="form-row">
-    <label for="cf-message">{quoteFor ? 'What do you need?' : 'Message'}</label>
-    <textarea
-      id="cf-message"
-      name="message"
-      maxlength="10000"
-      required
-      placeholder={quoteFor
-        ? quoteForms[quoteFor].example
-        : 'Tell us a little about your project or question…'}></textarea>
-  </div>
-  <div id="cf-error" class="error" role="alert"></div>
-  <div id="cf-alternatives" hidden><ContactOptions onContactPage /></div>
-  <div class="form-row">
-    <div>
-      <button type="submit" class="button primary" id="cf-submit" disabled>
-        {quoteFor ? 'Request my quote' : 'Send message'}
-      </button>
+<div class="contact-area">
+  <form
+    id="contact-form"
+    class:list={['contact-fields', { 'quote-form': quoteFor }]}
+    novalidate
+    data-message-missing={quoteFor ? 'Tell us what you need.' : 'Enter your message.'}
+  >
+    <div hidden>
+      <label for="cf-website">Website</label>
+      <input id="cf-website" name="website" type="text" autocomplete="off" tabindex="-1" />
     </div>
-    <p class="muted send-note">
-      We use your details to answer your enquiry. Read our <a href="/privacy/">privacy notice</a>.
+    <div class="form-row">
+      <label for="cf-name">Your name</label>
+      <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="200" required />
+    </div>
+    <div class="form-row">
+      <label for="cf-email">Email address</label>
+      <input
+        id="cf-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        maxlength="254"
+        required
+      />
+    </div>
+    <div class="form-row">
+      <label for="cf-phone">Phone number (optional)</label>
+      <input id="cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="60" />
+    </div>
+    <div class="form-row" hidden={!!quoteFor}>
+      <label for="cf-service">Service you are interested in</label>
+      <select id="cf-service" name="service" required>
+        {
+          !quoteFor && (
+            <option value="" disabled selected>
+              Choose a service…
+            </option>
+          )
+        }
+        {choices.map(({ id, label }) => <option data-service={id}>{label}</option>)}
+      </select>
+    </div>
+    <div class="form-row">
+      <label for="cf-message">{quoteFor ? 'What do you need?' : 'Message'}</label>
+      <textarea
+        id="cf-message"
+        name="message"
+        maxlength="10000"
+        required
+        placeholder={quoteFor
+          ? quoteForms[quoteFor].example
+          : 'Tell us a little about your project or question…'}></textarea>
+    </div>
+    <div id="cf-error" class="error" role="alert"></div>
+    <div id="cf-alternatives" hidden><ContactOptions onContactPage /></div>
+    <div class="form-row">
+      <div>
+        <button type="submit" class="button primary" id="cf-submit" disabled>
+          {quoteFor ? 'Request my quote' : 'Send message'}
+        </button>
+      </div>
+      <p class="muted send-note">
+        We use your details to answer your enquiry. Read our <a href="/privacy/">privacy notice</a>.
+      </p>
+    </div>
+  </form>
+  <p id="cf-sending" class="sending" aria-live="polite"></p>
+  <noscript>
+    <p>
+      To send a message without JavaScript, email{' '}
+      <a href={`mailto:${company.email}`}>{company.email}</a>.
+    </p>
+  </noscript>
+  <div id="cf-success" class="contact-success" role="status" tabindex="-1" hidden>
+    <p>
+      <strong>Your message has been delivered.</strong>{' '}
+      {company.response} Our reply will go to <span id="cf-sent-to"></span>.
+    </p>
+    <p id="cf-reference" hidden>Your reference is <strong></strong>.</p>
+    <p>
+      Would you like to choose a time to talk?{' '}
+      <a href={booking.route}>{booking.label}</a>.
     </p>
   </div>
-</form>
-<noscript>
-  <p>
-    To send a message without JavaScript, email{' '}
-    <a href={`mailto:${company.email}`}>{company.email}</a>.
-  </p>
-</noscript>
-<div id="cf-success" class="contact-success" role="status" tabindex="-1" hidden>
-  <p>
-    <strong>Your message has been delivered.</strong>{' '}
-    {company.response} Our reply will go to <span id="cf-sent-to"></span>.
-  </p>
-  <p id="cf-reference" hidden>Your reference is <strong></strong>.</p>
-  <p>
-    Would you like to choose a time to talk?{' '}
-    <a href={booking.route}>{booking.label}</a>.
-  </p>
 </div>
 
 <script>
@@ -96,7 +106,7 @@ const choices = contactServices.filter(({ id }) => !quoteFor || id === quoteFor)
   import { requiredFields } from '../lib/required-fields';
   const form = document.querySelector<HTMLFormElement>('#contact-form')!;
   const submitBtn = document.querySelector<HTMLButtonElement>('#cf-submit')!;
-  const submitLabel = submitBtn.textContent;
+  const sending = document.querySelector<HTMLElement>('#cf-sending')!;
   const errorBox = document.querySelector<HTMLElement>('#cf-error')!;
   const successBox = document.querySelector<HTMLElement>('#cf-success')!;
   const alternatives = document.querySelector<HTMLElement>('#cf-alternatives')!;
@@ -122,7 +132,7 @@ const choices = contactServices.filter(({ id }) => !quoteFor || id === quoteFor)
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (submitBtn.disabled) return;
+    if (form.inert) return;
     errorBox.textContent = '';
     alternatives.hidden = true;
     if (!valid()) return;
@@ -131,8 +141,9 @@ const choices = contactServices.filter(({ id }) => !quoteFor || id === quoteFor)
     const value = (name: string) => String(data.get(name) ?? '').trim();
     const service = serviceField.selectedOptions[0];
     submissionId ??= crypto.randomUUID();
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending…';
+    // The form keeps its space while it is hidden, so the page does not jump.
+    form.inert = true;
+    sending.innerHTML = '<span>Sending your message…</span>';
 
     try {
       const { status, reference } = await sendEnquiry(
@@ -146,7 +157,10 @@ const choices = contactServices.filter(({ id }) => !quoteFor || id === quoteFor)
           website: value('website'),
         },
         submissionId,
-      );
+      ).finally(() => {
+        sending.textContent = '';
+        form.inert = false;
+      });
       if (status === 'saved')
         trackLead('contact_form', { reference, service: service.dataset.service });
       document.querySelector('#cf-sent-to')!.textContent = value('email');
@@ -164,16 +178,66 @@ const choices = contactServices.filter(({ id }) => !quoteFor || id === quoteFor)
           ? 'Your message was not accepted and nothing was saved. It is still here. Please try again in ten minutes, or contact us another way.'
           : 'We could not confirm that your message was delivered. It is still here. You can send it again safely: it will not create a duplicate. You can also contact us another way.';
       alternatives.hidden = false;
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = submitLabel;
-      if (document.activeElement === document.body && !form.hidden) submitBtn.focus();
+      // The button lost focus while the form was hidden.
+      if (document.activeElement === document.body) submitBtn.focus();
     }
   });
   submitBtn.disabled = false;
 </script>
 
 <style>
+  .contact-area {
+    position: relative;
+    max-width: var(--reading);
+  }
+  #contact-form[inert] {
+    visibility: hidden;
+  }
+  /* Covers the form's space. It is always on the page, so screen readers announce the message. */
+  .sending {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    pointer-events: none;
+  }
+  /* Stays in view when the form is taller than the screen. */
+  .sending :global(span) {
+    position: sticky;
+    inset-block: 30vh;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-4);
+    font-weight: var(--weight-strong);
+    text-align: center;
+  }
+  .sending :global(span)::before {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border: 3px solid var(--border);
+    border-block-start-color: var(--accent);
+    border-radius: 50%;
+    content: '';
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sending :global(span)::before {
+      animation: contact-sending 1s linear infinite;
+    }
+  }
+  @keyframes contact-sending {
+    to {
+      rotate: 1turn;
+    }
+  }
+  #cf-error:not(:empty) {
+    margin: 0;
+    padding: var(--space-4);
+    border: 1px solid var(--error);
+    border-radius: var(--radius);
+  }
   #contact-form {
     padding-bottom: var(--space-8);
   }
