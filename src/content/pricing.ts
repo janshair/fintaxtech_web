@@ -72,7 +72,7 @@ const automationDelivery = `${starter.targetDeliveryWorkingDays.min}–${starter
 const addOns = automation.addOns;
 
 const visibility = visibilityCatalogue.packages;
-const monthlyTerms = visibilityCatalogue.monthlyTerms;
+export const monthlyTerms = visibilityCatalogue.monthlyTerms;
 const seo = (id: keyof typeof visibility) => ({
   name: visibility[id].label,
   price: visibility[id].amountMinor / 100,

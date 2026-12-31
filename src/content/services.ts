@@ -92,7 +92,7 @@ export const seoService = {
   description:
     'SEO services for UK businesses, covering Google Search, AI Mode and ChatGPT. Audits, local SEO and monthly plans from FinTaxTech in Dundee, Scotland.',
   intro:
-    'We help customers find your business in Google, and make your website easier for AI tools such as ChatGPT and Google AI Mode to read and quote. SEO, AEO and GEO share the same groundwork, so we plan them as one service.',
+    'For businesses that rely on being found online. We help customers find you in Google, and make your website easier for AI tools such as ChatGPT and Google AI Mode to read and quote.',
 };
 
 export const services = [

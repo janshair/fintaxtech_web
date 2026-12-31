@@ -1,10 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import PackageCards from '../PackageCards.astro';
+import ServiceFacts from './ServiceFacts.astro';
 import ServiceNextStep from './ServiceNextStep.astro';
 import ServiceVisual from '../ServiceVisual.astro';
 import workPreview from '../../assets/work/ask-appliance-repairs-desktop.webp';
-import { pricingGroups } from '../../content/pricing';
+import { monthlyTerms, priceLabel, pricingGroups, startingLabel } from '../../content/pricing';
 import { seoService, websiteService } from '../../content/services';
 import { scotlandLinks, type ServiceLocationPage } from '../../content/service-locations';
 import { booking, home } from '../../content/site';
@@ -23,6 +24,7 @@ const guides = (await getPublishedPosts()).filter(
 const group = pricingGroups.find(({ id }) => id === 'seo')!;
 const oneOff = group.packages.filter(({ monthly }) => !monthly);
 const monthly = group.packages.filter((pkg) => pkg.monthly);
+const cheapestPlan = monthly.reduce((a, b) => (b.price! < a.price! ? b : a));
 
 const parts = [
   {
@@ -106,6 +108,10 @@ const questions = [
   <div>
     <h1>{location?.heading ?? seoService.heading}</h1>
     <p class="lead">{seoService.intro}</p>
+    <div class="actions service-hero-actions">
+      <a class="button primary" href={booking.route}>{home.contactLabel}</a>
+      <a class="text-link contact-link" href="/contact/">Contact us</a>
+    </div>
     <p class="muted service-region">
       {
         location?.intro ??
@@ -119,12 +125,26 @@ const questions = [
         </a>
       )
     }
-    <div class="actions">
-      <a class="button primary" href={booking.route}>{home.contactLabel}</a>
-      <a class="text-link contact-link" href="#seo-packages">See packages and prices</a>
-      <a class="text-link contact-link" href="/contact/">Contact us</a>
-    </div>
   </div>
+  <ServiceFacts
+    facts={[
+      {
+        label: 'Starting price',
+        value: startingLabel(group),
+        link: { href: '#seo-packages', label: 'See packages and prices' },
+      },
+      {
+        label: 'Monthly plans',
+        value: `from ${priceLabel(cheapestPlan)}`,
+        note: `Minimum ${monthlyTerms.minimumMonths} months`,
+      },
+      {
+        label: 'Client project',
+        value: work.name,
+        link: { href: '#seo-example', label: 'See the work we did' },
+      },
+    ]}
+  />
   <ServiceVisual service="seo" animated />
 </header>
 <slot name="after-hero" />
@@ -132,6 +152,7 @@ const questions = [
 <section class="section seo-section" aria-labelledby="seo-parts">
   <div class="container">
     <h2 id="seo-parts">What SEO, AEO and GEO mean</h2>
+    <p class="muted">They share the same groundwork, so we plan them as one service.</p>
     <ul class="seo-parts" role="list">
       {
         parts.map(({ title, name, description }) => (
@@ -255,6 +276,16 @@ const questions = [
   }
   .seo-hero h1 {
     font-size: clamp(2.25rem, 5vw, 3.75rem);
+  }
+  .seo-hero .lead {
+    margin-block: var(--space-4);
+  }
+  .service-hero-actions {
+    margin-block: var(--space-5) var(--space-4);
+  }
+  .service-region {
+    margin-block-end: 0;
+    font-size: var(--small);
   }
   .seo-hero :global(.service-visual) {
     max-width: 30rem;
