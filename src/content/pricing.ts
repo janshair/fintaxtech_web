@@ -429,7 +429,7 @@ export const pricingGroups: PricingGroup[] = [
       'Nobody can guarantee rankings, traffic or mentions in AI answers. Advertising spend and paid third-party tools are not included.',
       'If we did not build your website, code changes depend on the access available and may be passed to your developer or quoted separately.',
     ],
-    estimate: { href: '/enquiry/?service=seo', label: 'Prepare an SEO enquiry' },
+    estimate: { href: '/enquiry/?service=seo', label: 'Request an SEO audit' },
     examples: {
       href: '/work/client-01/',
       label: 'See the Ask Appliance Repairs project',

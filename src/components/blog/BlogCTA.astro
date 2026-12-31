@@ -44,7 +44,7 @@ const destinations = [
 const next = destinations.find((item) => item.category === category) ??
   destinations.find((item) => tags.some((tag) => item.tags.includes(tag.toLowerCase()))) ?? {
     text: 'Tell us what you would like to make or improve.',
-    label: 'Start your project',
+    label: 'Request a project quote',
     href: '/start/',
   };
 ---

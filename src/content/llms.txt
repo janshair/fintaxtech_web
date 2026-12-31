@@ -37,7 +37,7 @@
 ## How a project works
 
 - [How it works](https://fintaxtech.co.uk/how-it-works/): the steps from guided requirements to a written proposal, production, review, handover and a 30-day defect warranty.
-- [Discuss Your Requirements](https://fintaxtech.co.uk/book/): book a Google Meet consultation to discuss what you need.
+- [Book a 30-minute consultation](https://fintaxtech.co.uk/book/): book a Google Meet consultation to discuss what you need.
 - [Prepare project requirements](https://fintaxtech.co.uk/start/): complete a questionnaire and choose Submit Enquiry to send your contact details and answers to FinTaxTech for review. You can also download a PDF, which is created on your device and sends nothing.
 - [Contact FinTaxTech](https://fintaxtech.co.uk/contact/): use the contact form, email or WhatsApp.
 

@@ -1,3 +1,5 @@
+import { booking } from './site';
+
 export interface MotionTemplate {
   id: string;
   name: string;
@@ -35,7 +37,7 @@ export const motionGallery = {
     'Explore animated websites for small businesses and try a demo with your business name. FinTaxTech can adapt the design and motion to your brand, services and the steps customers take to enquire or book.',
   description:
     'Explore animated website design for UK businesses. Try FinTaxTech motion demos for barbers, salons, garages and more, or book a call to discuss your site.',
-  bookingLabel: 'Discuss your motion website',
+  bookingLabel: booking.label,
   previewLabel: 'Preview template',
   backLabel: 'Browse motion templates',
   note: 'These demos feature fictional businesses. Sample forms do not send enquiries or make bookings.',
@@ -480,7 +482,7 @@ export const threeDGallery = {
     'Browse interactive 3D website templates by FinTaxTech, built for businesses such as repair shops, accountants and creative studios. Try the live demos with your business name and see how we can tailor the design, services and enquiry journey.',
   description:
     `Explore interactive 3D website templates for businesses. Try ${threeDTemplates.length} live demos, personalise them with your business name and discuss a custom website.`,
-  bookingLabel: 'Discuss your 3D website',
+  bookingLabel: booking.label,
   questionsTitle: 'Planning a 3D website for your business',
   costGuide: {
     href: '/blog/how-much-does-a-3d-website-cost/',

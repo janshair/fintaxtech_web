@@ -11,7 +11,7 @@ export const aiEstimateCopy = {
   privacyLink: 'Read our privacy policy',
   begin: 'Prepare my automation estimate',
   noScript: 'Enable JavaScript to prepare an estimate, or contact FinTaxTech.',
-  contactLink: 'Discuss your project',
+  contactLink: 'Send us a message instead',
   back: 'Back',
   next: 'Continue',
   progress: (n: number) => `Step ${n} of 6`,

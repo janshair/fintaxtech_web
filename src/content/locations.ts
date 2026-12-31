@@ -154,7 +154,7 @@ export const createLocation = (entry: string | LocationSeed): LocationPage => {
       ],
       [
         `How can a business ${area} start a project?`,
-        'Book a Google Meet consultation to discuss what you need. You can also send a message or use Start Your Project to prepare a brief.',
+        'Book a Google Meet consultation to discuss what you need. You can also send a message or answer a few questions online to request a quote.',
       ],
       ...(callTimes
         ? [[`When can we talk if I’m in ${inText}?`, callTimes] as [string, string]]

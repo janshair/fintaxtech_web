@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import PackageCards from '../PackageCards.astro';
+import ServiceActions from './ServiceActions.astro';
 import ServiceFacts from './ServiceFacts.astro';
 import ServiceNextStep from './ServiceNextStep.astro';
 import ServiceVisual from '../ServiceVisual.astro';
@@ -8,7 +9,6 @@ import workPreview from '../../assets/work/ask-appliance-repairs-desktop.webp';
 import { monthlyTerms, priceLabel, pricingGroups, startingLabel } from '../../content/pricing';
 import { seoService, websiteService } from '../../content/services';
 import { scotlandLinks, type ServiceLocationPage } from '../../content/service-locations';
-import { booking, home } from '../../content/site';
 import { featuredWork as work } from '../../content/work';
 import { getPublishedPosts } from '../../lib/blog';
 import { postURL } from '../../lib/blog-posts';
@@ -108,10 +108,7 @@ const questions = [
   <div>
     <h1>{location?.heading ?? seoService.heading}</h1>
     <p class="lead">{seoService.intro}</p>
-    <div class="actions service-hero-actions">
-      <a class="button primary" href={booking.route}>{home.contactLabel}</a>
-      <a class="text-link contact-link" href="/contact/">Contact us</a>
-    </div>
+    <ServiceActions service="seo" />
     <p class="muted service-region">
       {
         location?.intro ??
@@ -279,9 +276,6 @@ const questions = [
   }
   .seo-hero .lead {
     margin-block: var(--space-4);
-  }
-  .service-hero-actions {
-    margin-block: var(--space-5) var(--space-4);
   }
   .service-region {
     margin-block-end: 0;

@@ -29,7 +29,7 @@ export const ui = {
   home: 'Home',
   nav: 'Main navigation',
   footerNav: 'Footer navigation',
-  start: 'Start Your Project',
+  start: 'Request a project quote',
   choose: 'Choose a service',
   bookAppointment: 'Book an appointment',
   explore: 'View service',
@@ -42,7 +42,6 @@ export const ui = {
   routeHelp: 'Answer a short routing question to find a starting point.',
   contact: 'Contact',
   email: 'Email us',
-  whatsapp: 'Open WhatsApp',
   call: 'Call us',
   legal: 'Company and policies',
   copyright: '© Fintaxtech Ltd. All rights reserved.',
@@ -50,7 +49,8 @@ export const ui = {
   markAlt: 'The FinTaxTech mark: F and two T forms that resemble pi',
   external: 'Visit project website',
   finalTitle: 'Tell us what you want to create',
-  finalText: 'A few clear questions. A useful starting point. Your next project.',
+  finalText:
+    'Choose a service and answer a few questions. We review your answers and aim to reply within two UK business days.',
   backHome: 'Back to home',
   notFound: 'This page could not be found',
   notFoundText: 'The address may have changed. Choose a service or return to the homepage.',
@@ -64,6 +64,8 @@ export const ui = {
 };
 export const booking = {
   route: '/book/',
+  label: 'Book a 30-minute consultation',
+  expectation: 'The consultation is on Google Meet, at a time you choose.',
   description: 'Choose an available time to discuss your project with FinTaxTech on Google Meet.',
   intro:
     'Use this 30-minute Google Meet consultation to discuss your goals, what you need and the next step for your project.',
@@ -74,9 +76,9 @@ export const booking = {
 export const contactRedirect = {
   legacyRoute: '/contact.html',
   destination: '/start/',
-  title: 'Continue to Start Your Project',
+  title: 'Continue to our project enquiry',
   message:
-    'You are being redirected to Start Your Project. If you are not redirected automatically, use the link below.',
+    'You are being redirected to our project enquiry. If you are not redirected automatically, use the link below.',
 };
 export const navigation = [
   ['/', 'Home'],
@@ -101,7 +103,6 @@ export const home = {
   supportingIntro:
     'We design recognisable brand identities and connect existing tools to reduce manual work. Our team takes responsibility for technical decisions, testing and delivery.',
   serviceArea: 'Based in Dundee, Scotland · Supporting businesses across the UK and beyond',
-  contactLabel: 'Discuss Your Requirements',
   why: 'Why FinTaxTech',
   whyTitle: 'A capable partner asking clear questions.',
   reasons: [

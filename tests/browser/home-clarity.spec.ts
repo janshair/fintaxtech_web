@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
-import { booking, home, company, homepageFaqs, ui } from '../../src/content/site';
+import { booking, company, home, homepageFaqs, ui } from '../../src/content/site';
 import { featuredWork } from '../../src/content/work';
 import { metoni } from '../../src/content/metoni';
 import { safos } from '../../src/content/safos';
@@ -55,7 +55,7 @@ test('consultation and alternative enquiry routes are connected in the initial H
   const ctas = homepage.filter(
     (node) =>
       node.tagName === 'a' &&
-      node.childNodes.some((child) => 'value' in child && child.value.trim() === home.contactLabel),
+      node.childNodes.some((child) => 'value' in child && child.value.trim() === booking.label),
   );
   expect(ctas.map((link) => attribute(link, 'href'))).toEqual([booking.route, booking.route]);
   const book = consultation.find((node) => attribute(node, 'aria-labelledby') === 'booking-title')!;
@@ -90,7 +90,7 @@ test('consultation and alternative enquiry routes are connected in the initial H
 test('the booking page leads to the contact form and guided requirements', async ({ page }) => {
   await openHome(page);
   await page.goto('/locations/dundee/');
-  await page.locator('.hero').getByRole('link', { name: home.contactLabel }).click();
+  await page.locator('.hero').getByRole('link', { name: booking.label }).click();
   await expect(page).toHaveURL(booking.route);
   await expect(page.getByRole('heading', { name: ui.bookAppointment })).toBeVisible();
   await expect(page.locator('.booking-page')).toContainText(booking.intro);
@@ -151,7 +151,7 @@ test('homepage explains all services, links to booking and presents genuine work
   await expect(page.locator('.hero-location')).toHaveText(home.serviceArea);
   const heroActions = page.locator('.hero .actions');
   await expect(heroActions.getByRole('link')).toHaveCount(1);
-  const bookingLink = heroActions.getByRole('link', { name: home.contactLabel });
+  const bookingLink = heroActions.getByRole('link', { name: booking.label });
   await expect(bookingLink).toHaveAttribute('href', booking.route);
   for (const title of [
     'Know how your project will be delivered.',
@@ -188,7 +188,7 @@ test('homepage explains all services, links to booking and presents genuine work
     '/enquiry/?route=help',
   );
   await expect(
-    page.locator('.final-cta').getByRole('link', { name: home.contactLabel }),
+    page.locator('.final-cta').getByRole('link', { name: booking.label }),
   ).toHaveAttribute('href', booking.route);
   const work = page.locator('#choose + #case-studies');
   await expect(work.getByRole('heading', { name: 'Case Studies', level: 2 })).toBeVisible();

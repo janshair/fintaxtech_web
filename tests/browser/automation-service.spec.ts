@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
 import { priceLabel, pricingGroups, startingLabel } from '../../src/content/pricing';
 import { automationService } from '../../src/content/services';
-import { booking, company, home } from '../../src/content/site';
+import { booking, company } from '../../src/content/site';
 import { featuredWork } from '../../src/content/work';
 
 const headline = 'AI and Software Automation for UK Businesses';
@@ -96,7 +96,7 @@ test('Software automation examples, evidence and SEO are in the initial HTML', a
   const links = content.filter((node) => node.tagName === 'a');
   expect(
     links
-      .filter((node) => text(node).trim() === home.contactLabel)
+      .filter((node) => text(node).trim() === booking.label)
       .map((node) => attr(node, 'href')),
   ).toEqual([booking.route, booking.route]);
   const hrefs = links.map((node) => attr(node, 'href'));
@@ -186,7 +186,7 @@ for (const width of [320, 375, 768, 1024, 1440]) {
     await faq.press('Enter');
     await expect(faq).toBeFocused();
     await expect(faq.locator('..')).toHaveAttribute('open', '');
-    const cta = page.getByRole('link', { name: home.contactLabel }).first();
+    const cta = page.getByRole('link', { name: booking.label }).first();
     await cta.press('Enter');
     await expect(page).toHaveURL(booking.route);
   });

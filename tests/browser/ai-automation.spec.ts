@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { booking } from '../../src/content/site';
 import AxeBuilder from '@axe-core/playwright';
 import { automationCopy as c, contentAutomation } from '../../src/content/ai-automation';
 import { promptBriefCopy, promptBriefSections } from '../../src/content/prompt-brief';
@@ -51,7 +52,7 @@ test('the canonical automation service works with the legacy redirect and shared
   ];
   expect(graph.find((item) => item['@type'] === 'Service')).toMatchObject({ name: c.name });
   await expect(
-    page.getByRole('link', { name: 'Discuss Your Requirements', exact: true }).first(),
+    page.getByRole('link', { name: booking.label, exact: true }).first(),
   ).toHaveAttribute('href', '/book/');
   for (const theme of ['light', 'dark']) {
     await page.setViewportSize({ width: 390, height: 844 });

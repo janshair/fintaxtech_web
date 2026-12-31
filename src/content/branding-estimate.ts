@@ -16,7 +16,7 @@ export const brandingEstimateCopy = {
   begin: 'Prepare my estimate',
   noScript:
     'Enable JavaScript to prepare an estimate, or contact FinTaxTech to discuss your requirements.',
-  contactLink: 'Discuss your requirements',
+  contactLink: 'Send us a message instead',
   previous: 'Previous',
   next: 'Continue',
   edit: 'Edit',

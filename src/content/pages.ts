@@ -72,7 +72,7 @@ export const pages: Record<string, InfoPage> = {
       ],
       [
         'How do I get a written proposal?',
-        'Tell us what you need through Start Your Project so we can review your requirements. Final deliverables, exclusions, timing and charges are confirmed in an agreed written proposal.',
+        'Tell us what you need through our online enquiry so we can review your requirements. Final deliverables, exclusions, timing and charges are confirmed in an agreed written proposal.',
       ],
       [
         'A proposal built around your requirements',

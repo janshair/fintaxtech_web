@@ -5,7 +5,7 @@ import { metoni } from '../../src/content/metoni';
 import { safos } from '../../src/content/safos';
 import { priceLabel, pricingGroups, startingLabel } from '../../src/content/pricing';
 import { mobileAppService } from '../../src/content/services';
-import { booking, company, home } from '../../src/content/site';
+import { booking, company } from '../../src/content/site';
 
 const products = [metoni, safos];
 
@@ -72,7 +72,7 @@ test('mobile app service content, verified destinations and SEO are in the initi
     expect(content.filter((node) => node.tagName === 'h3').map(text)).toContain(heading);
 
   const links = content.filter((node) => node.tagName === 'a');
-  const consultationLinks = links.filter((node) => text(node).trim() === home.contactLabel);
+  const consultationLinks = links.filter((node) => text(node).trim() === booking.label);
   expect(consultationLinks.map((node) => attr(node, 'href'))).toEqual([
     booking.route,
     booking.route,
@@ -150,7 +150,7 @@ for (const width of [320, 375, 768, 1024, 1440]) {
     await faq.press('Enter');
     await expect(faq).toBeFocused();
     await expect(faq.locator('..')).toHaveAttribute('open', '');
-    const cta = page.getByRole('link', { name: home.contactLabel }).first();
+    const cta = page.getByRole('link', { name: booking.label }).first();
     await cta.press('Enter');
     await expect(page).toHaveURL(booking.route);
   });

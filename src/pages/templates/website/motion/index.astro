@@ -4,6 +4,7 @@ import { motionFaqs, motionSteps, motionTrades } from '../../../../content/motio
 import TemplateCard from '../../../../components/templates/TemplateCard.astro';
 import { motionGallery as c, motionTemplates, threeDGallery } from '../../../../content/templates';
 import { motionIndustryPages } from '../../../../content/motion-industries';
+import { quoteLinks } from '../../../../content/services';
 import { booking, ui } from '../../../../content/site';
 ---
 
@@ -84,7 +85,7 @@ import { booking, ui } from '../../../../content/site';
           <li><a href="/showcase/garage/">See the garage showcase</a></li>
           <li><a href="/showcase/plumbing/">See the plumbing showcase</a></li>
         </ul>
-        <a class="button primary" href="/start/">Start your project</a>
+        <a class="button" href={quoteLinks.websites.href}>{quoteLinks.websites.label}</a>
       </section>
       <p class="muted">{c.note}</p>
       <div class="actions">

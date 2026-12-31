@@ -1,12 +1,12 @@
 ---
 import PackageCards from '../PackageCards.astro';
+import ServiceActions from './ServiceActions.astro';
 import ServiceFacts from './ServiceFacts.astro';
 import ServiceNextStep from './ServiceNextStep.astro';
 import MobileAppShowcase from '../MobileAppShowcase.astro';
 import ServiceHeroVisual from '../ServiceHeroVisual.astro';
 import { priceLabel, pricingGroups, startingLabel } from '../../content/pricing';
 import { mobileAppService } from '../../content/services';
-import { booking, home } from '../../content/site';
 import '../../styles/home-motion.css';
 
 import { scotlandLinks, type ServiceLocationPage } from '../../content/service-locations';
@@ -97,10 +97,7 @@ const questions = [
   <div class="service-heading-copy">
     <h1>{location?.heading ?? mobileAppService.heading}</h1>
     <p class="lead">{mobileAppService.intro}</p>
-    <div class="actions service-hero-actions">
-      <a class="button primary" href={booking.route}>{home.contactLabel}</a>
-      <a class="text-link service-contact" href="/contact/">Contact us</a>
-    </div>
+    <ServiceActions service="mobile-apps" />
     <p class="muted service-region">
       {
         location?.intro ??
@@ -230,9 +227,6 @@ const questions = [
     display: inline-flex;
     align-items: center;
     min-block-size: 44px;
-  }
-  .service-hero-actions {
-    margin-block: var(--space-5) var(--space-4);
   }
   .package-note {
     max-width: 68ch;

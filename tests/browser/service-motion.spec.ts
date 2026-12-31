@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
 import { priceLabel, pricingGroups, startingLabel } from '../../src/content/pricing';
 import { brandingService, services } from '../../src/content/services';
-import { booking, company, home } from '../../src/content/site';
+import { booking, company } from '../../src/content/site';
 import { serviceMotion } from '../../src/content/service-motion';
 import { featuredWork as work } from '../../src/content/work';
 
@@ -89,7 +89,7 @@ test('branding copy, project evidence and metadata are in the initial HTML', asy
 
   const links = main.filter(({ tagName }) => tagName === 'a');
   expect(
-    links.filter((a) => text(a).trim() === home.contactLabel).map((a) => attr(a, 'href')),
+    links.filter((a) => text(a).trim() === booking.label).map((a) => attr(a, 'href')),
   ).toEqual([booking.route, booking.route]);
   const project = main.find((node) => attr(node, 'aria-labelledby') === 'branding-project-title')!;
   const assets = [...elements(project)].filter(({ tagName }) => tagName === 'figure');
@@ -195,7 +195,7 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     await expect(page).toHaveURL('/blog/logo-file-formats-explained/');
 
     await page.goto(brandingService.route);
-    await page.getByRole('link', { name: home.contactLabel }).first().press('Enter');
+    await page.getByRole('link', { name: booking.label }).first().press('Enter');
     await expect(page).toHaveURL(booking.route);
   });
 }

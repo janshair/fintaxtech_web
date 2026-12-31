@@ -13,7 +13,7 @@ export const websiteEstimateCopy = {
   privacyLink: 'Read our privacy policy',
   begin: 'Prepare my website estimate',
   noScript: 'Enable JavaScript to use this calculator, or contact FinTaxTech.',
-  contactLink: 'Discuss your project',
+  contactLink: 'Send us a message instead',
   quotationReview: 'Requires quotation review',
   keyCapabilityIds: [
     'placeholder_responsive',

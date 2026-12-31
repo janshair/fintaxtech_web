@@ -1,5 +1,6 @@
 ---
 import { ui } from '../content/site';
+import ContactOptions from './ContactOptions.astro';
 interface Props {
   title?: string;
   description?: string;
@@ -31,6 +32,13 @@ const {
         )
       }
     </div>
+    {
+      inline && (
+        <div class="final-cta-options">
+          <ContactOptions />
+        </div>
+      )
+    }
   </div>
 </section>
 
@@ -70,7 +78,10 @@ const {
       grid-column: 1;
     }
     .final-cta-inline .final-cta-actions {
-      grid-area: 1 / 2 / span 2;
+      grid-area: 1 / 2 / span 3;
+    }
+    .final-cta-options {
+      grid-column: 1;
     }
   }
 </style>

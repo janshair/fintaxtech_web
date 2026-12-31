@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
-import { services } from '../../src/content/services';
-import { booking, home, ui } from '../../src/content/site';
+import { quoteLinks, services } from '../../src/content/services';
+import { booking, company, ui } from '../../src/content/site';
 
 test('every service offer a consultation and a written enquiry in the static HTML', async ({
   request,
@@ -10,8 +10,19 @@ test('every service offer a consultation and a written enquiry in the static HTM
     expect(response.ok()).toBe(true);
     const html = await response.text();
     expect(html).toContain('Book a 30-minute Google Meet consultation.');
-    expect(html).toContain(`href="/enquiry/?service=${id}"`);
-    expect(html).toMatch(/<a\b[^>]*\bhref="\/book\/"[^>]*>\s*Discuss Your Requirements\s*<\/a>/);
+    const links = [...html.matchAll(/<a\b[^>]*\bhref="([^"]*)"[^>]*>\s*([^<]*?)\s*<\/a>/g)].map(
+      ([, href, label]) => [label, href],
+    );
+    // Each pair is at the top of the page and again at the end.
+    for (const { href, label } of [{ href: booking.route, label: booking.label }, quoteLinks[id]])
+      expect(links.filter((link) => link[0] === label && link[1] === href)).toHaveLength(2);
+    expect(html).toContain(company.response);
+    for (const href of [
+      '/contact/',
+      `https://wa.me/${company.whatsapp}`,
+      `tel:+${company.whatsapp}`,
+    ])
+      expect(links.map((link) => link[1])).toContain(href);
   }
 });
 
@@ -24,8 +35,8 @@ for (const { id, name } of services) {
     await page.goto(`/services/${id}/`);
 
     const section = page.locator('main .final-cta');
-    const book = section.getByRole('link', { name: home.contactLabel });
-    const enquiry = section.getByRole('link', { name: /Prepare (?:a|an) .* enquiry/ });
+    const book = section.getByRole('link', { name: booking.label });
+    const enquiry = section.getByRole('link', { name: quoteLinks[id].label });
     await book.focus();
     await expect(book).toBeFocused();
     // Safari only moves focus to links with Option+Tab by default.

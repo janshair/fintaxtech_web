@@ -4,6 +4,7 @@ import { seoCopy, seoPages, appPolicyPaths } from '../content/seo';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import FinalCTA from '../components/FinalCTA.astro';
 import ContactForm from '../components/ContactForm.astro';
+import ContactOptions from '../components/ContactOptions.astro';
 import { pages } from '../content/pages';
 import PricingPackages from '../components/PricingPackages.astro';
 import PricingHeroVisual from '../components/PricingHeroVisual.astro';
@@ -29,6 +30,16 @@ const jobs = Astro.params.slug === 'contact' ? await getActiveJobs() : [];
       <div>
         <p class="eyebrow">{company.name}</p><h1>{page.title}</h1><p class="lead">{page.intro}</p>
         {Astro.params.slug === 'about' && <p>{company.scope}</p>}
+        {
+          Astro.params.slug === 'contact' && (
+            <>
+              <p>
+                {company.response} Our hours are {company.hours.split('.')[0]}.
+              </p>
+              <ContactOptions onContactPage />
+            </>
+          )
+        }
       </div>{isPricing && <PricingHeroVisual />}
     </header>{isPricing && <PricingPackages />}{
       /* The form comes before the details, so phone visitors reach it first. */
@@ -48,15 +59,6 @@ const jobs = Astro.params.slug === 'contact' ? await getActiveJobs() : [];
       Astro.params.slug === 'pricing' && (
         <p>
           {pricingCopy.promoLead} <a href="/promo/">{promoCopy.linkLabel}</a>
-        </p>
-      )
-    }
-    {
-      Astro.params.slug === 'contact' && (
-        <p>
-          <a href={`mailto:${company.email}`}>{ui.email}</a>
-          {' · '}
-          <a href={`https://wa.me/${company.whatsapp}`}>{ui.whatsapp}</a>
         </p>
       )
     }

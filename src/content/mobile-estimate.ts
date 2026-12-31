@@ -13,7 +13,7 @@ export const mobileEstimateCopy = {
   privacyLink: 'Read our privacy policy',
   begin: 'Prepare my mobile app estimate',
   noScript: 'Enable JavaScript to prepare an estimate, or contact FinTaxTech to discuss your app.',
-  contact: 'Discuss your project',
+  contact: 'Send us a message instead',
   back: 'Back',
   next: 'Continue',
   edit: 'Edit',

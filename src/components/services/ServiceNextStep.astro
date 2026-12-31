@@ -1,6 +1,7 @@
 ---
 import FinalCTA from '../FinalCTA.astro';
-import { booking, home } from '../../content/site';
+import { quoteLinks } from '../../content/services';
+import { booking } from '../../content/site';
 import type { ServiceId } from '../../lib/types';
 
 interface Props {
@@ -12,36 +13,31 @@ const nextSteps = {
     title: 'Plan your new website or complete rebuild',
     preparation:
       'Tell us what visitors should be able to do, such as check coverage, send an enquiry or book. If you’re rebuilding, bring the current website address and any pages you want to keep.',
-    enquiry: 'Prepare a website enquiry',
   },
   'mobile-apps': {
     title: 'Decide what your app should do first',
     preparation:
       'Bring one task your users need to complete, the devices they use and any tools the app needs to connect to. We can talk through what belongs in the first release.',
-    enquiry: 'Prepare a mobile app enquiry',
   },
   'ai-automation': {
     title: 'Choose a task worth automating',
     preparation:
       'Describe one task your team repeats, the tools it uses, and where someone should check the result. A short description is enough to start.',
-    enquiry: 'Prepare a software automation enquiry',
   },
   branding: {
     title: 'Decide where your brand needs to work',
     preparation:
       'Tell us who you want to reach and where customers will see your brand, such as your website, social profiles or stationery. Bring any existing logo or guidelines you’d like us to review.',
-    enquiry: 'Prepare a branding enquiry',
   },
   seo: {
     title: 'Find out what is holding your website back',
     preparation:
       'Bring your website address, the services you most want to be found for and the areas you serve. Search Console access helps, but you don’t need it to start.',
-    enquiry: 'Prepare an SEO enquiry',
   },
-} satisfies Record<ServiceId, { title: string; preparation: string; enquiry: string }>;
+} satisfies Record<ServiceId, { title: string; preparation: string }>;
 
 const { service } = Astro.props;
-const { title, preparation, enquiry } = nextSteps[service];
+const { title, preparation } = nextSteps[service];
 ---
 
 <FinalCTA
@@ -49,6 +45,6 @@ const { title, preparation, enquiry } = nextSteps[service];
   title={title}
   description={`Book a 30-minute Google Meet consultation. ${preparation}`}
   href={booking.route}
-  label={home.contactLabel}
-  secondary={{ href: `/enquiry/?service=${service}`, label: enquiry }}
+  label={booking.label}
+  secondary={quoteLinks[service]}
 />

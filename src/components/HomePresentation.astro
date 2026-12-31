@@ -3,7 +3,7 @@ import '../styles/home-motion.css';
 import HomeServices from './HomeServices.astro';
 import FinalCTA from './FinalCTA.astro';
 import LatestArticles from './blog/LatestArticles.astro';
-import { booking, company, home as c, homepageFaqs } from '../content/site';
+import { booking, company, home as c, homepageFaqs, ui } from '../content/site';
 import HomeCaseStudies from './HomeCaseStudies.astro';
 import HomeAnswersVisual from './HomeAnswersVisual.astro';
 import HomeHeadline from './HomeHeadline.astro';
@@ -28,7 +28,7 @@ const { headline, serviceArea = c.serviceArea } = Astro.props;
     <p class="muted hero-supporting">{c.supportingIntro}</p>
     <p class="muted hero-location">{serviceArea}</p>
     <div class="actions">
-      <a class="button primary" href={booking.route}>{c.contactLabel}</a>
+      <a class="button primary" href={booking.route}>{booking.label}</a>
     </div>
   </div>
   <div class="hero-art">
@@ -60,7 +60,8 @@ const { headline, serviceArea = c.serviceArea } = Astro.props;
 <FinalCTA
   inline
   href={booking.route}
-  label={c.contactLabel}
+  label={booking.label}
+  secondary={{ href: '/start/', label: ui.start }}
   description="Book a consultation to talk through the problem you want to solve and what your team uses today."
 />
 

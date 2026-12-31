@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { booking } from '../../src/content/site';
 import AxeBuilder from '@axe-core/playwright';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
 
@@ -90,7 +91,7 @@ test('services overview publishes the ordered offerings, evidence and metadata i
     (node) => node.tagName === 'a' && attr(node, 'class')?.split(' ').includes('primary'),
   );
   expect(primary.map((link) => [text(link), attr(link, 'href')])).toEqual([
-    ['Discuss Your Requirements', '/book/'],
+    [booking.label, '/book/'],
   ]);
   expect(links(content)).toContain('/contact/');
 
@@ -171,7 +172,7 @@ for (const width of [320, 768, 1440]) {
     await expect(page).toHaveURL('/contact/');
 
     await page.goto(overview);
-    await main.getByRole('link', { name: 'Discuss Your Requirements' }).press('Enter');
+    await main.getByRole('link', { name: booking.label }).press('Enter');
     await expect(page).toHaveURL('/book/');
   });
 }

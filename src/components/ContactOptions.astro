@@ -1,0 +1,43 @@
+---
+// The direct ways to reach a person. Analytics counts the phone, email and WhatsApp links by address.
+import { company, ui } from '../content/site';
+
+interface Props {
+  /** On the contact page the form is already there, so email takes its place. */
+  onContactPage?: boolean;
+}
+const { onContactPage = false } = Astro.props;
+const first = onContactPage
+  ? { href: `mailto:${company.email}`, label: ui.email }
+  : { href: '/contact/', label: 'Send a message' };
+---
+
+<div class="contact-options">
+  <span>Prefer to {onContactPage ? 'email or call' : 'write or call'}?</span>
+  <a href={first.href}>{first.label}</a>
+  <a href={`https://wa.me/${company.whatsapp}`}>WhatsApp</a>
+  <a href={`tel:+${company.whatsapp}`}>{company.phone}</a>
+</div>
+
+<style>
+  .contact-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+    align-items: center;
+    font-size: var(--small);
+  }
+  .contact-options span {
+    flex-basis: 100%;
+  }
+  .contact-options a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+  @media (--tablet) {
+    .contact-options span {
+      flex-basis: auto;
+    }
+  }
+</style>

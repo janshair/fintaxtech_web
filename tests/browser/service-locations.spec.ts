@@ -9,7 +9,7 @@ import {
   serviceLocationPages,
   servicePages,
 } from '../../src/content/service-locations';
-import { company } from '../../src/content/site';
+import { booking, company } from '../../src/content/site';
 
 const representatives = [
   '/services/websites/dundee/',
@@ -104,8 +104,8 @@ test('canonical service variants share the parent content in the initial HTML', 
         .filter((node) => hasClass(node, 'primary'))
         .map((node) => [text(node), attr(node, 'href')]),
     ).toEqual([
-      ['Discuss Your Requirements', '/book/'],
-      ['Discuss Your Requirements', '/book/'],
+      [booking.label, '/book/'],
+      [booking.label, '/book/'],
     ]);
     expect(links.some((node) => attr(node, 'href') === service.route)).toBe(true);
     expect(links.some((node) => attr(node, 'href') === '/contact/')).toBe(true);
@@ -288,7 +288,7 @@ for (const width of [320, 768, 1440]) {
         await expect(tabs.nth(1)).toBeFocused();
         await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
       }
-      await page.getByRole('link', { name: 'Discuss Your Requirements' }).first().press('Enter');
+      await page.getByRole('link', { name: booking.label }).first().press('Enter');
       await expect(page).toHaveURL('/book/');
     }
   });

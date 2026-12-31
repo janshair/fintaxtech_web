@@ -1,11 +1,17 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import FinalCTA from '../../components/FinalCTA.astro';
+import ServiceActions from '../../components/services/ServiceActions.astro';
 import ServiceFacts from '../../components/services/ServiceFacts.astro';
 import { priceLabel, pricingGroups } from '../../content/pricing';
 import { safos } from '../../content/safos';
-import { automationService, customSoftwareService, websiteService } from '../../content/services';
-import { booking, home } from '../../content/site';
+import {
+  automationService,
+  customSoftwareService,
+  quoteLinks,
+  websiteService,
+} from '../../content/services';
+import { booking } from '../../content/site';
 import { featuredWork } from '../../content/work';
 
 // Custom software has no set price. The catalogue lists it as quoted after review.
@@ -90,10 +96,7 @@ const questions = [
     <div>
       <h1>{customSoftwareService.heading}</h1>
       <p class="lead">{customSoftwareService.intro}</p>
-      <div class="actions service-hero-actions">
-        <a class="button primary" href={booking.route}>{home.contactLabel}</a>
-        <a class="text-link contact-link" href="/contact/">Contact us</a>
-      </div>
+      <ServiceActions service="custom-software" />
       <p class="muted service-region">
         Based in Dundee, Scotland. We work remotely with businesses across the UK and worldwide.
       </p>
@@ -204,7 +207,8 @@ const questions = [
     title="Start with one task"
     description="Book a 30-minute Google Meet consultation and describe the job you want the software to take on."
     href={booking.route}
-    label={home.contactLabel}
+    label={booking.label}
+    secondary={quoteLinks['custom-software']}
   />
 </SiteLayout>
 
@@ -217,14 +221,6 @@ const questions = [
   }
   .software-hero .lead {
     margin-block: var(--space-4);
-  }
-  .service-hero-actions {
-    margin-block: var(--space-5) var(--space-4);
-  }
-  .contact-link {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 44px;
   }
   .service-region {
     margin-block-end: var(--space-6);

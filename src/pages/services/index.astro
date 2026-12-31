@@ -16,7 +16,7 @@ import {
   fintechSoftware,
 } from '../../content/services';
 import { localServiceLinks } from '../../content/service-locations';
-import { booking, home, ui } from '../../content/site';
+import { booking, ui } from '../../content/site';
 import { featuredWork as work } from '../../content/work';
 
 interface Link {
@@ -189,7 +189,7 @@ const offerings: Offering[] = [
       helps businesses develop practical digital solutions tailored to their requirements.
     </p>
     <div class="actions">
-      <a class="button primary" href={booking.route}>{home.contactLabel}</a>
+      <a class="button primary" href={booking.route}>{booking.label}</a>
       <a class="text-link contact-link" href="/contact/">Contact us</a>
     </div>
   </header>
