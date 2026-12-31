@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createLocation, homeCountry, locationAliases, locations } from '../src/content/locations';
+import { pricedServices } from '../src/content/priced-services';
 import {
   createServiceLocationPage,
   serviceLocationAliases,
@@ -132,9 +133,7 @@ describe('service location pages', () => {
     expect(ireland).toHaveLength(serviceIds.length);
     for (const { service, evidence } of ireland) {
       const answer = evidence!.questions!.find(({ question }) => question.includes('currency'))!;
-      expect(answer.answer.includes('shown in pounds')).toBe(
-        ['websites', 'mobile-apps', 'seo'].includes(service),
-      );
+      expect(answer.answer.includes('shown in pounds')).toBe(pricedServices.includes(service));
     }
   });
 

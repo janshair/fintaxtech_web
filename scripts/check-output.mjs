@@ -1,6 +1,7 @@
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
+import { pricedServices } from '../src/content/priced-services.ts';
 import { money, pricingGroups } from '../src/content/pricing.ts';
 async function files(dir) {
   return (
@@ -56,12 +57,15 @@ const pricesFor = (groups) =>
     .flatMap(({ price }) => (price === undefined ? [] : [money(price)]));
 // Package prices are public on these pages only, and must match the catalogue exactly.
 const allPrices = pricesFor(pricingGroups);
-const seoPrices = pricesFor(pricingGroups.filter(({ id }) => id === 'seo'));
+const servicePrices = pricedServices.map((service) => {
+  const group = pricingGroups.find(({ id }) => id === service);
+  return { folder: `dist${group.service}`, prices: pricesFor([group]) };
+});
 const publicPrices = (file, html) => {
   if (file === 'dist/pricing/index.html') return allPrices;
-  // The SEO service page and its location variants, but not the location alias redirects.
-  if (file.startsWith('dist/services/seo/') && !html.includes('id="location-alias-redirect"'))
-    return seoPrices;
+  // Priced service pages and their location variants, but not the location alias redirects.
+  if (!html.includes('id="location-alias-redirect"'))
+    return servicePrices.find(({ folder }) => file.startsWith(folder))?.prices;
 };
 const broken = [];
 for (const file of all.filter((f) => f.endsWith('.html'))) {

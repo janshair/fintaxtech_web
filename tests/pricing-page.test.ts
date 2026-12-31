@@ -1,4 +1,6 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { pricedServices } from '../src/content/priced-services';
 import {
   pricingCopy,
   pricingFaqs,
@@ -63,6 +65,15 @@ describe('pricing page packages', () => {
       expect(includes.some((item) => item.startsWith('Typical delivery'))).toBe(!!delivery);
     // App schedules are only confirmed after a review, so none may be shown.
     expect(group('mobile-apps').packages.some((pkg) => pkg.delivery)).toBe(false);
+  });
+
+  it('lists every service page that shows prices, so the build check allows them', () => {
+    const folder = new URL('../src/components/services/', import.meta.url);
+    const shown = readdirSync(folder)
+      .map((name) => readFileSync(new URL(name, folder), 'utf8'))
+      .filter((source) => source.includes('../../content/pricing'))
+      .map((source) => source.match(/pricingGroups\.find\(\(\{ id \}\) => id === '([^']+)'/)?.[1]);
+    expect(shown.sort()).toEqual([...pricedServices].sort());
   });
 
   it('starts each service at its cheapest priced package', () => {
