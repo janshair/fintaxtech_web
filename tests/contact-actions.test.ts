@@ -4,6 +4,7 @@ import { contactServices, quoteForms } from '../src/content/contact-services';
 import { pricingGroups } from '../src/content/pricing';
 import { quoteLinks, services } from '../src/content/services';
 import { booking, ui } from '../src/content/site';
+import { motionGallery, threeDGallery } from '../src/content/templates';
 import { enquiryDestination } from '../src/lib/measured-page';
 
 const source = (path: string) => readFileSync(new URL(`../src/${path}`, import.meta.url), 'utf8');
@@ -38,7 +39,8 @@ describe('contact buttons', () => {
 
   it('puts the quote form at the top of every service page, with the service already chosen', () => {
     const hero = source('components/services/ServiceHero.astro');
-    expect(hero).toContain('<ContactForm quoteFor={service} />');
+    expect(hero).toContain('<QuoteCard service={service} />');
+    expect(source('components/QuoteCard.astro')).toContain('<ContactForm quoteFor={service} ');
     const pages = {
       websites: 'WebsiteService',
       branding: 'BrandingService',
@@ -61,6 +63,24 @@ describe('contact buttons', () => {
     const forms = Object.values(quoteForms);
     for (const field of ['title', 'example'] as const)
       expect(new Set(forms.map((form) => form[field])).size).toBe(forms.length);
+  });
+
+  it('puts the website quote form at the top of the 3D and motion template pages', () => {
+    const head = source('components/templates/GalleryHead.astro');
+    expect(head).toMatch(/<QuoteCard\s+service="websites"/);
+    for (const [folder, gallery] of [
+      ['3d', threeDGallery],
+      ['motion', motionGallery],
+    ] as const) {
+      const page = source(`pages/templates/website/${folder}/index.astro`);
+      expect(page.match(/<GalleryHead gallery=\{c\} \/>/g), folder).toHaveLength(1);
+      // Where "See the templates" goes on a phone.
+      expect(page).toContain('id="templates"');
+      // This form sends, so the note must be about the forms inside the demos.
+      expect(gallery.note).toContain('sample forms inside them do not');
+      expect(gallery.quotePrompt).toContain('which template');
+    }
+    expect(threeDGallery.quoteExample).not.toBe(motionGallery.quoteExample);
   });
 
   it('labels the price calculators as estimates, because they send nothing', () => {

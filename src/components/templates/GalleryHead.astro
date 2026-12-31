@@ -1,0 +1,47 @@
+---
+import QuoteCard from '../QuoteCard.astro';
+import { booking } from '../../content/site';
+import type { motionGallery } from '../../content/templates';
+
+interface Props {
+  gallery: Pick<
+    typeof motionGallery,
+    'title' | 'intro' | 'note' | 'bookingLabel' | 'quotePrompt' | 'quoteExample'
+  >;
+}
+const { gallery } = Astro.props;
+---
+
+<header class="gallery-head">
+  <div>
+    <h1>{gallery.title}</h1>
+    <p class="lead">{gallery.intro}</p>
+    <p class="muted">{gallery.note}</p>
+    <div class="actions">
+      <a class="button primary" href={booking.route}>{gallery.bookingLabel}</a>
+      <a class="button to-templates" href="#templates">See the templates</a>
+    </div>
+  </div>
+  <div class="gallery-quote">
+    <QuoteCard service="websites" prompt={gallery.quotePrompt} example={gallery.quoteExample} />
+  </div>
+</header>
+
+<style>
+  .gallery-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6) clamp(var(--space-5), 4vw, var(--space-8));
+    padding-block: var(--space-6) var(--space-8);
+  }
+  @media (--tablet) {
+    .gallery-head {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      align-items: start;
+    }
+    /* Only needed where the form comes between the introduction and the templates. */
+    .to-templates {
+      display: none;
+    }
+  }
+</style>

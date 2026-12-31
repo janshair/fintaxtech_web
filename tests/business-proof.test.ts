@@ -55,10 +55,14 @@ describe('kinds of work', () => {
   });
 
   it('says the businesses are invented before the first template', () => {
+    const head = source('components/templates/GalleryHead.astro');
+    expect(head).toContain('{gallery.note}');
     for (const kind of ['3d', 'motion', 'landing', 'placeholder']) {
       const page = source(`pages/templates/website/${kind}/index.astro`);
-      expect(page.indexOf('{c.note}'), kind).toBeGreaterThan(-1);
-      expect(page.indexOf('{c.note}'), kind).toBeLessThan(page.indexOf('<TemplateCard'));
+      // The 3D and motion pages share a top section, which shows the note.
+      const note = page.search(/\{c\.note\}|<GalleryHead gallery=\{c\} \/>/);
+      expect(note, kind).toBeGreaterThan(-1);
+      expect(note, kind).toBeLessThan(page.indexOf('<TemplateCard'));
     }
   });
 

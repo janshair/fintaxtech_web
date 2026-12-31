@@ -40,7 +40,9 @@ export const motionGallery = {
   bookingLabel: booking.label,
   previewLabel: 'Preview template',
   backLabel: 'Browse motion templates',
-  note: 'These demos feature fictional businesses. Sample forms do not send enquiries or make bookings.',
+  note: 'These demos feature fictional businesses. The sample forms inside them do not send enquiries or make bookings.',
+  quotePrompt: 'Tell us which template you like and what you need.',
+  quoteExample: 'For example, the barbershop template with my own prices',
   contactLabel: 'Discuss your website',
 };
 
@@ -483,6 +485,7 @@ export const threeDGallery = {
   description:
     `Explore interactive 3D website templates for businesses. Try ${threeDTemplates.length} live demos, personalise them with your business name and discuss a custom website.`,
   bookingLabel: booking.label,
+  quoteExample: 'For example, the dog groomer template for my salon',
   questionsTitle: 'Planning a 3D website for your business',
   costGuide: {
     href: '/blog/how-much-does-a-3d-website-cost/',
@@ -525,7 +528,7 @@ export const threeDGallery = {
     },
   ],
   backLabel: 'Browse 3D templates',
-  note: 'These demos feature fictional businesses. Sample forms do not place orders, make bookings or take payments.',
+  note: 'These demos feature fictional businesses. The sample forms inside them do not place orders, make bookings or take payments.',
 };
 export const allTemplates = [...motionTemplates, ...threeDTemplates];
 

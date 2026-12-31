@@ -1,0 +1,36 @@
+---
+import ContactForm from './ContactForm.astro';
+import { quoteForms } from '../content/contact-services';
+import { company } from '../content/site';
+
+interface Props {
+  service: keyof typeof quoteForms;
+  prompt?: string;
+  /** Replaces the service's own example of what to write. */
+  example?: string;
+}
+const { service, prompt = 'Tell us what you need.', example } = Astro.props;
+---
+
+<section class="quote-card" aria-labelledby="quote-card-title">
+  <h2 id="quote-card-title">{quoteForms[service].title}</h2>
+  <p class="muted">{prompt} {company.response}</p>
+  <ContactForm quoteFor={service} example={example} />
+</section>
+
+<style>
+  .quote-card {
+    padding: clamp(var(--space-4), 2.5vw, var(--space-6));
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--surface);
+  }
+  h2 {
+    margin-block: 0 var(--space-2);
+    font-size: 1.5rem;
+  }
+  .quote-card > p {
+    margin-block: 0 var(--space-4);
+    font-size: var(--small);
+  }
+</style>

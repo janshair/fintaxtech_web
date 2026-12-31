@@ -1,9 +1,8 @@
 ---
-import ContactForm from '../ContactForm.astro';
+import QuoteCard from '../QuoteCard.astro';
 import ServiceActions from './ServiceActions.astro';
 import ServiceFacts from './ServiceFacts.astro';
-import { quoteForms } from '../../content/contact-services';
-import { company } from '../../content/site';
+import type { quoteForms } from '../../content/contact-services';
 import type { ComponentProps } from 'astro/types';
 
 interface Props {
@@ -26,11 +25,9 @@ const { service, heading, tagline, intro, facts, region, areaLinks = [] } = Astr
     <p class="lead">{intro}</p>
     <ServiceActions />
   </div>
-  <section class="hero-quote" aria-labelledby="service-quote-title">
-    <h2 id="service-quote-title">{quoteForms[service].title}</h2>
-    <p class="muted">Tell us what you need. {company.response}</p>
-    <ContactForm quoteFor={service} />
-  </section>
+  <div class="hero-quote">
+    <QuoteCard service={service} />
+  </div>
   <ServiceFacts stacked facts={facts} />
   <div>
     <p class="muted service-region">{region}</p>
@@ -55,21 +52,6 @@ const { service, heading, tagline, intro, facts, region, areaLinks = [] } = Astr
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-5) clamp(var(--space-5), 4vw, var(--space-8));
     padding-block: var(--space-6) clamp(var(--space-6), 5vw, var(--space-9));
-  }
-  .hero-quote {
-    min-width: 0;
-    padding: clamp(var(--space-4), 2.5vw, var(--space-6));
-    border: 1px solid var(--border);
-    border-radius: 0.75rem;
-    background: var(--surface);
-  }
-  .hero-quote h2 {
-    margin-block: 0 var(--space-2);
-    font-size: 1.5rem;
-  }
-  .hero-quote > p {
-    margin-block: 0 var(--space-4);
-    font-size: var(--small);
   }
   .service-hero h1 {
     max-width: 19ch;

@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../../../../layouts/SiteLayout.astro';
 import { motionFaqs, motionSteps, motionTrades } from '../../../../content/motion-catalogue';
+import GalleryHead from '../../../../components/templates/GalleryHead.astro';
 import TemplateCard from '../../../../components/templates/TemplateCard.astro';
 import { motionGallery as c, motionTemplates, threeDGallery } from '../../../../content/templates';
 import { motionIndustryPages } from '../../../../content/motion-industries';
@@ -10,15 +11,8 @@ import { booking, ui } from '../../../../content/site';
 
 <SiteLayout title={c.title} description={c.description}>
   <div class="container">
-    <header class="page-head">
-      <h1>{c.title}</h1>
-      <p class="lead">{c.intro}</p>
-      <p class="muted">{c.note}</p>
-      <div class="actions">
-        <a class="button primary" href={booking.route}>{c.bookingLabel}</a>
-      </div>
-    </header>
-    <ul class="template-grid" role="list">
+    <GalleryHead gallery={c} />
+    <ul class="template-grid" id="templates" role="list">
       {
         motionTemplates.map((template) => (
           <li>
