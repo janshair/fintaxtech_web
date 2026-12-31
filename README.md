@@ -643,10 +643,10 @@ GitHub Pages and the script are deployed separately. `https://…/exec?view=vers
 | `576562d`: `status=complete`, no `answers`                  | Refused, with a visible message | Saved                           | Saved     |
 | Current: `form` and `answers`                               | Refused, with a visible message | Refused, with a visible message | Saved     |
 
-Only version 3 and later show a version; earlier ones answer with a line of text. The contact form and bookings use the same request in every version.
+Version 4 accepts everything version 3 does, plus an optional campaign, and adds a row to a `Leads` tab. It is not deployed yet: see [Leads](docs/google-ads-ga4-setup.md#leads-campaigns-qualified-leads-and-sales). Only version 3 and later show a version; earlier ones answer with a line of text. The contact form and bookings use the same request in every version.
 
 1. Deploy the script first. In Apps Script, replace `Code.gs`, then use **Deploy → Manage deployments**, edit the existing deployment, choose **New version** and **Deploy**. Leave `appsscript.json`, the Script Properties, the sheet and the trigger alone.
-2. Open the address with `?view=version` and check that it shows `{"version":3}`.
+2. Open the address with `?view=version` and check that it shows the `VERSION` in `Code.gs`.
 3. Publish the website. There is no gap: version 3 accepts the previous page too, so open tabs keep working.
 4. Submit one real enquiry on the live site. Check the row, the email and that Submit Enquiry disappears on the review page. Send a contact message too, then delete both rows.
 5. Once the website has been live for a week, delete `MINIMUM_ANSWERS`, `labelledAnswers_()` and the code that calls it from `Code.gs`, with its test, and deploy again. Until then a hand-made request can still use the weaker check for `576562d`.

@@ -158,12 +158,13 @@ describe('campaign details', () => {
   it('keeps only approved parameters with safe values', () => {
     expect(
       readCampaign(
-        `?utm_source=google&utm_medium=cpc&utm_campaign=21034567890&utm_term=web+design+dundee&gclid=${clicked}&email=a@b.co&name=Private&ref=L-1`,
+        `?utm_source=google&utm_medium=cpc&utm_campaign=dundee&utm_id=21034567890&utm_term=web+design+dundee&gclid=${clicked}&email=a@b.co&name=Private&ref=L-1`,
       ),
     ).toEqual({
       utm_source: 'google',
       utm_medium: 'cpc',
-      utm_campaign: '21034567890',
+      utm_campaign: 'dundee',
+      utm_id: '21034567890',
       utm_term: 'web design dundee',
       gclid: clicked,
     });

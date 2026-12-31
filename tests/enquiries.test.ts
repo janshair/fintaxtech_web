@@ -43,6 +43,27 @@ const headers = [
   'Appointment (UK time)',
   'Notification',
 ];
+const leadHeaders = [
+  'Reference',
+  'Received (UTC)',
+  'Type',
+  'Service',
+  'Landing page',
+  'Source',
+  'Medium',
+  'Campaign',
+  'Campaign ID',
+  'Click ID type',
+  'Click ID',
+  'Ad consent',
+  'Lead status',
+  'Qualified date',
+  'Proposal sent date',
+  'Won date',
+  'Lost date',
+  'Lost reason',
+  'Project value (GBP before VAT)',
+];
 const message: ContactEnquiry = {
   type: 'contact',
   name: 'Test Visitor',
@@ -71,6 +92,9 @@ function labelled({ form: _form, answers: _answers, ...request }: ProjectEnquiry
 
 function fakeAppsScript() {
   const rows: string[][] = [headers.slice()];
+  const tabs = [{ properties: { sheetId: 7, title: 'Fintaxtech Enquiries' } }];
+  const leads: string[][] = [leadHeaders.slice()];
+  const appendLead = vi.fn((record: { values: string[][] }) => void leads.push(...record.values));
   const events: Record<string, any>[] = [];
   const access = { role: 'writer' };
   let locked = false;
@@ -97,9 +121,7 @@ function fakeAppsScript() {
     return saved;
   });
   const batchUpdate = vi.fn();
-  const append = vi.fn((record, _id, _range, options) => {
-    expect(locked).toBe(true);
-    expect(options).toEqual({ valueInputOption: 'RAW', insertDataOption: 'OVERWRITE' });
+  const append = vi.fn((record, _id, _range, _options) => {
     rows.push(...record.values);
     const range = `'Fintaxtech Enquiries'!A${rows.length}:K${rows.length}`;
     return { updates: { updatedRows: 1, updatedRange: range } };
@@ -113,7 +135,7 @@ function fakeAppsScript() {
   };
   const script = runInNewContext(
     readFileSync('scripts/google-apps-script/enquiries/Code.gs', 'utf8') +
-      '\n({ doGet, doPost, syncBookings, setup, FORMS, PROMO_REQUIRED, validPhone_, contactableEmail_, meaningful_ });',
+      '\n({ doGet, doPost, syncBookings, setup, setupLeads, FORMS, PROMO_REQUIRED, validPhone_, contactableEmail_, meaningful_ });',
     {
       Date: class extends Date {
         constructor(value: string | number = now) {
@@ -152,13 +174,26 @@ function fakeAppsScript() {
       Calendar: { Events: { list: listEvents, insert: insertEvent } },
       Sheets: {
         Spreadsheets: {
-          get: () => ({
-            sheets: [{ properties: { sheetId: 7, title: 'Fintaxtech Enquiries' } }],
-          }),
+          get: () => ({ sheets: tabs }),
           batchUpdate,
           Values: {
-            get: () => ({ values: rows.map((row) => row.slice()) }),
-            append,
+            get: (_id: string, range: string) => ({
+              values: range.startsWith("'Leads'!")
+                ? leads.slice(0, 1)
+                : rows.map((row) => row.slice()),
+            }),
+            append: (
+              record: { values: string[][] },
+              id: string,
+              range: string,
+              options: object,
+            ) => {
+              expect(locked).toBe(true);
+              expect(options).toEqual({ valueInputOption: 'RAW', insertDataOption: 'OVERWRITE' });
+              return range === "'Leads'!A:S"
+                ? appendLead(record)
+                : append(record, id, range, options);
+            },
             update: (body: { values: string[][] }, _id: string, range: string) => {
               const cell = range.match(/!K(\d+)$/);
               if (cell) rows[Number(cell[1]) - 1][10] = body.values[0][0];
@@ -180,6 +215,9 @@ function fakeAppsScript() {
     );
   return {
     rows,
+    tabs,
+    leads,
+    appendLead,
     events,
     properties,
     sendEmail,
@@ -193,6 +231,7 @@ function fakeAppsScript() {
     script,
     sync: script.syncBookings as () => void,
     setup: script.setup as () => void,
+    setupLeads: script.setupLeads as () => void,
     advance(ms: number) {
       now += ms;
     },
@@ -568,7 +607,7 @@ describe('website enquiries', () => {
 
   it('shows the deployed version without reading or writing anything', () => {
     const gs = fakeAppsScript();
-    expect(JSON.parse(gs.script.doGet({ parameter: { view: 'version' } }))).toEqual({ version: 3 });
+    expect(JSON.parse(gs.script.doGet({ parameter: { view: 'version' } }))).toEqual({ version: 4 });
     expect(gs.listEvents).not.toHaveBeenCalled();
     expect(gs.append).not.toHaveBeenCalled();
   });
@@ -705,6 +744,182 @@ describe('website enquiries', () => {
   });
 });
 
+describe('leads tab', () => {
+  const clicked = 'EAIaIQobChMI_test-click';
+  const sent = {
+    ad_consent: 'granted',
+    landing: '/services/websites/',
+    utm_source: 'google',
+    utm_medium: 'cpc',
+    utm_campaign: 'dundee websites',
+    utm_id: '21034567890',
+    gclid: clicked,
+  };
+  const request = (attribution?: unknown) => {
+    const fields: Record<string, string> = {
+      ...message,
+      website: '',
+      submissionId: randomUUID(),
+    };
+    if (attribution !== undefined)
+      fields.attribution =
+        typeof attribution === 'string' ? attribution : JSON.stringify(attribution);
+    return fields;
+  };
+  const blank = Array(8).fill('');
+
+  it('adds one row for each kind of entry, with no personal details', async () => {
+    const gs = fakeAppsScript();
+    await sendEnquiry(message, randomUUID(), gs.fetcher);
+    await sendEnquiry(project, randomUUID(), gs.fetcher);
+    gs.events.push(booking('one'));
+    gs.sync();
+    gs.sync();
+    expect(gs.leads.slice(1)).toEqual(
+      gs.rows
+        .slice(1)
+        .map(([, reference, received, type, , , , service]) => [
+          reference,
+          received,
+          type,
+          service,
+          ...blank,
+          'New',
+        ]),
+    );
+    expect(gs.leads).toHaveLength(4);
+    for (const detail of [message.name, message.email, message.phone, 'Second line', 'guest@'])
+      expect(JSON.stringify(gs.leads)).not.toContain(detail);
+  });
+
+  it('records the campaign that the visitor allowed', () => {
+    const gs = fakeAppsScript();
+    expect(gs.post(request(sent))).toMatchObject({ saved: true });
+    expect(gs.leads[1].slice(4)).toEqual([
+      '/services/websites/',
+      'google',
+      'cpc',
+      'dundee websites',
+      '21034567890',
+      'gclid',
+      clicked,
+      'Granted',
+      'New',
+    ]);
+    // The enquiry itself is stored exactly as before.
+    expect(gs.rows[1]).toHaveLength(headers.length);
+    expect(JSON.stringify(gs.rows)).not.toContain(clicked);
+  });
+
+  it('names Google as the source of a click without labels', () => {
+    const gs = fakeAppsScript();
+    gs.post(request({ ad_consent: 'granted', landing: '/', wbraid: clicked }));
+    expect(gs.leads[1].slice(4, 12)).toEqual([
+      '/',
+      'google',
+      'cpc',
+      '',
+      '',
+      'wbraid',
+      clicked,
+      'Granted',
+    ]);
+  });
+
+  it('never refuses an enquiry because of its campaign details', () => {
+    const bad = [
+      '',
+      'not json',
+      'null',
+      '[]',
+      'x'.repeat(2001),
+      { ...sent, ad_consent: undefined },
+      { ad_consent: 'granted', landing: '/' },
+      {
+        ad_consent: 'granted',
+        landing: '/',
+        utm_source: 'private@example.com',
+        utm_campaign: '07700 900123',
+        utm_id: 5,
+        gclid: '=1+1',
+      },
+    ];
+    for (const value of bad) {
+      const gs = fakeAppsScript();
+      expect(gs.post(request(value)), String(value).slice(0, 40)).toMatchObject({ saved: true });
+      expect(gs.leads[1].slice(4, 12)).toEqual(blank);
+    }
+    const gs = fakeAppsScript();
+    gs.post(request({ ...sent, landing: 'https://example.com/', extra: 'Private' }));
+    expect(gs.leads[1][4]).toBe('');
+    expect(JSON.stringify(gs.leads)).not.toContain('Private');
+    // Any other extra field is still refused.
+    expect(gs.post({ ...request(sent), extra: 'x' })).toMatchObject({ saved: false });
+  });
+
+  it('ignores the campaign when it looks for a repeat', () => {
+    const gs = fakeAppsScript();
+    const first = request(sent);
+    const { reference } = gs.post(first);
+    expect(gs.post({ ...first, attribution: JSON.stringify({ ...sent, utm_id: '9' }) })).toEqual({
+      saved: true,
+      reference,
+    });
+    expect(gs.post(request())).toEqual({ saved: true, reference, repeated: true });
+    expect(gs.rows).toHaveLength(2);
+    expect(gs.leads).toHaveLength(2);
+  });
+
+  it('saves and emails the enquiry even when the Leads tab is missing, changed or failing', async () => {
+    for (const problem of ['missing', 'changed', 'failing']) {
+      const gs = fakeAppsScript();
+      if (problem === 'missing') gs.leads.length = 0;
+      if (problem === 'changed') gs.leads[0][4] = 'Notes';
+      if (problem === 'failing')
+        gs.appendLead.mockImplementationOnce(() => {
+          throw new Error('500');
+        });
+      expect(await sendEnquiry(message, randomUUID(), gs.fetcher)).toMatchObject({
+        status: 'saved',
+      });
+      expect(gs.rows[1][10], problem).toBe('SENT');
+      expect(gs.leads.length, problem).toBeLessThan(2);
+    }
+  });
+
+  it('allows extra columns after its own', () => {
+    const gs = fakeAppsScript();
+    gs.leads[0].push('Notes');
+    gs.post(request(sent));
+    expect(gs.leads).toHaveLength(2);
+  });
+
+  it('creates the tab once, in one request, without touching the enquiries', () => {
+    const gs = fakeAppsScript();
+    gs.setupLeads();
+    expect(gs.batchUpdate).toHaveBeenCalledOnce();
+    const { requests } = gs.batchUpdate.mock.calls[0][0];
+    const { sheetId } = requests[0].addSheet.properties;
+    expect(sheetId).not.toBe(7);
+    expect(requests[0].addSheet.properties).toMatchObject({ title: 'Leads' });
+    expect(
+      requests[1].updateCells.rows[0].values.map(
+        (cell: { userEnteredValue: { stringValue: string } }) => cell.userEnteredValue.stringValue,
+      ),
+    ).toEqual(leadHeaders);
+    // Every request is for the new tab only.
+    for (const { updateCells, setDataValidation, repeatCell } of requests.slice(1))
+      expect((updateCells?.start ?? setDataValidation?.range ?? repeatCell?.range).sheetId).toBe(
+        sheetId,
+      );
+    gs.tabs.push({ properties: { sheetId, title: 'Leads' } });
+    gs.setupLeads();
+    expect(gs.batchUpdate).toHaveBeenCalledOnce();
+    gs.leads[0][0] = 'Changed';
+    expect(() => gs.setupLeads()).toThrow('Leads tab headers');
+  });
+});
+
 describe('calendar bookings', () => {
   it('records each new booking once with UK time, contact details and one email', () => {
     const gs = fakeAppsScript();
@@ -834,6 +1049,32 @@ describe('website bookings', () => {
     expect(gs.sendEmail).toHaveBeenCalledOnce();
     expect(gs.sendEmail.mock.calls[0][0]).toMatchObject({ replyTo: meeting.email });
     expect(await getSlots(gs.fetcher)).not.toContain(meeting.start);
+  });
+
+  it('records the campaign that led to a booking', () => {
+    const gs = fakeAppsScript();
+    const attribution = JSON.stringify({
+      ad_consent: 'granted',
+      landing: '/book/',
+      utm_source: 'newsletter',
+    });
+    const request = { ...meeting, type: 'booking', service: 'Consultation', website: '' };
+    expect(gs.post({ ...request, submissionId: randomUUID(), attribution })).toMatchObject({
+      saved: true,
+    });
+    expect(gs.leads[1].slice(2)).toEqual([
+      'Booking',
+      'Consultation',
+      '/book/',
+      'newsletter',
+      '',
+      '',
+      '',
+      '',
+      '',
+      'Granted',
+      'New',
+    ]);
   });
 
   it('refuses a time that is taken, too soon or outside the hours', async () => {

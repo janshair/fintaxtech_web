@@ -273,9 +273,9 @@ describe('campaigns', () => {
   });
 });
 
-describe('attribution for a future enquiry script', () => {
+describe('attribution for version 4 of the enquiry script', () => {
   const env = { ...ga4, PUBLIC_ENQUIRY_ATTRIBUTION: 'script-v4' };
-  const search = `?gclid=${clicked}&utm_source=google&email=private@example.com`;
+  const search = `?gclid=${clicked}&utm_source=google&utm_id=21034567890&utm_term=web+design&utm_content=a&email=private@example.com`;
 
   it('saves an approved campaign with advertising consent and removes it on withdrawal', async () => {
     const page = await openPage({ env, search, canonical: '/services/websites/' });
@@ -285,8 +285,10 @@ describe('attribution for a future enquiry script', () => {
     expect(page.storage.has('ftt:attribution')).toBe(false);
     page.allow();
     expect(JSON.parse(enquiryAttribution().attribution!)).toEqual({
+      ad_consent: 'granted',
       landing: '/services/websites/',
       utm_source: 'google',
+      utm_id: '21034567890',
       gclid: clicked,
     });
     page.allow(true, false);

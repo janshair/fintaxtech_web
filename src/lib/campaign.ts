@@ -1,5 +1,12 @@
 // Campaign details that may be read from an address. Every other query parameter is ignored.
-const labels = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const;
+const labels = [
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_id',
+  'utm_content',
+  'utm_term',
+] as const;
 const clickIds = ['gclid', 'gbraid', 'wbraid'] as const;
 export type CampaignParameter = (typeof labels)[number] | (typeof clickIds)[number];
 export type Campaign = Partial<Record<CampaignParameter, string>>;

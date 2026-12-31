@@ -188,43 +188,53 @@ Enquiries, bookings and messages work the same with tracking on, off or blocked.
 
 ## Campaigns
 
-- **Auto-tagging is enough for Google Ads.** For other sources add `utm_source`, `utm_medium` and `utm_campaign`, in lower case. `utm_content` and `utm_term` also work.
+- **Auto-tagging is enough for Google Ads.** For other sources add `utm_source`, `utm_medium` and `utm_campaign`, in lower case. `utm_id`, `utm_content` and `utm_term` also work.
+- **To see the campaign's name in the register,** also set the campaign's *Final URL suffix* to `utm_source=google&utm_medium=cpc&utm_campaign=your-campaign-name&utm_id={campaignid}`. Google fills in the ID. Auto-tagging alone gives the register only a click ID.
 - **Use the page's exact address with its final slash**, such as `https://fintaxtech.co.uk/services/websites/`. Old addresses that redirect, such as `/contact.html`, lose the campaign. An old `/start/?service=…` link keeps it.
 - **Only those parameters and `gclid`, `gbraid` and `wbraid` are read.** Labels may have up to 100 letters, numbers, spaces and `_ - . | + : ~`. Anything like an email address or phone number is dropped. The site cannot recognise a person's name, so never put one in a campaign.
 - **GA4 and Google Ads keep the campaign from page to page** in their own cookies. The site adds nothing to its links and saves nothing itself.
 - **Click IDs are sent only with advertising consent.** With analytics alone, a visit from a Google ad is reported as `google / cpc` with no campaign name.
 - **Consent on the second page still counts.** If someone accepts there, the campaign is read from the address of the page they came from. If they accept later than that, the campaign is unknown and is not guessed.
 
-## Later: qualified leads and sales
+## Leads: campaigns, qualified leads and sales
 
-Each lead in the register has a reference. To learn which campaign produced a good customer, the register also needs the campaign. That is prepared but **switched off**, because the current enquiry script refuses any request with an extra field. Turning it on early would stop **every** enquiry, message and booking.
+Version 4 of the enquiry script adds one row for every new entry to a `Leads` tab. It is written and tested in the repository but **not deployed**, and the website's part is **switched off**. Version 3 refuses any request with an extra field, so turning it on early would stop **every** enquiry, message and booking.
 
-What exists now: [attribution.ts](../src/lib/attribution.ts). When switched on, and only with advertising consent, it saves the first page, the campaign labels and the click ID in the browser for 90 days. It deletes them when advertising consent is withdrawn. It adds one field, `attribution`, to a request. The value is JSON such as:
+| Columns | Filled in by |
+| --- | --- |
+| Reference, Received (UTC), Type, Service, Lead status (`New`) | The script, for every entry |
+| Landing page, Source, Medium, Campaign, Campaign ID, Click ID type, Click ID, Ad consent | The script, only when the visitor allowed advertising and came from a campaign |
+| Lead status, Qualified date, Proposal sent date, Won date, Lost date, Lost reason, Project value (GBP before VAT) | You |
+
+- **Statuses:** New, Contacted, Qualified, Proposal sent, Won, Lost, Not a lead, Duplicate.
+- **Qualified** means a real enquiry you can reply to, for a service you offer, with a budget at or above your starting price.
+- **No personal details:** find the person in `Fintaxtech Enquiries` by the reference. Do not type names or contact details here.
+- **The enquiry comes first.** It is saved and emailed before the lead. If the `Leads` tab is missing, its first 19 headings change or Google fails, only the lead row is missing. Add it by hand.
+- **Bad campaign details are left blank.** They never refuse an enquiry and are not used to find duplicates.
+- **The script only adds rows.** You can sort the tab, edit your columns and add more columns at the end.
+- **Retention:** clear the Click ID 90 days after the enquiry. When you delete an enquiry early at someone's request, delete its lead row too.
+
+On the website, [attribution.ts](../src/lib/attribution.ts) saves the first page, the campaign and the click ID in the browser for 90 days. It does so only with advertising consent, and deletes them when consent is withdrawn. It adds one field, `attribution`, to a request:
 
 ```json
-{ "landing": "/services/websites/", "utm_source": "google", "gclid": "…" }
+{ "ad_consent": "granted", "landing": "/services/websites/", "utm_source": "google", "gclid": "…" }
 ```
 
-### Proposed script change (version 4)
+### Switch it on
 
-Not written into `Code.gs` and not deployed.
+Each part needs the owner's approval. Keep this order.
 
-1. Add a new tab, `Attribution`, with the columns `Reference`, `Landing page`, `Source`, `Medium`, `Campaign`, `Content`, `Term`, `Click ID type` and `Click ID`. Add another, `Lead outcomes`, with `Reference`, `Qualified (UTC)`, `Customer (UTC)`, `Value (GBP)` and `Notes`. You fill in the second by hand. Leave `Fintaxtech Enquiries` exactly as it is.
-2. In `validate_`, allow `attribution` as an optional field for all three types. Limit it to 1,500 characters, parse it as JSON, keep only the keys shown above and check each value again. Ignore a bad value instead of refusing the enquiry.
-3. Do not compare `attribution` when looking for a repeated or conflicting enquiry. A retry can legitimately have a different value.
-4. Write the `Attribution` row after the enquiry row. If that fails, still answer `saved: true`.
-5. Set `VERSION` to 4 and add tests to `tests/enquiries.test.ts`.
+1. In Apps Script, replace `Code.gs`, choose `setupLeads` and select **Run**. It adds the `Leads` tab and changes no other tab.
+2. Deploy a new version of the **existing** deployment and check that `?view=version` shows `{"version":4}`. The website works as before, and new entries appear in `Leads` without a campaign.
+3. Update the privacy and cookie pages to say that the campaign and advert identifier are kept in the browser for 90 days and stored with the enquiry.
+4. Add `PUBLIC_ENQUIRY_ATTRIBUTION: script-v4` to the build in `deploy.yml` and deploy the website.
+5. Send one test enquiry from an address with a campaign, check both tabs, then delete the rows.
 
-Then, in this order:
-
-1. Deploy the script and check that `?view=version` shows `{"version":4}`.
-2. Update the privacy and cookie pages to say that the campaign and advert identifier are kept in the browser and with the enquiry.
-3. Add `PUBLIC_ENQUIRY_ATTRIBUTION: script-v4` to the build in `deploy.yml` and deploy the website.
-4. To undo it, remove that line and deploy the website before you go back to an older script.
+**To undo it,** remove that line and deploy the website first. Only then go back to an older script. The `Leads` tab can stay.
 
 ### Sending outcomes to Google Ads
 
-Do this only after a privacy review. Google Ads can take qualified leads and sales as [offline conversions](https://support.google.com/google-ads/answer/2998031), matched by click ID. For new set-ups Google recommends enhanced conversions for leads, which uses hashed customer details. This site does not do that. Create separate conversion actions, such as **Qualified lead** and **Customer**. Keep them Secondary until there is enough data, then decide which one to bid on. Nothing is uploaded automatically.
+Do this only after a privacy review. Google Ads can take qualified leads and sales as [offline conversions](https://support.google.com/google-ads/answer/2998031), matched by click ID. For new set-ups Google recommends enhanced conversions for leads, which uses hashed customer details. This site does not do that. Google now recommends its [Data Manager](https://support.google.com/google-ads/answer/15707550), which can read a Google Sheet. Give it a separate sheet with only the click ID, conversion name, time, value and currency, never the customer workbook. Check the current limits first, including how long after a click a sale is accepted. Create separate conversion actions, such as **Qualified lead** and **Customer**. Keep them Secondary until there is enough data, then decide which one to bid on. Nothing is uploaded automatically.
 
 ## Check it yourself
 

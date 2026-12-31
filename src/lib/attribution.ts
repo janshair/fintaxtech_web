@@ -1,5 +1,5 @@
-// Remembers which campaign brought a visitor, so a future version of the enquiry script can record
-// it beside the enquiry. Off unless PUBLIC_ENQUIRY_ATTRIBUTION is set, and then kept only with
+// Remembers which campaign brought a visitor, so version 4 of the enquiry script can record it with
+// the lead. Off unless PUBLIC_ENQUIRY_ATTRIBUTION is set, and then kept only with
 // advertising consent. Google Analytics and Google Ads do not need it: they use their own cookies.
 import { googleTag } from '../content/google-tag';
 import { campaignQuery, readCampaign } from './campaign';
@@ -17,6 +17,12 @@ interface Attribution {
   expires: number;
 }
 
+/** Only what the register uses. The advert's own content and keyword labels are left out. */
+function savedCampaign(search: string) {
+  const { utm_content: _content, utm_term: _term, ...campaign } = readCampaign(search);
+  return campaignQuery(campaign, true);
+}
+
 export function clearAttribution() {
   removePreference(key);
 }
@@ -24,7 +30,7 @@ export function clearAttribution() {
 /** Saves the campaign in this address. A page without one leaves the earlier campaign in place. */
 export function captureAttribution(search: string, landing: string, now = Date.now()) {
   if (!googleTag.enquiryAttribution) return;
-  const campaign = campaignQuery(readCampaign(search), true);
+  const campaign = savedCampaign(search);
   if (!campaign || campaign === read(now)?.campaign) return;
   const attribution: Attribution = { landing, campaign, expires: now + lifetime };
   writePreference(key, JSON.stringify(attribution));
@@ -36,7 +42,7 @@ function read(now: number): Attribution | undefined {
     if (!value) return undefined;
     const { landing, expires } = value;
     // Checked again, because anything on this device could have changed it.
-    const campaign = campaignQuery(readCampaign(value.campaign), true);
+    const campaign = savedCampaign(value.campaign);
     if (
       campaign &&
       expires > now &&
@@ -58,6 +64,11 @@ export function enquiryAttribution(now = Date.now()): { attribution?: string } {
   if (!attribution) return {};
   const { landing, campaign } = attribution;
   return {
-    attribution: JSON.stringify({ landing, ...Object.fromEntries(new URLSearchParams(campaign)) }),
+    attribution: JSON.stringify({
+      // The script ignores a campaign without this.
+      ad_consent: 'granted',
+      landing,
+      ...Object.fromEntries(new URLSearchParams(campaign)),
+    }),
   };
 }

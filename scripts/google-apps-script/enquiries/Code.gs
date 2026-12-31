@@ -1,8 +1,9 @@
-// Website messages, project enquiries and bookings: one row in the sheet, one email.
+// Website messages, project enquiries and bookings: one row in the sheet, one email, and one row in
+// the Leads tab for following up. The Leads tab never holds a name, contact detail or message.
 // It also lists free times and creates the calendar event for a booking.
 // Script Properties: SHEET_ID, SHEET_TAB_ID, BUSINESS_INBOX, BOOKING_CALENDAR, BOOKINGS_SINCE.
 // Increase this whenever the request or its checks change.
-const VERSION = 3;
+const VERSION = 4;
 const TAB_TITLE = 'Fintaxtech Enquiries';
 const TABLE = "'" + TAB_TITLE + "'!A:K";
 const HEADERS = [
@@ -19,6 +20,42 @@ const HEADERS = [
   'Notification',
 ];
 const COLUMN = Object.fromEntries(HEADERS.map((heading, index) => [heading, index]));
+const LEADS_TITLE = 'Leads';
+// The script fills these in once for each entry and never changes them again.
+const LEAD_HEADERS = [
+  'Reference',
+  'Received (UTC)',
+  'Type',
+  'Service',
+  'Landing page',
+  'Source',
+  'Medium',
+  'Campaign',
+  'Campaign ID',
+  'Click ID type',
+  'Click ID',
+  'Ad consent',
+  'Lead status',
+  // You fill these in.
+  'Qualified date',
+  'Proposal sent date',
+  'Won date',
+  'Lost date',
+  'Lost reason',
+  'Project value (GBP before VAT)',
+];
+const LEAD_STATUSES = [
+  'New',
+  'Contacted',
+  'Qualified',
+  'Proposal sent',
+  'Won',
+  'Lost',
+  'Not a lead',
+  'Duplicate',
+];
+const LOST_REASONS = ['Price', 'Timing', 'Chose someone else', 'No reply', 'Not a fit', 'Other'];
+const CLICK_IDS = ['gclid', 'gbraid', 'wbraid'];
 const FIELDS = ['submissionId', 'type', 'name', 'email', 'phone', 'service', 'message', 'website'];
 const TYPES = { contact: 'Contact form', project: 'Project enquiry' };
 const BOOKING = 'Booking';
@@ -278,6 +315,46 @@ function validProject_(data) {
   );
 }
 
+// The same rule as safeLabel() in src/lib/campaign.ts. Drops anything like an email or phone number.
+function campaignLabel_(value) {
+  const text = typeof value === 'string' ? value.trim() : '';
+  if (!/^[\p{L}\p{N} _.|+:~-]{1,100}$/u.test(text)) return '';
+  return /\+\d{9}|(?:^|\D)(?:0\d{9}|44\d{10})/.test(text.replace(/[ .-]/g, '')) ? '' : text;
+}
+
+// The Landing page to Ad consent columns, or blanks. The website sends campaign details only when
+// the visitor allowed advertising. They are optional, so a bad value is left out and never refuses
+// the enquiry.
+function campaign_(values) {
+  const blank = Array(8).fill('');
+  if (!Array.isArray(values) || values.length !== 1 || String(values[0]).length > 2000)
+    return blank;
+  let sent;
+  try {
+    sent = JSON.parse(values[0]);
+  } catch (error) {
+    return blank;
+  }
+  if (!sent || sent.ad_consent !== 'granted') return blank;
+  const clickType =
+    CLICK_IDS.find(
+      (name) => typeof sent[name] === 'string' && /^[\w-]{10,250}$/.test(sent[name]),
+    ) || '';
+  const landing =
+    typeof sent.landing === 'string' && /^\/[\w./-]{0,200}$/.test(sent.landing) ? sent.landing : '';
+  const source = campaignLabel_(sent.utm_source);
+  const details = [
+    // An advert that Google tagged by itself has a click ID and no labels.
+    source || (clickType && 'google'),
+    campaignLabel_(sent.utm_medium) || (clickType && !source ? 'cpc' : ''),
+    campaignLabel_(sent.utm_campaign),
+    campaignLabel_(sent.utm_id),
+    clickType,
+    clickType && sent[clickType],
+  ];
+  return details.some(Boolean) ? [landing, ...details, 'Granted'] : blank;
+}
+
 function validate_(event) {
   const params = event && event.parameters;
   if (!params || event.queryString) return null;
@@ -290,7 +367,9 @@ function validate_(event) {
     ...(project ? ['status'] : []),
     ...(project && params.form ? ['form', 'answers'] : []),
   ];
-  if (Object.keys(params).length !== fields.length) return null;
+  // The campaign is the only optional field. Websites before version 4 of this script never send it.
+  if (Object.keys(params).filter((name) => name !== 'attribution').length !== fields.length)
+    return null;
   const data = {};
   for (const field of fields) {
     const values = params[field];
@@ -311,6 +390,7 @@ function validate_(event) {
   if (project && !validProject_(data)) return null;
   // The questionnaire asks for one contact method. The other forms need a name and an email.
   if (!project && (!data.name || !data.email)) return null;
+  data.campaign = campaign_(params.attribution);
   return data;
 }
 
@@ -379,12 +459,16 @@ function saveSubmission_(data) {
 
   const reference = newReference_(rows);
   const received = new Date(now).toISOString();
-  record_(config, [data.submissionId, reference, received, TYPES[data.type], ...fields, '']);
+  record_(
+    config,
+    [data.submissionId, reference, received, TYPES[data.type], ...fields, ''],
+    data.campaign,
+  );
   return { saved: true, reference };
 }
 
 // A confirmed append is the receipt. An email problem never loses the entry.
-function record_(config, values) {
+function record_(config, values, campaign) {
   const row = [...values, 'SENDING'];
   // RAW stores text exactly as written, so a visitor cannot add a formula.
   const result = Sheets.Spreadsheets.Values.append({ values: [row] }, config.SHEET_ID, TABLE, {
@@ -399,6 +483,40 @@ function record_(config, values) {
   } catch (error) {
     // The row stays at SENDING: check the inbox before changing it to FAILED for a retry.
   }
+  try {
+    addLead_(config, row, campaign);
+  } catch (error) {
+    // The enquiry is saved. Only its row in the Leads tab is missing, so add it by hand.
+  }
+}
+
+function leadsRange_(cells) {
+  return "'" + LEADS_TITLE + "'!" + cells;
+}
+
+// The first columns must be the script's own. Extra columns after them are fine.
+function checkLeadHeaders_(config) {
+  const [headings = []] =
+    Sheets.Spreadsheets.Values.get(config.SHEET_ID, leadsRange_('A1:S1')).values || [];
+  if (LEAD_HEADERS.some((heading, index) => headings[index] !== heading))
+    throw new Error('Check the Leads tab headers');
+}
+
+// Only appends, so the tab can be sorted and edited freely.
+function addLead_(config, row, campaign = Array(8).fill('')) {
+  checkLeadHeaders_(config);
+  const [reference, received, type, service] = [
+    'Reference',
+    'Received (UTC)',
+    'Type',
+    'Service',
+  ].map((heading) => row[COLUMN[heading]]);
+  Sheets.Spreadsheets.Values.append(
+    { values: [[reference, received, type, service, ...campaign, LEAD_STATUSES[0]]] },
+    config.SHEET_ID,
+    leadsRange_('A:S'),
+    { valueInputOption: 'RAW', insertDataOption: 'OVERWRITE' },
+  );
 }
 
 function notify_(config, row, rowNumber) {
@@ -540,7 +658,11 @@ function saveBooking_(data) {
     event = createEvent_(config, eventId, data);
   }
   const reference = newReference_(rows);
-  record_(config, [id, reference, new Date().toISOString(), BOOKING, ...websiteBooking_(event)]);
+  record_(
+    config,
+    [id, reference, new Date().toISOString(), BOOKING, ...websiteBooking_(event)],
+    data.campaign,
+  );
   return { saved: true, reference };
 }
 
@@ -717,4 +839,83 @@ function setup() {
   const { accessRole } = Calendar.Events.list(config.BOOKING_CALENDAR, { maxResults: 1 });
   if (!['writer', 'owner'].includes(accessRole))
     throw new Error('Share the booking calendar with permission to make changes to events');
+}
+
+// Run once from the editor before version 4 is deployed. It adds the Leads tab and changes no other
+// tab. If the tab is already there, it only checks the headings.
+function setupLeads() {
+  const config = settings_();
+  const workbook = Sheets.Spreadsheets.get(config.SHEET_ID, {
+    fields: 'sheets(properties(sheetId,title))',
+  });
+  if (!workbook.sheets.some(({ properties }) => properties.title === LEADS_TITLE)) {
+    const sheetId = Math.max(...workbook.sheets.map(({ properties }) => properties.sheetId)) + 1;
+    const column = (heading) => {
+      const startColumnIndex = LEAD_HEADERS.indexOf(heading);
+      return { sheetId, startRowIndex: 1, startColumnIndex, endColumnIndex: startColumnIndex + 1 };
+    };
+    const choices = (heading, values) => ({
+      setDataValidation: {
+        range: column(heading),
+        rule: {
+          condition: {
+            type: 'ONE_OF_LIST',
+            values: values.map((value) => ({ userEnteredValue: value })),
+          },
+          strict: true,
+          showCustomUi: true,
+        },
+      },
+    });
+    const format = (heading, type, pattern) => ({
+      repeatCell: {
+        range: column(heading),
+        cell: { userEnteredFormat: { numberFormat: { type, pattern } } },
+        fields: 'userEnteredFormat.numberFormat',
+      },
+    });
+    // One request, so a problem leaves no half-made tab.
+    Sheets.Spreadsheets.batchUpdate(
+      {
+        requests: [
+          {
+            addSheet: {
+              properties: {
+                sheetId,
+                title: LEADS_TITLE,
+                gridProperties: {
+                  rowCount: 1000,
+                  columnCount: LEAD_HEADERS.length,
+                  frozenRowCount: 1,
+                  frozenColumnCount: 1,
+                },
+              },
+            },
+          },
+          {
+            updateCells: {
+              start: { sheetId, rowIndex: 0, columnIndex: 0 },
+              rows: [
+                {
+                  values: LEAD_HEADERS.map((heading) => ({
+                    userEnteredValue: { stringValue: heading },
+                    userEnteredFormat: { textFormat: { bold: true } },
+                  })),
+                },
+              ],
+              fields: 'userEnteredValue,userEnteredFormat.textFormat.bold',
+            },
+          },
+          choices('Lead status', LEAD_STATUSES),
+          choices('Lost reason', LOST_REASONS),
+          ...['Qualified date', 'Proposal sent date', 'Won date', 'Lost date'].map((heading) =>
+            format(heading, 'DATE', 'yyyy-mm-dd'),
+          ),
+          format('Project value (GBP before VAT)', 'CURRENCY', '£#,##0.00'),
+        ],
+      },
+      config.SHEET_ID,
+    );
+  }
+  checkLeadHeaders_(config);
 }
