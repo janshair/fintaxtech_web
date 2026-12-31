@@ -1,10 +1,6 @@
 ---
-import {
-  pricingCopy as c,
-  pricingFaqs,
-  pricingGroups,
-  startingLabel,
-} from '../content/pricing';
+import { pricingCopy as c, pricingFaqs, pricingGroups, startingLabel } from '../content/pricing';
+import BusinessProof from './BusinessProof.astro';
 import PackageCards from './PackageCards.astro';
 import ServiceGlyph from './ServiceGlyph.astro';
 import '../styles/home-motion.css';
@@ -30,6 +26,7 @@ import '../styles/home-motion.css';
   }
 </nav>
 <p class="price-basis">{c.basis}</p>
+<BusinessProof />
 {
   pricingGroups.map((group) => (
     <section class="price-group" id={group.id} aria-labelledby={`${group.id}-title`}>

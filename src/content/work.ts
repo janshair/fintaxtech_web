@@ -31,7 +31,6 @@ export const featuredWork = {
   title: 'Appliance Repair Website Design Case Study',
   description:
     'See how FinTaxTech built the Ask Appliance Repairs website, guided WhatsApp enquiries and AI-assisted content workflow. Includes client feedback and dated evidence.',
-  statusBadge: 'Live',
   cardLink: 'See the project',
   name: 'Ask Appliance Repairs',
   category: 'Branding, website and software automation',

@@ -1,6 +1,11 @@
 ---
 import SiteLayout from '../../../../layouts/SiteLayout.astro';
-import { logoGallery, logoStyles, referencePath } from '../../../../content/branding-gallery';
+import {
+  logoGallery,
+  logoReferenceNote,
+  logoStyles,
+  referencePath,
+} from '../../../../content/branding-gallery';
 import '../../../../styles/branding-gallery.css';
 ---
 
@@ -11,6 +16,7 @@ import '../../../../styles/branding-gallery.css';
         Which mark would feel at home on your business? Compare the choices from our branding
         questionnaire. Some describe the shape of a logo, others the finish of an app icon.
       </p>
+      <p class="muted">{logoReferenceNote}</p>
     </header>
     <ul class="reference-grid" role="list">
       {

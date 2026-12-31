@@ -1,0 +1,20 @@
+---
+import { businessProof } from '../content/business-proof';
+import ServiceFacts from './services/ServiceFacts.astro';
+---
+
+<section class="business-proof" aria-labelledby="business-proof-title">
+  <h2 id="business-proof-title">{businessProof.title}</h2>
+  <ServiceFacts facts={businessProof.facts} />
+</section>
+
+<style>
+  .business-proof {
+    max-width: 62rem;
+    margin-block: var(--space-7);
+  }
+  h2 {
+    margin-bottom: var(--space-4);
+    font-size: var(--h3);
+  }
+</style>

@@ -1,11 +1,12 @@
 ---
 import GooglePlayBadge from './GooglePlayBadge.astro';
 import AppStoreBadge from './AppStoreBadge.astro';
+import { workKinds } from '../content/business-proof';
 import { publishedApps, workCopy } from '../content/work';
 ---
 
-<!-- Published mobile apps, listed under "Client projects" on /work/. -->
-<section class="published-apps" aria-labelledby="published-apps-title">
+<!-- FinTaxTech's own published apps, listed after the client project on /work/. -->
+<section class="published-apps" id="published-apps" aria-labelledby="published-apps-title">
   <p class="eyebrow">{workCopy.appsEyebrow}</p>
   <h3 id="published-apps-title">{workCopy.appsTitle}</h3>
   <ul class="app-list">
@@ -13,6 +14,7 @@ import { publishedApps, workCopy } from '../content/work';
       publishedApps.map((app) => (
         <li class="app-card">
           <div>
+            <p class="app-kind">{workKinds.product}</p>
             <h4>
               <a href={app.pageURL}>{app.name}</a>
             </h4>
@@ -38,6 +40,7 @@ import { publishedApps, workCopy } from '../content/work';
     margin-top: var(--space-8);
     padding-top: var(--space-8);
     border-top: 1px solid var(--border);
+    scroll-margin-top: var(--space-6);
   }
   .app-list {
     list-style: none;
@@ -64,6 +67,11 @@ import { publishedApps, workCopy } from '../content/work';
   .app-card p {
     margin: 0;
     color: var(--muted);
+  }
+  .app-card .app-kind {
+    margin-bottom: var(--space-2);
+    font-size: var(--small);
+    font-weight: var(--weight-strong);
   }
   .app-card .button {
     align-self: flex-start;

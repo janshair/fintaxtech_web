@@ -1,7 +1,12 @@
 ---
 import SiteLayout from '../../../../layouts/SiteLayout.astro';
 import LogoExamples from '../../../../components/templates/LogoExamples.astro';
-import { designGuides, logoGallery, referencePath } from '../../../../content/branding-gallery';
+import {
+  designGuides,
+  logoGallery,
+  logoReferenceNote,
+  referencePath,
+} from '../../../../content/branding-gallery';
 import '../../../../styles/branding-gallery.css';
 
 export function getStaticPaths() {
@@ -12,7 +17,10 @@ const { guide } = Astro.props;
 
 <SiteLayout title={guide.style} description={guide.intro}>
   <article class="container brand-pages">
-    <header class="brand-intro"><h1>{guide.style}</h1><p class="lead">{guide.intro}</p></header>
+    <header class="brand-intro">
+      <h1>{guide.style}</h1><p class="lead">{guide.intro}</p>
+      <p class="muted">{logoReferenceNote}</p>
+    </header>
     <figure class="hero-specimen">
       <img
         src={referencePath + guide.file}
@@ -40,7 +48,8 @@ const { guide } = Astro.props;
       <p>“{guide.brief}”</p>
       <div class="actions">
         <a class="button primary" href="/enquiry/?service=branding">Start a branding enquiry</a><a
-          href={logoGallery.route}>Compare all logo styles</a>
+          href={logoGallery.route}>Compare all logo styles</a
+        >
       </div>
     </section>
   </article>

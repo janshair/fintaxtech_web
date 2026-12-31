@@ -1,6 +1,11 @@
 ---
 import SiteLayout from '../../../layouts/SiteLayout.astro';
-import { brandingGallery, logoGallery, referencePath } from '../../../content/branding-gallery';
+import {
+  brandingGallery,
+  logoGallery,
+  logoReferenceNote,
+  referencePath,
+} from '../../../content/branding-gallery';
 import '../../../styles/branding-gallery.css';
 
 const services = [
@@ -34,6 +39,7 @@ const services = [
         Explore the pieces that make your business recognisable, from the mark on your invoice to
         the artwork on your shop window.
       </p>
+      <p class="muted">{logoReferenceNote}</p>
     </header>
     <a class="logo-feature" href={logoGallery.route}>
       <div>

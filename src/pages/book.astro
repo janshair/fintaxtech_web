@@ -1,6 +1,7 @@
 ---
 import { booking, company, ui } from '../content/site';
 import BookingForm from '../components/BookingForm.astro';
+import BusinessProof from '../components/BusinessProof.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 ---
 
@@ -13,6 +14,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
       <p>{booking.confirmation}</p>
     </header>
     <BookingForm />
+    <BusinessProof />
     <p class="booking-alternative">
       Prefer to send a message? <a class="text-link" href="/contact/">{booking.contactLabel}</a>.
     </p>

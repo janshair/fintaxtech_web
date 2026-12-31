@@ -1,4 +1,5 @@
 ---
+import CompanyCheck from '../CompanyCheck.astro';
 import PackageCards from '../PackageCards.astro';
 import ServiceActions from './ServiceActions.astro';
 import ServiceFacts from './ServiceFacts.astro';
@@ -11,7 +12,11 @@ import { motionGallery, threeDGallery } from '../../content/templates';
 import { featuredWork } from '../../content/work';
 import '../../styles/home-motion.css';
 
-import { localServiceLinks, scotlandLinks, type ServiceLocationPage } from '../../content/service-locations';
+import {
+  localServiceLinks,
+  scotlandLinks,
+  type ServiceLocationPage,
+} from '../../content/service-locations';
 
 interface Props {
   location?: ServiceLocationPage;
@@ -117,7 +122,9 @@ const questions = [
       !location && (
         <div class="hero-area-links">
           {[localServiceLinks.dundeeWebsite, scotlandLinks.websites].map(({ href, label }) => (
-            <a class="text-link service-contact" href={href}>{label}</a>
+            <a class="text-link service-contact" href={href}>
+              {label}
+            </a>
           ))}
         </div>
       )
@@ -165,9 +172,11 @@ const questions = [
     {group.notes.map((note) => <p class="muted package-note">{note}</p>)}
     <p class="actions">
       <a class="text-link" href={group.estimate.href}>
-        {group.estimate.label} <span aria-hidden="true">→</span>
+        {group.estimate.label}
+        <span aria-hidden="true">→</span>
       </a>
     </p>
+    <CompanyCheck />
   </div>
 </section>
 

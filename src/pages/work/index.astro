@@ -5,6 +5,7 @@ import PublishedApps from '../../components/PublishedApps.astro';
 import { Image } from 'astro:assets';
 import desktop from '../../assets/work/ask-appliance-repairs-desktop.webp';
 import { listedShowcase as showcase, showcaseIndex as c } from '../../data/showcase';
+import { workKinds } from '../../content/business-proof';
 import { featuredWork, publishedApps } from '../../content/work';
 const first = showcase[0];
 // The two kinds of work, summarised at the top so the difference is clear before scrolling.
@@ -74,7 +75,7 @@ const groups = [
               class="project-shot"
             />
             <span class="kit-tags">
-              <span class="badge live">{featuredWork.statusBadge}</span>
+              <span class="badge live">{workKinds.client}</span>
               <span>{featuredWork.category}</span>
             </span>
             <h3 id={`project-${featuredWork.id}`}>

@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import CompanyCheck from '../../components/CompanyCheck.astro';
 import FinalCTA from '../../components/FinalCTA.astro';
 import ServiceActions from '../../components/services/ServiceActions.astro';
 import ServiceFacts from '../../components/services/ServiceFacts.astro';
@@ -133,6 +134,7 @@ const questions = [
       <ul>
         {customProject.includes.map((item) => <li>{item}</li>)}
       </ul>
+      <CompanyCheck />
     </section>
     <section>
       <h2>What we build</h2>

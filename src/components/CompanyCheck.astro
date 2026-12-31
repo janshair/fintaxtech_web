@@ -1,0 +1,21 @@
+---
+// One line beside a price, so visitors can confirm who is quoting.
+import { company } from '../content/site';
+---
+
+<p class="company-check">
+  {company.legal} is registered in Scotland, company {company.number}.{' '}
+  <a href={company.registryURL}>Check on {company.registryName}</a>
+</p>
+
+<style>
+  .company-check {
+    margin-block: var(--space-5) 0;
+    color: var(--muted);
+    font-size: var(--small);
+  }
+  a {
+    display: inline-block;
+    padding-block: var(--space-2);
+  }
+</style>

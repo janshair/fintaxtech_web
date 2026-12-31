@@ -49,7 +49,7 @@ const apps = [
   <div class="container listing">
     <h1>Mobile apps</h1><p class="lead">{mobileAppGallery.description}</p>
     <section>
-      <h2>Published apps</h2><div class="cards">
+      <h2>Our published apps</h2><div class="cards">
         {
           apps.map((app) => (
             <a class="published" href={app.route}>
@@ -70,7 +70,9 @@ const apps = [
       </div>
     </section>
     <section>
-      <h2>App ideas for your business</h2><div class="cards">
+      <h2>App concepts for your business</h2><p class="muted">
+        These are sample apps with invented businesses. They are not client projects.
+      </p><div class="cards">
         {
           concepts.map((c) => (
             <a class="booking-card" href={c.route}>
@@ -91,7 +93,8 @@ const apps = [
     </section>
     <div class="actions">
       <a class="button primary" href="/enquiry/?service=mobile-apps">Discuss my app idea</a><a
-        href="/estimate/mobile/">Estimate my app</a>
+        href="/estimate/mobile/">Estimate my app</a
+      >
     </div>
   </div>
 </SiteLayout>

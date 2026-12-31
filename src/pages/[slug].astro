@@ -3,6 +3,7 @@ import { promoCopy } from '../content/promo';
 import { seoCopy, seoPages, appPolicyPaths } from '../content/seo';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import FinalCTA from '../components/FinalCTA.astro';
+import BusinessProof from '../components/BusinessProof.astro';
 import ContactForm from '../components/ContactForm.astro';
 import ContactOptions from '../components/ContactOptions.astro';
 import { pages } from '../content/pages';
@@ -37,7 +38,12 @@ const jobs = isContact ? await getActiveJobs() : [];
       </div>{isPricing && <PricingHeroVisual />}
     </header>{isPricing && <PricingPackages />}{
       /* The form comes before the details, so phone visitors reach it first. */
-      isContact && <ContactForm />
+      isContact && (
+        <>
+          <ContactForm />
+          <BusinessProof />
+        </>
+      )
     }<div class="prose">
       {isPricing && <h2 class="pricing-how">{pricingCopy.howTitle}</h2>}
       {page.legal && <p class="notice">{ui.draftLegal}</p>}{

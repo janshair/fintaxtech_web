@@ -5,6 +5,7 @@ import article from '../assets/work/ask-appliance-repairs-blog-article.webp';
 import brandGuide from '../assets/work/ask-appliance-repairs-guidelines-cover.webp';
 import safosClients from '../assets/safos/03-clients.webp';
 import safosSettings from '../assets/safos/05-settings.webp';
+import { workKinds } from '../content/business-proof';
 import { featuredWork, homeWorkCopy } from '../content/work';
 import { metoni } from '../content/metoni';
 import { metoniMedia } from '../content/metoni-media';
@@ -15,7 +16,7 @@ const projects = [
     id: 'ask-appliance-repairs',
     tab: featuredWork.name,
     title: featuredWork.name,
-    kind: 'Client project',
+    kind: workKinds.client,
     description: featuredWork.caseStudy.summary,
     technologies: ['Structured enquiries', 'Brand identity', 'Search and content'],
     href: featuredWork.route,
@@ -30,7 +31,7 @@ const projects = [
     id: 'metoni',
     tab: 'Metoni',
     title: metoni.name,
-    kind: 'FinTaxTech product',
+    kind: workKinds.product,
     description: metoni.intro,
     technologies: ['iOS and Android', 'On-device storage', 'Rule-based weight suggestions'],
     href: metoni.route,
@@ -42,7 +43,7 @@ const projects = [
     id: 'safos',
     tab: 'Safos',
     title: safos.name,
-    kind: 'FinTaxTech product',
+    kind: workKinds.product,
     description: safos.intro,
     technologies: ['iOS and Android', 'Native iOS interface', 'PDF generation'],
     href: safos.route,

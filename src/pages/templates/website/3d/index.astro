@@ -1,7 +1,11 @@
 ---
 import SiteLayout from '../../../../layouts/SiteLayout.astro';
 import TemplateCard from '../../../../components/templates/TemplateCard.astro';
-import { threeDGallery as c, motionGallery, threeDTemplateHeading } from '../../../../content/templates';
+import {
+  threeDGallery as c,
+  motionGallery,
+  threeDTemplateHeading,
+} from '../../../../content/templates';
 import { websiteService } from '../../../../content/services';
 import { localServiceLinks } from '../../../../content/service-locations';
 import { threeDIndustryCopy, threeDIndustryPages } from '../../../../content/three-d-industries';
@@ -14,6 +18,7 @@ import { websiteEstimateCopy } from '../../../../content/website-estimate';
     <header class="page-head">
       <h1>{c.title}</h1>
       <p class="lead">{c.intro}</p>
+      <p class="muted">{c.note}</p>
       <div class="actions">
         <a class="button primary" href={booking.route}>{c.bookingLabel}</a>
       </div>
@@ -35,7 +40,6 @@ import { websiteEstimateCopy } from '../../../../content/website-estimate';
         ))
       }
     </ul>
-    <p class="muted gallery-note">{c.note}</p>
     <section class="gallery-guide" aria-labelledby="gallery-guide-title">
       <h2 id="gallery-guide-title">{c.questionsTitle}</h2>
       {
@@ -51,9 +55,13 @@ import { websiteEstimateCopy } from '../../../../content/website-estimate';
         <li><a href={c.planningGuide.href}>{c.planningGuide.label}</a></li>
         <li><a href={websiteService.route}>Website design and development services</a></li>
         {
-          [localServiceLinks.dundeeWebsite, localServiceLinks.scotlandWebsite].map(({ href, label }) => (
-            <li><a href={href}>{label}</a></li>
-          ))
+          [localServiceLinks.dundeeWebsite, localServiceLinks.scotlandWebsite].map(
+            ({ href, label }) => (
+              <li>
+                <a href={href}>{label}</a>
+              </li>
+            ),
+          )
         }
         <li><a href={motionGallery.route}>Explore motion website templates</a></li>
       </ul>
@@ -81,9 +89,6 @@ import { websiteEstimateCopy } from '../../../../content/website-estimate';
   .industry-guide {
     display: block;
     margin-block-start: var(--space-3);
-  }
-  .gallery-note {
-    margin-block-start: var(--space-4);
   }
   .gallery-guide {
     max-width: var(--reading);

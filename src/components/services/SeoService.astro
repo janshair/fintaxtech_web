@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import CompanyCheck from '../CompanyCheck.astro';
 import PackageCards from '../PackageCards.astro';
 import ServiceActions from './ServiceActions.astro';
 import ServiceFacts from './ServiceFacts.astro';
@@ -172,6 +173,7 @@ const questions = [
     <PackageCards packages={oneOff} />
     <PackageCards packages={monthly} />
     {group.notes.map((note) => <p class="seo-note">{note}</p>)}
+    <CompanyCheck />
   </div>
 </section>
 

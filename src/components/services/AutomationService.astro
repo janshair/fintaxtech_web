@@ -1,4 +1,5 @@
 ---
+import CompanyCheck from '../CompanyCheck.astro';
 import PackageCards from '../PackageCards.astro';
 import ServiceActions from './ServiceActions.astro';
 import ServiceFacts from './ServiceFacts.astro';
@@ -101,8 +102,8 @@ const questions = [
     <PackageCards packages={group.packages} />
     {group.notes.map((note) => <p class="muted package-note">{note}</p>)}
     <p class="muted package-note">
-      The delivery time is for a straightforward {starter.name} project. It starts once we have
-      confirmed the scope, access, required content and start date.
+      The delivery time is for a straightforward {starter.name} project. It starts once we have confirmed
+      the scope, access, required content and start date.
     </p>
     <p class="actions">
       <a class="text-link" href={group.estimate.href}>
@@ -110,6 +111,7 @@ const questions = [
         <span aria-hidden="true">→</span>
       </a>
     </p>
+    <CompanyCheck />
   </div>
 </section>
 
@@ -138,20 +140,17 @@ const questions = [
     <div>
       <p>
         An automation follows steps agreed in advance, so it suits routine work that happens the
-        same way each time. An AI agent is given a goal and chooses its next step, so it suits
-        work where the steps vary, such as gathering details from several sources.
+        same way each time. An AI agent is given a goal and chooses its next step, so it suits work
+        where the steps vary, such as gathering details from several sources.
       </p>
       <p>
         Many jobs need only an automation, and we will tell you if yours is one of them. Where an
-        agent fits, we agree what it can read and change. A person approves anything that reaches
-        a customer, involves money or uses personal data.
+        agent fits, we agree what it can read and change. A person approves anything that reaches a
+        customer, involves money or uses personal data.
       </p>
       <ul class="agent-guides" role="list">
         <li>
-          <a
-            class="text-link service-contact"
-            href="/blog/ai-agents-chatbots-or-automations/"
-          >
+          <a class="text-link service-contact" href="/blog/ai-agents-chatbots-or-automations/">
             Compare AI agents, chatbots and automations
           </a>
         </li>
@@ -176,8 +175,8 @@ const questions = [
       </p>
       <p>
         We use rules for steps with clear criteria and consider AI for tasks such as extracting
-        details from varied documents. AI-generated outputs can contain errors. We agree how to
-        flag uncertain results and who should review them.
+        details from varied documents. AI-generated outputs can contain errors. We agree how to flag
+        uncertain results and who should review them.
       </p>
       <a class="text-link service-contact" href="/ai-content-policy/">
         Read our AI use and content policy

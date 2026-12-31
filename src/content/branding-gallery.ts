@@ -19,6 +19,9 @@ export const minimalismGuide = {
     'See how minimalist logos communicate through shape, space and proportion, with Nike and Apple examples and practical advice for your own brand.',
 };
 export const referencePath = '/images/logo-references/';
+/** Shown wherever well-known brand marks appear, so nobody takes them for our clients. */
+export const logoReferenceNote =
+  'The logos shown belong to well-known brands. We use them to explain design styles. They are not our work or our clients.';
 type Example = [name: string, observation: string];
 interface LogoReference {
   style: string;

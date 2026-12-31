@@ -13,6 +13,7 @@ import { booking, ui } from '../../../../content/site';
     <header class="page-head">
       <h1>{c.title}</h1>
       <p class="lead">{c.intro}</p>
+      <p class="muted">{c.note}</p>
       <div class="actions">
         <a class="button primary" href={booking.route}>{c.bookingLabel}</a>
       </div>
@@ -87,7 +88,6 @@ import { booking, ui } from '../../../../content/site';
         </ul>
         <a class="button" href={quoteLinks.websites.href}>{quoteLinks.websites.label}</a>
       </section>
-      <p class="muted">{c.note}</p>
       <div class="actions">
         <a class="button primary" href={booking.route}>{c.bookingLabel}</a>
         <a class="button" href="/contact/">{ui.contact}</a>
