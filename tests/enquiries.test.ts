@@ -22,6 +22,7 @@ import { meaningful, validContactEmail, validWhatsAppNumber } from '../src/lib/v
 import { promoQuestions } from '../src/content/questionnaire';
 import { contactField } from '../src/lib/enquiry-contact';
 import { visibleQuestions } from '../src/lib/rules';
+import { contactServices } from '../src/content/contact-services';
 import { services } from '../src/content/services';
 import type { Journey } from '../src/lib/types';
 import { groupByDay, monthDays, timeLabel } from '../src/lib/booking-days';
@@ -255,6 +256,17 @@ describe('website enquiries', () => {
     await expect(sendEnquiry({ ...message, name: 'Other' }, id, gs.fetcher)).rejects.toThrow();
     expect(gs.rows).toHaveLength(2);
     expect(gs.sendEmail).toHaveBeenCalledOnce();
+  });
+
+  it('accepts a contact message for every service on the form', async () => {
+    const { fetcher, rows, advance } = fakeAppsScript();
+    for (const { label } of contactServices) {
+      const receipt = await sendEnquiry({ ...message, service: label }, randomUUID(), fetcher);
+      expect(receipt.status, label).toBe('saved');
+      expect(rows.at(-1)![7]).toBe(label);
+      // The script limits how many messages one address can send in ten minutes.
+      advance(11 * 60 * 1000);
+    }
   });
 
   it('accepts a project enquiry with one contact method and shortens very long answers', async () => {

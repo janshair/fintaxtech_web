@@ -1,5 +1,8 @@
 ---
 import '../styles/contact-fields.css';
+import { contactServices } from '../content/contact-services';
+import { booking, company } from '../content/site';
+import ContactOptions from './ContactOptions.astro';
 ---
 
 <form id="contact-form" class="contact-fields" novalidate>
@@ -13,21 +16,17 @@ import '../styles/contact-fields.css';
   </div>
   <div class="form-row">
     <label for="cf-email">Email address</label>
-    <input id="cf-email" name="email" type="email" autocomplete="email" required />
+    <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="254" required />
   </div>
   <div class="form-row">
-    <label for="cf-phone">Phone number</label>
+    <label for="cf-phone">Phone number (optional)</label>
     <input id="cf-phone" name="phone" type="tel" autocomplete="tel" maxlength="60" />
   </div>
   <div class="form-row">
     <label for="cf-service">Service you are interested in</label>
     <select id="cf-service" name="service" required>
       <option value="" disabled selected>Choose a service…</option>
-      <option data-service="branding">Branding and Graphic Design</option>
-      <option data-service="websites">Website Design and Development</option>
-      <option data-service="mobile-apps">Mobile App Development</option>
-      <option data-service="ai-automation">Software Automation</option>
-      <option data-service="not-sure">Not sure yet</option>
+      {contactServices.map(({ id, label }) => <option data-service={id}>{label}</option>)}
     </select>
   </div>
   <div class="form-row">
@@ -40,29 +39,45 @@ import '../styles/contact-fields.css';
       placeholder="Tell us a little about your project or question…"></textarea>
   </div>
   <div id="cf-error" class="error" role="alert"></div>
-  <button type="submit" class="button primary" id="cf-submit" disabled>Send message</button>
+  <div id="cf-alternatives" hidden><ContactOptions onContactPage /></div>
+  <div class="form-row">
+    <div>
+      <button type="submit" class="button primary" id="cf-submit" disabled>Send message</button>
+    </div>
+    <p class="muted send-note">
+      We use your details to answer your enquiry. Read our <a href="/privacy/">privacy notice</a>.
+    </p>
+  </div>
 </form>
 <noscript>
   <p>
-    To send a message without JavaScript, email <a href="mailto:ask@fintaxtech.co.uk"
-      >ask@fintaxtech.co.uk</a
-    >.
+    To send a message without JavaScript, email{' '}
+    <a href={`mailto:${company.email}`}>{company.email}</a>.
   </p>
 </noscript>
 <div id="cf-success" class="contact-success" role="status" tabindex="-1" hidden>
   <p>
-    <strong>Your message has been delivered.</strong> We aim to reply within two UK business days.
+    <strong>Your message has been delivered.</strong>{' '}
+    {company.response} Our reply will go to <span id="cf-sent-to"></span>.
+  </p>
+  <p id="cf-reference" hidden>Your reference is <strong></strong>.</p>
+  <p>
+    Would you like to choose a time to talk?{' '}
+    <a href={booking.route}>{booking.label}</a>.
   </p>
 </div>
 
 <script>
   import { trackLead, trackOnce } from '../lib/analytics';
-  import { sendEnquiry } from '../lib/enquiry-delivery';
+  import { contactService } from '../lib/contact-service';
+  import { EnquiryRefused, sendEnquiry } from '../lib/enquiry-delivery';
   import { requiredFields } from '../lib/required-fields';
   const form = document.querySelector<HTMLFormElement>('#contact-form')!;
   const submitBtn = document.querySelector<HTMLButtonElement>('#cf-submit')!;
   const errorBox = document.querySelector<HTMLElement>('#cf-error')!;
   const successBox = document.querySelector<HTMLElement>('#cf-success')!;
+  const alternatives = document.querySelector<HTMLElement>('#cf-alternatives')!;
+  const serviceField = form.querySelector<HTMLSelectElement>('#cf-service')!;
   const valid = requiredFields(form, {
     name: 'Enter your name.',
     email: 'Enter your email address.',
@@ -71,6 +86,11 @@ import '../styles/contact-fields.css';
   });
   // Kept while the message is unchanged, so trying again cannot save it twice.
   let submissionId: string | undefined;
+
+  // The browser may already have restored a choice, which stays.
+  const suggested = contactService(location.search, document.referrer, location.origin);
+  if (suggested && !serviceField.value)
+    serviceField.querySelector<HTMLOptionElement>(`[data-service="${suggested}"]`)!.selected = true;
 
   form.addEventListener('input', () => {
     submissionId = undefined;
@@ -81,11 +101,12 @@ import '../styles/contact-fields.css';
     e.preventDefault();
     if (submitBtn.disabled) return;
     errorBox.textContent = '';
+    alternatives.hidden = true;
     if (!valid()) return;
 
     const data = new FormData(form);
     const value = (name: string) => String(data.get(name) ?? '').trim();
-    const service = form.querySelector<HTMLSelectElement>('#cf-service')!.selectedOptions[0];
+    const service = serviceField.selectedOptions[0];
     submissionId ??= crypto.randomUUID();
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending…';
@@ -105,12 +126,21 @@ import '../styles/contact-fields.css';
       );
       if (status === 'saved')
         trackLead('contact_form', { reference, service: service.dataset.service });
+      document.querySelector('#cf-sent-to')!.textContent = value('email');
+      if (reference) {
+        const line = document.querySelector<HTMLElement>('#cf-reference')!;
+        line.querySelector('strong')!.textContent = reference;
+        line.hidden = false;
+      }
       form.hidden = true;
       successBox.hidden = false;
       successBox.focus();
-    } catch {
+    } catch (error) {
       errorBox.textContent =
-        'Something went wrong. Please email us directly at ask@fintaxtech.co.uk.';
+        error instanceof EnquiryRefused
+          ? 'Your message was not accepted and nothing was saved. It is still here. Please try again in ten minutes, or contact us another way.'
+          : 'We could not confirm that your message was delivered. It is still here. You can send it again safely: it will not create a duplicate. You can also contact us another way.';
+      alternatives.hidden = false;
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Send message';
@@ -123,5 +153,9 @@ import '../styles/contact-fields.css';
 <style>
   #contact-form {
     padding-bottom: var(--space-8);
+  }
+  .send-note {
+    margin: 0;
+    font-size: var(--small);
   }
 </style>

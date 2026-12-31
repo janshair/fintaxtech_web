@@ -698,6 +698,11 @@ legend {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
   gap: var(--space-5) var(--space-3);
 }
+.quiz-actions .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 .choices-followup {
   margin-top: var(--space-5);
 }

@@ -124,11 +124,12 @@ export const pages: Record<string, InfoPage> = {
   },
   contact: {
     title: 'Let’s make your next step clear.',
-    intro: 'Tell us what you would like to create, or start with the guided requirements.',
+    intro:
+      'Send us a short message about your website, app, software, branding, automation or SEO project. We aim to reply within two UK business days.',
     sections: [
       [
         'Talk to FinTaxTech',
-        'Email and WhatsApp are the simplest ways to begin. We use Google Meet for scheduled meetings.',
+        'Use the form, email, WhatsApp or phone, whichever suits you. We use Google Meet for scheduled meetings.',
       ],
       ['Working hours', `${company.hours}. ${company.response}`],
       [

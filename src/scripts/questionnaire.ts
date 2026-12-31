@@ -234,6 +234,7 @@ function intro() {
       },
       'button primary',
     ),
+    link(c.shortMessage, `/contact/?service=${journey.service}`, 'text-link'),
   );
 }
 function question() {

@@ -14,7 +14,7 @@ test('validates and announces contact fields before sending, then confirms succe
   });
 
   await page.setViewportSize({ width: 320, height: 800 });
-  await page.goto('/contact/');
+  await page.goto('/contact/?service=websites');
   const button = page.getByRole('button', { name: 'Send message' });
   const name = page.getByRole('textbox', { name: 'Your name' });
   const email = page.getByRole('textbox', { name: 'Email address' });
@@ -33,7 +33,10 @@ test('validates and announces contact fields before sending, then confirms succe
   await expect(name).not.toHaveAttribute('aria-invalid', 'true');
 
   await email.fill('malformed-email');
-  await page.getByLabel('Service you are interested in').selectOption('Mobile App Development');
+  const service = page.getByLabel('Service you are interested in');
+  await expect(service).toHaveValue('Website Design and Development');
+  await expect(page.getByRole('textbox', { name: 'Phone number (optional)' })).toBeVisible();
+  await service.selectOption('Mobile App Development');
   await page.getByRole('textbox', { name: 'Message', exact: true }).fill('Preview only');
   await button.click();
   await expect(email).toBeFocused();
@@ -44,7 +47,8 @@ test('validates and announces contact fields before sending, then confirms succe
 
   await email.fill('visitor@example.com');
   await button.press('Enter');
-  await expect(page.locator('#cf-error')).toContainText('email us directly');
+  await expect(page.locator('#cf-error')).toContainText('could not confirm');
+  await expect(page.locator('#cf-alternatives')).toBeVisible();
   await expect(button).toBeEnabled();
   await button.press('Enter');
   const confirmation = page
@@ -52,6 +56,8 @@ test('validates and announces contact fields before sending, then confirms succe
     .filter({ hasText: 'Your message has been delivered.' });
   await expect(confirmation).toBeVisible();
   await expect(confirmation).toBeFocused();
+  await expect(confirmation).toContainText('visitor@example.com');
+  await expect(confirmation).toContainText('Your reference is FTT-TEST.');
   await expect(button).toBeHidden();
   const [first, second] = submissions;
   expect(submissions).toHaveLength(2);
@@ -67,4 +73,17 @@ test('validates and announces contact fields before sending, then confirms succe
   });
   // The same ID lets the script recognise a repeat instead of saving it twice.
   expect(second).toEqual(first);
+});
+
+test('chooses the service of the page the visitor came from', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
+  await page.goto('/services/custom-software/');
+  await page.getByRole('link', { name: 'Get a project estimate' }).first().click();
+  await expect(page).toHaveURL('/contact/');
+  const service = page.getByLabel('Service you are interested in');
+  await expect(service).toHaveValue('Custom Software Development');
+
+  await page.goto('/enquiry/?service=branding');
+  await page.getByRole('link', { name: 'Send a short message instead' }).click();
+  await expect(service).toHaveValue('Branding and Graphic Design');
 });

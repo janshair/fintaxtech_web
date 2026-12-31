@@ -5,6 +5,7 @@ export const quizCopy = {
     'Most questions use quick choices. Your answers stay in this page’s memory until you choose Submit Enquiry at the end. You can also download a PDF, which sends nothing to FinTaxTech.',
   memory: 'Closing or reloading this page clears your answers. Download a PDF to keep a copy.',
   begin: 'Begin',
+  shortMessage: 'Send a short message instead',
   back: 'Back',
   continue: 'Continue',
   exit: 'Exit questionnaire',

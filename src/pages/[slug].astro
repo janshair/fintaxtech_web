@@ -20,30 +20,24 @@ export function getStaticPaths() {
 }
 const { page } = Astro.props;
 const isPricing = Astro.params.slug === 'pricing';
+const isContact = Astro.params.slug === 'contact';
 // The careers page is kept out of search, so live adverts need a link from a page that is not.
-const jobs = Astro.params.slug === 'contact' ? await getActiveJobs() : [];
+const jobs = isContact ? await getActiveJobs() : [];
 ---
 
 <SiteLayout title={page.title} description={page.intro}
   ><div class="container">
-    <header class:list={['page-head', { 'pricing-hero': isPricing }]}>
+    <header class:list={['page-head', { 'pricing-hero': isPricing, 'contact-head': isContact }]}>
       <div>
-        <p class="eyebrow">{company.name}</p><h1>{page.title}</h1><p class="lead">{page.intro}</p>
+        {!isContact && <p class="eyebrow">{company.name}</p>}<h1>{page.title}</h1><p class="lead">
+          {page.intro}
+        </p>
         {Astro.params.slug === 'about' && <p>{company.scope}</p>}
-        {
-          Astro.params.slug === 'contact' && (
-            <>
-              <p>
-                {company.response} Our hours are {company.hours.split('.')[0]}.
-              </p>
-              <ContactOptions onContactPage />
-            </>
-          )
-        }
+        {isContact && <ContactOptions onContactPage />}
       </div>{isPricing && <PricingHeroVisual />}
     </header>{isPricing && <PricingPackages />}{
       /* The form comes before the details, so phone visitors reach it first. */
-      Astro.params.slug === 'contact' && <ContactForm />
+      isContact && <ContactForm />
     }<div class="prose">
       {isPricing && <h2 class="pricing-how">{pricingCopy.howTitle}</h2>}
       {page.legal && <p class="notice">{ui.draftLegal}</p>}{
@@ -142,6 +136,10 @@ const jobs = Astro.params.slug === 'contact' ? await getActiveJobs() : [];
 <style>
   .service-areas {
     max-width: var(--reading);
+  }
+  /* Brings the form closer to the first screen on a phone. */
+  .contact-head {
+    padding-block: var(--space-5);
   }
   .pricing-hero {
     display: grid;
