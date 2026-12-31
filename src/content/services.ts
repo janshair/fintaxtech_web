@@ -50,7 +50,7 @@ export const customSoftwareService = {
   description:
     'Dundee software company building custom dashboards, internal tools, web applications and integrations for UK businesses that have outgrown spreadsheets.',
   intro:
-    'FinTaxTech is a software company in Dundee. We build tools around the way your team works, so records, approvals and reporting sit in one place instead of across spreadsheets, inboxes and separate apps.',
+    'FinTaxTech is a software company in Dundee. We build tools for businesses that have outgrown spreadsheets, so records, approvals and reporting sit in one place instead of across inboxes and separate apps.',
 };
 
 export const fintechSoftware = {

@@ -1,8 +1,17 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import FinalCTA from '../../components/FinalCTA.astro';
+import ServiceFacts from '../../components/services/ServiceFacts.astro';
+import { priceLabel, pricingGroups } from '../../content/pricing';
+import { safos } from '../../content/safos';
 import { automationService, customSoftwareService, websiteService } from '../../content/services';
 import { booking, home } from '../../content/site';
+import { featuredWork } from '../../content/work';
+
+// Custom software has no set price. The catalogue lists it as quoted after review.
+const customProject = pricingGroups
+  .find(({ id }) => id === 'websites')!
+  .packages.find(({ price }) => price === undefined)!;
 
 const capabilities = [
   {
@@ -77,21 +86,51 @@ const questions = [
 ---
 
 <SiteLayout title={customSoftwareService.heading} description={customSoftwareService.description}>
-  <header class="container page-head">
+  <header class="container page-head software-hero">
     <div>
       <h1>{customSoftwareService.heading}</h1>
       <p class="lead">{customSoftwareService.intro}</p>
-      <p class="muted">
-        Based in Dundee, Scotland. We work remotely with businesses across the UK and worldwide.
-      </p>
-      <div class="actions">
+      <div class="actions service-hero-actions">
         <a class="button primary" href={booking.route}>{home.contactLabel}</a>
         <a class="text-link contact-link" href="/contact/">Contact us</a>
       </div>
+      <p class="muted service-region">
+        Based in Dundee, Scotland. We work remotely with businesses across the UK and worldwide.
+      </p>
     </div>
+    <ServiceFacts
+      facts={[
+        {
+          label: 'Price',
+          value: priceLabel(customProject),
+          link: { href: '#software-price', label: 'See what the quote covers' },
+        },
+        {
+          label: 'First release',
+          value: 'One task for one team',
+          note: 'Use it before deciding what to add',
+        },
+        {
+          label: 'Client project',
+          value: featuredWork.name,
+          link: { href: '#software-work', label: 'See what we built' },
+        },
+      ]}
+    />
   </header>
 
   <div class="container prose">
+    <section>
+      <h2 id="software-price">Price and what the quote covers</h2>
+      <p>
+        We quote each project after reviewing the task, the people who will use the software and the
+        tools it needs to connect to. You see the price, timeline and milestones in a written
+        proposal before development starts.
+      </p>
+      <ul>
+        {customProject.includes.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
     <section>
       <h2>What we build</h2>
       {
@@ -108,6 +147,22 @@ const questions = [
       <ul>
         {signs.map((sign) => <li>{sign}</li>)}
       </ul>
+    </section>
+    <section>
+      <h2 id="software-work">Software we have built</h2>
+      <h3>{featuredWork.name}: client project</h3>
+      <p>
+        Customers enter a postcode to check whether the business covers their area. A guided enquiry
+        then collects the appliance type and fault, and prepares a WhatsApp enquiry for them to
+        review.
+      </p>
+      <p><a href={featuredWork.route}>See the {featuredWork.name} project</a></p>
+      <h3>Safos: our own product</h3>
+      <p>
+        Our invoice and receipt app for iOS and Android. It keeps client details together and
+        creates branded PDFs.
+      </p>
+      <p><a href={safos.route}>Explore Safos</a></p>
     </section>
     <section>
       <h2>How a software project runs</h2>
@@ -152,3 +207,27 @@ const questions = [
     label={home.contactLabel}
   />
 </SiteLayout>
+
+<style>
+  .software-hero {
+    padding-block: clamp(var(--space-6), 5vw, var(--space-9));
+  }
+  .software-hero h1 {
+    font-size: clamp(2.25rem, 5.5vw, 4.125rem);
+  }
+  .software-hero .lead {
+    margin-block: var(--space-4);
+  }
+  .service-hero-actions {
+    margin-block: var(--space-5) var(--space-4);
+  }
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+  .service-region {
+    margin-block-end: var(--space-6);
+    font-size: var(--small);
+  }
+</style>
