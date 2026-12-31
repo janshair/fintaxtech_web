@@ -219,7 +219,7 @@ const summaryRoute =
       </style></noscript
     ></head
   ><body
-    ><slot name="header">{hasShell && <Header />}</slot><main id="main">
+    ><slot name="header">{hasShell && <Header />}</slot><main id="main" tabindex="-1">
       {hasShell && <Breadcrumbs title={article?.title ?? title} />}<slot />
     </main><slot name="footer"
       >{hasShell && <Footer startHref={startHref} brandIcons={useBrandTheme} />}</slot

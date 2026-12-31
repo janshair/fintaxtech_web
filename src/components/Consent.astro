@@ -1,27 +1,33 @@
 ---
 import { consentCopy as c } from '../content/site';
+
+const [manage, ...manageRest] = c.manage.split(' ');
 ---
 
 <aside id="consent-banner" class="consent-banner" aria-labelledby="consent-title" hidden>
-  <strong id="consent-title">{c.title}</strong><p>
+  <p>
+    <strong id="consent-title">{c.title}</strong>{' '}
     {c.description}{' '}
     <a href="/cookies/">{c.link}</a>
-  </p><div class="actions">
-    <button class="button" data-consent="accepted">{c.accept}</button><button
-      class="button"
-      data-consent="rejected">{c.reject}</button
-    ><button class="button" data-consent-manage>{c.manage}</button>
+  </p>
+  {/* All three choices share one style and one size, so none is easier to pick. */}
+  <div class="consent-actions">
+    <button class="button" type="button" data-consent="accepted">{c.accept}</button>
+    <button class="button" type="button" data-consent="rejected">{c.reject}</button>
+    <button class="button" type="button" data-consent-manage
+      >{manage}<span class="sr-only">{` ${manageRest.join(' ')}`}</span></button
+    >
   </div>
 </aside>
 <dialog id="consent-dialog" aria-labelledby="preferences-title">
   <h2 id="preferences-title">{c.manage}</h2><h3>{c.essential}</h3><p>{c.essentialDetail}</p>
   <p><label><input type="checkbox" id="wordmark-choice" /> {c.wordmark}</label></p>
-  <label
-    ><input type="checkbox" id="analytics-choice" /> {c.analytics}</label
-  ><p>{c.analyticsDetail}</p>
-  <label
-    ><input type="checkbox" id="advertising-choice" /> {c.advertising}</label
-  ><p>{c.advertisingDetail}</p><div class="actions">
+  <label><input type="checkbox" id="analytics-choice" /> {c.analytics}</label><p>
+    {c.analyticsDetail}
+  </p>
+  <label><input type="checkbox" id="advertising-choice" /> {c.advertising}</label><p>
+    {c.advertisingDetail}
+  </p><div class="actions">
     <button class="button" id="consent-save">{c.save}</button><button
       class="button"
       id="consent-close">{c.close}</button

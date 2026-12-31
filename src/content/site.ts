@@ -160,10 +160,12 @@ export const homepageFaqs = home.faqs.filter((faq) => faq !== paymentFaq);
 export const consentCopy = {
   title: 'Your privacy, your choice.',
   description:
-    'Draft questionnaire answers stay in page memory until you choose to share or submit them. With your consent, Google Analytics measures how the site is used, and Google Ads measures advertising and can personalise ads. You can allow either, both or neither.',
-  accept: 'Accept analytics and advertising',
-  reject: 'Reject optional cookies',
+    'With your consent, Google Analytics measures visits, and Google Ads measures and can personalise ads.',
+  accept: 'Accept all',
+  reject: 'Reject all',
+  /** The banner shows the first word only. Screen readers hear the whole name. */
   manage: 'Manage cookies',
+  skip: 'Cookie choices',
   save: 'Save preferences',
   essential: 'Essential preferences',
   essentialDetail:

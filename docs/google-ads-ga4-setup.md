@@ -231,7 +231,7 @@ Do this only after a privacy review. Google Ads can take qualified leads and sal
 Use a private window. A real test enquiry creates a real row and email, so agree a clear test name and delete the row afterwards.
 
 1. **Before a choice:** open the developer tools, select **Network** and filter by `google`. Load the live site. There should be no request to `googletagmanager.com` or `google-analytics.com`.
-2. **Reject:** choose **Reject optional cookies** and open a few pages. There should still be none, and no `_ga` or `_gcl` cookie under **Application → Cookies**.
+2. **Reject:** choose **Reject all** and open a few pages. There should still be none, and no `_ga` or `_gcl` cookie under **Application → Cookies**.
 3. **Accept:** use **Manage cookies** and allow both. There should be one request for `gtag/js` and one `page_view` to `/g/collect`. In that request `dl` is the page address, `dt` the page title and `dr` only a site name.
 4. **Personal data:** open a page with `?email=test@example.com&utm_source=test`. The `dl` value must contain `utm_source=test` and not the email.
 5. **Tag Assistant:** connect [tagassistant.google.com](https://tagassistant.google.com/) to the site, accept cookies and check that there is one Google tag and that the consent tab shows your choice. ([Help](https://support.google.com/tagassistant/answer/10039345))

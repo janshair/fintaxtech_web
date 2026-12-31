@@ -180,6 +180,7 @@ button {
   z-index: 100;
   background: var(--surface);
   padding: var(--space-4);
+  border: 0;
 }
 .skip:focus {
   opacity: 1;
@@ -564,18 +565,31 @@ details p {
   pointer-events: auto;
 }
 .consent-banner {
-  max-width: 40rem;
+  max-width: 34rem;
   border: 1px solid var(--border);
+  border-radius: var(--radius);
   background: var(--surface);
-  padding: var(--space-5);
+  padding: var(--space-3) var(--space-4);
   box-shadow: var(--shadow);
-}
-.consent-banner p {
-  margin: var(--space-2) 0;
   font-size: var(--small);
 }
-.consent-banner .actions {
-  margin-top: var(--space-4);
+.consent-banner p {
+  margin: 0;
+  line-height: 1.45;
+}
+.consent-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.consent-actions .button {
+  position: relative;
+  padding-inline: var(--space-1);
+  border-color: var(--control-border);
+}
+main:focus {
+  outline: 0;
 }
 dialog {
   background: var(--surface);
@@ -594,6 +608,25 @@ dialog h2 {
 dialog label {
   display: block;
   margin-block: var(--space-5);
+}
+/* Short enough for a phone to show every choice and both buttons without scrolling. */
+#consent-dialog {
+  padding: var(--space-5);
+}
+#consent-dialog p {
+  margin: var(--space-1) 0 var(--space-3);
+  font-size: var(--small);
+}
+#consent-dialog label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  min-height: 44px;
+  font-size: var(--body);
+}
+#consent-dialog .actions {
+  margin-top: var(--space-4);
 }
 input[type='checkbox'],
 input[type='radio'] {

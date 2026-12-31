@@ -1,11 +1,13 @@
 ---
 import Mark from './Mark.astro';
-import { company, ui, navigation } from '../content/site';
+import { company, ui, consentCopy, navigation } from '../content/site';
 
 const [fin, tax, tech] = company.name.split(/(?=[A-Z])/);
 ---
 
 <a class="skip" href="#main">{ui.skip}</a>
+{/* The banner is last in the page, so this saves keyboard users tabbing through all of it. */}
+<button class="skip" type="button" data-consent-skip hidden>{consentCopy.skip}</button>
 <header class="site-header">
   <div class="container header-inner">
     <div class="header-brand" data-header-brand>

@@ -55,11 +55,23 @@ const dialog = document.querySelector<HTMLDialogElement>('#consent-dialog');
 const analyticsChoice = document.querySelector<HTMLInputElement>('#analytics-choice');
 const advertisingChoice = document.querySelector<HTMLInputElement>('#advertising-choice');
 const wordmarkChoice = document.querySelector<HTMLInputElement>('#wordmark-choice');
-if (banner && !readConsent()) banner.hidden = false;
+const consentSkip = document.querySelector<HTMLButtonElement>('[data-consent-skip]');
+function showBanner(show: boolean) {
+  if (banner) banner.hidden = !show;
+  if (consentSkip) consentSkip.hidden = !show;
+}
+if (!readConsent()) showBanner(true);
+// The banner stays in view while the page scrolls, so moving focus must not move the page.
+consentSkip?.addEventListener('click', () =>
+  banner?.querySelector('button')?.focus({ preventScroll: true }),
+);
 function save(choice: ConsentChoice) {
+  const asked = banner?.hidden === false;
   setConsent(choice);
-  if (banner) banner.hidden = true;
+  showBanner(false);
   dialog?.close();
+  // The button that was used has gone with the banner, so send keyboard focus back to the page.
+  if (asked) document.querySelector<HTMLElement>('#main')?.focus({ preventScroll: true });
 }
 document
   .querySelectorAll<HTMLButtonElement>('[data-consent]')
