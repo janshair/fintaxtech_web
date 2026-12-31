@@ -1,7 +1,10 @@
 ---
+import PackageCards from '../PackageCards.astro';
+import ServiceFacts from './ServiceFacts.astro';
 import ServiceNextStep from './ServiceNextStep.astro';
 import MobileAppShowcase from '../MobileAppShowcase.astro';
 import ServiceHeroVisual from '../ServiceHeroVisual.astro';
+import { priceLabel, pricingGroups, startingLabel } from '../../content/pricing';
 import { mobileAppService } from '../../content/services';
 import { booking, home } from '../../content/site';
 import '../../styles/home-motion.css';
@@ -12,6 +15,9 @@ interface Props {
   location?: ServiceLocationPage;
 }
 const { location } = Astro.props;
+
+const group = pricingGroups.find(({ id }) => id === 'mobile-apps')!;
+const bothPlatforms = group.packages.find(({ name }) => name === 'iOS and Android App')!;
 
 const capabilities = [
   {
@@ -91,6 +97,10 @@ const questions = [
   <div class="service-heading-copy">
     <h1>{location?.heading ?? mobileAppService.heading}</h1>
     <p class="lead">{mobileAppService.intro}</p>
+    <div class="actions service-hero-actions">
+      <a class="button primary" href={booking.route}>{home.contactLabel}</a>
+      <a class="text-link service-contact" href="/contact/">Contact us</a>
+    </div>
     <p class="muted service-region">
       {
         location?.intro ??
@@ -104,14 +114,48 @@ const questions = [
         </a>
       )
     }
-    <div class="actions service-hero-actions">
-      <a class="button primary" href={booking.route}>{home.contactLabel}</a>
-      <a class="text-link service-contact" href="/contact/">Contact us</a>
-    </div>
   </div>
+  <ServiceFacts
+    facts={[
+      {
+        label: 'Starting price',
+        value: startingLabel(group),
+        link: { href: '#mobile-packages', label: 'See packages and prices' },
+      },
+      {
+        label: 'iOS and Android',
+        value: priceLabel(bothPlatforms),
+        note: 'One app released on both platforms',
+      },
+      {
+        label: 'Our own apps',
+        value: 'Metoni and Safos',
+        link: { href: '#mobile-apps-title', label: 'See the apps we publish' },
+      },
+    ]}
+  />
   <ServiceHeroVisual service="mobile-apps" />
 </header>
 <slot name="after-hero" />
+
+<section class="section service-packages" aria-labelledby="mobile-packages">
+  <div class="container">
+    <h2 id="mobile-packages">Mobile app packages and prices</h2>
+    <p class="muted">{group.intro}</p>
+    <PackageCards packages={group.packages} />
+    {group.notes.map((note) => <p class="muted package-note">{note}</p>)}
+    <p class="muted package-note">
+      Delivery time depends on the features you need. We review your requirements before confirming
+      a schedule.
+    </p>
+    <p class="actions">
+      <a class="text-link" href={group.estimate.href}>
+        {group.estimate.label}
+        <span aria-hidden="true">→</span>
+      </a>
+    </p>
+  </div>
+</section>
 
 <MobileAppShowcase />
 
@@ -187,14 +231,23 @@ const questions = [
     align-items: center;
     min-block-size: 44px;
   }
+  .service-hero-actions {
+    margin-block: var(--space-5) var(--space-4);
+  }
+  .package-note {
+    max-width: 68ch;
+    font-size: var(--small);
+  }
   .mobile-service-hero :global([data-service-hero]) {
     width: min(100%, 24rem);
     justify-self: center;
   }
+  .service-packages,
   .service-capabilities,
   .service-faq {
     padding-block: clamp(var(--space-7), 6vw, var(--space-9));
   }
+  .service-packages h2,
   .service-capabilities h2 {
     margin-bottom: var(--space-3);
   }

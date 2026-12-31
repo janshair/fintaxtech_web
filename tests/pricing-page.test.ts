@@ -61,6 +61,8 @@ describe('pricing page packages', () => {
     });
     for (const { delivery, includes } of packages)
       expect(includes.some((item) => item.startsWith('Typical delivery'))).toBe(!!delivery);
+    // App schedules are only confirmed after a review, so none may be shown.
+    expect(group('mobile-apps').packages.some((pkg) => pkg.delivery)).toBe(false);
   });
 
   it('starts each service at its cheapest priced package', () => {
@@ -71,6 +73,7 @@ describe('pricing page packages', () => {
     expect(startingLabel(group('websites'))).toBe('from £399 + VAT');
     expect(priceLabel(group('websites').packages[4])).toBe('£2,999 + VAT');
     expect(priceLabel(group('websites').packages[5])).toBe('Quoted after review');
+    expect(startingLabel(group('mobile-apps'))).toBe('from £3,248 + VAT');
     expect(startingLabel(group('seo'))).toBe('from £349 + VAT');
     expect(group('seo').packages.map(priceLabel)).toEqual([
       '£349 + VAT',

@@ -3,6 +3,7 @@ import { test, expect } from '@playwright/test';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
 import { metoni } from '../../src/content/metoni';
 import { safos } from '../../src/content/safos';
+import { priceLabel, pricingGroups, startingLabel } from '../../src/content/pricing';
 import { mobileAppService } from '../../src/content/services';
 import { booking, company, home } from '../../src/content/site';
 
@@ -52,7 +53,14 @@ test('mobile app service content, verified destinations and SEO are in the initi
   const body = text(main).replace(/\s+/g, ' ');
   expect(body).toContain('Based in Dundee, Scotland');
   expect(body).toContain('across Scotland and the UK');
-  expect(body).not.toMatch(/\b(?:pricing|deposits?|budgets?|payment schedules?|payments?)\b|£/i);
+  expect(body).not.toMatch(/\b(?:pricing|deposits?|budgets?|payment schedules?)\b/i);
+  // Prices come from the packages page's catalogue, so the two pages cannot disagree.
+  const group = pricingGroups.find(({ id }) => id === 'mobile-apps')!;
+  expect(body).toContain(startingLabel(group));
+  for (const pkg of group.packages) {
+    expect(body).toContain(pkg.name);
+    expect(body).toContain(priceLabel(pkg));
+  }
   for (const heading of [
     'Native iOS',
     'Native Android',

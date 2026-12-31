@@ -133,7 +133,7 @@ describe('service location pages', () => {
     for (const { service, evidence } of ireland) {
       const answer = evidence!.questions!.find(({ question }) => question.includes('currency'))!;
       expect(answer.answer.includes('shown in pounds')).toBe(
-        service === 'websites' || service === 'seo',
+        ['websites', 'mobile-apps', 'seo'].includes(service),
       );
     }
   });

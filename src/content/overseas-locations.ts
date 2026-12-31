@@ -1177,6 +1177,9 @@ const estimatePaths: Partial<Record<ServiceId, string>> = {
   branding: '/estimate/branding/usd/',
 };
 
+// Service pages that show packages and prices.
+const pricedServices = new Set<ServiceId>(['websites', 'mobile-apps', 'seo']);
+
 const callAnswer = ({ timeZones, calls }: OverseasPlace) =>
   `${callTimes(timeZones)} ${calls} Our booking page shows free times in your own time zone, and you can email us if none of them suit.`;
 
@@ -1209,7 +1212,7 @@ export function overseasEvidence(service: ServiceId, slug: string): LocalEvidenc
       },
       {
         question: 'Which currency will I pay in?',
-        answer: `We quote and invoice in pounds sterling${service === 'seo' || service === 'websites' ? ', and the packages on this page are shown in pounds' : ''}. You cover any bank and exchange charges. Your proposal and invoice confirm how tax applies to you.`,
+        answer: `We quote and invoice in pounds sterling${pricedServices.has(service) ? ', and the packages on this page are shown in pounds' : ''}. You cover any bank and exchange charges. Your proposal and invoice confirm how tax applies to you.`,
       },
     ],
   };
