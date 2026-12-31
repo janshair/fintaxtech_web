@@ -1,0 +1,112 @@
+---
+import ContactForm from '../ContactForm.astro';
+import ServiceActions from './ServiceActions.astro';
+import ServiceFacts from './ServiceFacts.astro';
+import { quoteForms } from '../../content/contact-services';
+import { company } from '../../content/site';
+import type { ComponentProps } from 'astro/types';
+
+interface Props {
+  service: keyof typeof quoteForms;
+  heading: string;
+  tagline?: string;
+  intro: string;
+  facts: ComponentProps<typeof ServiceFacts>['facts'];
+  region: string;
+  /** Pages for the places we serve. Left out on the place pages themselves. */
+  areaLinks?: { href: string; label: string }[];
+}
+const { service, heading, tagline, intro, facts, region, areaLinks = [] } = Astro.props;
+---
+
+<header class="container service-hero">
+  <div>
+    <h1>{heading}</h1>
+    {tagline && <p class="tagline">{tagline}</p>}
+    <p class="lead">{intro}</p>
+    <ServiceActions service={service} besideForm />
+  </div>
+  <section class="hero-quote" aria-labelledby="service-quote-title">
+    <h2 id="service-quote-title">{quoteForms[service].title}</h2>
+    <p class="muted">Tell us what you need. {company.response}</p>
+    <ContactForm quoteFor={service} />
+  </section>
+  <ServiceFacts stacked facts={facts} />
+  <div>
+    <p class="muted service-region">{region}</p>
+    {
+      areaLinks.length > 0 && (
+        <div class="hero-area-links">
+          {areaLinks.map(({ href, label }) => (
+            <a class="text-link" href={href}>
+              {label}
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</header>
+
+<style>
+  /* On a phone the form follows the introduction, before the prices. */
+  .service-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5) clamp(var(--space-5), 4vw, var(--space-8));
+    padding-block: var(--space-6) clamp(var(--space-6), 5vw, var(--space-9));
+  }
+  .hero-quote {
+    min-width: 0;
+    padding: clamp(var(--space-4), 2.5vw, var(--space-6));
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--surface);
+  }
+  .hero-quote h2 {
+    margin-block: 0 var(--space-2);
+    font-size: 1.5rem;
+  }
+  .hero-quote > p {
+    margin-block: 0 var(--space-4);
+    font-size: var(--small);
+  }
+  .service-hero h1 {
+    max-width: 19ch;
+    font-size: clamp(2.25rem, 5.5vw, 4.125rem);
+  }
+  .tagline {
+    margin-block: var(--space-3) 0;
+    color: var(--accent);
+    font-size: clamp(var(--lead), 2.5vw, var(--h3));
+    font-weight: var(--weight-strong);
+  }
+  .service-hero .lead {
+    margin-block: var(--space-4);
+  }
+  .service-region {
+    margin-block-end: 0;
+    font-size: var(--small);
+  }
+  .hero-area-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-5);
+    font-size: var(--small);
+  }
+  .hero-area-links a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+  @media (--tablet) {
+    .service-hero {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+    }
+    .hero-quote {
+      grid-area: 1 / 2 / -1;
+      align-self: start;
+    }
+  }
+</style>

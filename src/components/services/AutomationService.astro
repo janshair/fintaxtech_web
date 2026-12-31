@@ -1,8 +1,7 @@
 ---
 import CompanyCheck from '../CompanyCheck.astro';
 import PackageCards from '../PackageCards.astro';
-import ServiceActions from './ServiceActions.astro';
-import ServiceFacts from './ServiceFacts.astro';
+import ServiceHero from './ServiceHero.astro';
 import ServiceNextStep from './ServiceNextStep.astro';
 import AIPracticeShowcase from '../AIPracticeShowcase.astro';
 import { priceLabel, pricingGroups, startingLabel, startingNote } from '../../content/pricing';
@@ -53,47 +52,33 @@ const questions = [
 ];
 ---
 
-<header class="container automation-service-hero">
-  <h1>{location?.heading ?? automationService.heading}</h1>
-  <p class="automation-tagline">{automationService.tagline}</p>
-  <p class="lead">{automationService.intro}</p>
-  <ServiceActions service="ai-automation" />
-  <p class="muted service-region">
+<ServiceHero
+  service="ai-automation"
+  heading={location?.heading ?? automationService.heading}
+  tagline={automationService.tagline}
+  intro={automationService.intro}
+  facts={[
     {
-      location?.intro ??
-        'Based in Dundee, Scotland. We build software automation for businesses across the UK.'
-    }
-  </p>
-  {
-    !location && (
-      <a class="text-link service-contact" href={scotlandLinks['ai-automation'].href}>
-        {scotlandLinks['ai-automation'].label}
-      </a>
-    )
-  }
-  <div class="service-facts">
-    <ServiceFacts
-      facts={[
-        {
-          label: 'Starting price',
-          value: startingLabel(group),
-          note: startingNote(group),
-          link: { href: '#automation-packages', label: 'See packages and prices' },
-        },
-        {
-          label: 'Typical delivery',
-          value: starter.delivery!,
-          note: `For ${starter.name}, ${priceLabel(starter)}`,
-        },
-        {
-          label: 'Client project',
-          value: featuredWork.name,
-          link: { href: '#ai-practice-heading', label: 'See what we automated' },
-        },
-      ]}
-    />
-  </div>
-</header>
+      label: 'Starting price',
+      value: startingLabel(group),
+      note: startingNote(group),
+      link: { href: '#automation-packages', label: 'See packages and prices' },
+    },
+    {
+      label: 'Typical delivery',
+      value: starter.delivery!,
+      note: `For ${starter.name}, ${priceLabel(starter)}`,
+    },
+    {
+      label: 'Client project',
+      value: featuredWork.name,
+      link: { href: '#ai-practice-heading', label: 'See what we automated' },
+    },
+  ]}
+  region={location?.intro ??
+    'Based in Dundee, Scotland. We build software automation for businesses across the UK.'}
+  areaLinks={location ? [] : [scotlandLinks['ai-automation']]}
+/>
 <slot name="after-hero" />
 
 <section class="section automation-section" aria-labelledby="automation-packages">
@@ -205,29 +190,6 @@ const questions = [
 <ServiceNextStep service="ai-automation" />
 
 <style>
-  .automation-service-hero {
-    padding-block: clamp(var(--space-6), 5vw, var(--space-9));
-  }
-  .automation-service-hero h1 {
-    max-width: 26ch;
-    font-size: clamp(2.25rem, 5.5vw, 4.125rem);
-  }
-  .automation-tagline {
-    margin-block: var(--space-3) 0;
-    color: var(--accent);
-    font-size: clamp(var(--lead), 2.5vw, var(--h3));
-    font-weight: var(--weight-strong);
-  }
-  .automation-service-hero .lead {
-    margin-block: var(--space-4);
-  }
-  .service-region {
-    margin-block-end: 0;
-    font-size: var(--small);
-  }
-  .service-facts {
-    margin-block-start: var(--space-5);
-  }
   .package-note {
     max-width: 68ch;
     font-size: var(--small);

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { contactServices } from '../src/content/contact-services';
+import { contactServices, quoteForms } from '../src/content/contact-services';
 import { pricingGroups } from '../src/content/pricing';
 import { quoteLinks, services } from '../src/content/services';
 import { booking, ui } from '../src/content/site';
@@ -36,14 +36,29 @@ describe('contact buttons', () => {
     for (const text of wording) expect(text).not.toMatch(/\bfree\b/i);
   });
 
-  it('puts the quote form at the top of every website page, with the service already chosen', () => {
-    const page = source('components/services/WebsiteService.astro');
-    expect(page).toContain('<ContactForm quoteFor="websites" />');
-    expect(page.indexOf('<ContactForm')).toBeLessThan(page.indexOf('</header>'));
-    // The label is saved with the enquiry, and the choice must exist to be sent.
-    expect(contactServices.map(({ id }) => id)).toContain('websites');
-    // The longer questions stay available at the end of the page.
-    expect(page).toContain('<ServiceNextStep service="websites" />');
+  it('puts the quote form at the top of every service page, with the service already chosen', () => {
+    const hero = source('components/services/ServiceHero.astro');
+    expect(hero).toContain('<ContactForm quoteFor={service} />');
+    const pages = {
+      websites: 'WebsiteService',
+      branding: 'BrandingService',
+      'mobile-apps': 'MobileAppService',
+      'ai-automation': 'AutomationService',
+      seo: 'SeoService',
+    };
+    for (const { id } of services) {
+      const page = source(`components/services/${pages[id]}.astro`);
+      const top = page.slice(page.indexOf('<ServiceHero'), page.indexOf('<slot name="after-hero"'));
+      expect(top, id).toContain(`service="${id}"`);
+      // The label is saved with the enquiry, and the choice must exist to be sent.
+      expect(contactServices.map((service) => service.id)).toContain(id);
+      expect(quoteForms[id].title, id).toMatch(/^Get an? .+ quote$/);
+      // The longer questions stay available at the end of the page.
+      expect(page).toContain(`<ServiceNextStep service="${id}" />`);
+    }
+    const forms = Object.values(quoteForms);
+    for (const field of ['title', 'example'] as const)
+      expect(new Set(forms.map((form) => form[field])).size).toBe(forms.length);
   });
 
   it('labels the price calculators as estimates, because they send nothing', () => {

@@ -2,15 +2,11 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
 import { priceLabel, pricingGroups, startingLabel } from '../../src/content/pricing';
-import { brandingService, services } from '../../src/content/services';
+import { brandingService } from '../../src/content/services';
 import { booking, company } from '../../src/content/site';
-import { serviceMotion } from '../../src/content/service-motion';
 import { featuredWork as work } from '../../src/content/work';
 
 const brandAnchor = work.route + '#ask-appliance-brand';
-const diagramServices = services.filter(
-  ({ id }) => id === 'branding' || id === 'mobile-apps',
-);
 const assetNames = ['primary logo', 'brand guide cover', 'colour palette', 'typography'];
 
 test('branding copy, project evidence and metadata are in the initial HTML', async ({
@@ -88,9 +84,9 @@ test('branding copy, project evidence and metadata are in the initial HTML', asy
   expect(graph.some((node) => [node['@type']].flat().includes('FAQPage'))).toBe(false);
 
   const links = main.filter(({ tagName }) => tagName === 'a');
-  expect(
-    links.filter((a) => text(a).trim() === booking.label).map((a) => attr(a, 'href')),
-  ).toEqual([booking.route, booking.route]);
+  expect(links.filter((a) => text(a).trim() === booking.label).map((a) => attr(a, 'href'))).toEqual(
+    [booking.route, booking.route],
+  );
   const project = main.find((node) => attr(node, 'aria-labelledby') === 'branding-project-title')!;
   const assets = [...elements(project)].filter(({ tagName }) => tagName === 'figure');
   expect(assets).toHaveLength(4);
@@ -113,50 +109,12 @@ test('branding copy, project evidence and metadata are in the initial HTML', asy
   expect(await caseStudy.text()).toContain('id="ask-appliance-brand"');
 });
 
-test('the branding hero diagram pauses off screen and finishes once', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
-  await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto(brandingService.route);
-  const hero = page.locator('[data-service-hero]');
-  await expect(hero).toHaveAccessibleName(serviceMotion.branding.heroLabel);
-  await hero.scrollIntoViewIfNeeded();
-  await expect(hero).toHaveAttribute('data-motion-state', 'running');
-  await page.evaluate(() =>
-    window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }),
-  );
-  await expect(hero).toHaveAttribute('data-motion-state', 'paused');
-  const times = await hero.evaluate(async (node) => {
-    const animations = node.getAnimations({ subtree: true });
-    // Wait for the CSS pause before collecting elapsed times.
-    await Promise.all(animations.map((animation) => animation.ready));
-    return animations.map((animation) => animation.currentTime);
-  });
-  expect(times.length).toBeGreaterThan(0);
-  await page.waitForTimeout(100);
-  expect(
-    await hero.evaluate((node) =>
-      node.getAnimations({ subtree: true }).map((animation) => animation.currentTime),
-    ),
-  ).toEqual(times);
-  await hero.scrollIntoViewIfNeeded();
-  const initial = await hero.boundingBox();
-  await expect(hero).toHaveAttribute('data-motion-state', 'finished');
-  const final = await hero.boundingBox();
-  expect(final?.width).toBe(initial?.width);
-  expect(final?.height).toBe(initial?.height);
-  expect(await hero.evaluate((node) => node.getAnimations({ subtree: true }).length)).toBe(0);
-});
-
 for (const width of [320, 390, 768, 1024, 1440]) {
   test(`branding images, keyboard links and accessibility at ${width}px`, async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(brandingService.route);
-    const hero = page.locator('[data-service-hero]');
-    await expect(hero).toHaveAttribute('data-motion-state', 'finished');
-    expect(await hero.evaluate((node) => node.getAnimations({ subtree: true }).length)).toBe(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
@@ -199,16 +157,3 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     await expect(page).toHaveURL(booking.route);
   });
 }
-
-test('all service hero diagrams remain complete without JavaScript', async ({ browser }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
-  const page = await context.newPage();
-  for (const service of diagramServices) {
-    await page.goto(`http://localhost:4323/services/${service.id}/`);
-    await expect(page.locator('[data-service-hero]')).toHaveAccessibleName(
-      serviceMotion[service.id].heroLabel,
-    );
-    await expect(page.locator('[data-service-hero] [data-motion-end]')).toHaveCSS('opacity', '1');
-  }
-  await context.close();
-});

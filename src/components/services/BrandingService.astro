@@ -2,14 +2,11 @@
 import BrandingProjectShowcase from '../BrandingProjectShowcase.astro';
 import CompanyCheck from '../CompanyCheck.astro';
 import PackageCards from '../PackageCards.astro';
-import ServiceActions from './ServiceActions.astro';
-import ServiceFacts from './ServiceFacts.astro';
+import ServiceHero from './ServiceHero.astro';
 import ServiceNextStep from './ServiceNextStep.astro';
-import ServiceHeroVisual from '../ServiceHeroVisual.astro';
 import { priceLabel, pricingGroups, startingLabel, startingNote } from '../../content/pricing';
 import { brandingService } from '../../content/services';
 import { featuredWork } from '../../content/work';
-import '../../styles/home-motion.css';
 
 import { scotlandLinks, type ServiceLocationPage } from '../../content/service-locations';
 
@@ -73,48 +70,32 @@ const questions = [
 ];
 ---
 
-<header class="container branding-service-hero">
-  <div class="service-heading-copy">
-    <p class="eyebrow">Branding and graphic design</p>
-    <h1>{location?.heading ?? brandingService.heading}</h1>
-    <p class="lead">{brandingService.intro}</p>
-    <ServiceActions service="branding" />
-    <p class="muted service-region">
-      {
-        location?.intro ??
-          'Based in Dundee, Scotland. We work remotely with businesses across the UK.'
-      }
-    </p>
+<ServiceHero
+  service="branding"
+  heading={location?.heading ?? brandingService.heading}
+  intro={brandingService.intro}
+  facts={[
     {
-      !location && (
-        <a class="text-link service-contact" href={scotlandLinks.branding.href}>
-          {scotlandLinks.branding.label}
-        </a>
-      )
-    }
-  </div>
-  <ServiceFacts
-    facts={[
-      {
-        label: 'Starting price',
-        value: startingLabel(group),
-        note: startingNote(group),
-        link: { href: '#branding-packages', label: 'See packages and prices' },
-      },
-      {
-        label: 'Typical delivery',
-        value: logoDesign.delivery!,
-        note: `For a ${logoDesign.name}, ${priceLabel(logoDesign)}`,
-      },
-      {
-        label: 'Client project',
-        value: featuredWork.name,
-        link: { href: '#branding-work-title', label: 'See what we designed' },
-      },
-    ]}
-  />
-  <ServiceHeroVisual service="branding" />
-</header>
+      label: 'Starting price',
+      value: startingLabel(group),
+      note: startingNote(group),
+      link: { href: '#branding-packages', label: 'See packages and prices' },
+    },
+    {
+      label: 'Typical delivery',
+      value: logoDesign.delivery!,
+      note: `For a ${logoDesign.name}, ${priceLabel(logoDesign)}`,
+    },
+    {
+      label: 'Client project',
+      value: featuredWork.name,
+      link: { href: '#branding-work-title', label: 'See what we designed' },
+    },
+  ]}
+  region={location?.intro ??
+    'Based in Dundee, Scotland. We work remotely with businesses across the UK.'}
+  areaLinks={location ? [] : [scotlandLinks.branding]}
+/>
 <slot name="after-hero" />
 
 <section class="section branding-section" aria-labelledby="branding-packages">
@@ -199,41 +180,10 @@ const questions = [
 
 <ServiceNextStep service="branding" />
 
-<script>
-  import '../../scripts/home-motion';
-</script>
-
 <style>
-  .branding-service-hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(var(--space-4), 4vw, var(--space-8));
-    padding-block: clamp(var(--space-6), 5vw, var(--space-9));
-  }
-  .branding-service-hero h1 {
-    max-width: 22ch;
-    font-size: clamp(2.25rem, 5.2vw, 4.125rem);
-  }
-  .branding-service-hero .lead {
-    margin-block: var(--space-4);
-  }
-  .service-contact {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 44px;
-  }
-  .service-region {
-    margin-block-end: 0;
-    font-size: var(--small);
-  }
   .package-note {
     max-width: 68ch;
     font-size: var(--small);
-  }
-  .branding-service-hero :global([data-service-hero]) {
-    width: min(100%, 23rem);
-    justify-self: center;
   }
   .branding-section {
     padding-block: clamp(var(--space-7), 6vw, var(--space-9));
@@ -310,11 +260,6 @@ const questions = [
     }
     .benefits-layout {
       grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
-    }
-  }
-  @media (--selector-desktop) {
-    .branding-service-hero {
-      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
     }
   }
 </style>

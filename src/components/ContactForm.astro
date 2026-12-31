@@ -1,12 +1,12 @@
 ---
 import '../styles/contact-fields.css';
-import { contactServices, type ContactServiceId } from '../content/contact-services';
+import { contactServices, quoteForms } from '../content/contact-services';
 import { booking, company } from '../content/site';
 import ContactOptions from './ContactOptions.astro';
 
 interface Props {
   /** On a service page the form asks for a quote for that service, so there is nothing to choose. */
-  quoteFor?: ContactServiceId;
+  quoteFor?: keyof typeof quoteForms;
 }
 const { quoteFor } = Astro.props;
 const choices = contactServices.filter(({ id }) => !quoteFor || id === quoteFor);
@@ -55,7 +55,7 @@ const choices = contactServices.filter(({ id }) => !quoteFor || id === quoteFor)
       maxlength="10000"
       required
       placeholder={quoteFor
-        ? 'For example, a new website for my plumbing business'
+        ? quoteForms[quoteFor].example
         : 'Tell us a little about your project or question…'}></textarea>
   </div>
   <div id="cf-error" class="error" role="alert"></div>

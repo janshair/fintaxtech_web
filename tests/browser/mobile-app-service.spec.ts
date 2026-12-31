@@ -121,10 +121,6 @@ for (const width of [320, 375, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(mobileAppService.route);
-    await expect(page.locator('[data-service-hero]')).toHaveAttribute(
-      'data-motion-state',
-      'finished',
-    );
     const projects = page.getByRole('region', { name: 'Our Mobile Applications' });
     for (const theme of ['light', 'dark']) {
       await page.emulateMedia({ colorScheme: theme === 'dark' ? 'dark' : 'light' });

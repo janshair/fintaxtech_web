@@ -1,14 +1,11 @@
 ---
 import CompanyCheck from '../CompanyCheck.astro';
 import PackageCards from '../PackageCards.astro';
-import ServiceActions from './ServiceActions.astro';
-import ServiceFacts from './ServiceFacts.astro';
+import ServiceHero from './ServiceHero.astro';
 import ServiceNextStep from './ServiceNextStep.astro';
 import MobileAppShowcase from '../MobileAppShowcase.astro';
-import ServiceHeroVisual from '../ServiceHeroVisual.astro';
 import { priceLabel, pricingGroups, startingLabel, startingNote } from '../../content/pricing';
 import { mobileAppService } from '../../content/services';
-import '../../styles/home-motion.css';
 
 import { scotlandLinks, type ServiceLocationPage } from '../../content/service-locations';
 
@@ -94,47 +91,32 @@ const questions = [
 ];
 ---
 
-<header class="container mobile-service-hero">
-  <div class="service-heading-copy">
-    <h1>{location?.heading ?? mobileAppService.heading}</h1>
-    <p class="lead">{mobileAppService.intro}</p>
-    <ServiceActions service="mobile-apps" />
-    <p class="muted service-region">
-      {
-        location?.intro ??
-          'Based in Dundee, Scotland. We work remotely with businesses across Scotland and the UK.'
-      }
-    </p>
+<ServiceHero
+  service="mobile-apps"
+  heading={location?.heading ?? mobileAppService.heading}
+  intro={mobileAppService.intro}
+  facts={[
     {
-      !location && (
-        <a class="text-link service-contact" href={scotlandLinks['mobile-apps'].href}>
-          {scotlandLinks['mobile-apps'].label}
-        </a>
-      )
-    }
-  </div>
-  <ServiceFacts
-    facts={[
-      {
-        label: 'Starting price',
-        value: startingLabel(group),
-        note: startingNote(group),
-        link: { href: '#mobile-packages', label: 'See packages and prices' },
-      },
-      {
-        label: 'iOS and Android',
-        value: priceLabel(bothPlatforms),
-        note: 'One app released on both platforms',
-      },
-      {
-        label: 'Our own apps',
-        value: 'Metoni and Safos',
-        link: { href: '#mobile-apps-title', label: 'See the apps we publish' },
-      },
-    ]}
-  />
-  <ServiceHeroVisual service="mobile-apps" />
-</header>
+      label: 'Starting price',
+      value: startingLabel(group),
+      note: startingNote(group),
+      link: { href: '#mobile-packages', label: 'See packages and prices' },
+    },
+    {
+      label: 'iOS and Android',
+      value: priceLabel(bothPlatforms),
+      note: 'One app released on both platforms',
+    },
+    {
+      label: 'Our own apps',
+      value: 'Metoni and Safos',
+      link: { href: '#mobile-apps-title', label: 'See the apps we publish' },
+    },
+  ]}
+  region={location?.intro ??
+    'Based in Dundee, Scotland. We work remotely with businesses across Scotland and the UK.'}
+  areaLinks={location ? [] : [scotlandLinks['mobile-apps']]}
+/>
 <slot name="after-hero" />
 
 <section class="section service-packages" aria-labelledby="mobile-packages">
@@ -203,41 +185,10 @@ const questions = [
 
 <ServiceNextStep service="mobile-apps" />
 
-<script>
-  import '../../scripts/home-motion';
-</script>
-
 <style>
-  .mobile-service-hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(var(--space-4), 4vw, var(--space-8));
-    padding-block: clamp(var(--space-6), 5vw, var(--space-9));
-  }
-  .mobile-service-hero h1 {
-    max-width: 19ch;
-    font-size: clamp(2.25rem, 5.5vw, 4.125rem);
-  }
-  .mobile-service-hero .lead {
-    margin-block: var(--space-4);
-  }
-  .service-region {
-    margin-block-end: 0;
-    font-size: var(--small);
-  }
-  .service-contact {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 44px;
-  }
   .package-note {
     max-width: 68ch;
     font-size: var(--small);
-  }
-  .mobile-service-hero :global([data-service-hero]) {
-    width: min(100%, 24rem);
-    justify-self: center;
   }
   .service-packages,
   .service-capabilities,
@@ -298,9 +249,6 @@ const questions = [
     margin-block-start: var(--space-2);
   }
   @media (--tablet) {
-    .mobile-service-hero {
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-    }
     .capability-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }

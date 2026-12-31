@@ -10,3 +10,27 @@ export const contactServices = [
   { id: 'not-sure', label: 'Not sure yet' },
 ] as const;
 export type ContactServiceId = (typeof contactServices)[number]['id'];
+
+// The form at the top of each service page. The example shows what to write.
+export const quoteForms = {
+  websites: {
+    title: 'Get a website quote',
+    example: 'For example, a new website for my plumbing business',
+  },
+  branding: {
+    title: 'Get a branding quote',
+    example: 'For example, a logo and colours for my new café',
+  },
+  'mobile-apps': {
+    title: 'Get a mobile app quote',
+    example: 'For example, an app where customers can book and pay',
+  },
+  'ai-automation': {
+    title: 'Get an automation quote',
+    example: 'For example, copy website enquiries into our job list',
+  },
+  seo: {
+    title: 'Get an SEO quote',
+    example: 'For example, help local customers find my bakery on Google',
+  },
+} satisfies Partial<Record<ContactServiceId, { title: string; example: string }>>;

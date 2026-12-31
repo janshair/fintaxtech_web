@@ -1,5 +1,5 @@
 export type ServiceId = 'branding' | 'websites' | 'mobile-apps' | 'ai-automation' | 'seo';
-/** Services with an animated hero diagram. */
+/** Services with an outcome diagram. */
 export type DiagramServiceId = Exclude<ServiceId, 'seo'>;
 export type Answer = string | string[];
 export type Answers = Record<string, Answer>;

@@ -2,10 +2,8 @@
 import { Image } from 'astro:assets';
 import CompanyCheck from '../CompanyCheck.astro';
 import PackageCards from '../PackageCards.astro';
-import ServiceActions from './ServiceActions.astro';
-import ServiceFacts from './ServiceFacts.astro';
+import ServiceHero from './ServiceHero.astro';
 import ServiceNextStep from './ServiceNextStep.astro';
-import ServiceVisual from '../ServiceVisual.astro';
 import workPreview from '../../assets/work/ask-appliance-repairs-desktop.webp';
 import {
   monthlyTerms,
@@ -111,47 +109,32 @@ const questions = [
 ];
 ---
 
-<header class="container seo-hero">
-  <div>
-    <h1>{location?.heading ?? seoService.heading}</h1>
-    <p class="lead">{seoService.intro}</p>
-    <ServiceActions service="seo" />
-    <p class="muted service-region">
-      {
-        location?.intro ??
-          'Based in Dundee, Scotland. We work remotely with businesses across the UK and worldwide.'
-      }
-    </p>
+<ServiceHero
+  service="seo"
+  heading={location?.heading ?? seoService.heading}
+  intro={seoService.intro}
+  facts={[
     {
-      !location && (
-        <a class="text-link contact-link" href={scotlandLinks.seo.href}>
-          {scotlandLinks.seo.label}
-        </a>
-      )
-    }
-  </div>
-  <ServiceFacts
-    facts={[
-      {
-        label: 'Starting price',
-        value: startingLabel(group),
-        note: startingNote(group),
-        link: { href: '#seo-packages', label: 'See packages and prices' },
-      },
-      {
-        label: 'Monthly plans',
-        value: `from ${priceLabel(cheapestPlan)}`,
-        note: `Minimum ${monthlyTerms.minimumMonths} months`,
-      },
-      {
-        label: 'Client project',
-        value: work.name,
-        link: { href: '#seo-example', label: 'See the work we did' },
-      },
-    ]}
-  />
-  <ServiceVisual service="seo" animated />
-</header>
+      label: 'Starting price',
+      value: startingLabel(group),
+      note: startingNote(group),
+      link: { href: '#seo-packages', label: 'See packages and prices' },
+    },
+    {
+      label: 'Monthly plans',
+      value: `from ${priceLabel(cheapestPlan)}`,
+      note: `Minimum ${monthlyTerms.minimumMonths} months`,
+    },
+    {
+      label: 'Client project',
+      value: work.name,
+      link: { href: '#seo-example', label: 'See the work we did' },
+    },
+  ]}
+  region={location?.intro ??
+    'Based in Dundee, Scotland. We work remotely with businesses across the UK and worldwide.'}
+  areaLinks={location ? [] : [scotlandLinks.seo]}
+/>
 <slot name="after-hero" />
 
 <section class="section seo-section" aria-labelledby="seo-parts">
@@ -274,30 +257,6 @@ const questions = [
 <ServiceNextStep service="seo" />
 
 <style>
-  .seo-hero {
-    display: grid;
-    gap: var(--space-6);
-    align-items: center;
-    padding-block: clamp(var(--space-6), 5vw, var(--space-9));
-  }
-  .seo-hero h1 {
-    font-size: clamp(2.25rem, 5vw, 3.75rem);
-  }
-  .seo-hero .lead {
-    margin-block: var(--space-4);
-  }
-  .service-region {
-    margin-block-end: 0;
-    font-size: var(--small);
-  }
-  .seo-hero :global(.service-visual) {
-    max-width: 30rem;
-  }
-  .contact-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-  }
   .seo-section {
     padding-block: clamp(var(--space-6), 5vw, var(--space-8));
     border-top: 1px solid var(--border);
@@ -378,7 +337,6 @@ const questions = [
     .seo-parts {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-    .seo-hero,
     .seo-example {
       grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
     }

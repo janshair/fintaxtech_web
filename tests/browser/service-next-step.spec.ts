@@ -15,10 +15,10 @@ test('every service offer a consultation and a written enquiry in the static HTM
     );
     const count = ({ href, label }: { href: string; label: string }) =>
       links.filter((link) => link[0] === label && link[1] === href).length;
-    // Each pair is at the top of the page and again at the end. Website pages have a form at the top
-    // in place of the quote link.
+    // The booking link is at the top and again at the end. A form at the top takes the place of the
+    // quote link, which stays at the end.
     expect(count({ href: booking.route, label: booking.label })).toBe(2);
-    expect(count(quoteLinks[id])).toBe(id === 'websites' ? 1 : 2);
+    expect(count(quoteLinks[id])).toBe(1);
     expect(html).toContain(company.response);
     for (const href of [
       '/contact/',
