@@ -1,6 +1,7 @@
 ---
-import { consentCopy as c } from '../content/site';
+import { consentCopy as c, googlePrivacyLinks } from '../content/site';
 
+const [[googleLabel, googleURL]] = googlePrivacyLinks;
 const [manage, ...manageRest] = c.manage.split(' ');
 ---
 
@@ -26,7 +27,8 @@ const [manage, ...manageRest] = c.manage.split(' ');
     {c.analyticsDetail}
   </p>
   <label><input type="checkbox" id="advertising-choice" /> {c.advertising}</label><p>
-    {c.advertisingDetail}
+    {c.advertisingDetail}{' '}
+    <a href={googleURL}>{googleLabel}</a>
   </p><div class="actions">
     <button class="button" id="consent-save">{c.save}</button><button
       class="button"

@@ -32,6 +32,10 @@
   color: var(--error);
   font-size: var(--small);
 }
+.contact-fields .send-note {
+  margin: 0;
+  font-size: var(--small);
+}
 .contact-success {
   max-width: var(--reading);
   margin-block: var(--space-6) var(--space-8);

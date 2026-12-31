@@ -51,6 +51,8 @@ export const quizCopy = {
   download: 'Download PDF',
   downloadAgain: 'Download PDF again',
   submit: 'Submit Enquiry',
+  submitPrivacy: 'We use your details to answer your enquiry. Read our',
+  submitPrivacyLink: 'privacy notice (opens in a new tab)',
   submitting: 'Submitting enquiry…',
   submitRetry: 'Retry submission',
   submitReady:

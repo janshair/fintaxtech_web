@@ -50,7 +50,14 @@ const jobs = isContact ? await getActiveJobs() : [];
         page.sections.map(([title, text]) => (
           <section>
             {isPricing ? <h3>{title}</h3> : <h2>{title}</h2>}
-            <p>{text}</p>
+            {text.split('\n\n').map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+            {page.links?.[title]?.map(([label, href]) => (
+              <p>
+                <a href={href}>{label}</a>
+              </p>
+            ))}
           </section>
         ))
       }

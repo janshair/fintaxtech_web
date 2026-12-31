@@ -1,11 +1,14 @@
-import { company, paymentStages } from './site';
+import { company, googlePrivacyLinks, paymentStages } from './site';
 import { pricingCopy } from './pricing';
 
 export interface InfoPage {
   title: string;
   intro: string;
   legal?: boolean;
+  /** A blank line in the text starts a new paragraph. */
   sections: [string, string][];
+  /** Links shown under a section, by its title. */
+  links?: Record<string, [label: string, href: string][]>;
 }
 export const pages: Record<string, InfoPage> = {
   'how-it-works': {
@@ -144,16 +147,62 @@ export const pages: Record<string, InfoPage> = {
     legal: true,
     sections: [
       [
-        'Questionnaire processing and submission',
-        'Draft answers and generated PDFs stay in memory on your device. On the project enquiry questionnaire, creating or downloading a PDF sends nothing, whether or not your answers are finished. Clicking Submit Enquiry sends your answers and contact details to FinTaxTech, but not the PDF. On the logo brief, reviewing sends nothing; clicking Submit brief securely sends your reviewed answers, image filenames and explanations to FinTaxTech. Images remain in your browser and PDF until you share that PDF with us. On the website production brief review screen, Download PDF, Open email and Open WhatsApp send the reviewed text to FinTaxTech through Slack, as explained before those actions. The PDF is downloaded locally and is not uploaded to Slack. The submission server temporarily tracks delivery in memory; submitted briefs are not stored in a database and no resumable browser storage is used. Slack retains received messages under our workspace settings. Reloading or closing clears local answers, not messages already delivered. Answers are excluded from analytics and page addresses.',
-      ],
-      [
-        'Preferences and analytics',
-        'Theme, brand animation and consent choices may be saved locally. Google Analytics and Google Ads are optional, separate choices. Neither loads until you allow it, and only when it is configured. If you allow analytics, Google Analytics receives the public page address and title, the site and campaign that brought you here, and events such as starting a questionnaire, choosing a service or sending an enquiry. If you allow advertising, Google can also receive the identifier of the advert you clicked and, where we use Google Ads measurement on this site, a record that an enquiry or booking was made with our reference number. We do not send names, contact details, company details, answers, messages, appointment times, passwords, filenames or PDF contents to these services. As with any website request, Google also receives technical data such as your IP address and browser type. Hosting providers may process technical request data.',
+        'Who is responsible for your information',
+        'Fintaxtech Ltd is responsible for the personal information described here. We are company SC807896, registered at 79 Yarrow Terrace, Dundee, Scotland, DD2 4DX. For any privacy question, email ask@fintaxtech.co.uk.',
       ],
       [
         'When you contact us',
-        'Email and WhatsApp handoffs open third-party services. We receive information when you submit a brief or send it through your chosen contact service. When you send the contact form, submit a project enquiry or book an appointment, your contact details, answers and appointment time are saved in our private Google Sheets enquiry register and emailed to our team through Google. A booking creates a Google Calendar event with a Google Meet link, and Google emails you the invitation. We use enquiry information to respond and prepare a proposal; agreed work is processed to fulfil the contract and relevant legal obligations.',
+        `When you send the contact form, submit a project enquiry or book an appointment, we receive your contact details, your answers and any appointment time. They are saved in our private Google Sheets enquiry register and emailed to our team through Google. A booking also creates a Google Calendar event with a Google Meet link. The event holds the details you gave us, and Google emails you the invitation.
+
+If you email us or message us on WhatsApp, we receive what you send through that service. If you apply for a job by email, we receive your CV and message.
+
+Each form shows which details are required. Without them we cannot reply, prepare a proposal or arrange a meeting.`,
+      ],
+      [
+        'Questionnaires, estimates and PDFs',
+        `Your draft answers stay in the page’s memory and are cleared when you reload or close it. PDFs are created on your device and are never uploaded. On the project enquiry questionnaire, only Submit Enquiry sends your answers and contact details to us. The estimate calculators send us nothing.
+
+Customers who complete a website production brief or logo brief are told on the page before anything is sent. When online delivery is available, the reviewed text reaches us through Slack, and Slack keeps it under our workspace settings. When it is not available, the page says so and nothing is sent, so you can send us the PDF yourself.`,
+      ],
+      [
+        'Why we use your information',
+        `To reply to you, prepare a proposal and arrange a meeting: we do this at your request before a contract, or because we have a legitimate interest in answering business enquiries.
+
+To carry out agreed work: this is needed for our contract with you.
+
+To keep contracts and financial records: this is needed to meet our legal obligations.
+
+To measure visits and advertising: only with your consent.
+
+To send post to eligible companies and to honour opt-outs: we have a legitimate interest in promoting our services, and must respect your objection.
+
+We do not make decisions about you by automated means alone.`,
+      ],
+      [
+        'Analytics and advertising',
+        `Google Analytics and Google Ads are optional, separate choices. Neither loads until you allow it, and only when it is configured.
+
+If you allow analytics, Google Analytics receives the public page address and title, the site and campaign that brought you here, and events such as starting a questionnaire, choosing a service or sending an enquiry. Data linked to your browser is kept in Google Analytics for up to 14 months. Summary reports, which do not identify a browser, can be kept for longer.
+
+If you allow advertising, Google can also receive the identifier of the advert you clicked and, where we use Google Ads measurement on this site, a record that an enquiry or booking was made with our reference number. Google can use this to personalise ads.
+
+We do not send names, contact details, company details, answers, messages, appointment times, passwords, filenames or PDF contents to these services. As with any website request, Google also receives technical data such as your IP address and browser type.`,
+      ],
+      [
+        'Who receives your information',
+        `Google provides our enquiry register, email delivery, calendar and meetings and, with your consent, analytics and advertising.
+
+GitHub hosts this website. It records visitors’ IP addresses for security.
+
+Slack receives reviewed website and logo briefs when online delivery is available.
+
+WhatsApp and YouTube receive information only if you open a WhatsApp link or choose to play a video.
+
+We do not sell your information.`,
+      ],
+      [
+        'Information processed outside the UK',
+        'Google, GitHub and Slack are based in the United States, so your information may be processed there and in other countries. Google and GitHub state that they are certified under the UK Extension to the EU–US Data Privacy Framework, which UK law recognises for these transfers. Email us to ask which safeguard applies to a particular transfer.',
       ],
       [
         'Retention',
@@ -164,8 +213,18 @@ export const pages: Record<string, InfoPage> = {
         'Source files are shared after engagement through a restricted folder or an agreed secure alternative. Minimise unnecessary sensitive data. Relevant processing providers and safeguards must be confirmed in the proposal; customer material is not used for unrelated training or demonstrations.',
       ],
       [
-        'Your choices and rights',
-        'Contact ask@fintaxtech.co.uk to request access, correction, deletion, restriction, or to object to relevant processing. Rights depend on the circumstances. You may raise a concern with the UK Information Commissioner’s Office.',
+        'Your right to object',
+        'You can object at any time to our use of your information for direct marketing, and we will stop. You can also object where we rely on a legitimate interest. Email ask@fintaxtech.co.uk.',
+      ],
+      [
+        'Your other rights',
+        `You can ask for access to your information, or for us to correct, delete, restrict or transfer it. Which rights apply depends on the circumstances. Email ask@fintaxtech.co.uk.
+
+You can withdraw consent for analytics or advertising at any time with Manage cookies in the footer. This does not affect what was done before you withdrew it.`,
+      ],
+      [
+        'Data protection complaints',
+        'Email ask@fintaxtech.co.uk if you are unhappy with how we have used your information. We will acknowledge your complaint within 30 days, look into it without undue delay and tell you the outcome. You can also complain to the UK Information Commissioner’s Office (ICO).',
       ],
       [
         'Company outreach',
@@ -176,6 +235,12 @@ export const pages: Record<string, InfoPage> = {
         'You can stop marketing emails at any time using our unsubscribe page or by emailing ask@fintaxtech.co.uk. We keep your email address, the channel, the source, the time of the request and its status in a private Google Sheets suppression register. We use this record to honour your preference and keep it for as long as needed to prevent future marketing emails to that address. Analytics and advertising tags do not run on the unsubscribe page.',
       ],
     ],
+    links: {
+      'Analytics and advertising': [...googlePrivacyLinks, ['Cookie policy', '/cookies/']],
+      'Data protection complaints': [
+        ['Make a complaint to the ICO', 'https://ico.org.uk/make-a-complaint/'],
+      ],
+    },
   },
   cookies: {
     title: 'Cookies and local preferences',
@@ -184,21 +249,34 @@ export const pages: Record<string, InfoPage> = {
     sections: [
       [
         'Essential preferences',
-        'We save your theme, brand animation and consent choices locally where your browser permits it. The Project Assistant remembers whether it has offered help in this tab and pauses automatic invitations for seven days if you dismiss one. Questionnaire answers are kept in page memory, not persistent browser storage.',
+        `We save your theme, brand animation and cookie choices on your device where your browser permits it. They stay until you change them or clear this site’s data in your browser. The Project Assistant remembers whether it has offered help in this tab and pauses automatic invitations for seven days if you dismiss one.
+
+None of these are used for analytics or advertising. Questionnaire answers are kept in page memory, not in browser storage.`,
+      ],
+      [
+        'Template demonstrations',
+        `Three of our example websites (photography, electrical and dog grooming) offer to repeat your last demonstration booking. To do that, they save your demonstration choices on your device, including any name or postcode you typed. This is never sent to us. It stays until you choose to forget it on that page or clear this site’s data. You do not need to enter real details.
+
+Some examples also remember that their opening animation has played, until you close the tab.`,
       ],
       [
         'Optional analytics',
-        'We use Google Consent Mode in its basic form, so no Google tag loads and nothing is sent to Google before you allow it. When configured and allowed, Google Analytics uses cookies whose names start with _ga to recognise a returning browser and measure how the site is used. They last for up to two years.',
+        'We use Google Consent Mode in its basic form, so no Google tag loads and nothing is sent to Google before you allow it. When configured and allowed, Google Analytics uses cookies whose names start with _ga to recognise a returning browser and measure how the site is used. They last for up to two years. Google Analytics keeps the data linked to your browser for up to 14 months.',
       ],
       [
         'Optional advertising',
         'Advertising is a separate choice. When configured and allowed, Google uses cookies whose names start with _gcl to link a later visit or enquiry to the advert you clicked, usually for up to 90 days, and can personalise ads. Allowing analytics alone does not allow this. Without it, we remove the advert identifier from the page address we report and note only that the visit came from a Google advert.',
       ],
       [
+        'Videos',
+        'Our app pages show a picture until you choose to play the video. YouTube, which is part of Google, then loads and may store information on your device.',
+      ],
+      [
         'Changing your choice',
         'Choose Manage cookies in the footer to allow or stop either one at any time. Stopping one takes effect at once and removes its Google cookies that this site can reach. If you accepted optional cookies before the two choices were separated, we ask you again. You can also delete cookies and site data through your browser settings.',
       ],
     ],
+    links: { 'Optional advertising': googlePrivacyLinks },
   },
   terms: {
     title: 'Website terms',

@@ -56,7 +56,7 @@ export const ui = {
   notFoundText: 'The address may have changed. Choose a service or return to the homepage.',
   work: 'Our work',
   draftLegal:
-    'This policy reflects our intended operating practices. Final legal review is pending before public launch.',
+    'This policy reflects our intended operating practices. Final legal review is still pending.',
   process: 'How It Works',
   pricing: 'Packages',
   about: 'About',
@@ -163,6 +163,15 @@ export const home = {
   ],
 };
 export const homepageFaqs = home.faqs.filter((faq) => faq !== paymentFaq);
+
+/** Google asks sites that use its tags to link to both pages. */
+export const googlePrivacyLinks: [label: string, href: string][] = [
+  ['How Google uses your personal data', 'https://business.safety.google/privacy/'],
+  [
+    'How Google uses information from sites that use its services',
+    'https://policies.google.com/technologies/partner-sites',
+  ],
+];
 
 export const consentCopy = {
   title: 'Your privacy, your choice.',

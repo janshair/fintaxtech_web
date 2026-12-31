@@ -671,6 +671,13 @@ function submission(controls: HTMLElement, error: HTMLElement) {
     : submitter.anyReceived()
       ? c.submitChanged
       : c.submitReady;
+  // Opened separately, because leaving this page clears the answers.
+  const privacy = el('p', c.submitPrivacy + ' ', 'muted');
+  const privacyLink = el('a', c.submitPrivacyLink);
+  privacyLink.href = '/privacy/';
+  privacyLink.target = '_blank';
+  privacy.append(privacyLink, '.');
+  controls.before(privacy);
   const submit = button(c.submit, () => void send(), 'button primary');
   submit.disabled = !!missing;
   submit.setAttribute('aria-describedby', status.id);
