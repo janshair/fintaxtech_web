@@ -127,6 +127,17 @@ describe('service location pages', () => {
     ]);
   });
 
+  it('tells overseas readers that prices are in pounds on pages that show them', () => {
+    const ireland = serviceLocationPages.filter(({ location }) => location.slug === 'ireland');
+    expect(ireland).toHaveLength(serviceIds.length);
+    for (const { service, evidence } of ireland) {
+      const answer = evidence!.questions!.find(({ question }) => question.includes('currency'))!;
+      expect(answer.answer.includes('shown in pounds')).toBe(
+        service === 'websites' || service === 'seo',
+      );
+    }
+  });
+
   it('describes places outside the UK without UK-only wording, and leaves UK pages as they were', () => {
     for (const [name, areaType, country] of [
       ['Texas', 'AdministrativeArea', 'United States'],

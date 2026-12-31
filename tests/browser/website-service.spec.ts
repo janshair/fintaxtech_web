@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from '@playwright/test';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
+import { priceLabel, pricingGroups, startingLabel } from '../../src/content/pricing';
 import { websiteService } from '../../src/content/services';
 import { booking, company, home } from '../../src/content/site';
 import { featuredWork } from '../../src/content/work';
@@ -51,8 +52,15 @@ test('website service evidence, discoverability and SEO are in the initial HTML'
   ])
     expect(body).toContain(phrase);
   expect(body).not.toMatch(
-    /\b(?:pricing|deposits?|budgets?|payment schedules?|full payment|detailed brief)\b|£/i,
+    /\b(?:pricing|deposits?|budgets?|payment schedules?|full payment|detailed brief)\b/i,
   );
+  // Prices come from the packages page's catalogue, so the two pages cannot disagree.
+  const group = pricingGroups.find(({ id }) => id === 'websites')!;
+  expect(body).toContain(startingLabel(group));
+  for (const pkg of group.packages) {
+    expect(body).toContain(pkg.name);
+    expect(body).toContain(priceLabel(pkg));
+  }
 
   const links = content.filter((node) => node.tagName === 'a');
   expect(

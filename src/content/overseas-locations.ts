@@ -1209,7 +1209,7 @@ export function overseasEvidence(service: ServiceId, slug: string): LocalEvidenc
       },
       {
         question: 'Which currency will I pay in?',
-        answer: `We quote and invoice in pounds sterling${service === 'seo' ? ', and the packages on this page are shown in pounds' : ''}. You cover any bank and exchange charges. Your proposal and invoice confirm how tax applies to you.`,
+        answer: `We quote and invoice in pounds sterling${service === 'seo' || service === 'websites' ? ', and the packages on this page are shown in pounds' : ''}. You cover any bank and exchange charges. Your proposal and invoice confirm how tax applies to you.`,
       },
     ],
   };

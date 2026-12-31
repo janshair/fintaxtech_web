@@ -35,6 +35,8 @@ export interface PricingPackage {
   from?: boolean;
   /** True when the price is charged every month. */
   monthly?: boolean;
+  /** Typical delivery time, where the catalogue confirms one. */
+  delivery?: string;
   summary: string;
   includes: string[];
 }
@@ -77,7 +79,7 @@ const seo = (id: keyof typeof visibility) => ({
 
 const weeks = (id: 'business' | 'corporate' | 'shopify') => {
   const { min, max } = websiteCatalogue.packages[id].timelineWeeks;
-  return `Typical delivery ${min}–${max} weeks`;
+  return `${min}–${max} weeks`;
 };
 
 export const pricingGroups: PricingGroup[] = [
@@ -189,30 +191,33 @@ export const pricingGroups: PricingGroup[] = [
       {
         name: websiteCatalogue.packages.business.label,
         price: web('business'),
+        delivery: weeks('business'),
         summary: 'The standard website for a small business.',
         includes: [
           `Up to ${websiteCatalogue.packages.business.standardPageAllowance} pages with branded layouts`,
           'Contact form, map, gallery and testimonials',
           'Essential SEO, AEO and GEO',
           'Launch on your existing domain with HTTPS',
-          weeks('business'),
+          `Typical delivery ${weeks('business')}`,
         ],
       },
       {
         name: websiteCatalogue.packages.corporate.label,
         price: web('corporate'),
+        delivery: weeks('corporate'),
         summary: 'A larger site your team can edit without a developer.',
         includes: [
           `Up to ${websiteCatalogue.packages.corporate.standardPageAllowance} pages with premium layouts`,
           'Content management system and handover',
           'Case studies or portfolio layouts',
           'Analytics and search performance setup',
-          weeks('corporate'),
+          `Typical delivery ${weeks('corporate')}`,
         ],
       },
       {
         name: websiteCatalogue.packages.shopify.label,
         price: web('shopify'),
+        delivery: weeks('shopify'),
         summary: 'An online shop we design and build for you, ready to take orders.',
         includes: [
           `Storefront with up to ${websiteCatalogue.packages.shopify.initialProductAllowance} products loaded`,
@@ -220,7 +225,7 @@ export const pricingGroups: PricingGroup[] = [
           'Shipping, tax, inventory and order setup',
           'Essential SEO, AEO and GEO',
           'Store training and handover',
-          weeks('shopify'),
+          `Typical delivery ${weeks('shopify')}`,
         ],
       },
       {

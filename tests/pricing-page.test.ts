@@ -50,6 +50,19 @@ describe('pricing page packages', () => {
     });
   });
 
+  it('gives a delivery time only where the website catalogue confirms one', () => {
+    const { packages } = group('websites');
+    expect(
+      Object.fromEntries(packages.flatMap((p) => (p.delivery ? [[p.name, p.delivery]] : []))),
+    ).toEqual({
+      'Business Website': '2–3 weeks',
+      'Corporate Website': '4–6 weeks',
+      'E-commerce Website': '4–6 weeks',
+    });
+    for (const { delivery, includes } of packages)
+      expect(includes.some((item) => item.startsWith('Typical delivery'))).toBe(!!delivery);
+  });
+
   it('starts each service at its cheapest priced package', () => {
     for (const g of pricingGroups) {
       const priced = g.packages.flatMap((pkg) => (pkg.price === undefined ? [] : [pkg.price]));
