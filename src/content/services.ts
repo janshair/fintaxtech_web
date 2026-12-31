@@ -95,42 +95,34 @@ export const seoService = {
     'For businesses that rely on being found online. We help customers find you in Google, and make your website easier for AI tools such as ChatGPT and Google AI Mode to read and quote.',
 };
 
-const guidedEnquiry = 'For a quote, answer a few questions online.';
-
-/** What a visitor can ask for on each service page, and what happens when they do. */
+/** What a visitor can ask for at the end of each service page. */
 export const quoteLinks = {
   websites: {
     href: '/enquiry/?service=websites',
     label: 'Request a website quote',
-    how: guidedEnquiry,
   },
   'mobile-apps': {
     href: '/enquiry/?service=mobile-apps',
     label: 'Request a mobile app quote',
-    how: guidedEnquiry,
   },
   branding: {
     href: '/enquiry/?service=branding',
     label: 'Request a branding proposal',
-    how: 'For a proposal, answer a few questions online.',
   },
   'ai-automation': {
     href: '/enquiry/?service=ai-automation',
     label: 'Request an automation quote',
-    how: guidedEnquiry,
   },
   seo: {
     href: '/enquiry/?service=seo',
     label: 'Request an SEO audit',
-    how: 'For an audit, answer a few questions online.',
   },
   // The online questions do not cover custom software, so this opens the contact form.
   'custom-software': {
     href: '/contact/',
     label: 'Get a project estimate',
-    how: 'For an estimate, send us a short message.',
   },
-} satisfies Record<ServiceId | 'custom-software', { href: string; label: string; how: string }>;
+} satisfies Record<ServiceId | 'custom-software', { href: string; label: string }>;
 
 export const services = [
   {

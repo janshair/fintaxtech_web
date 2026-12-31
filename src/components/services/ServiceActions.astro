@@ -1,38 +1,15 @@
 ---
-import { booking, company } from '../../content/site';
-import { quoteLinks } from '../../content/services';
-
-interface Props {
-  service: keyof typeof quoteLinks;
-  /** The quote form is on the same screen, so it takes the place of the link to the questions. */
-  besideForm?: boolean;
-}
-const { service, besideForm = false } = Astro.props;
-const { href, label, how } = quoteLinks[service];
+import { booking } from '../../content/site';
 ---
 
 <div class="actions service-hero-actions">
   <a class="button primary" href={booking.route}>{booking.label}</a>
-  {
-    !besideForm && (
-      <a class="text-link service-quote" href={href}>
-        {label}
-      </a>
-    )
-  }
 </div>
-<p class="muted service-next">
-  {booking.expectation}{!besideForm && ` ${how} ${company.response}`}
-</p>
+<p class="muted service-next">{booking.expectation}</p>
 
 <style>
   .service-hero-actions {
     margin-block: var(--space-4) var(--space-3);
-  }
-  .service-quote {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 44px;
   }
   .service-next {
     max-width: 60ch;

@@ -24,7 +24,7 @@ const { service, heading, tagline, intro, facts, region, areaLinks = [] } = Astr
     <h1>{heading}</h1>
     {tagline && <p class="tagline">{tagline}</p>}
     <p class="lead">{intro}</p>
-    <ServiceActions service={service} besideForm />
+    <ServiceActions />
   </div>
   <section class="hero-quote" aria-labelledby="service-quote-title">
     <h2 id="service-quote-title">{quoteForms[service].title}</h2>

@@ -95,6 +95,7 @@ for (const [path, id] of [
   ['/services/mobile-apps/', 'mobile-apps'],
   ['/services/ai-automation/', 'ai-automation'],
   ['/services/seo/', 'seo'],
+  ['/services/custom-software/', 'custom-software'],
 ] as const)
   test(`requests a quote from ${path}`, async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('ftt:consent', 'rejected'));

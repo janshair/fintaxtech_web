@@ -29,6 +29,10 @@ export const quoteForms = {
     title: 'Get an automation quote',
     example: 'For example, copy website enquiries into our job list',
   },
+  'custom-software': {
+    title: 'Get a software quote',
+    example: 'For example, replace the spreadsheet we use to track jobs',
+  },
   seo: {
     title: 'Get an SEO quote',
     example: 'For example, help local customers find my bakery on Google',

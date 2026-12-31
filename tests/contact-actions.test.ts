@@ -31,7 +31,7 @@ describe('contact buttons', () => {
       booking.intro,
       booking.expectation,
       ...labels,
-      ...Object.values(quoteLinks).map((q) => q.how),
+      ...Object.values(quoteForms).flatMap((form) => Object.values(form)),
     ];
     for (const text of wording) expect(text).not.toMatch(/\bfree\b/i);
   });
@@ -56,6 +56,8 @@ describe('contact buttons', () => {
       // The longer questions stay available at the end of the page.
       expect(page).toContain(`<ServiceNextStep service="${id}" />`);
     }
+    const software = source('pages/services/custom-software.astro');
+    expect(software).toMatch(/<ServiceHero\s+service="custom-software"/);
     const forms = Object.values(quoteForms);
     for (const field of ['title', 'example'] as const)
       expect(new Set(forms.map((form) => form[field])).size).toBe(forms.length);

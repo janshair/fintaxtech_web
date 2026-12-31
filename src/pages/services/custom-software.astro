@@ -2,8 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import CompanyCheck from '../../components/CompanyCheck.astro';
 import FinalCTA from '../../components/FinalCTA.astro';
-import ServiceActions from '../../components/services/ServiceActions.astro';
-import ServiceFacts from '../../components/services/ServiceFacts.astro';
+import ServiceHero from '../../components/services/ServiceHero.astro';
 import { priceLabel, pricingGroups } from '../../content/pricing';
 import { safos } from '../../content/safos';
 import {
@@ -93,35 +92,29 @@ const questions = [
 ---
 
 <SiteLayout title={customSoftwareService.heading} description={customSoftwareService.description}>
-  <header class="container page-head software-hero">
-    <div>
-      <h1>{customSoftwareService.heading}</h1>
-      <p class="lead">{customSoftwareService.intro}</p>
-      <ServiceActions service="custom-software" />
-      <p class="muted service-region">
-        Based in Dundee, Scotland. We work remotely with businesses across the UK and worldwide.
-      </p>
-    </div>
-    <ServiceFacts
-      facts={[
-        {
-          label: 'Price',
-          value: priceLabel(customProject),
-          link: { href: '#software-price', label: 'See what the quote covers' },
-        },
-        {
-          label: 'First release',
-          value: 'One task for one team',
-          note: 'Use it before deciding what to add',
-        },
-        {
-          label: 'Client project',
-          value: featuredWork.name,
-          link: { href: '#software-work', label: 'See what we built' },
-        },
-      ]}
-    />
-  </header>
+  <ServiceHero
+    service="custom-software"
+    heading={customSoftwareService.heading}
+    intro={customSoftwareService.intro}
+    facts={[
+      {
+        label: 'Price',
+        value: priceLabel(customProject),
+        link: { href: '#software-price', label: 'See what the quote covers' },
+      },
+      {
+        label: 'First release',
+        value: 'One task for one team',
+        note: 'Use it before deciding what to add',
+      },
+      {
+        label: 'Client project',
+        value: featuredWork.name,
+        link: { href: '#software-work', label: 'See what we built' },
+      },
+    ]}
+    region="Based in Dundee, Scotland. We work remotely with businesses across the UK and worldwide."
+  />
 
   <div class="container prose">
     <section>
@@ -213,19 +206,3 @@ const questions = [
     secondary={quoteLinks['custom-software']}
   />
 </SiteLayout>
-
-<style>
-  .software-hero {
-    padding-block: clamp(var(--space-6), 5vw, var(--space-9));
-  }
-  .software-hero h1 {
-    font-size: clamp(2.25rem, 5.5vw, 4.125rem);
-  }
-  .software-hero .lead {
-    margin-block: var(--space-4);
-  }
-  .service-region {
-    margin-block-end: var(--space-6);
-    font-size: var(--small);
-  }
-</style>
