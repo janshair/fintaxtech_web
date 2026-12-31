@@ -122,13 +122,15 @@ function removeCookies(names: RegExp) {
 function configure(id: string) {
   if (configured.has(id)) return;
   const first = !configured.size;
-  if (first) window.gtag!('js', new Date());
+  const settings = { ...pageContext(), send_page_view: false, allow_google_signals: false };
+  if (first) {
+    // Newer Google tags, like ours, start by themselves and ignore "config". Without these settings
+    // before "js", they send a second page view with the full address, title and referrer.
+    window.gtag!('set', settings);
+    window.gtag!('js', new Date());
+  }
   configured.add(id);
-  window.gtag!('config', id, {
-    ...pageContext(),
-    send_page_view: false,
-    allow_google_signals: false,
-  });
+  window.gtag!('config', id, settings);
   if (!first) return;
   const script = document.createElement('script');
   script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;

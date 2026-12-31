@@ -166,6 +166,22 @@ describe('page views', () => {
     });
   });
 
+  it('gives Google the page details before its tag starts, so it sends no page view of its own', async () => {
+    const page = await openPage({ ...both, search: '?name=Private+Name&utm_source=google' });
+    page.initAnalytics();
+    const commands = page.calls.map(([command]) => command);
+    expect(commands).toEqual(['consent', 'set', 'js', 'config', 'event']);
+    const settings = page.calls[commands.indexOf('set')][1];
+    expect(settings).toMatchObject({
+      send_page_view: false,
+      allow_google_signals: false,
+      page_referrer: '',
+      page_title: 'Page title | FinTaxTech',
+    });
+    expect((settings as any).page_location).toMatch(/\?utm_source=google$/);
+    expect(page.calls.find(([command]) => command === 'config')![2]).toEqual(settings);
+  });
+
   it.each([
     ['/pricing/', 'pricing_viewed'],
     ['/promo/', 'promo_viewed'],
