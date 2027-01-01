@@ -9,9 +9,8 @@ import {
   priceLabel,
   startingLabel,
   startingNote,
-  money,
+  templatePriceLabel,
   templatePrices,
-  vatSuffix,
 } from '../src/content/pricing';
 import { answersVisual } from '../src/content/home-motion';
 import { pages } from '../src/content/pages';
@@ -110,17 +109,25 @@ describe('pricing page packages', () => {
     ]);
   });
 
-  it('shows the starting price of a motion and a 3D website on their template pages', () => {
+  it('gives the same motion and 3D starting prices everywhere', () => {
     expect(templatePrices).toEqual({ [motionGallery.route]: 699, [threeDGallery.route]: 999 });
-    const head = readFileSync(
-      new URL('../src/components/templates/GalleryHead.astro', import.meta.url),
-      'utf8',
+    expect(templatePriceLabel('/templates/website/motion/')).toBe('From £699 + VAT');
+    expect(templatePriceLabel('/templates/website/3d/')).toBe('From £999 + VAT');
+    const source = (path: string) =>
+      readFileSync(new URL(`../src/${path}`, import.meta.url), 'utf8');
+    expect(source('components/templates/GalleryHead.astro')).toContain(
+      'templatePriceLabel(gallery.route',
     );
-    expect(head).toContain('`From ${money(price)} ${vatSuffix}`');
+    for (const route of Object.keys(templatePrices))
+      expect(source('components/PricingPackages.astro')).toContain(
+        `templatePriceLabel('${route}')`,
+      );
+    // Written out in these sentences, so they must be changed with the price.
     const cost = threeDGallery.questions.find(({ question }) => question.includes('cost'))!;
-    expect(cost.answer).toContain(
-      `starts from ${money(templatePrices[threeDGallery.route as '/templates/website/3d/'])} ${vatSuffix}.`,
-    );
+    expect(cost.answer).toContain('starts from £999 + VAT.');
+    const article = source('content/blog/how-much-does-a-3d-website-cost.md');
+    expect(article.match(/£\d+ \+ VAT/g)).toEqual(['£999 + VAT', '£999 + VAT']);
+    expect(article.match(/£/g)).toHaveLength(2);
   });
 
   it('names what each starting price buys', () => {

@@ -1,9 +1,10 @@
 ---
 title: 'How Much Does a 3D Website Cost?'
 description: 'Understand what affects the cost of a 3D website, from models and responsive design to product configurators and integrations. Plan an estimate.'
-summary: 'The cost of a 3D website depends on the underlying website, the complexity of its models and animations, the interactive features customers need and any integrations. A single interactive model and a full product configurator require different amounts of work. At FinTaxTech, we agree the scope and price after reviewing the design and requirements.'
+summary: 'A 3D website from FinTaxTech starts from £999 + VAT. The final cost depends on the underlying website, the complexity of its models and animations, the interactive features customers need and any integrations. A single interactive model and a full product configurator require different amounts of work. At FinTaxTech, we agree the scope and price after reviewing the design and requirements.'
 slug: how-much-does-a-3d-website-cost
 pubDate: 2026-12-23
+updatedDate: 2027-01-01
 author: FinTaxTech Ltd.
 category: Website Design and Development
 tags: [3D websites, Website pricing, Interactive design]
@@ -14,6 +15,8 @@ cta: general
 ---
 
 Business owners commissioning a 3D website need to budget for both the normal website and the interactive experience. The best starting point is to decide what customers should understand or do with the 3D feature.
+
+Our 3D websites start from £999 + VAT. That is a starting price for a website based on one of our [3D templates](/templates/website/3d/). More pages, models, features and integrations add to it.
 
 ## What affects the cost of a 3D website?
 
@@ -46,6 +49,6 @@ Set a practical acceptance criterion for each feature. For a material selector, 
 
 ## How can I prepare a 3D website estimate?
 
-Use the [website estimate calculator](/estimate/website/) to consider your underlying pages, features and integrations. For bespoke 3D work, share the example you prefer, available assets and the interaction customers need. We confirm the additional scope and price after technical review.
+Use the [website estimate calculator](/estimate/website/) to consider your underlying pages, features and integrations. For bespoke 3D work, share the example you prefer, available assets and the interaction customers need. We confirm the final scope and price after technical review.
 
 FinTaxTech builds websites remotely from Dundee and works with businesses across the UK. [Discuss a 3D website project](/book/) to agree the design, functionality and delivery plan.

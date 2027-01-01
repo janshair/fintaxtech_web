@@ -5,10 +5,12 @@ import {
   pricingGroups,
   startingLabel,
   startingNote,
+  templatePriceLabel,
 } from '../content/pricing';
 import BusinessProof from './BusinessProof.astro';
 import PackageCards from './PackageCards.astro';
 import ServiceGlyph from './ServiceGlyph.astro';
+import ServiceFacts from './services/ServiceFacts.astro';
 import '../styles/home-motion.css';
 ---
 
@@ -45,6 +47,30 @@ import '../styles/home-motion.css';
       </div>
       <p class="price-intro">{group.intro}</p>
       <PackageCards packages={group.packages} href={group.examples.href} service={group.id} />
+      {group.id === 'websites' && (
+        <div class="price-templates">
+          <h3>Motion and 3D websites</h3>
+          <p class="price-intro">
+            Choose one of our templates and we adapt it to your business. The final price depends on
+            your pages and features.
+          </p>
+          <ServiceFacts
+            stacked
+            facts={[
+              {
+                label: 'Motion website',
+                value: templatePriceLabel('/templates/website/motion/'),
+                link: { href: '/templates/website/motion/', label: 'See the motion templates' },
+              },
+              {
+                label: '3D website',
+                value: templatePriceLabel('/templates/website/3d/'),
+                link: { href: '/templates/website/3d/', label: 'See the 3D templates' },
+              },
+            ]}
+          />
+        </div>
+      )}
       {group.notes.map((note) => (
         <p class="price-note">{note}</p>
       ))}
@@ -178,6 +204,16 @@ import '../styles/home-motion.css';
   }
   .price-intro {
     margin-top: var(--space-4);
+  }
+  .price-templates {
+    max-width: var(--reading);
+    margin-block: var(--space-7) var(--space-6);
+  }
+  .price-templates h3 {
+    font-size: var(--h3);
+  }
+  .price-templates .price-intro {
+    margin-block: var(--space-2) var(--space-4);
   }
   .price-note {
     font-size: var(--small);

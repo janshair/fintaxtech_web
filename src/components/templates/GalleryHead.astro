@@ -1,7 +1,7 @@
 ---
 import QuoteCard from '../QuoteCard.astro';
 import ServiceFacts from '../services/ServiceFacts.astro';
-import { money, templatePrices, vatSuffix } from '../../content/pricing';
+import { templatePriceLabel, type templatePrices } from '../../content/pricing';
 import { booking } from '../../content/site';
 import type { motionGallery } from '../../content/templates';
 
@@ -12,7 +12,6 @@ interface Props {
   > & { route: string };
 }
 const { gallery } = Astro.props;
-const price = templatePrices[gallery.route as keyof typeof templatePrices];
 ---
 
 <header class="gallery-head">
@@ -30,7 +29,7 @@ const price = templatePrices[gallery.route as keyof typeof templatePrices];
         facts={[
           {
             label: 'Starting price',
-            value: `From ${money(price)} ${vatSuffix}`,
+            value: templatePriceLabel(gallery.route as keyof typeof templatePrices),
             note: 'The final price depends on your pages and features.',
           },
         ]}

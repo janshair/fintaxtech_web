@@ -29,7 +29,8 @@ export const money = (pounds: number) =>
 
 /**
  * The lowest price of a website based on a template, in pounds before VAT, by gallery page.
- * scripts/check-output.mjs allows each price on its own gallery page only.
+ * scripts/check-output.mjs allows each price on its own gallery page, and the 3D price in the
+ * article about it. Both are also on /pricing/.
  */
 export const templatePrices = {
   '/templates/website/motion/': 699,
@@ -455,6 +456,8 @@ export const priceLabel = (pkg: PricingPackage) =>
     : `${pkg.from ? 'From ' : ''}${money(pkg.price)} ${vatSuffix}${pkg.monthly ? ' a month' : ''}`;
 export const startingLabel = (group: PricingGroup) =>
   `from ${money(group.startingPrice)} ${vatSuffix}`;
+export const templatePriceLabel = (route: keyof typeof templatePrices) =>
+  `From ${money(templatePrices[route])} ${vatSuffix}`;
 /** Names what the starting price buys, so nobody takes it for a larger package. */
 export const startingNote = (group: PricingGroup) => {
   const cheapest = group.packages.find(({ price }) => price === group.startingPrice)!;
