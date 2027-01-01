@@ -27,6 +27,15 @@ const automation = automationCatalogue;
 export const money = (pounds: number) =>
   `£${pounds.toLocaleString('en-GB', { maximumFractionDigits: 0 })}`;
 
+/**
+ * The lowest price of a website based on a template, in pounds before VAT, by gallery page.
+ * scripts/check-output.mjs allows each price on its own gallery page only.
+ */
+export const templatePrices = {
+  '/templates/website/motion/': 699,
+  '/templates/website/3d/': 999,
+};
+
 export interface PricingPackage {
   name: string;
   /** Pounds, before VAT. Omitted when the package is quoted after review. */

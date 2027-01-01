@@ -1,5 +1,7 @@
 ---
 import QuoteCard from '../QuoteCard.astro';
+import ServiceFacts from '../services/ServiceFacts.astro';
+import { money, templatePrices, vatSuffix } from '../../content/pricing';
 import { booking } from '../../content/site';
 import type { motionGallery } from '../../content/templates';
 
@@ -7,9 +9,10 @@ interface Props {
   gallery: Pick<
     typeof motionGallery,
     'title' | 'intro' | 'note' | 'bookingLabel' | 'quotePrompt' | 'quoteExample'
-  >;
+  > & { route: string };
 }
 const { gallery } = Astro.props;
+const price = templatePrices[gallery.route as keyof typeof templatePrices];
 ---
 
 <header class="gallery-head">
@@ -20,6 +23,18 @@ const { gallery } = Astro.props;
     <div class="actions">
       <a class="button primary" href={booking.route}>{gallery.bookingLabel}</a>
       <a class="button to-templates" href="#templates">See the templates</a>
+    </div>
+    <div class="gallery-price">
+      <ServiceFacts
+        stacked
+        facts={[
+          {
+            label: 'Starting price',
+            value: `From ${money(price)} ${vatSuffix}`,
+            note: 'The final price depends on your pages and features.',
+          },
+        ]}
+      />
     </div>
   </div>
   <div class="gallery-quote">
@@ -33,6 +48,9 @@ const { gallery } = Astro.props;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6) clamp(var(--space-5), 4vw, var(--space-8));
     padding-block: var(--space-6) var(--space-8);
+  }
+  .gallery-price {
+    margin-block-start: var(--space-6);
   }
   @media (--tablet) {
     .gallery-head {

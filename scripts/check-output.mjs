@@ -2,7 +2,7 @@ import { readdir, readFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { pricedServices } from '../src/content/priced-services.ts';
-import { money, pricingGroups } from '../src/content/pricing.ts';
+import { money, pricingGroups, templatePrices } from '../src/content/pricing.ts';
 async function files(dir) {
   return (
     await Promise.all(
@@ -63,6 +63,8 @@ const servicePrices = pricedServices.map((service) => {
 });
 const publicPrices = (file, html) => {
   if (file === 'dist/pricing/index.html') return allPrices;
+  for (const [route, price] of Object.entries(templatePrices))
+    if (file === `dist${route}index.html`) return [money(price)];
   // Priced service pages and their location variants, but not the location alias redirects.
   if (!html.includes('id="location-alias-redirect"'))
     return servicePrices.find(({ folder }) => file.startsWith(folder))?.prices;

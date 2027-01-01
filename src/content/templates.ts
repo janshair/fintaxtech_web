@@ -504,7 +504,7 @@ export const threeDGallery = {
     {
       question: 'How much does a 3D website cost?',
       answer:
-        'The cost depends on the pages, complexity and number of 3D models, custom artwork, customer journeys and business integrations. Choose a demo you like and share your requirements. FinTaxTech agrees the design, functionality, price and delivery plan in a written proposal.',
+        'A 3D website from FinTaxTech starts from £999 + VAT. The final price depends on the pages, complexity and number of 3D models, custom artwork, customer journeys and business integrations. Choose a demo you like and share your requirements. FinTaxTech agrees the design, functionality, price and delivery plan in a written proposal.',
     },
     {
       question: 'Can a 3D website work well on a mobile phone?',

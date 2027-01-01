@@ -9,12 +9,16 @@ import {
   priceLabel,
   startingLabel,
   startingNote,
+  money,
+  templatePrices,
+  vatSuffix,
 } from '../src/content/pricing';
 import { answersVisual } from '../src/content/home-motion';
 import { pages } from '../src/content/pages';
 import { seoPages } from '../src/content/seo';
 import { home, paymentStages } from '../src/content/site';
 import websiteCatalogue from '../src/content/website-estimate/pricing.json';
+import { motionGallery, threeDGallery } from '../src/content/templates';
 import { structuredData } from '../src/lib/seo';
 
 const group = (id: string) => pricingGroups.find((g) => g.id === id)!;
@@ -104,6 +108,19 @@ describe('pricing page packages', () => {
       '£399 + VAT a month',
       '£699 + VAT a month',
     ]);
+  });
+
+  it('shows the starting price of a motion and a 3D website on their template pages', () => {
+    expect(templatePrices).toEqual({ [motionGallery.route]: 699, [threeDGallery.route]: 999 });
+    const head = readFileSync(
+      new URL('../src/components/templates/GalleryHead.astro', import.meta.url),
+      'utf8',
+    );
+    expect(head).toContain('`From ${money(price)} ${vatSuffix}`');
+    const cost = threeDGallery.questions.find(({ question }) => question.includes('cost'))!;
+    expect(cost.answer).toContain(
+      `starts from ${money(templatePrices[threeDGallery.route as '/templates/website/3d/'])} ${vatSuffix}.`,
+    );
   });
 
   it('names what each starting price buys', () => {
