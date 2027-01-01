@@ -215,3 +215,91 @@ for (const width of [390, 1280])
     await page.locator('[data-finish]').click();
     await check();
   });
+
+test.describe('scrolling through the treatments', () => {
+  test.use({ contextOptions: { reducedMotion: 'no-preference' } });
+  for (const [width, height] of [
+    [390, 844],
+    [1280, 800],
+  ])
+    test(`steps through all eight, both ways, at ${width}px`, async ({ page, browserName }) => {
+      const errors: string[] = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      // The steps don't need 3D, and a test browser without a graphics card can
+      // stall for seconds starting it.
+      await page.addInitScript(() => {
+        HTMLCanvasElement.prototype.getContext = () => null;
+      });
+      await page.setViewportSize({ width, height });
+      await page.goto(route);
+      const open = page.locator('.treatment button[aria-expanded="true"]');
+      const tooth = page.locator('.treatments [data-still]');
+      const names = [
+        'Check-ups',
+        'Hygienist',
+        'Fillings',
+        'Crowns',
+        'Implants',
+        'Whitening',
+        'Clear aligners',
+        'Emergency appointments',
+      ];
+      // To the middle of a treatment's own stretch of the held part.
+      const scroll = (index: number) =>
+        page.evaluate((i) => {
+          const track = document.querySelector<HTMLElement>('.treatments-track')!;
+          const list = document.querySelector<HTMLElement>('.treatments-list')!;
+          const panel = document.querySelector<HTMLElement>('.treatments-panel')!;
+          const intro = parseFloat(list.style.getPropertyValue('--intro'));
+          const held = innerWidth <= 900 ? panel.offsetHeight - intro : 0;
+          const room = track.offsetHeight - list.offsetHeight;
+          const start = track.getBoundingClientRect().top + scrollY - held;
+          scrollTo({ top: start + (room * (i + 0.5)) / 8, behavior: 'instant' });
+        }, index);
+      const pictures = new Set<string>();
+      const link = page.locator('.treatment-body[data-open] .text-link');
+      for (const index of [0, 1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1, 0]) {
+        await scroll(index);
+        await expect(open).toHaveText(names[index]);
+        await expect(link).toBeInViewport({ ratio: 1 });
+        pictures.add((await tooth.getAttribute('alt'))!);
+      }
+      expect(pictures.size).toBe(8);
+      // A tap wins, a little more scrolling doesn't take it away, and scrolling
+      // on carries on from there.
+      await scroll(1);
+      await expect(open).toHaveText('Hygienist');
+      await page.locator('[data-treatment="crowns"] button').click();
+      await expect(open).toHaveText('Crowns');
+      for (const top of [60, -60]) {
+        await page.evaluate((y) => scrollBy({ top: y, behavior: 'instant' }), top);
+        await page.waitForTimeout(100);
+      }
+      await expect(open).toHaveText('Crowns');
+      await page.evaluate(() => scrollBy({ top: innerHeight * 0.45, behavior: 'instant' }));
+      await expect(open).toHaveText('Implants');
+      // The keyboard opens each one it reaches, in full view. Safari only tabs to
+      // links and buttons with Option held.
+      const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
+      for (const name of names.slice(4)) {
+        // Past the open one's link first, except from Crowns, which has closed.
+        for (let i = name === 'Implants' ? 1 : 0; i < 2; i++) {
+          await page.keyboard.press(tab);
+          await page.waitForTimeout(100);
+        }
+        await expect(open).toHaveText(name);
+        await expect(open).toBeFocused();
+        await expect(link).toBeInViewport({ ratio: 1 });
+      }
+      expect(errors).toEqual([]);
+    });
+});
+test('leaves the treatments alone under reduced motion', async ({ page }) => {
+  await page.goto(route);
+  const open = page.locator('.treatment button[aria-expanded="true"]');
+  await page
+    .locator('#treatments')
+    .evaluate((s) => scrollTo(0, s.getBoundingClientRect().bottom + scrollY - 400));
+  await page.waitForTimeout(200);
+  await expect(open).toHaveText('Check-ups');
+});

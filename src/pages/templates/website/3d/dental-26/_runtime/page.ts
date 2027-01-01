@@ -44,22 +44,102 @@ runLoader(1150); // faded out by 1.5 seconds
 
 // ---- Treatments -------------------------------------------------------------------------
 const rows = $$('[data-treatment]');
+const section = $('.treatments'),
+  track = $('.treatments-track'),
+  list = $('.treatments-list'),
+  panel = $('.treatments-panel');
 let open = 0;
-function pickTreatment(index: number) {
-  const button = $('button', rows[index]);
-  const before = button.getBoundingClientRect().top;
+function show(index: number) {
   open = index;
   rows.forEach((row, i) => {
     $('button', row).setAttribute('aria-expanded', String(i === index));
     $('.treatment-body', row).toggleAttribute('data-open', i === index);
   });
-  // The one that closes may have been above: keep the tapped one under the finger.
-  // Never further up than the start of the section, which would unpin the tooth.
-  const top = $('.treatments').getBoundingClientRect().top;
-  const moved = button.getBoundingClientRect().top - before;
-  if (top <= 0) scrollBy({ top: Math.max(moved, Math.min(0, top)), behavior: 'instant' });
+  reveal(rows[index]);
   const t = treatments[index];
   stage.play('treatments', t.show, t.picture);
+}
+
+// The list and the tooth are held while scrolling steps through the treatments,
+// one stretch of scroll each. Under reduced motion, and on screens too short
+// for it, there is no such stretch and only tapping changes the choice.
+const room = () => track.offsetHeight - list.offsetHeight;
+const stacked = () => innerWidth <= 900; // the tooth is above the list, not beside it
+let intro = 0; // the heading, which scrolls away first when stacked
+const held = () => (stacked() ? panel.offsetHeight - intro : 0); // where the list is held
+const along = () => held() - track.getBoundingClientRect().top; // pixels into the steps
+let at = 0,
+  aim = -1;
+function follow() {
+  const total = room();
+  const box = section.getBoundingClientRect();
+  if (total < 2 || box.bottom < 0 || box.top > innerHeight) return;
+  const step = Math.floor((along() / total) * rows.length);
+  const now = Math.max(0, Math.min(rows.length - 1, step));
+  if (aim >= 0 && now !== aim) return; // on the way to one that was tapped
+  aim = -1;
+  if (now === at) return;
+  at = now;
+  show(now);
+}
+addEventListener('scroll', follow, { passive: true });
+// Taking over the scroll part way there drops the tapped one.
+for (const type of ['wheel', 'touchmove', 'scrollend'] as const)
+  addEventListener(type, () => (aim = -1), { passive: true });
+
+// All eight are taller than most screens, so the held list slides up just
+// enough to show the whole of whichever part matters.
+function reveal(part: HTMLElement) {
+  if (room() < 2) return list.style.removeProperty('--shift');
+  const from = list.getBoundingClientRect().top;
+  const box = part.getBoundingClientRect();
+  const below = held() + box.bottom - from + 20 - innerHeight;
+  const above = held() + box.top - from - (stacked() ? panel.offsetHeight : 0);
+  list.style.setProperty('--shift', `${Math.round(Math.max(0, Math.min(below, above)))}px`);
+}
+function measure() {
+  intro = Math.round(rows[0].getBoundingClientRect().top - list.getBoundingClientRect().top);
+  list.style.setProperty('--intro', `${intro}px`);
+  reveal(rows[open]);
+}
+measure();
+new ResizeObserver(measure).observe(list);
+addEventListener('resize', measure);
+// Goes to a treatment's own stretch of scroll, so scrolling on carries on from
+// there. While the list is held nothing is seen to move.
+function settleOn(index: number) {
+  const total = room();
+  const now = along();
+  if (index !== open) show(index);
+  at = aim = index;
+  const top = ((index + 0.5) / rows.length) * total - now;
+  scrollBy({ top, behavior: now >= 0 && now <= total ? 'instant' : 'smooth' });
+}
+// Moving the focus can't scroll a held list, so a row opens when a keyboard or a
+// screen reader reaches it, the same as when scrolling does. A tap is left to
+// the click that follows, so nothing moves under the finger.
+let tapping = false;
+list.addEventListener('pointerdown', () => (tapping = true));
+for (const type of ['pointerup', 'pointercancel'] as const)
+  addEventListener(type, () => (tapping = false));
+list.addEventListener('focusin', (event) => {
+  const index = rows.findIndex((row) => row.contains(event.target as HTMLElement));
+  if (index >= 0 && !tapping && room() >= 2) settleOn(index);
+});
+
+function pickTreatment(index: number) {
+  const button = $('button', rows[index]);
+  const was = button.getBoundingClientRect().top;
+  show(index);
+  if (room() >= 2) settleOn(index);
+  else {
+    // The one that closes may have been above: keep the tapped one under the finger.
+    // Never further up than the start of the section, which would unpin the tooth.
+    const { top } = section.getBoundingClientRect();
+    const moved = button.getBoundingClientRect().top - was;
+    if (top <= 0) scrollBy({ top: Math.max(moved, Math.min(0, top)), behavior: 'instant' });
+  }
+  const t = treatments[index];
   say($('[data-treatment-status]'), `${t.name}. ${t.line}`);
 }
 rows.forEach((row, i) => $('button', row).addEventListener('click', () => pickTreatment(i)));

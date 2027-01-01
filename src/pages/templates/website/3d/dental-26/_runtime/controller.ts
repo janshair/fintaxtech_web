@@ -397,8 +397,9 @@ function unpin() {
   motion?.stop();
   delete root.dataset.scenes;
   pin.removeAttribute('style');
+  const hold = at?.matches('.hero, .layers') ? Math.max(top, -40) : top;
   if (at && scrollY > 0)
-    scrollBy({ top: at.getBoundingClientRect().top - Math.max(top, -40), behavior: 'instant' });
+    scrollBy({ top: at.getBoundingClientRect().top - hold, behavior: 'instant' });
 }
 function fallback(reason: string) {
   loop.stop();

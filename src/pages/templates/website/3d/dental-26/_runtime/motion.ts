@@ -6,7 +6,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 export { gsap };
-export const refresh = () => ScrollTrigger.refresh();
+// Waits for any scrolling to finish, so a flick is never cut short.
+export const refresh = () => ScrollTrigger.refresh(true);
 export const stop = () => ScrollTrigger.getAll().forEach((t) => (t.animation?.kill(), t.kill()));
 
 export const hero = { polish: 0, near: 0 };
