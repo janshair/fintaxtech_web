@@ -488,6 +488,24 @@ export const threeDTemplates: readonly MotionTemplate[] = [
       'Preview a 3D website demo for a fictional dental practice. Watch how each treatment works, take a tooth apart layer by layer and try a sample booking.',
     noindex: true,
   },
+  {
+    id: 'optical-27',
+    name: 'Small Print',
+    industry: 'Opticians',
+    description:
+      'Warm ivory, espresso and emerald. One pair of glasses on a block, with your name behind them: blurred all around, sharp through the lenses. Change the frames, save three picks and book a visit, or the next one, without phoning.',
+    route: '/templates/website/3d/optical-27/',
+    preview: {
+      src: '/templates/website/3d/optical-27/preview.webp',
+      alt: 'The Small Print optician demo: “No, the menu didn’t get smaller.” below round tortoiseshell glasses in 3D on an emerald block. The blurred name behind them turns sharp through the lenses.',
+      width: 1200,
+      height: 900,
+    },
+    seoTitle: 'Small Print — Optician website demo by FinTaxTech',
+    seoDescription:
+      'Preview a 3D website demo for a fictional optician. See blurred letters turn sharp through the lenses, change the frames, save your picks and try a sample booking.',
+    noindex: true,
+  },
 ];
 // Use the same descriptive heading on catalogue cards and their structured data.
 export const threeDTemplateHeading = (template: MotionTemplate) =>

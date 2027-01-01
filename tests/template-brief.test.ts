@@ -53,6 +53,7 @@ import { groomingDemo, services as groomingServices } from '../src/content/groom
 import { electricalDemo, services as electricalServices } from '../src/content/electrical-demo';
 import { photographyDemo, shoots as photographyShoots } from '../src/content/photography-demo';
 import { dentalDemo, treatments as dentalTreatments } from '../src/content/dental-demo';
+import { opticalDemo, services as opticalServices } from '../src/content/optical-demo';
 import { designDemo, services as designServices } from '../src/content/design-demo';
 import {
   barberReview,
@@ -186,6 +187,11 @@ const contentFiles: Record<string, { file: unknown; extras: string[]; samples: s
     file: { ...dentalDemo, treatments: dentalTreatments },
     extras: [],
     samples: ['treatments'],
+  },
+  'optical-27': {
+    file: { ...opticalDemo, services: opticalServices },
+    extras: [],
+    samples: ['services'],
   },
 };
 // Every key the brief writes exists in the content file with the same type, item by item.

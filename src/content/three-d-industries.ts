@@ -237,6 +237,21 @@ const industries: Record<string, IndustryCopy> = {
       'A booking that makes the next check-up quick for returning patients',
     ],
   },
+  'optical-27': {
+    slug: 'opticians',
+    title: '3D Website Design for Opticians',
+    intro:
+      'FinTaxTech can build an independent optician’s website where people change a pair of frames in 3D, save the ones they like and book an eye examination or an adjustment without phoning.',
+    demo: 'Small Print puts one pair of glasses on a block, with the shop’s name blurred behind them and sharp through the lenses. Visitors change the shape, colour and lenses, see what a pair is made of, save three picks and try a sample booking that remembers them next time.',
+    question: 'What should an optician’s website ask when someone books?',
+    answer:
+      'Ask what the visit is for, whether they have been before, who is coming and when suits them. If they have saved some frames, attach those to a styling visit. Ask them to bring their current glasses or contact lenses. Leave questions about their eyes for the visit itself, because an ordinary website booking is the wrong place for medical details.',
+    scope: [
+      'Plain-English pages for eye examinations, contact lenses, frame styling, repairs and collections',
+      'An interactive pair of glasses that changes shape, colour and lenses',
+      'A booking that remembers returning customers and their saved frames on their own device',
+    ],
+  },
 };
 
 export const threeDIndustryPages = threeDTemplates.map((template) => {

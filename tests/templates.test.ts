@@ -1537,3 +1537,135 @@ describe('3D dental practice demonstration', () => {
     expect(missing(empty(), 1, now)).toMatchObject({ at: 'been' });
   });
 });
+describe('3D optician demonstration', () => {
+  const optical = threeDTemplates.find((t) => t.id === 'optical-27')!;
+  const route = optical.route;
+  const page = readFileSync(`src/pages${route}index.astro`, 'utf8');
+  const runtimeFiles = Object.fromEntries(
+    readdirSync(`src/pages${route}_runtime`)
+      .filter((f) => /\.[jt]s$/.test(f))
+      .map((f) => [f, readFileSync(`src/pages${route}_runtime/${f}`, 'utf8')]),
+  );
+  const runtime = Object.values(runtimeFiles).join('\n');
+  it('takes the next globally unique number, joins the 3D gallery and stays out of search', () => {
+    expect(Number(optical.id.split('-').at(-1))).toBe(27);
+    expect(route).toBe('/templates/website/3d/optical-27/');
+    expect(optical.noindex).toBe(true);
+    expect(indexablePaths).not.toContain(route);
+  });
+  it('ships a light still for every frame, colour and service, and licensed files', async () => {
+    const { services, shapes, finishes } = await import('../src/content/optical-demo');
+    const all = [...finishes.acetate, ...finishes.metal];
+    expect([shapes.length, finishes.acetate.length, finishes.metal.length]).toEqual([6, 6, 4]);
+    const stills = [
+      ...['preview', 'hero-start', 'hero', 'apart'],
+      ...services.map((s) => `care-${s.id}`),
+      ...shapes.flatMap((s) => all.map((f) => `frames/${s.id}-${f.id}`)),
+    ];
+    for (const file of stills) {
+      const { size } = statSync(`public${route}${file}.webp`);
+      expect(size, file).toBeGreaterThan(1000);
+      expect(size, file).toBeLessThanOrEqual(80_000);
+    }
+    expect(readdirSync(`public${route}fonts`).filter((f) => f.endsWith('.txt'))).toHaveLength(2);
+    expect(existsSync(`public${route}three-LICENSE.txt`)).toBe(true);
+    const credits = readFileSync(`public${route}CREDITS.md`, 'utf8');
+    expect(credits).toMatch(/Poly Haven/);
+    expect(credits).toMatch(/CC0/);
+  });
+  it('follows the healthcare advertising rules', async () => {
+    const mod = await import('../src/content/optical-demo');
+    expect(mod.services).toHaveLength(6);
+    expect(mod.pairParts.map(([id]) => id)).toEqual(['front', 'pads', 'hinge', 'temple', 'lens', 'coats']);
+    expect(mod.URGENT).toBe(
+      'Sudden loss of vision, a painful red eye, or new flashes and floaters? Don’t wait for a routine appointment. Call NHS 111 or go to A&E.',
+    );
+    for (const words of [
+      'Demo: nothing is booked.',
+      'Website template by FinTaxTech. Fictional optician for demonstration. Not a real practice, and nothing here is medical advice.',
+      'Example opening hours',
+      'Picks are just ideas. We’ll help you find what suits you in person.',
+      'Please bring your current glasses or contact lenses. We’ll ask about your eyes privately at your visit.',
+      'We’ll tell you when your next one is due.',
+    ])
+      expect(page.replace(/\s+/g, ' ')).toContain(words);
+    const content = (page + JSON.stringify(mod) + runtimeFiles['page.ts'] + runtimeFiles['plan.ts']).replace(
+      /step-free/gi,
+      '',
+    );
+    expect(content).not.toMatch(
+      /£|\$\d|\bprices?\b|\bfree\b|2 for 1|voucher|protect|blue light|\bstrain\b|headache|guarantee|better vision|\bGOC\b|registered|qualified|specialist|\bbest\b|\bawards?\b|01632|symptom/i,
+    );
+    expect(content).not.toMatch(
+      /Ray-?Ban|Oakley|Transitions|Zeiss|Essilor|Varilux|Hoya|Acuvue|Specsavers|Vision Express|\bBoots\b/,
+    );
+    expect(content).not.toMatch(/\bNHS\b(?! 111)/);
+    expect(content).not.toMatch(
+      /round faces|face shape|see the world clearly|crystal clear|perfect pair|state-of-the-art|cutting-edge|second to none|next level|elevate|unleash|seamless|journey/i,
+    );
+  });
+  it('asks for nothing about health, uses no camera, and sends nothing', () => {
+    expect(page).not.toMatch(/<textarea|medication|medical history/i);
+    expect(page).not.toMatch(/<form[^>]*action=/);
+    expect(page + runtime).not.toMatch(
+      /XMLHttpRequest|sendBeacon|FormData|gtag|dataLayer|getUserMedia|mediaDevices/,
+    );
+    expect(runtimeFiles['page.ts'] + runtimeFiles['memory.ts'] + runtimeFiles['controller.ts']).not.toMatch(
+      /fetch\(/,
+    );
+    expect(runtime).not.toMatch(/name-dialog|showModal|#change-name/);
+    // The mobile number and email have no name, so nothing can read them by it.
+    expect(page).toMatch(/<input id="mobile" type="tel"/);
+    expect(page).toMatch(/<input id="email" type="email"/);
+  });
+  it('remembers only a first name, an appointment, a time of day and frame picks', async () => {
+    const memory = await import('../src/pages/templates/website/3d/optical-27/_runtime/memory');
+    const saved = JSON.stringify({
+      name: 'Asha',
+      type: 'exam',
+      time: 'morning',
+      mobile: '07000',
+      picks: [
+        ['round', 'honey', 'clear'],
+        ['round', 'nonsense', 'clear'],
+        'x',
+        ['pilot', 'gold', 'reactive'],
+        ['oval', 'black', 'grey'],
+        ['square', 'rose', 'brown'],
+      ],
+    });
+    const parsed = memory.parse(saved);
+    expect(parsed.visit).toEqual({ name: 'Asha', type: 'exam', time: 'morning' });
+    expect(parsed.picks.map((p) => p.shape)).toEqual(['round', 'pilot', 'oval']);
+    const store = new Map<string, string>();
+    vi.stubGlobal('localStorage', {
+      setItem: (k: string, v: string) => store.set(k, v),
+      removeItem: (k: string) => store.delete(k),
+    });
+    memory.remember({ visit: { ...parsed.visit!, mobile: '07000' } as never, picks: parsed.picks.slice(0, 1) });
+    expect([...store]).toEqual([
+      ['optical-27-last', '{"name":"Asha","type":"exam","time":"morning","picks":[["round","honey","clear"]]}'],
+    ]);
+    memory.remember({ visit: null, picks: [] });
+    expect(store.size).toBe(0);
+    vi.unstubAllGlobals();
+    for (const bad of [null, '', '{', '[]', '3', '{"name":"","type":"exam","time":"morning"}', '{"name":"A","type":"no","time":"morning"}'])
+      expect(memory.parse(bad), String(bad)).toEqual({ visit: null, picks: [] });
+  });
+  it('offers only days the shop is open, in the visitor’s own future', async () => {
+    const { daysFor, slotsFor, empty, missing } = await import(
+      '../src/pages/templates/website/3d/optical-27/_runtime/plan'
+    );
+    const now = new Date(2026, 11, 31, 20, 0);
+    for (const time of ['morning', 'afternoon', 'saturday'] as const)
+      for (const day of daysFor(time, now)) {
+        const on = new Date(day + 'T12:00');
+        expect(on.getTime()).toBeGreaterThan(now.getTime());
+        expect(on.getDay()).not.toBe(0);
+        expect(on.getDay() === 6).toBe(time === 'saturday');
+        expect(slotsFor(time, day).length).toBeGreaterThan(0);
+      }
+    expect(missing(empty(), 1, now)).toMatchObject({ at: 'type' });
+    expect(missing({ ...empty(), been: 'new', whom: 'child' }, 2, now)).toMatchObject({ at: 'person' });
+  });
+});

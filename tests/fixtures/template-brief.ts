@@ -754,6 +754,21 @@ const fixtures: Record<
       'Photos of the practice: the front door, the waiting room and the team, with permission',
     ],
   },
+  'optical-27': {
+    name: 'Alder Lane Opticians',
+    answers: { opticalServicesSource: ownWords },
+    rows: {
+      opticalServices: [
+        { name: 'Eye examinations', line: 'A proper look,  then a plain answer.' },
+        { name: 'Contact lenses', line: 'We show you how.' },
+        { name: 'Frame styling', line: 'Honest opinions, kindly put.' },
+        { name: 'Sunglasses', line: 'Your prescription, tinted.' },
+        { name: 'Repairs', line: 'Pop in. It takes minutes.' },
+        { name: 'Collections', line: 'Try them on before you go.' },
+      ],
+    },
+    files: ['Photos of the shop: the window, the counter and the frames you’re proudest of'],
+  },
 
 };
 export const templateIds = Object.keys(fixtures);

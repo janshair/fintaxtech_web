@@ -243,6 +243,22 @@ const tradeBooking: Record<string, TradeBooking> = {
     ],
     tools: ['Dentally', 'Software of Excellence'],
   },
+  opticians: {
+    noun: 'an optician',
+    goal: 'customers can book a visit',
+    question: 'Can customers book an eye examination on a website?',
+    answer:
+      'Yes. Customers can request a visit for your team to confirm, or book a live slot if your practice software offers online booking. Keep questions about their eyes out of the website form, and tell people with urgent problems who to call.',
+    options: [
+      ['Visit request', 'The kind of appointment, who it is for and when suits them.'],
+      ['Live booking', 'Free times from your practice software, shown or linked on your own page.'],
+      [
+        'Quick repeat booking',
+        'Returning customers book the next visit, or a quick adjustment, without filling in everything again.',
+      ],
+    ],
+    tools: ['Optix', 'Ocuco'],
+  },
   barbershops: {
     noun: 'a barbershop',
     goal: 'customers can book a cut',

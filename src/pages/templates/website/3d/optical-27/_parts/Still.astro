@@ -1,0 +1,113 @@
+---
+// A still picture of the glasses with real letters behind them: soft all round,
+// sharp and slightly larger through the lenses. It stands in until the 3D is
+// ready, and stays when there is no 3D. Units are tenths of a millimetre.
+import { baseline, fitLines, setLines } from '../_runtime/lines.js';
+import { VIEWS, type ViewName } from '../_runtime/views';
+import { TINTS, type Tint } from '../_runtime/tints';
+import stills from './stills.json';
+
+interface Props {
+  id: string; // used for the clip paths, so it has to be unique on the page
+  look: keyof typeof stills.looks;
+  view: ViewName;
+  src: string;
+  alt: string;
+  words: string;
+  tint?: Tint;
+  named?: boolean; // the letters are the business name
+  soft?: boolean; // the lenses have not quite brought the letters into focus
+  eager?: boolean;
+  class?: string;
+}
+const { id, look, view, src, alt, words, named, soft, eager, tint = 'clear' } = Astro.props;
+const v = VIEWS[view];
+const M = stills.margin;
+const w = Math.round(v.w * M * 100),
+  h = Math.round(v.h * M * 100);
+const { lens } = stills.looks[look];
+const l = v.letters;
+const spec = [l.x * 100, -l.y * 100, l.size * 100, l.room * 100].map(Math.round);
+const lines = setLines(words);
+const em = fitLines(lines, spec[2], spec[3]);
+const box = `${-w / 2} ${-h / 2} ${w} ${h}`;
+---
+
+<div
+  class:list={['still', Astro.props.class]}
+  style={`--r:${(v.w / v.h).toFixed(4)};--m:${M}`}
+  data-view={view}
+>
+  <svg viewBox={box} aria-hidden="true">
+    <defs>
+      <filter id={`${id}-soft`} x="-20%" y="-40%" width="140%" height="180%"
+        ><feGaussianBlur stdDeviation={Math.round(spec[2] * 0.042)}></feGaussianBlur></filter
+      >
+      <filter id={`${id}-near`}
+        ><feGaussianBlur stdDeviation={Math.round(spec[2] * 0.012)}></feGaussianBlur></filter
+      >
+      {
+        lens.map((o, i) => (
+          <clipPath id={`${id}-lens${i}`}>
+            <path d={o.d} data-lens={i} />
+          </clipPath>
+        ))
+      }
+    </defs>
+    <g class="letters" filter={`url(#${id}-soft)`} data-words={spec.join(' ')} data-named={named}
+      >{
+        lines.map((line, i) => (
+          <text
+            x={spec[0]}
+            y={(spec[1] + em * baseline(i, lines.length)).toFixed(1)}
+            font-size={em.toFixed(1)}
+          >
+            {line}
+          </text>
+        ))
+      }</g
+    >
+    {
+      lens.map((o, i) => (
+        <g>
+          <path class="lens-clear" d={o.d} data-lens={i} />
+          <g clip-path={`url(#${id}-lens${i})`}>
+            <g
+              transform={`translate(${o.c.join(' ')}) scale(1.16) translate(${o.c.map((n) => -n).join(' ')})`}
+              data-centre={i}
+            >
+              <g
+                class="letters"
+                filter={soft ? `url(#${id}-near)` : undefined}
+                data-words={spec.join(' ')}
+                data-named={named}
+              >
+                {lines.map((line, k) => (
+                  <text
+                    x={spec[0]}
+                    y={(spec[1] + em * baseline(k, lines.length)).toFixed(1)}
+                    font-size={em.toFixed(1)}
+                  >
+                    {line}
+                  </text>
+                ))}
+              </g>
+            </g>
+          </g>
+        </g>
+      ))
+    }
+  </svg>
+  <img
+    {src}
+    {alt}
+    width={Math.round(w / 2)}
+    height={Math.round(h / 2)}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+    draggable="false"
+  />
+  <svg class="lens-tint" viewBox={box} aria-hidden="true">
+    {lens.map((o, i) => <path d={o.d} data-lens={i} data-dye style={`fill:${TINTS[tint][0]}`} />)}
+  </svg>
+</div>

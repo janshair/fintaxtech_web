@@ -49,6 +49,7 @@ describe('privacy and cookie pages', () => {
 
   it('names every template demonstration that saves something on the device', () => {
     for (const [name, folder] of [
+      ['optician', 'optical-27'],
       ['dental', 'dental-26'],
       ['photography', 'photography-25'],
       ['electrical', 'electrical-24'],

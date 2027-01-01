@@ -1,0 +1,100 @@
+---
+// Line drawings, one pen width. The eye care set is drawn for this page; the frame
+// outlines come from the 3D shapes.
+import { drawings } from './drawings';
+---
+
+<svg class="icon-sprite" aria-hidden="true">
+  <defs>
+    <pattern id="patches" width="34" height="26" patternUnits="userSpaceOnUse"
+      ><path
+        d="M-2 3c4-5 11-4 13 0s-2 8-6 8-10-4-7-8ZM17 12c3-4 9-3 13-1s5 7 1 9-10 1-13-2-3-4-1-6ZM6 19c3-2 7 0 7 3s-4 4-7 3-3-4 0-6ZM22-3c4-1 9 1 8 5s-7 4-9 2-2-6 1-7ZM22 23c4-1 9 1 8 5s-7 4-9 2-2-6 1-7Z"
+      ></path></pattern
+    >
+  </defs>
+  {
+    drawings.map((d) => (
+      <>
+        <path id={`lens-${d.id}`} d={d.lenses} />
+        <path id={`front-${d.id}`} d={d.front + d.lenses} fill-rule="evenodd" />
+        <path id={`wire-${d.id}`} d={d.wire} />
+      </>
+    ))
+  }
+  <!-- A trial lens held over some small print -->
+  <symbol id="i-exam" viewBox="0 0 96 72"
+    ><path d="M6 24h13M6 36h9M6 48h13M77 24h13M81 36h9M77 48h8"></path><circle
+      cx="48"
+      cy="36"
+      r="26"></circle><circle cx="48" cy="36" r="20"></circle><path
+      d="M35 29h26M33 38h30M37 47h20M67 54l14 13"></path></symbol
+  >
+  <!-- A contact lens on a fingertip -->
+  <symbol id="i-contacts" viewBox="0 0 96 72"
+    ><path d="M39 70V44c0-7 4-12 10-12s10 5 10 12v26M43 50c4 2 8 2 12 0"></path><path
+      d="M31 10c2 13 9 20 18 20s16-7 18-20M31 10c5 4 31 4 36 0M31 10c5-4 31-4 36 0"></path><path
+      d="M22 30c-3-1-6-1-9 1M76 30c3-1 6-1 9 1"></path></symbol
+  >
+  <!-- Three pairs on a rail -->
+  <symbol id="i-styling" viewBox="0 0 96 72"
+    ><path d="M12 4v64M84 4v64M12 22h72M12 44h72M12 66h72"></path><circle cx="38" cy="14" r="6.5"
+    ></circle><circle cx="58" cy="14" r="6.5"></circle><path d="M44.500 12c2-1.500 5-1.500 7 0"
+    ></path><path d="M30 31h15v6c0 4-3 6-7 6s-8-2-8-6ZM51 31h15v6c0 4-3 6-7 6s-8-2-8-6ZM45 33h6"
+    ></path><path
+      d="M29 52l15 3c0 6-2 10-7 10s-9-5-8-13ZM67 52l-15 3c0 6 2 10 7 10s9-5 8-13ZM44 56h8"
+    ></path></symbol
+  >
+  <!-- Sunglasses on a windowsill, with the sun on them -->
+  <symbol id="i-sun" viewBox="0 0 96 72"
+    ><path
+      d="M10 34h32c0 14-5 22-15 22S11 47 10 34ZM54 34h32c-1 13-7 22-17 22S54 48 54 34ZM42 38c4-3 8-3 12 0M16 40l10 12M23 38l12 14M31 37l8 9M60 40l10 12M67 38l12 14M75 37l7 8M4 66h88"
+    ></path><circle cx="48" cy="13" r="6"></circle><path
+      d="M48 1v2M48 23v3M36 13h-3M63 13h-3M39.500 4.500l1.500 1.500M55 20l2 2M56.500 4.500 55 6M41 20l-2 2"
+    ></path></symbol
+  >
+  <!-- A small screwdriver at a hinge -->
+  <symbol id="i-adjust" viewBox="0 0 96 72"
+    ><path
+      d="M4 46c6 12 22 18 32 8 6-6 7-14 6-20 5-1 9-2 13-2M60 32h32M55 26v12h5V26ZM57.500 26v-5M52 21h11"
+    ></path><path d="M56 21l-.500-6h4L59 21M53 15c-2-4-1-9 0-13h9c1 4 2 9 0 13ZM56 4v8M59.500 4v8"
+    ></path><path d="M10 46c6 7 17 10 24 3 4-4 5-9 4-14"></path></symbol
+  >
+  <!-- An open case with a pair inside -->
+  <symbol id="i-collect" viewBox="0 0 96 72"
+    ><path
+      d="M8 40c0 16 6 24 16 24h48c10 0 16-8 16-24ZM8 40c-2-4 0-6 3-8M88 40c2-4 0-6-3-8M11 32C10 16 20 8 32 8h32c12 0 22 8 21 24M14 52h68"
+    ></path><path
+      d="M22 40c-2-10 2-16 10-16s12 6 11 16M53 40c-1-10 3-16 11-16s12 6 10 16M43 33c3-3 7-3 10 0"
+    ></path></symbol
+  >
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"></path></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"></path></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"
+    ><path
+      d="M5 3.500h3.500l1.800 4.600-2.300 1.600c1 2.600 3.200 4.900 5.900 5.900l1.600-2.300 4.600 1.800V19c0 1-.800 1.800-1.800 1.800C10.400 20.800 3.200 13.600 3.200 5.300c0-1 .800-1.800 1.800-1.800Z"
+    ></path></symbol
+  >
+  <symbol id="i-chat" viewBox="0 0 24 24"
+    ><path d="M4 20.500l1.300-4A8.500 8.500 0 1 1 8.500 19.300ZM8.500 10.500h7M8.500 14h4.500"
+    ></path></symbol
+  >
+  <symbol id="i-mail" viewBox="0 0 24 24"
+    ><path d="M3.500 5.500h17v13h-17ZM3.500 6.500l8.500 7 8.500-7"></path></symbol
+  >
+  <symbol id="i-step-free" viewBox="0 0 48 48"
+    ><path d="M6 12v24h36M6 14l34 20M14 36v-15M24 36V26"></path></symbol
+  >
+  <symbol id="i-sunny" viewBox="0 0 24 24"
+    ><circle cx="12" cy="12" r="4.500"></circle><path
+      d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300 19 19M19 5l-1.700 1.700M6.700 17.300 5 19"
+    ></path></symbol
+  >
+  <symbol id="i-fold" viewBox="0 0 24 24"
+    ><path d="M3 8h18M3 8c0 6 4 8 8 11M21 8c0 5-3 8-7 9"></path></symbol
+  >
+  <symbol id="i-sound" viewBox="0 0 24 24"
+    ><path
+      d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500ZM15.500 9c1.500 1.800 1.500 4.200 0 6M18 6.500c3 3.300 3 7.700 0 11"
+    ></path></symbol
+  >
+</svg>

@@ -1,0 +1,21 @@
+---
+// One drawn pair of glasses, coloured with --frame, --patch and --tint.
+// `data-metal` switches between an acetate front and a wire one.
+interface Props {
+  shape: string;
+  metal?: boolean;
+  class?: string;
+}
+const { shape, metal = false, class: name } = Astro.props;
+---
+
+<svg
+  class:list={['glasses', name]}
+  viewBox="-74 -33 148 66"
+  aria-hidden="true"
+  data-metal={metal ? '' : undefined}
+  ><use class="g-lens" href={`#lens-${shape}`}></use><use class="g-front" href={`#front-${shape}`}
+  ></use><use class="g-patch" href={`#front-${shape}`}></use><use
+    class="g-rim"
+    href={`#lens-${shape}`}></use><use class="g-wire" href={`#wire-${shape}`}></use></svg
+>
