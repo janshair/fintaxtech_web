@@ -57,7 +57,7 @@ test('Software automation examples, evidence and SEO are in the initial HTML', a
     'Reporting and Administration',
   ]);
   const body = text(main).replace(/\s+/g, ' ');
-  expect(text(content.find((node) => attr(node, 'class') === 'automation-tagline')!)).toBe(
+  expect(text(content.find((node) => attr(node, 'class') === 'tagline')!)).toBe(
     automationService.tagline,
   );
   expect(body).toContain('AI-generated outputs can contain errors.');
@@ -94,11 +94,12 @@ test('Software automation examples, evidence and SEO are in the initial HTML', a
   expect((await request.get(attr(image, 'src')!)).ok()).toBe(true);
 
   const links = content.filter((node) => node.tagName === 'a');
+  // The top of the page, the quote form and the closing section each offer a booking.
   expect(
     links
       .filter((node) => text(node).trim() === booking.label)
       .map((node) => attr(node, 'href')),
-  ).toEqual([booking.route, booking.route]);
+  ).toEqual([booking.route, booking.route, booking.route]);
   const hrefs = links.map((node) => attr(node, 'href'));
   const caseStudy = `${featuredWork.route}#ask-appliance-automation`;
   for (const route of [

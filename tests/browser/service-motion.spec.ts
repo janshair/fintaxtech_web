@@ -84,8 +84,9 @@ test('branding copy, project evidence and metadata are in the initial HTML', asy
   expect(graph.some((node) => [node['@type']].flat().includes('FAQPage'))).toBe(false);
 
   const links = main.filter(({ tagName }) => tagName === 'a');
+  // The top of the page, the quote form and the closing section each offer a booking.
   expect(links.filter((a) => text(a).trim() === booking.label).map((a) => attr(a, 'href'))).toEqual(
-    [booking.route, booking.route],
+    [booking.route, booking.route, booking.route],
   );
   const project = main.find((node) => attr(node, 'aria-labelledby') === 'branding-project-title')!;
   const assets = [...elements(project)].filter(({ tagName }) => tagName === 'figure');
