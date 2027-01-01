@@ -79,8 +79,7 @@ test('each 3D industry guide is indexable and links to its demo and booking', as
     if (industry.template.noindex) expect(sitemap).not.toContain(demo);
     else expect(sitemap).toContain(demo);
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
-    // Two open the form. Inside it, one opens the sample and one is for a failed delivery.
-    await expect(page.locator(`main a[href="${industry.template.route}"]`)).toHaveCount(4);
+    await expect(page.locator(`main a[href="${industry.template.route}"]`)).toHaveCount(2);
     await expect(page.locator(`main a[href="${booking.route}"]`)).toHaveCount(2);
   }
 });

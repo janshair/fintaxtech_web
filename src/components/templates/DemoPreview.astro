@@ -1,28 +1,17 @@
 ---
-// Opens from the demo links on a trade page. It sends the details as a website enquiry, then opens
-// the demo with the visitor's business name on it. Without JavaScript the links open the sample.
+// Opens from every link on the page with data-demo-preview, which names the demo in the enquiry, such
+// as "Tumble Cup, 3D Website Design for Juice Bars". It sends the details as a website enquiry, then
+// opens that demo with the visitor's business name on it. Without JavaScript the links open the sample.
 import '../../styles/contact-fields.css';
 import { contactServices } from '../../content/contact-services';
 
-interface Props {
-  demoHref: string;
-  /** Names the demo in the enquiry, such as "Tumble Cup, 3D Website Design for Juice Bars". */
-  design: string;
-}
-const { demoHref, design } = Astro.props;
 const service = contactServices.find(({ id }) => id === 'websites')!.label;
 ---
 
 <dialog id="demo-preview" aria-labelledby="demo-preview-title">
   <h2 id="demo-preview-title">See your business on this website</h2>
   <p>Fill this in and the demo opens with your business name on it.</p>
-  <form
-    id="demo-preview-form"
-    class="contact-fields"
-    novalidate
-    data-design={design}
-    data-service={service}
-  >
+  <form id="demo-preview-form" class="contact-fields" novalidate data-service={service}>
     <div hidden>
       <label for="dp-website">Website</label>
       <input id="dp-website" name="website" type="text" autocomplete="off" tabindex="-1" />
@@ -64,13 +53,12 @@ const service = contactServices.find(({ id }) => id === 'websites')!.label;
     </p>
     <div id="dp-error" class="error" role="alert" hidden>
       Your details did not reach us. Please try again, or{' '}
-      <a id="dp-open" href={demoHref}>open the demo without sending them</a>.
+      <a id="dp-open">open the demo without sending them</a>.
     </div>
     <div class="actions">
       <button type="submit" class="button primary" id="dp-submit">Show me my website</button>
       <button type="button" class="button" id="dp-close">Close</button>
     </div>
-    <a class="text-link" href={demoHref}>See the sample instead</a>
   </form>
   <p id="dp-sending" class="sr-only" role="status"></p>
 </dialog>
@@ -96,6 +84,7 @@ const service = contactServices.find(({ id }) => id === 'websites')!.label;
   });
   // Kept while the details are unchanged, so trying again cannot save them twice.
   let submissionId: string | undefined;
+  let chosen = links[0];
 
   function busy(on: boolean) {
     form.inert = on;
@@ -109,6 +98,11 @@ const service = contactServices.find(({ id }) => id === 'websites')!.label;
       // Someone who asks for a new tab or window still gets the sample demo.
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      if (chosen !== link) {
+        chosen = link;
+        submissionId = undefined;
+      }
+      errorBox.hidden = true;
       dialog.showModal();
       track('demo_form_opened', parameters);
     });
@@ -126,7 +120,7 @@ const service = contactServices.find(({ id }) => id === 'websites')!.label;
     const data = new FormData(form);
     const value = (name: string) => String(data.get(name) ?? '').trim();
     const details = { business: value('business'), town: value('town') };
-    const address = previewAddress(links[0].href, details);
+    const address = previewAddress(chosen.href, details);
     dialog.querySelector<HTMLAnchorElement>('#dp-open')!.href = address;
     submissionId ??= crypto.randomUUID();
     busy(true);
@@ -139,7 +133,7 @@ const service = contactServices.find(({ id }) => id === 'websites')!.label;
             email: value('email'),
             phone: value('phone'),
             service: form.dataset.service!,
-            message: previewMessage(form.dataset.design!, details, address),
+            message: previewMessage(chosen.dataset.demoPreview!, details, address),
             website: value('website'),
           },
           submissionId,

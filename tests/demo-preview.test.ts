@@ -36,10 +36,25 @@ describe('seeing your own business on a demo', () => {
     expect(field('town')).not.toContain('required');
   });
 
+  it('offers no way past the form, unless the details could not be sent', () => {
+    expect(form).not.toMatch(/sample instead/i);
+    expect(form.match(/<a /g)).toHaveLength(2);
+    expect(form).toContain('<a id="dp-open">open the demo without sending them</a>');
+  });
+
   it('opens from both demo links on every trade page', () => {
     const guide = source('components/templates/IndustryGuide.astro');
-    expect(guide.match(/href=\{demoHref\} data-demo-preview/g)).toHaveLength(2);
-    expect(guide).toContain('<DemoPreview {demoHref}');
+    expect(guide.match(/href=\{demoHref\} data-demo-preview=\{design\}/g)).toHaveLength(2);
+    expect(guide).toContain('<DemoPreview />');
+  });
+
+  it('opens from every Preview template button in the 3D gallery', () => {
+    const gallery = source('pages/templates/website/3d/index.astro');
+    expect(gallery).toMatch(/<TemplateCard[^>]*\saskBusiness/);
+    expect(gallery).toContain('<DemoPreview />');
+    expect(source('components/templates/TemplateCard.astro')).toContain(
+      'data-demo-preview={askBusiness && ',
+    );
   });
 
   it('counts opening and sending in Analytics without saying who it was', () => {

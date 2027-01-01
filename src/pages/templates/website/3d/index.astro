@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../../../../layouts/SiteLayout.astro';
 import GalleryHead from '../../../../components/templates/GalleryHead.astro';
+import DemoPreview from '../../../../components/templates/DemoPreview.astro';
 import TemplateCard from '../../../../components/templates/TemplateCard.astro';
 import {
   threeDGallery as c,
@@ -25,6 +26,7 @@ import { websiteEstimateCopy } from '../../../../content/website-estimate';
               template={template}
               heading={threeDTemplateHeading(template)}
               loading={index < 2 ? 'eager' : 'lazy'}
+              askBusiness
             >
               <a class="text-link industry-guide" href={route}>
                 {template.industry} {threeDIndustryCopy.linkSuffix}
@@ -65,6 +67,7 @@ import { websiteEstimateCopy } from '../../../../content/website-estimate';
         <a class="button" href="/contact/">{ui.contact}</a>
       </div>
     </section>
+    <DemoPreview />
   </div>
 </SiteLayout>
 
