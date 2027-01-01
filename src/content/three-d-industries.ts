@@ -239,7 +239,7 @@ export const threeDIndustryPages = threeDTemplates.map((template) => {
 
 export const threeDIndustryCopy = {
   linkSuffix: 'website planning guide',
-  demoLabel: 'Open interactive demo',
+  demoLabel: 'See your business site now',
   scopeTitle: 'What your website could include',
   demoNote:
     'The demo features a fictional business. Sample forms do not send enquiries, make bookings or take payments.',

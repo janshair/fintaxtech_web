@@ -91,6 +91,9 @@ export const eventParameters = {
   estimate_started: ['service'],
   estimate_completed: ['service'],
   template_preview: ['template_category'],
+  // The form that puts a visitor's business name on a demo: opened, then sent. Never the name.
+  demo_form_opened: ['template_category'],
+  demo_preview_requested: ['template_category'],
   case_study_viewed: [],
   external_project_viewed: [],
   promo_viewed: [],

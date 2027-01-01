@@ -1,5 +1,7 @@
 import { validContactEmail } from './email';
+import { validWhatsAppNumber } from './phone';
 export { validContactEmail } from './email';
+export { validWhatsAppNumber } from './phone';
 import { contactField } from './enquiry-contact';
 import type { Answer, Answers, Question } from './types';
 import { quizCopy as c } from '../content/questionnaire';
@@ -34,18 +36,6 @@ export function validEmail(value: string) {
 }
 export function validCompanyNumber(value: string) {
   return /^(?:\d{8}|[A-Z]{2}\d{6})$/.test(value.toUpperCase().replace(/\s/g, ''));
-}
-
-// Stage 1 contact fields are required. Keep the optional legacy contact helper
-// above unchanged for the detailed questionnaires and post-payment briefs.
-export function validWhatsAppNumber(value: string): boolean {
-  const raw = value.trim();
-  if (raw.length > 32 || !/^[+0-9 ()-]+$/.test(raw)) return false;
-  if ((raw.match(/\(/g)?.length ?? 0) !== (raw.match(/\)/g)?.length ?? 0)) return false;
-  const number = raw.replace(/[ ()-]/g, '').replace(/^00/, '+');
-  if (number.startsWith('+44')) return /^\+44[1-9]\d{9}$/.test(number);
-  if (number.startsWith('+')) return /^\+[1-9]\d{7,14}$/.test(number);
-  return /^0[1-9]\d{9}$/.test(number);
 }
 
 export function validateQuestion(question: Question, answers: Answers): string | null {

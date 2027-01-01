@@ -156,6 +156,8 @@ export const pages: Record<string, InfoPage> = {
 
 If you email us or message us on WhatsApp, we receive what you send through that service. If you apply for a job by email, we receive your CV and message.
 
+When you ask to see your business on one of our website demos, we receive your business name, email address, phone number and, if you give it, your town. We save them in the same register and use them to contact you about a website. Your business name and town also appear in the demo’s address in your browser.
+
 Each form shows which details are required. Without them we cannot reply, prepare a proposal or arrange a meeting.`,
       ],
       [
@@ -167,6 +169,8 @@ Customers who complete a website production brief or logo brief are told on the 
       [
         'Why we use your information',
         `To reply to you, prepare a proposal and arrange a meeting: we do this at your request before a contract, or because we have a legitimate interest in answering business enquiries.
+
+To contact you after you ask to see your business on a demo: we have a legitimate interest in following up a request about our website service.
 
 To carry out agreed work: this is needed for our contract with you.
 

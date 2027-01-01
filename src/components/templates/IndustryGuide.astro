@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import ServiceFacts from '../services/ServiceFacts.astro';
+import DemoPreview from './DemoPreview.astro';
 import { booking } from '../../content/site';
 import type { MotionTemplate } from '../../content/templates';
 import { threeDIndustryCopy as c, type IndustryCopy } from '../../content/three-d-industries';
@@ -47,7 +48,7 @@ const demoHref = industry.demoHref ?? template.route;
       <p class="lead">{industry.intro}</p>
       <div class="actions">
         <a class="button primary" href={booking.route}>{gallery.bookingLabel}</a>
-        <a class="button" href={demoHref}>{c.demoLabel}</a>
+        <a class="button" href={demoHref} data-demo-preview>{c.demoLabel}</a>
       </div>
     </header>
 
@@ -71,8 +72,8 @@ const demoHref = industry.demoHref ?? template.route;
         <h2 id="demo-title">{template.name}</h2>
         <p>{industry.demo}</p>
         <p class="muted">{c.demoNote}</p>
-        <a class="text-link" href={demoHref}
-          >{c.demoLabel}<span class="sr-only"> {template.name}</span></a
+        <a class="text-link" href={demoHref} data-demo-preview
+          >{c.demoLabel}<span class="sr-only"> on the {template.name} demo</span></a
         >
       </div>
     </section>
@@ -127,6 +128,7 @@ const demoHref = industry.demoHref ?? template.route;
         <a class="text-link" href={gallery.route}>{gallery.backLabel}</a>
       </div>
     </section>
+    <DemoPreview {demoHref} design={`${template.name}, ${industry.title}`} />
   </div>
 </SiteLayout>
 

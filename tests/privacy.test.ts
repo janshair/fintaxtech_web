@@ -67,7 +67,11 @@ describe('privacy and cookie pages', () => {
   });
 
   it('links to the privacy notice beside every form that sends details', () => {
-    for (const path of ['src/components/ContactForm.astro', 'src/components/BookingForm.astro'])
+    for (const path of [
+      'src/components/ContactForm.astro',
+      'src/components/BookingForm.astro',
+      'src/components/templates/DemoPreview.astro',
+    ])
       expect(source(path)).toContain('href="/privacy/"');
     expect(source('src/scripts/questionnaire.ts')).toContain("privacyLink.href = '/privacy/'");
   });

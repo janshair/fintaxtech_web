@@ -1,4 +1,5 @@
 import { validContactEmail } from './email';
+import { validWhatsAppNumber } from './phone';
 
 type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
@@ -14,6 +15,8 @@ export function requiredFields(form: HTMLFormElement, messages: Record<string, s
     if (!field.value.trim()) return messages[field.name];
     if (field.name === 'email' && !validContactEmail(field.value))
       return 'Enter an email address in the format name@example.com.';
+    if (field.name === 'phone' && !validWhatsAppNumber(field.value))
+      return 'Enter a full phone number, such as 07700 900123.';
   }
 
   function clear() {

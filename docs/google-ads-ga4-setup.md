@@ -41,9 +41,11 @@ These never count as leads. Do not make them primary conversions.
 | Contact       | `phone_click`, `whatsapp_click`, `email_click`, `contact_form_started`, `booking_started`, `enquiry_link_click`                                                                              |
 | Questionnaire | `service_selected`, `questionnaire_started`, `question_step_completed`, `questionnaire_completed`, `pdf_generation_started`, `pdf_generated`, `pdf_generation_failed`, `device_share_selected` |
 | Pricing       | `pricing_viewed`, `package_selected`, `estimate_started`, `estimate_completed`                                                                                                               |
-| Work          | `template_preview`, `case_study_viewed`, `external_project_viewed`                                                                                                                          |
+| Work          | `template_preview`, `demo_form_opened`, `demo_preview_requested`, `case_study_viewed`, `external_project_viewed`                                                                            |
 | Offer         | `promo_viewed`, `promo_application_started`                                                                                                                                                 |
 | Other         | `theme_changed` and the `project_assistant_…` events                                                                                                                                        |
+
+**Businesses that try a demo.** On the 3D and motion pages for each trade, `demo_form_opened` is the form opening and `demo_preview_requested` is the form being sent. Google's rules do not allow names, email addresses or phone numbers in Analytics, so it only counts them by page. Who they are is in the enquiry register: the type is `Contact form` and the message starts with `Demo preview:`. They are not counted in `generate_lead`, so leave those rows out when you compare the two.
 
 `package_selected` is a click on a package on `/pricing/`, which opens examples. It is interest, not an order.
 

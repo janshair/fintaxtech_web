@@ -1,0 +1,191 @@
+---
+// Opens from the demo links on a trade page. It sends the details as a website enquiry, then opens
+// the demo with the visitor's business name on it. Without JavaScript the links open the sample.
+import '../../styles/contact-fields.css';
+import { contactServices } from '../../content/contact-services';
+
+interface Props {
+  demoHref: string;
+  /** Names the demo in the enquiry, such as "Tumble Cup, 3D Website Design for Juice Bars". */
+  design: string;
+}
+const { demoHref, design } = Astro.props;
+const service = contactServices.find(({ id }) => id === 'websites')!.label;
+---
+
+<dialog id="demo-preview" aria-labelledby="demo-preview-title">
+  <h2 id="demo-preview-title">See your business on this website</h2>
+  <p>Fill this in and the demo opens with your business name on it.</p>
+  <form
+    id="demo-preview-form"
+    class="contact-fields"
+    novalidate
+    data-design={design}
+    data-service={service}
+  >
+    <div hidden>
+      <label for="dp-website">Website</label>
+      <input id="dp-website" name="website" type="text" autocomplete="off" tabindex="-1" />
+    </div>
+    <div class="form-row">
+      <label for="dp-business">Business name</label>
+      <input
+        id="dp-business"
+        name="business"
+        type="text"
+        autocomplete="organization"
+        maxlength="100"
+        required
+        autofocus
+      />
+    </div>
+    <div class="form-row">
+      <label for="dp-email">Email address</label>
+      <input
+        id="dp-email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        maxlength="254"
+        required
+      />
+    </div>
+    <div class="form-row">
+      <label for="dp-phone">Phone number</label>
+      <input id="dp-phone" name="phone" type="tel" autocomplete="tel" maxlength="32" required />
+    </div>
+    <div class="form-row">
+      <label for="dp-town">Town (optional)</label>
+      <input id="dp-town" name="town" type="text" autocomplete="address-level2" maxlength="100" />
+    </div>
+    <p class="muted send-note">
+      We use your details to contact you about a website for your business. Read our{' '}
+      <a href="/privacy/">privacy notice</a>.
+    </p>
+    <div id="dp-error" class="error" role="alert" hidden>
+      Your details did not reach us. Please try again, or{' '}
+      <a id="dp-open" href={demoHref}>open the demo without sending them</a>.
+    </div>
+    <div class="actions">
+      <button type="submit" class="button primary" id="dp-submit">Show me my website</button>
+      <button type="button" class="button" id="dp-close">Close</button>
+    </div>
+    <a class="text-link" href={demoHref}>See the sample instead</a>
+  </form>
+  <p id="dp-sending" class="sr-only" role="status"></p>
+</dialog>
+
+<script>
+  import { track } from '../../lib/analytics';
+  import { previewAddress, previewMessage } from '../../lib/demo-preview';
+  import { sendEnquiry } from '../../lib/enquiry-delivery';
+  import { measuredPage } from '../../lib/measured-page';
+  import { requiredFields } from '../../lib/required-fields';
+  const dialog = document.querySelector<HTMLDialogElement>('#demo-preview')!;
+  const form = dialog.querySelector<HTMLFormElement>('form')!;
+  const submit = dialog.querySelector<HTMLButtonElement>('#dp-submit')!;
+  const errorBox = dialog.querySelector<HTMLElement>('#dp-error')!;
+  const sending = dialog.querySelector<HTMLElement>('#dp-sending')!;
+  const links = document.querySelectorAll<HTMLAnchorElement>('a[data-demo-preview]');
+  const label = submit.textContent;
+  const { parameters } = measuredPage(location.pathname);
+  const valid = requiredFields(form, {
+    business: 'Enter your business name.',
+    email: 'Enter your email address.',
+    phone: 'Enter your phone number.',
+  });
+  // Kept while the details are unchanged, so trying again cannot save them twice.
+  let submissionId: string | undefined;
+
+  function busy(on: boolean) {
+    form.inert = on;
+    submit.textContent = sending.textContent = on ? 'Opening your website…' : '';
+    if (!on) submit.textContent = label;
+  }
+
+  for (const link of links) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', (event) => {
+      // Someone who asks for a new tab or window still gets the sample demo.
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      dialog.showModal();
+      track('demo_form_opened', parameters);
+    });
+  }
+  dialog.querySelector('#dp-close')!.addEventListener('click', () => dialog.close());
+  form.addEventListener('input', () => (submissionId = undefined));
+  // Going back from the demo can show this page as it was left.
+  addEventListener('pageshow', (event) => event.persisted && busy(false));
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (form.inert) return;
+    errorBox.hidden = true;
+    if (!valid()) return;
+    const data = new FormData(form);
+    const value = (name: string) => String(data.get(name) ?? '').trim();
+    const details = { business: value('business'), town: value('town') };
+    const address = previewAddress(links[0].href, details);
+    dialog.querySelector<HTMLAnchorElement>('#dp-open')!.href = address;
+    submissionId ??= crypto.randomUUID();
+    busy(true);
+    try {
+      const receipt = await Promise.race([
+        sendEnquiry(
+          {
+            type: 'contact',
+            name: details.business,
+            email: value('email'),
+            phone: value('phone'),
+            service: form.dataset.service!,
+            message: previewMessage(form.dataset.design!, details, address),
+            website: value('website'),
+          },
+          submissionId,
+          // "keepalive" lets a slow delivery finish after the demo has opened.
+          (url, options) => fetch(url, { ...options, keepalive: true }),
+        ),
+        new Promise<undefined>((resolve) => setTimeout(resolve, 8000)),
+      ]);
+      if (receipt?.status !== 'repeated') track('demo_preview_requested', parameters);
+      location.assign(address);
+    } catch {
+      busy(false);
+      errorBox.hidden = false;
+      submit.focus();
+    }
+  });
+</script>
+
+<style>
+  #demo-preview {
+    inline-size: 32rem;
+    padding: clamp(var(--space-4), 4vw, var(--space-6));
+  }
+  h2 {
+    margin-block: 0 var(--space-2);
+  }
+  #demo-preview > p:not(.sr-only) {
+    margin-block: 0 var(--space-4);
+  }
+  /* Compact, so a phone shows as much of the form as it can. */
+  form {
+    gap: var(--space-3);
+  }
+  .form-row {
+    gap: var(--space-1);
+  }
+  .form-row input {
+    padding-block: var(--space-2);
+  }
+  form label {
+    margin-block: 0;
+  }
+  form[inert] {
+    opacity: 0.7;
+  }
+  .actions {
+    margin-block: 0;
+  }
+</style>
