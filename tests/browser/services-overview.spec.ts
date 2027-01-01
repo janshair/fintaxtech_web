@@ -83,7 +83,7 @@ test('services overview publishes the ordered offerings, evidence and metadata i
   );
   expect(text(cards[2])).toContain('Illustrative workflows');
   expect(text(cards[3])).not.toContain('Client project');
-  expect(text(cards[3])).toContain('Financial technology (fintech) in Dundee');
+  expect(text(cards[3])).toContain('Financial technology (fintech) in the UK');
   expect(text(cards[3])).toContain('Safos, our published invoice and receipt app');
   expect(text(cards[4])).toContain('Client project');
 
@@ -104,7 +104,7 @@ test('services overview publishes the ordered offerings, evidence and metadata i
   ).toBe(canonical);
   expect(page.some((node) => attr(node, 'name') === 'robots')).toBe(false);
   expect(text(page.find(({ tagName }) => tagName === 'title')!)).toBe(
-    'Technology & Design Services in Dundee | FinTaxTech',
+    'Technology & Design Services in the UK | FinTaxTech',
   );
   expect(
     attr(

@@ -304,7 +304,7 @@ export const seoPages: Record<string, PageSEO> = {
   ),
   '/': searchMetadata['/'],
   '/services/': {
-    title: 'Technology & Design Services in Dundee',
+    title: 'Technology & Design Services in the UK',
     description:
       'Explore mobile app development, websites, fintech tools, AI automation, custom software, integrations, branding and SEO from FinTaxTech in Dundee, Scotland.',
   },
@@ -330,7 +330,7 @@ export const seoPages: Record<string, PageSEO> = {
     description: mobileAppService.description,
   },
   '/about/': {
-    title: 'Engineering-led Technology Company in Dundee',
+    title: 'Engineering-led Technology Company in the UK',
     description:
       'Meet FinTaxTech, an engineering-led technology company in Dundee, Scotland. See how we design, test and deliver software for businesses.',
   },

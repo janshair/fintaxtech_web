@@ -1,7 +1,7 @@
 ---
 title: 'What Should a New Business Website Include? A Practical Launch Checklist'
 seoTitle: 'New Business Website Checklist | Web Designer Scotland'
-description: 'What a new business website needs at launch: the essentials, trust signals, mobile and accessibility checks, and what can wait. From a Dundee web agency.'
+description: 'What a new business website needs at launch: the essentials, trust signals, mobile and accessibility checks, and what can wait. From a UK web agency.'
 summary: 'A new business website should say plainly what you do and for whom, describe your services, show contact details that work on a phone, and offer an enquiry route you have tested. Add real business information and photographs, then check it on mobile, for accessibility and for speed. A blog, CMS, booking system and logins can wait.'
 slug: new-business-website-launch-checklist
 pubDate: 2026-09-13

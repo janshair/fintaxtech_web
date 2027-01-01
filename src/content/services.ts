@@ -29,7 +29,7 @@ export const brandingService = {
   ...servicePageHeadings('Branding Agency'),
   ...mainPageTitle('Logo Design & Branding Agency for UK Businesses'),
   description:
-    'Logo design and branding from a Dundee agency for UK businesses. Brand identity, guidelines and graphics for websites, social media and stationery.',
+    'Logo design and branding from a UK agency for businesses. Brand identity, guidelines and graphics for websites, social media and stationery.',
   intro:
     'We design logos, visual identities and brand guidelines for new businesses and those ready for a refresh. We can also create graphics for your website, social channels and stationery so customers recognise your business wherever they find it.',
 };
@@ -46,17 +46,17 @@ export const customSoftwareService = {
   route: '/services/custom-software/',
   name: 'Custom Software Development',
   heading: 'Custom Software Development for UK Businesses',
-  seoTitle: 'Custom Software Company in Dundee | FinTaxTech',
+  seoTitle: 'Custom Software Company in the UK | FinTaxTech',
   description:
-    'Dundee software company building custom dashboards, internal tools, web applications and integrations for UK businesses that have outgrown spreadsheets.',
+    'UK software company building custom dashboards, internal tools, web applications and integrations for businesses that have outgrown spreadsheets.',
   intro:
-    'FinTaxTech is a software company in Dundee. We build tools for businesses that have outgrown spreadsheets, so records, approvals and reporting sit in one place instead of across inboxes and separate apps.',
+    'FinTaxTech is a software company in the UK. We build tools for businesses that have outgrown spreadsheets, so records, approvals and reporting sit in one place instead of across inboxes and separate apps.',
 };
 
 export const fintechSoftware = {
-  title: 'Financial technology (fintech) in Dundee',
+  title: 'Financial technology (fintech) in the UK',
   description:
-    'FinTaxTech develops software for financial workflows from Dundee, including Safos, our published invoice and receipt app. We can also design custom document workflows, reporting tools and integrations for businesses.',
+    'FinTaxTech develops software for financial workflows from the UK, including Safos, our published invoice and receipt app. We can also design custom document workflows, reporting tools and integrations for businesses.',
   href: '/services/#offering-custom-software',
   linkLabel: 'Explore fintech software development',
 };
@@ -66,7 +66,7 @@ export const mobileAppService = {
   name: 'Mobile App Development',
   ...servicePageHeadings('Mobile App Development'),
   description:
-    'Dundee app developers building custom iOS and Android apps for UK businesses. New apps, complete rebuilds and support with App Store and Google Play releases.',
+    'UK app developers building custom iOS and Android apps for businesses. New apps, complete rebuilds and support with App Store and Google Play releases.',
   intro:
     'Our app developers build custom iOS and Android apps for businesses and founders. Give customers a way to book or access your services, or give staff a tool for the work they do on the move.',
 };

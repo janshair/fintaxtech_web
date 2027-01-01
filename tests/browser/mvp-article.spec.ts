@@ -8,7 +8,7 @@ const canonical = `https://fintaxtech.co.uk${path}`;
 const title = 'MVP vs Full Mobile App: What Should Your Business Build First?';
 const seoTitle = 'MVP vs Full Mobile App: What to Build First (UK Guide)';
 const description =
-  'Learn whether to begin with an MVP or a fuller mobile app, what the first release must include and which features can wait. From a Dundee app developer.';
+  'Learn whether to begin with an MVP or a fuller mobile app, what the first release must include and which features can wait. From a UK app developer.';
 const alts = [
   'Two colleagues arranging sticky notes on a glass wall in a plant-filled office',
   'Five connected steps representing the core journey, surrounded by six optional ideas',

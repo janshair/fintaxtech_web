@@ -10,9 +10,9 @@ import { motionGallery, threeDGallery } from './templates';
 
 export const searchMetadata: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'Software Company in Dundee serving global clients | Branding, Automation, Websites & Apps | FinTaxTech',
+    title: 'Software Company in the UK serving global clients | Branding, Automation, Websites & Apps | FinTaxTech',
     description:
-      'FinTaxTech in Dundee builds websites, mobile apps, custom software, fintech tools like Safos, business automation and branding for UK and global clients.',
+      'FinTaxTech is a UK company building websites, mobile apps, custom software, fintech tools like Safos, business automation and branding for global clients.',
   },
   [customSoftwareService.route]: {
     title: customSoftwareService.seoTitle,

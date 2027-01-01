@@ -1,7 +1,7 @@
 ---
 title: 'MVP vs Full Mobile App: What Should Your Business Build First?'
 seoTitle: 'MVP vs Full Mobile App: What to Build First (UK Guide)'
-description: 'Learn whether to begin with an MVP or a fuller mobile app, what the first release must include and which features can wait. From a Dundee app developer.'
+description: 'Learn whether to begin with an MVP or a fuller mobile app, what the first release must include and which features can wait. From a UK app developer.'
 summary: 'An MVP is the smallest release that delivers real value to a real user: one core journey, built to a proper standard. Start with one when demand is uncertain or the idea may change. Build a fuller first release when regulation, an existing system you are replacing, or a product that only works as a whole requires it.'
 slug: mvp-vs-full-mobile-app
 pubDate: 2026-09-10

@@ -30,7 +30,7 @@
 - [AI Automation](https://fintaxtech.co.uk/services/ai-automation/): reduce manual work by organising enquiries, processing documents and connecting business systems. Suitability depends on source quality, system access, privacy and risk.
 - [SEO, AEO and GEO](https://fintaxtech.co.uk/services/seo/): search visibility audits, local SEO, page improvements and monthly plans, delivered remotely for clients in the UK and worldwide. Rankings, traffic and mentions in AI answers are not guaranteed.
 - [Custom Software Development](https://fintaxtech.co.uk/services/custom-software/): dashboards, internal tools, web applications and integrations.
-- [Financial technology software in Dundee](https://fintaxtech.co.uk/services/#offering-custom-software): FinTaxTech develops software for financial workflows. Its own published product Safos creates invoices, receipts and branded PDFs, and manages client details and document status.
+- [Financial technology software in the UK](https://fintaxtech.co.uk/services/#offering-custom-software): FinTaxTech develops software for financial workflows. Its own published product Safos creates invoices, receipts and branded PDFs, and manages client details and document status.
 
 {{PRICING}}
 
