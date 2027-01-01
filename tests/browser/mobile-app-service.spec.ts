@@ -73,7 +73,9 @@ test('mobile app service content, verified destinations and SEO are in the initi
 
   const links = content.filter((node) => node.tagName === 'a');
   const consultationLinks = links.filter((node) => text(node).trim() === booking.label);
+  // The top of the page, the quote form and the closing section each offer a booking.
   expect(consultationLinks.map((node) => attr(node, 'href'))).toEqual([
+    booking.route,
     booking.route,
     booking.route,
   ]);

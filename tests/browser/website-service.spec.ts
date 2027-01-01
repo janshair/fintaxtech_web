@@ -63,9 +63,10 @@ test('website service evidence, discoverability and SEO are in the initial HTML'
   }
 
   const links = content.filter((node) => node.tagName === 'a');
+  // The top of the page, the quote form and the closing section each offer a booking.
   expect(
     links.filter((node) => text(node).trim() === booking.label).map((node) => attr(node, 'href')),
-  ).toEqual([booking.route, booking.route]);
+  ).toEqual([booking.route, booking.route, booking.route]);
   expect(links.map((node) => attr(node, 'href'))).toEqual(
     expect.arrayContaining(['/contact/', featuredWork.route, featuredWork.caseStudy.audit.url]),
   );
