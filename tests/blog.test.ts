@@ -121,24 +121,42 @@ describe('blog publishing', () => {
     ];
     expect(plain.some((node) => node['@type'] === 'FAQPage')).toBe(false);
   });
-  it('suggests same-category articles first and brands only the titles that fit', () => {
-    const post = (id: string, category: string, date: string) => ({
+  it('suggests the articles closest in topic, not the newest', () => {
+    const post = (id: string, title: string, date: string, category = 'AI Automation') => ({
       id,
-      data: { ...fields, category, pubDate: new Date(date) },
+      data: { ...fields, title, category, pubDate: new Date(date) },
     });
     const posts = publishedPosts([
-      post('current', 'Branding', '2026-09-01'),
-      post('newest-other', 'Websites', '2026-09-05'),
-      post('same-old', 'Branding', '2026-08-01'),
-      post('same-new', 'Branding', '2026-08-20'),
+      post('e-invoicing', 'E-invoicing rules for invoices', '2026-09-01'),
+      post('receipts', 'Keeping invoices and receipts for tax', '2026-08-01'),
+      post('voice', 'Brand voice in written content', '2026-09-20'),
+      post('newest', 'Choosing chatbots for bookings', '2026-09-30'),
     ]);
-    const current = posts.find((entry) => entry.id === 'current')!;
-    expect(relatedPosts(current, posts, 3).map((entry) => entry.id)).toEqual([
-      'same-new',
-      'same-old',
-      'newest-other',
-    ]);
-    expect(relatedPosts(current, posts)).toHaveLength(2);
+    const related = relatedPosts(posts, 2);
+    expect(related.get('e-invoicing')![0].id).toBe('receipts');
+    expect(related.get('receipts')![0].id).toBe('e-invoicing');
+  });
+  it('links every article from at least one other and never to itself', () => {
+    const topics = ['logo', 'logo files', 'logo brief', 'logo colours', 'website speed', 'app'];
+    const posts = publishedPosts(
+      topics.map((title, index) => ({
+        id: `article-${index}`,
+        data: { ...fields, title, pubDate: new Date(Date.UTC(2026, 0, index + 1)) },
+      })),
+    );
+    const related = relatedPosts(posts, 2);
+    const linked = new Set<string>();
+    for (const [id, suggestions] of related) {
+      const ids = suggestions.map((post) => post.id);
+      expect(ids).toHaveLength(2);
+      expect(new Set(ids).size).toBe(2);
+      expect(ids).not.toContain(id);
+      for (const suggestion of ids) linked.add(suggestion);
+    }
+    expect(linked.size).toBe(posts.length);
+    expect(relatedPosts([posts[0]]).get(posts[0].id)).toEqual([]);
+  });
+  it('brands only the titles that fit', () => {
     expect(searchTitle('Short title', 'FinTaxTech')).toBe('Short title | FinTaxTech');
     const long = 'A search title that is already close to the sixty limit';
     expect(searchTitle(long, 'FinTaxTech')).toBe(long);

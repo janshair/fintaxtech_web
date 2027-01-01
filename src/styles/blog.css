@@ -136,3 +136,12 @@
 .article-related {
   margin-top: var(--space-8);
 }
+/* On a phone four full cards push the enquiry prompt far down, so related articles stay short. */
+.article-related .article-card > a > :is(img, p, .card-arrow) {
+  display: none;
+}
+@media (--tablet) {
+  .article-related .article-card > a > :is(img, p, .card-arrow) {
+    display: revert;
+  }
+}

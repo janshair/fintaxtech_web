@@ -1,18 +1,23 @@
 import { indexablePaths } from '../content/seo';
-import { canonicalURL } from '../lib/seo';
 import { getPublishedPosts } from '../lib/blog';
 import { postURL } from '../lib/blog-posts';
 import { getActiveJobs } from '../lib/jobs';
 import { jobURL } from '../lib/job-posts';
+import { sitemapXML } from '../lib/sitemap';
+
 export async function GET() {
-  const paths = [
-    ...indexablePaths,
-    ...(await getPublishedPosts()).map(postURL),
-    ...(await getActiveJobs()).map(jobURL),
-  ];
-  const urls = [...new Set(paths.map(canonicalURL))];
+  const posts = await getPublishedPosts();
   return new Response(
-    `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((url) => `<url><loc>${url}</loc></url>`).join('')}</urlset>`,
+    sitemapXML([
+      ...indexablePaths.map((path) => ({ path })),
+      // The blog page changes when a new article is added to it.
+      { path: '/blog/', changed: posts[0]?.data.pubDate },
+      ...posts.map((post) => ({
+        path: postURL(post),
+        changed: post.data.updatedDate ?? post.data.pubDate,
+      })),
+      ...(await getActiveJobs()).map((job) => ({ path: jobURL(job) })),
+    ]),
     { headers: { 'Content-Type': 'application/xml' } },
   );
 }

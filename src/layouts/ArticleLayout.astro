@@ -18,7 +18,7 @@ const { data } = post;
 const related = services.find(
   ({ name, alternateName }) => data.category === name || data.category === alternateName,
 );
-const relatedArticles = relatedPosts(post, await getPublishedPosts());
+const relatedArticles = relatedPosts(await getPublishedPosts()).get(post.id) ?? [];
 // Entries read from an Astro content cache written before the schema gained faqs have no default.
 const faqs = data.faqs ?? [];
 const featured = data.featuredImage;
