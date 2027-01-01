@@ -24,6 +24,8 @@ import {
 import { jobStructuredData, type JobSEO } from './job-seo';
 import { listedShowcase, showcase, showcaseIndex } from '../data/showcase';
 import { featuredWork, publishedApps } from '../content/work';
+import { threeDIndustryPages } from '../content/three-d-industries';
+import { motionIndustryPages } from '../content/motion-industries';
 export interface ArticleSEO {
   title: string;
   pubDate: Date;
@@ -123,8 +125,12 @@ export function structuredData(
   ];
   if (path === '/' || path === '/services/') mentionedPages.push(safos.route);
   const isPricing = path === '/pricing/';
-  const pageFaqs =
-    path === motionGallery.route
+  const websiteGuide = [...threeDIndustryPages, ...motionIndustryPages].find(
+    ({ route }) => route === path,
+  );
+  const pageFaqs = websiteGuide
+    ? websiteGuide.guide.faqs
+    : path === motionGallery.route
       ? motionFaqs.map(({ question, answer }): [string, string] => [question, answer])
       : isPricing
         ? pricingFaqs
@@ -227,6 +233,7 @@ export function structuredData(
             }
           : {}),
         ...(isPricing ? { about: { '@id': url + '#packages' } } : {}),
+        ...(websiteGuide ? { about: { '@id': url + '#service' } } : {}),
         ...(pageFaqs
           ? {
               mainEntity: pageFaqs.map(([name, text]) => ({
@@ -237,6 +244,37 @@ export function structuredData(
             }
           : {}),
       },
+      ...(websiteGuide
+        ? [
+            {
+              '@type': 'Service',
+              '@id': url + '#service',
+              name: websiteGuide.title,
+              serviceType: websiteGuide.guide.serviceType,
+              description: websiteGuide.intro,
+              url,
+              image: absoluteURL(websiteGuide.template.preview.src),
+              provider: { '@id': organization },
+              areaServed: { '@type': 'Country', name: 'United Kingdom' },
+              audience: {
+                '@type': 'BusinessAudience',
+                audienceType: websiteGuide.guide.audience,
+              },
+              offers: {
+                '@type': 'Offer',
+                url,
+                seller: { '@id': organization },
+                // A starting price, so it has a minimum and no fixed amount.
+                priceSpecification: {
+                  '@type': 'PriceSpecification',
+                  minPrice: websiteGuide.guide.amount,
+                  priceCurrency: 'GBP',
+                  valueAddedTaxIncluded: false,
+                },
+              },
+            },
+          ]
+        : []),
       ...(isThreeDGallery
         ? [
             {

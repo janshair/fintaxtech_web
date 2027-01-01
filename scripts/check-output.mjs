@@ -64,7 +64,12 @@ const servicePrices = pricedServices.map((service) => {
 const publicPrices = (file, html) => {
   if (file === 'dist/pricing/index.html') return allPrices;
   for (const [route, price] of Object.entries(templatePrices))
-    if (file === `dist${route}index.html`) return [money(price)];
+    // The gallery and its pages for each trade. The demos end in a number and show no prices.
+    if (
+      file.startsWith(`dist${route}`) &&
+      /^(?:[a-z-]+\/)?index\.html$/.test(file.slice(`dist${route}`.length))
+    )
+      return [money(price)];
   if (file === 'dist/blog/how-much-does-a-3d-website-cost/index.html')
     return [money(templatePrices['/templates/website/3d/'])];
   // Priced service pages and their location variants, but not the location alias redirects.

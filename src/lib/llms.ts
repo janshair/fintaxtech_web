@@ -4,6 +4,8 @@ import { serviceLocationPages } from '../content/service-locations';
 import { company, homepageFaqs } from '../content/site';
 import { publicProfiles } from '../content/social';
 import { templateCategories, templateDirectory } from '../content/templates';
+import { threeDIndustryPages } from '../content/three-d-industries';
+import { motionIndustryPages } from '../content/motion-industries';
 import { postURL } from './blog-posts';
 import { absoluteURL } from './seo';
 
@@ -29,6 +31,12 @@ export const templatesText = () =>
       ({ title, route }) => `- ${link(`Templates: ${title}`, route)}: ${seoPages[route].description}`,
     ),
     `- ${link('3D Website Templates', '/templates/website/3d/')}: interactive live demos with business-name personalisation and sample customer journeys. Sample forms do not place orders or make bookings.`,
+    '',
+    '### Websites by trade',
+    '',
+    ...[...threeDIndustryPages, ...motionIndustryPages].map(
+      ({ title, route, intro }) => `- ${link(title, route)}: ${intro}`,
+    ),
   ].join('\n');
 
 /** Location pages share one description, so they are listed by name; service pages with local content keep theirs. */
@@ -51,6 +59,9 @@ export const areasText = () => {
       .map(({ searchTitle, path, description }) => `- ${link(searchTitle, path)}: ${description}`),
   ].join('\n');
 };
+
+/** Prices change, so they stay on the site's own pages. This leaves out any sentence with one. */
+const withoutPrices = (text: string) => text.replace(/[^.]*£\d[^.]*\.\s*/g, '');
 
 interface ArticleSummary {
   id: string;
@@ -83,7 +94,7 @@ export function articlesText(posts: ArticleSummary[]) {
         ...(service ? [`Related service: ${link(category, service)}`, ''] : []),
         ...group.map(
           (post) =>
-            `- ${link(post.data.title, postURL(post))}: ${post.data.summary ?? post.data.description}`,
+            `- ${link(post.data.title, postURL(post))}: ${withoutPrices(post.data.summary ?? post.data.description)}`,
         ),
       ];
     }),

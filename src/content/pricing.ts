@@ -29,8 +29,8 @@ export const money = (pounds: number) =>
 
 /**
  * The lowest price of a website based on a template, in pounds before VAT, by gallery page.
- * scripts/check-output.mjs allows each price on its own gallery page, and the 3D price in the
- * article about it. Both are also on /pricing/.
+ * scripts/check-output.mjs allows each price on its own gallery page and the pages for each trade
+ * below it, and the 3D price in the article about it. Both are also on /pricing/.
  */
 export const templatePrices = {
   '/templates/website/motion/': 699,

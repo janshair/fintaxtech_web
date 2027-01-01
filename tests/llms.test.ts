@@ -49,6 +49,13 @@ describe('llms.txt', () => {
     expect(text).not.toContain('businesses, delivered remotely by Dundee-based FinTaxTech.');
   });
 
+  it('leaves the price out of an article answer', () => {
+    const text = articlesText([
+      post('cost', 'AI Automation', 'It starts from £999 + VAT. The rest depends on the scope.'),
+    ]);
+    expect(text).toContain('/blog/cost/): The rest depends on the scope.');
+  });
+
   it('groups articles by service, keeps their order and never drops a new category', () => {
     const text = articlesText([
       post('new', 'Something New'),

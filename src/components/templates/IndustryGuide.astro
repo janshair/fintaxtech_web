@@ -1,17 +1,32 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import ServiceFacts from '../services/ServiceFacts.astro';
 import { booking } from '../../content/site';
 import type { MotionTemplate } from '../../content/templates';
 import { threeDIndustryCopy as c, type IndustryCopy } from '../../content/three-d-industries';
+import { websiteGuideCopy as g, type websiteGuide } from '../../content/website-guides';
 
 interface Props {
-  industry: IndustryCopy & { template: MotionTemplate; demoHref?: string };
-  gallery: { route: string; bookingLabel: string; backLabel: string };
+  industry: IndustryCopy & {
+    template: MotionTemplate;
+    demoHref?: string;
+    description: string;
+    guide: ReturnType<typeof websiteGuide>;
+  };
+  gallery: {
+    route: string;
+    bookingLabel: string;
+    backLabel: string;
+    costGuide?: { href: string; label: string };
+  };
 }
 
 const { industry, gallery } = Astro.props;
-const { template } = industry;
+const { template, guide } = industry;
+const [cost, question, booked] = guide.faqs;
+const tools = new Intl.ListFormat('en-GB', { type: 'disjunction' }).format(guide.booking.tools);
 const { preview } = template;
+const packages = { href: '/pricing/#websites', label: 'Compare our website packages' };
 const demoHref = industry.demoHref ?? template.route;
 ---
 
@@ -36,6 +51,14 @@ const demoHref = industry.demoHref ?? template.route;
       </div>
     </header>
 
+    <ServiceFacts
+      facts={[
+        { label: g.priceLabel, value: guide.price, note: g.priceNote },
+        { label: g.bookingLabel, value: guide.booking.goal },
+        { label: g.paymentLabel, value: g.paymentValue, note: g.paymentNote },
+      ]}
+    />
+
     <section class="industry-demo" aria-labelledby="demo-title">
       <img
         src={preview.src}
@@ -59,11 +82,46 @@ const demoHref = industry.demoHref ?? template.route;
       <ul>
         {industry.scope.map((item) => <li>{item}</li>)}
       </ul>
+      <h3>{g.buildTitle}</h3>
+      <ul>
+        {guide.build.map((item) => <li>{item}</li>)}
+      </ul>
+    </section>
+
+    <section class="industry-section" aria-labelledby="booking-title">
+      <h2 id="booking-title">{booked[0]}</h2>
+      <p>{booked[1]}</p>
+      <dl class="booking-options">
+        {
+          guide.booking.options.map(([name, detail]) => (
+            <div>
+              <dt>{name}</dt>
+              <dd>{detail}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p>
+        Already using {tools}? We can link to it or add it to your website, where your account
+        allows it.
+      </p>
+      <p class="muted">{g.toolsNote}</p>
+    </section>
+
+    <section class="industry-section" aria-labelledby="price-title">
+      <h2 id="price-title">{cost[0]}</h2>
+      <p>{cost[1]}</p>
+      <p class="muted">{g.extras}</p>
+      <p>
+        <a class="text-link" href={(gallery.costGuide ?? packages).href}
+          >{(gallery.costGuide ?? packages).label}</a
+        >
+      </p>
     </section>
 
     <section class="industry-section" aria-labelledby="industry-question">
-      <h2 id="industry-question">{industry.question}</h2>
-      <p>{industry.answer}</p>
+      <h2 id="industry-question">{question[0]}</h2>
+      <p>{question[1]}</p>
       <div class="actions">
         <a class="button primary" href={booking.route}>{gallery.bookingLabel}</a>
         <a class="text-link" href={gallery.route}>{gallery.backLabel}</a>
@@ -80,6 +138,7 @@ const demoHref = industry.demoHref ?? template.route;
     display: grid;
     align-items: center;
     gap: var(--space-5);
+    margin-top: var(--space-7);
   }
   .industry-demo img {
     display: block;
@@ -91,6 +150,27 @@ const demoHref = industry.demoHref ?? template.route;
   .industry-section {
     max-width: var(--reading);
     margin-top: var(--space-7);
+  }
+  .industry-section h3 {
+    margin-top: var(--space-5);
+    font-size: var(--h3);
+  }
+  .booking-options {
+    margin-block: var(--space-5);
+    border-block: 1px solid var(--border);
+  }
+  .booking-options > div {
+    padding-block: var(--space-3);
+  }
+  .booking-options > div + div {
+    border-block-start: 1px solid var(--border);
+  }
+  .booking-options dt {
+    font-weight: var(--weight-strong);
+  }
+  .booking-options dd {
+    margin: 0;
+    color: var(--muted);
   }
   @media (--tablet) {
     .industry-demo {
