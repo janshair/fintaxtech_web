@@ -470,6 +470,24 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     seoDescription:
       'Preview a 3D website demo for a fictional photographer. Open the aperture, swap lenses, look inside one, then pick a shoot and a look and try a sample booking.',
   },
+  {
+    id: 'dental-26',
+    name: 'Hushwell',
+    industry: 'Dental practices',
+    description:
+      'Porcelain white, soft stone and ultramarine. One model tooth on a plinth: pick a treatment to see how it works, take the tooth apart layer by layer, then book a visit, and the next one, without phoning.',
+    route: '/templates/website/3d/dental-26/',
+    preview: {
+      src: '/templates/website/3d/dental-26/preview.webp',
+      alt: 'The Hushwell dental practice demo: “Been a while? Come in anyway.” beside a 3D porcelain tooth on a round white plinth, in front of an ultramarine panel.',
+      width: 1200,
+      height: 900,
+    },
+    seoTitle: 'Hushwell — Dental practice website demo by FinTaxTech',
+    seoDescription:
+      'Preview a 3D website demo for a fictional dental practice. Watch how each treatment works, take a tooth apart layer by layer and try a sample booking.',
+    noindex: true,
+  },
 ];
 // Use the same descriptive heading on catalogue cards and their structured data.
 export const threeDTemplateHeading = (template: MotionTemplate) =>

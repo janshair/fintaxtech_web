@@ -391,6 +391,21 @@ export const templatePalettes = {
       '--on-accent-ffffff': ['accent', '#ffffff'],
     },
   },
+  'dental-26': {
+    brand: '#171b3d',
+    accent: '#2536a8',
+    paper: '#f6f3ee',
+    dark: false,
+    // Tints are mixed in CSS with color-mix(), so only the primaries are authored.
+    tones: {
+      '#171b3d': 'brand',
+      '#2536a8': 'accent',
+    },
+    foregrounds: {
+      '--on-brand-ffffff': ['brand', '#ffffff'],
+      '--on-accent-ffffff': ['accent', '#ffffff'],
+    },
+  },
   'joinery-20': {
     brand: '#26231f',
     accent: '#8c2a21',

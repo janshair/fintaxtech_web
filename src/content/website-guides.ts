@@ -227,6 +227,22 @@ const tradeBooking: Record<string, TradeBooking> = {
     ],
     tools: ['Light Blue', 'Calendly'],
   },
+  dentists: {
+    noun: 'a dental practice',
+    goal: 'patients can book a visit',
+    question: 'Can patients book dental appointments on a website?',
+    answer:
+      'Yes. Patients can request a visit for your team to confirm, or book a live slot if your practice software offers online booking. Keep medical questions out of the website form and put your phone number first for emergencies.',
+    options: [
+      ['Visit request', 'New or returning patient, the kind of appointment and when suits them.'],
+      ['Live booking', 'Free times from your practice software, shown or linked on your own page.'],
+      [
+        'Quick repeat booking',
+        'Returning patients book the next check-up without filling in everything again.',
+      ],
+    ],
+    tools: ['Dentally', 'Software of Excellence'],
+  },
   barbershops: {
     noun: 'a barbershop',
     goal: 'customers can book a cut',

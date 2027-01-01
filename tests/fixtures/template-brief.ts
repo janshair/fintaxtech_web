@@ -735,6 +735,25 @@ const fixtures: Record<
       'A photo of you, if you can bear it',
     ],
   },
+  'dental-26': {
+    name: 'Hazel Street Dental',
+    answers: { dentalTreatmentsSource: ownWords },
+    rows: {
+      dentalTreatments: [
+        { name: 'Check-ups', line: 'A look  round, then a plain answer.' },
+        { name: 'Hygienist', line: 'A clean and a polish.' },
+        { name: 'Fillings', line: 'We show you first.' },
+        { name: 'Crowns', line: 'A cap for a weak tooth.' },
+        { name: 'Implants', line: 'We start with a chat.' },
+        { name: 'Whitening', line: 'If it suits you.' },
+        { name: 'Aligners', line: 'Clear trays, small steps.' },
+        { name: 'Emergencies', line: 'Ring us early.' },
+      ],
+    },
+    files: [
+      'Photos of the practice: the front door, the waiting room and the team, with permission',
+    ],
+  },
 
 };
 export const templateIds = Object.keys(fixtures);

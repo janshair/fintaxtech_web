@@ -222,6 +222,21 @@ const industries: Record<string, IndustryCopy> = {
       'A booking that remembers returning clients on their own device',
     ],
   },
+  'dental-26': {
+    slug: 'dentists',
+    title: '3D Website Design for Dentists',
+    intro:
+      'FinTaxTech can build a dental practice website that shows how each treatment works, lets nervous patients say so before they arrive and takes the next check-up booking without a phone call.',
+    demo: 'Hushwell puts one model tooth on a plinth. Visitors pick a treatment and watch it happen, take a tooth and an implant apart layer by layer, then try a sample booking that remembers them next time.',
+    question: 'What should a dental website ask when someone books?',
+    answer:
+      'Ask whether they have been before, who the visit is for, what kind of appointment they want and when suits them. Offer a way to say they are nervous or need step-free access. Leave health questions for a private form or the visit itself, because an ordinary website booking is the wrong place for medical details.',
+    scope: [
+      'Plain-English pages for check-ups, hygiene, fillings, crowns, implants and emergencies',
+      'An interactive tooth that shows how each treatment works',
+      'A booking that makes the next check-up quick for returning patients',
+    ],
+  },
 };
 
 export const threeDIndustryPages = threeDTemplates.map((template) => {

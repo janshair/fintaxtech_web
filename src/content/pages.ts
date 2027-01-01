@@ -259,7 +259,7 @@ None of these are used for analytics or advertising. Questionnaire answers are k
       ],
       [
         'Template demonstrations',
-        `Three of our example websites (photography, electrical and dog grooming) offer to repeat your last demonstration booking. To do that, they save your demonstration choices on your device, including any name or postcode you typed. This is never sent to us. It stays until you choose to forget it on that page or clear this site’s data. You do not need to enter real details.
+        `Four of our example websites (dental, photography, electrical and dog grooming) offer to repeat your last demonstration booking. To do that, they save your demonstration choices on your device, including any name or postcode you typed. This is never sent to us. It stays until you choose to forget it on that page or clear this site’s data. You do not need to enter real details.
 
 Some examples also remember that their opening animation has played, until you close the tab.`,
       ],

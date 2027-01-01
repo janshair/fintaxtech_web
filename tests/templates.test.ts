@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import {
   motionTemplates,
@@ -1434,5 +1434,106 @@ describe('3D photographer demonstration', () => {
   it('keeps the last booking on this device only and never opens the name dialog', () => {
     expect(page + runtime).not.toMatch(/XMLHttpRequest|sendBeacon|FormData|fetch\(/);
     expect(runtime).not.toMatch(/name-dialog|showModal|#change-name/);
+  });
+});
+describe('3D dental practice demonstration', () => {
+  const dental = threeDTemplates.find((t) => t.id === 'dental-26')!;
+  const route = dental.route;
+  const page = readFileSync(`src/pages${route}index.astro`, 'utf8');
+  const runtimeFiles = Object.fromEntries(
+    readdirSync(`src/pages${route}_runtime`)
+      .filter((f) => f.endsWith('.ts'))
+      .map((f) => [f, readFileSync(`src/pages${route}_runtime/${f}`, 'utf8')]),
+  );
+  const runtime = Object.values(runtimeFiles).join('\n');
+  it('takes the next globally unique number, joins the 3D gallery and stays out of search', () => {
+    expect(Number(dental.id.split('-').at(-1))).toBe(26);
+    expect(route).toBe('/templates/website/3d/dental-26/');
+    expect(dental.noindex).toBe(true);
+    expect(indexablePaths).not.toContain(route);
+  });
+  it('ships a light still for every treatment and both layer passes, and licensed files', async () => {
+    const { treatments } = await import('../src/content/dental-demo');
+    const stills = ['preview', 'still-rest', 'apart-tooth', 'apart-implant', ...treatments.map((t) => `still-${t.show}`)];
+    for (const file of stills) {
+      const { size } = statSync(`public${route}${file}.webp`);
+      expect(size, file).toBeGreaterThan(1000);
+      expect(size, file).toBeLessThanOrEqual(80_000);
+    }
+    expect(statSync(`public${route}tooth.bin`).size).toBeLessThanOrEqual(260_000);
+    expect(readdirSync(`public${route}fonts`).filter((f) => f.endsWith('.txt'))).toHaveLength(2);
+    expect(existsSync(`public${route}three-LICENSE.txt`)).toBe(true);
+    const credits = readFileSync(`public${route}CREDITS.md`, 'utf8');
+    expect(credits).toMatch(/Poly Haven/);
+    expect(credits).toMatch(/CC0/);
+  });
+  it('follows the healthcare advertising rules', async () => {
+    const mod = await import('../src/content/dental-demo');
+    expect(mod.treatments).toHaveLength(8);
+    expect(mod.layers.map(([id]) => id)).toEqual(['enamel', 'dentine', 'pulp', 'root', 'gum', 'bone']);
+    expect(mod.implantLayers.map(([id]) => id)).toEqual(['crown', 'abutment', 'post', 'bone']);
+    expect(mod.TALK).toBe('We’ll talk through options and risks at your appointment.');
+    expect(mod.treatments.find((t) => t.id === 'whitening')!.line).toContain(
+      'Whitening isn’t suitable for everyone; we’ll check at your appointment.',
+    );
+    expect(mod.EMERGENCY).toBe(
+      'Dental pain? Book the earliest slot below or call us. If you have swelling that affects your breathing or swallowing, or bleeding that won’t stop, call 999 or go to A&E. Out of hours, call NHS 111.',
+    );
+    for (const words of [
+      'Demo: nothing is booked.',
+      'Fictional practice for demonstration. Not a real dental practice, and nothing here is medical advice.',
+      'Example opening hours',
+      'We’ll ask about your health privately at your visit.',
+    ])
+      expect(page.replace(/\s+/g, ' ')).toContain(words);
+    const content = (page + JSON.stringify(mod) + runtimeFiles['page.ts'] + runtimeFiles['plan.ts']).replace(/step-free/gi, '');
+    expect(content).not.toMatch(
+      /£|\$\d|\bprices?\b|\bfree\b|\bfinance\b|0%|pain-?free|painless|won.t feel|guarantee|permanent|\bbest\b|\bleading\b|\bawards?\b|award-|specialist|consultant|cosmetic dentist|\bGDC\b|\bCQC\b|\bBDA\b|sedation|botox|anti-wrinkle|before and after|01632/i,
+    );
+    expect(content).not.toMatch(/Invisalign|\bZoom\b|Enlighten|Straumann|Nobel/);
+    expect(content).not.toMatch(/\bNHS\b(?! 111)/);
+    expect(content).not.toMatch(
+      /dream smile|smile makeover|hollywood|state-of-the-art|cutting-edge|world-class|second to none|next level|elevate|unleash|seamless|journey/i,
+    );
+  });
+  it('asks for nothing about health, and sends nothing', () => {
+    expect(page).not.toMatch(/<textarea|symptoms?|medication|medical history/i);
+    expect(page).not.toMatch(/<form[^>]*action=/);
+    // The only thing fetched is the model itself.
+    expect(Object.keys(runtimeFiles).filter((f) => /fetch\(/.test(runtimeFiles[f]))).toEqual(['load.ts']);
+    expect(page + runtime).not.toMatch(/XMLHttpRequest|sendBeacon|FormData|gtag|dataLayer/);
+    expect(runtime).not.toMatch(/name-dialog|showModal|#change-name/);
+  });
+  it('remembers only a first name, an appointment and a time of day', async () => {
+    const memory = await import('../src/pages/templates/website/3d/dental-26/_runtime/memory');
+    const saved = JSON.stringify({ name: 'Asha', type: 'checkup', time: 'morning', mobile: '07000' });
+    expect(memory.parse(saved)).toMatchObject({ name: 'Asha', type: 'checkup', time: 'morning' });
+    expect(JSON.stringify(memory.parse(saved))).not.toContain('07000');
+    const store = new Map<string, string>();
+    vi.stubGlobal('localStorage', { setItem: (k: string, v: string) => store.set(k, v) });
+    memory.remember({ ...memory.parse(saved)!, nervous: true, access: true });
+    vi.unstubAllGlobals();
+    expect([...store]).toEqual([
+      ['dental-26-last', '{"name":"Asha","type":"checkup","time":"morning"}'],
+    ]);
+    for (const bad of [null, '', '{', '[]', '{"name":"","type":"checkup","time":"morning"}', '{"name":"A","type":"no","time":"morning"}', '{"name":"A","type":"checkup","time":"no"}'])
+      expect(memory.parse(bad), String(bad)).toBeNull();
+  });
+  it('offers only days the practice is open, in the visitor’s own future', async () => {
+    const { daysFor, slotsFor, earliest, empty, missing } = await import(
+      '../src/pages/templates/website/3d/dental-26/_runtime/plan'
+    );
+    const now = new Date(2026, 11, 31, 20, 0);
+    for (const time of ['morning', 'afternoon', 'evening'] as const)
+      for (const day of daysFor(time, now)) {
+        const on = new Date(day + 'T12:00');
+        expect(on.getTime()).toBeGreaterThan(now.getTime());
+        expect([0, 6]).not.toContain(on.getDay());
+        if (time === 'evening') expect(on.getDay()).not.toBe(5);
+      }
+    for (const day of daysFor('saturday', now)) expect(new Date(day + 'T12:00').getDay()).toBe(6);
+    expect(slotsFor('morning', daysFor('morning', now)[0]).length).toBeGreaterThan(0);
+    expect(earliest(now)).toBeTruthy();
+    expect(missing(empty(), 1, now)).toMatchObject({ at: 'been' });
   });
 });
