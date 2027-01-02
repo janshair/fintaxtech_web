@@ -24,7 +24,7 @@ import {
   websiteGallery,
 } from '../content/templates';
 import { jobStructuredData, type JobSEO } from './job-seo';
-import { listedShowcase, showcase, showcaseIndex } from '../data/showcase';
+import { showcase, showcaseIndex } from '../data/showcase';
 import { featuredWork, publishedApps } from '../content/work';
 import { threeDIndustryPages } from '../content/three-d-industries';
 import { motionIndustryPages } from '../content/motion-industries';
@@ -227,7 +227,7 @@ export function structuredData(
             }
           : {}),
         ...(isShowcaseIndex
-          ? { mainEntity: [{ '@id': url + '#client-projects' }, { '@id': url + '#kits' }] }
+          ? { mainEntity: { '@id': url + '#client-projects' } }
           : {}),
         ...(demo ? {
           author: { '@id': organization },
@@ -444,19 +444,6 @@ export function structuredData(
                 { name: featuredWork.name, url: absoluteURL(featuredWork.route) },
                 ...publishedApps.map((app) => ({ name: app.name, url: absoluteURL(app.pageURL) })),
               ].map((item, i) => ({ '@type': 'ListItem', position: i + 1, ...item })),
-            },
-            {
-              '@type': 'ItemList',
-              '@id': url + '#kits',
-              name: `${showcaseIndex.concepts.title}: concept work for invented businesses`,
-              numberOfItems: listedShowcase.length,
-              itemListElement: listedShowcase.map((entry, i) => ({
-                '@type': 'ListItem',
-                position: i + 1,
-                name: entry.trade,
-                url: absoluteURL(entry.url),
-                image: absoluteURL(entry.image.src),
-              })),
             },
           ]
         : []),

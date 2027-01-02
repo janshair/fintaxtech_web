@@ -11,7 +11,7 @@ const conceptKitsText = () =>
   [
     showcaseIndex.llmsHeading,
     '',
-    `[${showcaseIndex.concepts.title}](${absoluteURL(showcaseIndex.route)}): ${showcaseIndex.concepts.intro}`,
+    showcaseIndex.concepts.intro,
     '',
     ...listedShowcase.flatMap(
       (kit) =>

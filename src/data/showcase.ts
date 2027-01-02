@@ -21,7 +21,7 @@ export interface ShowcaseEntry {
   trade: string;
   /** Page title, without the " | FinTaxTech" suffix (keep the total under 60 characters). */
   title: string;
-  /** Card text on /work/ and the page's meta description (under 160 characters). */
+  /** The page's meta description (under 160 characters). */
   description: string;
   /** Open Graph / Twitter description, when it should differ from the meta description. */
   socialDescription?: string;
@@ -37,24 +37,24 @@ export interface ShowcaseEntry {
   /** Lines for /llms.txt; defaults to one generated line. */
   llms?: string[];
   /**
-   * Keeps the kit page live at its URL but leaves it out of /work/, its structured data,
-   * /llms.txt and the service-page links. Remove the flag to list the kit again.
+   * Keeps the kit page live at its URL but leaves it out of /llms.txt and the service-page
+   * links. Remove the flag to list the kit again.
    */
   hidden?: boolean;
 }
 
 /**
- * /work/ groups published client work and FinTaxTech products before concept kits.
+ * /work/ lists published client work and FinTaxTech products. Concept kits are not listed there;
+ * they keep their own pages, linked from the service pages and /llms.txt.
  */
 export const showcaseIndex = {
   route: '/work/',
-  title: 'Our work: client projects and concept kits',
+  title: 'Our work: client projects and our own apps',
   description:
-    'See the Ask Appliance Repairs client project, FinTaxTech’s Metoni and Safos apps, and concept kits that show what we can design for small businesses.',
+    'See the website, branding and automation we made for Ask Appliance Repairs, and Metoni and Safos, the mobile apps FinTaxTech builds and publishes.',
   intro:
-    'Explore our client work and the apps we build and publish as FinTaxTech products. Concept kits use invented businesses to show what we can design.',
+    'Explore our client work and the apps we build and publish as FinTaxTech products.',
   navLabel: 'Our work',
-  jumpLabel: 'On this page',
   live: {
     id: 'client-projects',
     eyebrow: 'Finished and live',
@@ -64,16 +64,12 @@ export const showcaseIndex = {
     badge: 'Live',
   },
   concepts: {
-    id: 'concept-kits',
-    eyebrow: 'What we can do',
     title: 'Concept kits',
     intro:
       'These are not client projects. Each kit uses an invented business to show how we would design a website, brand, customer app and software automation together for one trade.',
     badge: 'Concept',
-    sampleLabel: 'Invented business:',
   },
-  cardLink: 'See the kit',
-  llmsHeading: '## Our work: concept growth kits',
+  llmsHeading: '## Concept growth kits',
 };
 
 const redirect = (route: string, destination: string, name: string) => ({
@@ -218,7 +214,7 @@ export const showcase: ShowcaseEntry[] = [
   },
 ];
 
-/** Kits shown on /work/ and linked from other pages; hidden kits keep only their own page. */
+/** Kits linked from other pages; hidden kits keep only their own page. */
 export const listedShowcase = showcase.filter((kit) => !kit.hidden);
 
 /** "See a concept kit" lines on the service pages, one per kit. */
