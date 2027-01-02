@@ -1,30 +1,9 @@
 ---
-import SiteLayout from '../../layouts/SiteLayout.astro';
-import ArticleList from '../../components/blog/ArticleList.astro';
-import FinalCTA from '../../components/FinalCTA.astro';
-import { blogCopy } from '../../content/blog';
+import BlogListing from '../../components/blog/BlogListing.astro';
 import { getPublishedPosts } from '../../lib/blog';
+import { blogListingPages } from '../../lib/blog-listing';
 const posts = await getPublishedPosts();
+const listing = blogListingPages(posts).find((item) => item.path === '/blog/')!;
 ---
 
-<SiteLayout title={blogCopy.seoTitle} description={blogCopy.description}>
-  <section class="container blog-intro">
-    <p class="eyebrow">{blogCopy.label}</p>
-    <h1>{blogCopy.title}</h1>
-    <p class="lead">{blogCopy.description}</p>
-    <p><a href="/rss.xml">{blogCopy.rss}</a></p>
-  </section>
-  <div class="container blog-list"><ArticleList posts={posts} /></div>
-  <FinalCTA />
-</SiteLayout>
-<style>
-  .blog-intro {
-    padding-block: var(--space-8);
-  }
-  h1 {
-    max-width: var(--reading);
-  }
-  .blog-list {
-    padding-bottom: var(--space-9);
-  }
-</style>
+<BlogListing listing={listing} allPosts={posts} />

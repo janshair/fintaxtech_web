@@ -1,0 +1,26 @@
+---
+// /blog/category/<topic>/ and /blog/category/<topic>/page/2/ onwards: one topic's articles.
+import type { CollectionEntry } from 'astro:content';
+import BlogListing from '../../../../components/blog/BlogListing.astro';
+import { getPublishedPosts } from '../../../../lib/blog';
+import { blogListingPages, type BlogListingPage } from '../../../../lib/blog-listing';
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return blogListingPages(posts)
+    .filter((listing) => listing.topic)
+    .map((listing) => ({
+      params: {
+        topic: listing.topic!.id,
+        page: listing.page > 1 ? `page/${listing.page}` : undefined,
+      },
+      props: { listing, posts },
+    }));
+}
+interface Props {
+  listing: BlogListingPage<CollectionEntry<'blog'>>;
+  posts: CollectionEntry<'blog'>[];
+}
+const { listing, posts } = Astro.props;
+---
+
+<BlogListing listing={listing} allPosts={posts} />

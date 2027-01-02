@@ -1,0 +1,155 @@
+---
+// One blog listing page: topic filters, up to twenty articles, and page links.
+import type { CollectionEntry } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ArticleList from './ArticleList.astro';
+import FinalCTA from '../FinalCTA.astro';
+import { blogCopy } from '../../content/blog';
+import {
+  listedTopics,
+  listingPath,
+  type BlogListingPage,
+} from '../../lib/blog-listing';
+interface Props {
+  listing: BlogListingPage<CollectionEntry<'blog'>>;
+  allPosts: CollectionEntry<'blog'>[];
+}
+const { listing, allPosts } = Astro.props;
+const { topic, page, totalPages } = listing;
+const filters = [
+  { label: blogCopy.allTopics, href: '/blog/', count: allPosts.length, current: !topic },
+  ...listedTopics(allPosts).map((t) => ({
+    label: t.label,
+    href: listingPath(t, 1),
+    count: allPosts.filter((post) => post.data.category === t.category).length,
+    current: topic?.id === t.id,
+  })),
+];
+const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+---
+
+<SiteLayout title={listing.title} description={listing.description}>
+  <section class="container blog-intro">
+    <p class="eyebrow">{blogCopy.label}</p>
+    <h1>{listing.heading}</h1>
+    <p class="lead">{listing.description}</p>
+    <p><a href="/rss.xml">{blogCopy.rss}</a></p>
+  </section>
+  <div class="container blog-list">
+    <nav class="topic-filters" aria-label={blogCopy.topicsLabel}>
+      <ul role="list">
+        {
+          filters.map((filter) => (
+            <li>
+              <a href={filter.href} aria-current={filter.current ? 'page' : undefined}>
+                {filter.label} <span class="count">{filter.count}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <ArticleList posts={listing.posts} />
+    {
+      totalPages > 1 && (
+        <nav class="pagination" aria-label={blogCopy.pagesLabel}>
+          <p class="muted">{blogCopy.pageOf(page, totalPages)}</p>
+          <ul role="list">
+            {page > 1 && (
+              <li>
+                <a href={listingPath(topic, page - 1)} rel="prev">
+                  ← {blogCopy.newer}
+                </a>
+              </li>
+            )}
+            {pages.map((n) => (
+              <li>
+                <a
+                  href={listingPath(topic, n)}
+                  aria-current={n === page ? 'page' : undefined}
+                  aria-label={blogCopy.pageOf(n, totalPages)}
+                >
+                  {n}
+                </a>
+              </li>
+            ))}
+            {page < totalPages && (
+              <li>
+                <a href={listingPath(topic, page + 1)} rel="next">
+                  {blogCopy.older} →
+                </a>
+              </li>
+            )}
+          </ul>
+        </nav>
+      )
+    }
+  </div>
+  <FinalCTA />
+</SiteLayout>
+<style>
+  .blog-intro {
+    padding-block: var(--space-8);
+  }
+  h1 {
+    max-width: var(--reading);
+  }
+  .blog-list {
+    padding-bottom: var(--space-9);
+  }
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  nav li {
+    margin: 0;
+  }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+  }
+  nav a:hover {
+    border-color: var(--accent);
+  }
+  nav a[aria-current='page'] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .count {
+    color: inherit;
+    opacity: 0.72;
+    font-size: 0.875em;
+  }
+  .topic-filters {
+    margin-bottom: var(--space-6);
+  }
+  .pagination {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+  }
+  .pagination p {
+    margin: 0;
+  }
+  .pagination ul {
+    justify-content: center;
+  }
+  .pagination a {
+    justify-content: center;
+    min-width: 44px;
+  }
+</style>

@@ -1,0 +1,20 @@
+---
+// /blog/page/2/ onwards: all articles, twenty to a page.
+import type { CollectionEntry } from 'astro:content';
+import BlogListing from '../../../components/blog/BlogListing.astro';
+import { getPublishedPosts } from '../../../lib/blog';
+import { blogListingPages, type BlogListingPage } from '../../../lib/blog-listing';
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return blogListingPages(posts)
+    .filter((listing) => !listing.topic && listing.page > 1)
+    .map((listing) => ({ params: { page: String(listing.page) }, props: { listing, posts } }));
+}
+interface Props {
+  listing: BlogListingPage<CollectionEntry<'blog'>>;
+  posts: CollectionEntry<'blog'>[];
+}
+const { listing, posts } = Astro.props;
+---
+
+<BlogListing listing={listing} allPosts={posts} />

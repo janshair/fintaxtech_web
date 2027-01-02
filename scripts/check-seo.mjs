@@ -347,13 +347,30 @@ assert.deepEqual(
   articleURLs,
   'RSS must contain every published article once',
 );
-const blogList = elements(docs.get('/blog/'), 'article').filter(
-  (node) => attr(node, 'class') === 'article-card',
-);
+// The blog lists twenty articles a page: /blog/, then /blog/page/2/ onwards. Together they list
+// every article once. Topic pages (/blog/category/<topic>/) follow the same rule for their topic.
+const listedOn = (path) =>
+  elements(docs.get(path), 'article')
+    .filter((node) => attr(node, 'class') === 'article-card')
+    .flatMap((node) => elements(node, 'a').map((link) => origin + attr(link, 'href')));
+const listingSets = new Map();
+for (const { path } of rows) {
+  const match = path.match(/^(\/blog\/(?:category\/[^/]+\/)?)(?:page\/(\d+)\/)?$/);
+  if (!match || redirectDestinations[path]) continue;
+  const cards = listedOn(path);
+  assert(cards.length > 0 && cards.length <= 20, `${path}: a blog page lists 1 to 20 articles`);
+  if (match[2]) assert(Number(match[2]) > 1, `${path}: page 1 lives at ${match[1]}`);
+  listingSets.set(match[1], [...(listingSets.get(match[1]) ?? []), ...cards]);
+}
 assert.deepEqual(
-  blogList.flatMap((node) => elements(node, 'a').map((link) => origin + attr(link, 'href'))).sort(),
+  [...listingSets.get('/blog/')].sort(),
   articleURLs,
+  'Blog pages must list every article once',
 );
+for (const [base, cards] of listingSets) {
+  assert.equal(new Set(cards).size, cards.length, `${base}: an article is listed twice`);
+  for (const card of cards) assert(articleURLs.includes(card), `${base}: ${card} is not an article`);
+}
 assert.equal(urls.filter((url) => url === origin + '/start/').length, 1);
 assert.equal(rows.find((row) => row.path === '/start/').noindex, false);
 assert.equal(rows.find((row) => row.path === '/enquiry/').noindex, true);
