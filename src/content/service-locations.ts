@@ -25,7 +25,7 @@ const serviceHeadings: Record<ServiceId, string> = {
   'mobile-apps': mobileAppService.name,
   'ai-automation': 'AI Automation Services',
   branding: 'Branding & Graphic Design',
-  seo: 'SEO, AEO & GEO Services',
+  seo: 'AI SEO agency',
 };
 
 const scotlandLink = (route: string, subject: string) => ({
@@ -426,7 +426,6 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
   },
   seo: {
     bournemouth: {
-      pageHeading: 'SEO Services in Bournemouth',
       title: 'Help visitors and residents find the right local information',
       paragraphs: [
         'For a Bournemouth guest house, a search for parking near the beach can be a booking question. We can make it easy for guests to check whether parking is available, what it costs and how to reserve a space before they book.',
@@ -440,7 +439,7 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
         },
       ],
       description:
-        'Local SEO services for Bournemouth businesses. FinTaxTech works remotely from Dundee on search audits, website content and Google Business Profiles.',
+        'AI SEO agency for Bournemouth businesses. FinTaxTech works remotely from Dundee on local search, website content and Google Business Profiles.',
       indexingReason:
         'Local search examples for Bournemouth accommodation providers and businesses that visit customers.',
     },
@@ -455,7 +454,7 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
         { href: '/pricing/#seo', label: 'Compare SEO packages' },
       ],
       description:
-        'SEO, AEO and GEO for London businesses, delivered remotely from Dundee. See how we organised the Ask Appliance Repairs website for search.',
+        'AI SEO agency for London businesses, working remotely from Dundee. See how FinTaxTech organised the Ask Appliance Repairs website for search.',
       indexingReason:
         'A published London and Surrey project, with practical advice on describing a London service area.',
     },
@@ -473,7 +472,7 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
         },
       ],
       description:
-        'SEO, AEO and GEO for Dundee businesses from a Dundee company. Improve your website and Google Business Profile, with one-off and monthly packages.',
+        'Dundee-based AI SEO agency offering one-off audits and monthly plans. Improve your website and Google Business Profile with FinTaxTech.',
       indexingReason:
         'Practical local search advice for Dundee businesses from a company based in the city.',
     },
@@ -491,7 +490,7 @@ const localEvidence: Partial<Record<ServiceId, Partial<Record<string, LocalEvide
         },
       ],
       description:
-        'SEO, AEO and GEO for businesses across Scotland from our Dundee studio. Plan which areas to target, then choose a one-off or monthly package.',
+        'AI SEO agency for businesses across Scotland. FinTaxTech helps you target local searches and answer customer questions in Google and AI tools.',
       indexingReason:
         'Advice on describing service and delivery areas across Scotland, including the Highlands and Islands.',
     },

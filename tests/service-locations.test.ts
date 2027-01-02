@@ -20,10 +20,11 @@ const subjects: Record<ServiceId, string> = {
   'mobile-apps': 'Mobile App Development',
   'ai-automation': 'AI Automation',
   branding: 'Branding Agency',
-  seo: 'SEO Services',
+  seo: 'AI SEO Agency',
 };
 // Main service pages that target a broader search than their area pages.
 const mainPageSubjects: Partial<typeof subjects> = {
+  seo: 'SEO Services',
   branding: 'Logo Design & Branding Agency',
   'ai-automation': 'AI Agents & Automation',
 };
@@ -34,7 +35,6 @@ const targetHeadings: Record<string, string> = {
   '/services/mobile-apps/wolverhampton/': 'Mobile App Development in Wolverhampton',
   '/services/mobile-apps/scotland/': 'Mobile App Development in Scotland',
   '/services/ai-automation/stirling/': 'Digital Transformation Services in Stirling',
-  '/services/seo/bournemouth/': 'SEO Services in Bournemouth',
 };
 
 describe('service location pages', () => {
@@ -68,11 +68,11 @@ describe('service location pages', () => {
         );
         const heading = {
           'ai-automation': `AI and Software Automation for ${audience}`,
-          seo: `SEO, AEO and GEO Services for ${audience}`,
         }[service as string];
         expect(page.heading).toBe(targetHeadings[path] ?? heading ?? page.searchTitle);
         expect(page.intro).toMatch(/deliver projects remotely/);
         expect(page.description).toContain(location.inText);
+        if (service === 'seo') expect(page.description).toMatch(/AI SEO agency/i);
         expect(seoPages[path].title).toBe(page.searchTitle);
         expect(canonicalURL(`${path}?utm_source=test`)).toBe(company.url + path);
       }

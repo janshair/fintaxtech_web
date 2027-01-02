@@ -88,11 +88,13 @@ export const automationService = {
 export const seoService = {
   route: '/services/seo/',
   name: 'SEO, AEO & GEO',
-  ...servicePageHeadings('SEO, AEO and GEO Services', 'SEO Services'),
+  ...servicePageHeadings('AI SEO Agency'),
+  heading: 'SEO, AEO and GEO Services for UK Businesses',
+  ...mainPageTitle('SEO Services for UK Businesses'),
   description:
     'SEO services for UK businesses, covering Google Search, AI Mode and ChatGPT. Audits, local SEO and monthly plans from FinTaxTech in Dundee, Scotland.',
   intro:
-    'For businesses that rely on being found online. We help customers find you in Google, and make your website easier for AI tools such as ChatGPT and Google AI Mode to read and quote.',
+    'FinTaxTech helps customers find your business on Google. We use SEO, AEO and GEO to make your services easier for AI tools such as ChatGPT and Google AI Mode to understand and cite.',
 };
 
 /** What a visitor can ask for at the end of each service page. */
