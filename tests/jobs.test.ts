@@ -50,6 +50,24 @@ describe('careers publishing', () => {
     expect(() => activeJobs([entry('../private')])).toThrow();
     expect(() => activeJobs([entry('same'), entry('same')])).toThrow();
   });
+  it('keeps commissions separate from base pay and publishes supplied job terms', () => {
+    const job = jobFields.parse({
+      ...fields,
+      incentiveCompensation: 'Commission only, 15–20% of each sale.',
+      employmentType: 'PART_TIME',
+      closingDate: '2026-11-01',
+    });
+    const posting = jobStructuredData('/careers/sales/', {
+      ...job,
+      descriptionHTML: '<p>Commission only, 15–20% of each sale.</p>',
+    });
+    expect(posting).toMatchObject({
+      incentiveCompensation: 'Commission only, 15–20% of each sale.',
+      employmentType: 'PART_TIME',
+      validThrough: '2026-11-01',
+    });
+    expect(posting).not.toHaveProperty('baseSalary');
+  });
   it('adds factual JobPosting metadata only to active detail pages', () => {
     const job = {
       ...fields,
@@ -93,6 +111,7 @@ describe('careers publishing', () => {
     });
     for (const key of [
       'baseSalary',
+      'incentiveCompensation',
       'employmentType',
       'validThrough',
       'jobLocationType',

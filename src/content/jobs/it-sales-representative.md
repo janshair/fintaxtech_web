@@ -5,6 +5,7 @@ location: Remote — work from home
 active: true
 category: sales
 department: Sales
+incentiveCompensation: Commission only, 15–20% of each sale, with no retainer or base salary.
 jobLocationType: TELECOMMUTE
 applicantCountries:
   - United States

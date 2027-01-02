@@ -49,6 +49,7 @@ export function jobStructuredData(path: string, job?: JobSEO) {
         }
       : {}),
     ...(job.employmentType ? { employmentType: job.employmentType } : {}),
+    ...(job.incentiveCompensation ? { incentiveCompensation: job.incentiveCompensation } : {}),
     ...(job.closingDate ? { validThrough: job.closingDate.toISOString().slice(0, 10) } : {}),
   };
 }
