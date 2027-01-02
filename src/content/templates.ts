@@ -674,9 +674,9 @@ export const threeDGallery = {
         'Use 3D when customers need to compare options or see how something works. A repair shop could show how a device comes apart. If customers mainly want prices and a way to book, consider a simpler animated website.',
     },
     {
-      question: 'How do I choose a company to build a 3D website?',
+      question: 'How do I choose a 3D website design agency?',
       answer:
-        'Try its working demos on a phone and check whether you can navigate and complete common tasks with a keyboard. Ask how the site will load on slower connections, what visitors see if 3D is unavailable, and who will handle updates after launch.',
+        'Try the agency’s working demos on a phone and check whether you can navigate and complete common tasks with a keyboard. Ask how the site will load on slower connections, what visitors see if 3D is unavailable, and who will handle updates after launch.',
     },
   ],
   backLabel: 'Browse 3D templates',

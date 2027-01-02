@@ -1,11 +1,20 @@
 import { motionGallery, motionTemplates } from './templates';
 import type { IndustryCopy } from './three-d-industries';
+import { templatePriceLabel } from './pricing';
 import { websiteGuide } from './website-guides';
 
-const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
+interface MotionIndustry extends IndustryCopy {
+  demoType?: string;
+  threeDQuestion: string;
+  threeDExample: string;
+}
+
+const industries: Record<string, MotionIndustry[]> = {
   'barber-01': [
     {
       slug: 'barbershops',
+      threeDQuestion: 'Can you build a 3D website for my barbershop?',
+      threeDExample: 'Let customers rotate a model head to compare the sides and back of a fade before choosing a cut.',
       title: 'Animated Website Design for Barbershops',
       headline: 'Make the right cut easy to book',
       intro:
@@ -25,6 +34,8 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
   'tailoring-02': [
     {
       slug: 'tailors-and-alterations',
+      threeDQuestion: 'How could a 3D website help my tailoring clients?',
+      threeDExample: 'Show how a jacket looks from the front, side and back. Clients could compare lapel shapes before requesting a fitting.',
       title: 'Animated Website Design for Tailors and Alteration Shops',
       headline: 'Get the garment and the deadline in the first enquiry',
       intro:
@@ -44,6 +55,8 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
   'automotive-03': [
     {
       slug: 'car-repair-garages',
+      threeDQuestion: 'Can my garage website show repairs in 3D?',
+      threeDExample: 'Let drivers explore a model of a braking system to understand what a service covers before asking for a quote.',
       title: 'Animated Website Design for Garages and Mechanics',
       headline: 'Give your service desk a head start',
       intro:
@@ -63,6 +76,8 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
   'cleaning-04': [
     {
       slug: 'cleaning-companies',
+      threeDQuestion: 'What could a 3D website show my cleaning customers?',
+      threeDExample: 'Let customers explore a sample kitchen and tap the oven, cupboards or worktops to see what each cleaning package covers.',
       title: 'Animated Website Design for Cleaning Companies',
       headline: 'Make “How much for a clean?” easier to answer',
       intro:
@@ -82,6 +97,8 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
   'gym-06': [
     {
       slug: 'gyms-and-fitness-centres',
+      threeDQuestion: 'Can you build a 3D website for my gym?',
+      threeDExample: 'Let prospective members explore your gym floor, find the free weights and see where classes take place before booking a tour.',
       title: 'Animated Website Design for Gyms and Fitness Centres',
       headline: 'Give a first-time visitor a reason to walk in',
       intro:
@@ -101,6 +118,8 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
   'consultant-07': [
     {
       slug: 'consultants-and-freelancers',
+      threeDQuestion: 'How could a consultant use a 3D website?',
+      threeDExample: 'Show how a project moves between teams with an interactive model. Prospects could explore each handover before booking a discovery call.',
       title: 'Animated Website Design for Consultants and Freelancers',
       headline: 'Show clients what it’s like to work with you',
       intro:
@@ -120,6 +139,8 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
   'beauty-08': [
     {
       slug: 'beauty-nail-and-lash-salons',
+      threeDQuestion: 'Can a 3D website show my salon’s nail designs?',
+      threeDExample: 'Let clients rotate a sample nail design to compare shapes and finishes before choosing a treatment.',
       title: 'Animated Website Design for Beauty, Nail and Lash Salons',
       headline: 'Help clients allow enough time for their appointment',
       intro:
@@ -139,6 +160,8 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
   'wedding-09': [
     {
       slug: 'wedding-photographers',
+      threeDQuestion: 'What could a 3D website show wedding photography clients?',
+      threeDExample: 'Let couples explore a model venue to see how you might frame the ceremony, group portraits and first dance.',
       demoType: 'photographer',
       title: 'Animated Website Design for Wedding Photographers',
       headline: 'Give couples a feel for the whole day',
@@ -158,6 +181,8 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
     },
     {
       slug: 'wedding-florists',
+      threeDQuestion: 'Can a 3D website show my wedding flowers?',
+      threeDExample: 'Let couples turn a virtual table arrangement to see how the flowers look from each seat before asking about their date.',
       demoType: 'florist',
       title: 'Animated Website Design for Wedding Florists',
       headline: 'Move from a favourite bouquet to a floral brief',
@@ -177,6 +202,8 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
     },
     {
       slug: 'wedding-cake-makers',
+      threeDQuestion: 'Can you build a 3D website for my wedding cake business?',
+      threeDExample: 'Let couples compare tiers, colours and finishes on a rotating cake before requesting a quote.',
       demoType: 'cakes',
       title: 'Animated Website Design for Wedding Cake Makers',
       headline: 'Get the details behind the dream cake',
@@ -198,6 +225,8 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
   'plumbing-10': [
     {
       slug: 'plumbers-and-heating-engineers',
+      threeDQuestion: 'How could a 3D website help my plumbing customers?',
+      threeDExample: 'Show the difference between a combi boiler and a system with a hot water cylinder so homeowners can ask about the right installation.',
       title: 'Animated Web Design for Plumbers and Heating Engineers',
       headline: 'Give urgent calls and planned work different routes',
       intro:
@@ -216,11 +245,14 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
   ],
 };
 
+const threeDPrice = templatePriceLabel('/templates/website/3d/').replace('From', 'from');
+
 export const motionIndustryPages = motionTemplates.flatMap((template) => {
   const guides = industries[template.id];
   if (!guides?.length) throw new Error(`Missing motion industry page for ${template.id}`);
   return guides.map((industry) => {
-    const guide = websiteGuide('motion', industry);
+    const threeDAnswer = `FinTaxTech can build a custom 3D website for your business. ${industry.threeDExample} 3D websites start ${threeDPrice}. We’ll quote for the models and features you need.`;
+    const guide = websiteGuide('motion', industry, [industry.threeDQuestion, threeDAnswer]);
     return {
       ...industry,
       guide,

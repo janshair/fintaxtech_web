@@ -70,9 +70,13 @@ export const motionFaqs = [
       'Use animation to show a process, demonstrate a service or guide a visitor through a decision. Keep prices, opening hours, contact details and booking controls easy to find with motion turned off.',
   },
   {
-    question: 'How do I choose a company to build an animated website?',
+    question: 'How do I choose an animated website design agency?',
     answer:
-      'Try its demos on a phone, with a keyboard and with reduced motion enabled. Ask which interactions suit your customers, how the company will keep pages responsive, and who will update your site after launch.',
+      'Try the agency’s demos on a phone, with a keyboard and with reduced motion enabled. Ask which interactions suit your customers, how the company will keep pages responsive, and who will update your site after launch.',
+  },
+  {
+    question: 'Can FinTaxTech build a 3D website as well as an animated website?',
+    answer: `Yes. FinTaxTech builds interactive 3D websites ${templatePriceLabel('/templates/website/3d/').replace('From', 'from')}. A gym could offer a virtual tour of its training areas. A salon could let clients turn a nail design to see the finish from different angles. We’ll discuss what your customers need to see before quoting for the work.`,
   },
   {
     question: 'Can I use my own booking tool?',

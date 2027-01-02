@@ -32,7 +32,7 @@ export const templatesText = () =>
     ),
     `- ${link('3D Website Templates', '/templates/website/3d/')}: interactive live demos with business-name personalisation and sample customer journeys. Sample forms do not place orders or make bookings.`,
     '',
-    `- ${link('Motion Website Templates', '/templates/website/motion/')}: animated service menus, sample bookings and quote requests.`,
+    `- ${link('Motion Website Templates', '/templates/website/motion/')}: Animated website design for service businesses. FinTaxTech also offers custom 3D website design, including virtual gym tours and interactive product previews.`,
     '',
     '### Fictional website demonstrations',
     '',

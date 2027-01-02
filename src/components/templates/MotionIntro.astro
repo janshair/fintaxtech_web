@@ -1,0 +1,38 @@
+---
+import { motionTrades } from '../../content/motion-catalogue';
+import { motionIndustryPages } from '../../content/motion-industries';
+import { booking } from '../../content/site';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const guides = motionIndustryPages.filter(({ template }) => template.id === id);
+---
+
+<p>{motionTrades[id].intro}</p>
+<aside aria-label="3D website design by FinTaxTech">
+  <p>
+    <strong>FinTaxTech can also build a 3D website for your business.</strong>
+    {
+      guides.map(({ demoType, threeDExample }) => (
+        <span data-only={demoType}>{threeDExample}</span>
+      ))
+    }
+  </p>
+  <a href={booking.route}>Discuss a 3D website with FinTaxTech</a>
+</aside>
+
+<style>
+  aside {
+    margin-top: 1rem;
+    max-width: 44rem;
+  }
+  a {
+    display: inline-block;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    padding-block: 0.6rem;
+  }
+</style>

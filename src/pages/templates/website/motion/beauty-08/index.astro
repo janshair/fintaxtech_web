@@ -10,7 +10,7 @@ import {
   treatments,
 } from '../../../../../content/beauty-demo';
 import { demoActions, motionTemplates, motionGallery, templateSocial } from '../../../../../content/templates';
-import { motionTrades } from '../../../../../content/motion-catalogue';
+import MotionIntro from '../../../../../components/templates/MotionIntro.astro';
 import { seoPages } from '../../../../../content/seo';
 import { absoluteURL, structuredData } from '../../../../../lib/seo';
 import BeautyArtwork from '../../../../../components/templates/BeautyArtwork.astro';
@@ -124,7 +124,7 @@ const assets = '/templates/website/motion/beauty-08/';
         </div>
       </section>
       <div class="template-intro wrap">
-        <p>{motionTrades['beauty-08'].intro}</p>
+        <MotionIntro id="beauty-08" />
       </div>
       <section
         class="section wrap treatments"

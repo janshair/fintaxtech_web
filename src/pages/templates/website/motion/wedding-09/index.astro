@@ -11,7 +11,7 @@ import {
   allergenLine,
 } from '../../../../../content/wedding-demo';
 import { demoActions, motionTemplates, motionGallery, templateSocial } from '../../../../../content/templates';
-import { motionTrades } from '../../../../../content/motion-catalogue';
+import MotionIntro from '../../../../../components/templates/MotionIntro.astro';
 import { seoPages } from '../../../../../content/seo';
 import { absoluteURL, structuredData } from '../../../../../lib/seo';
 import WeddingArtwork from '../../../../../components/templates/WeddingArtwork.astro';
@@ -165,7 +165,7 @@ const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
         </div>
       </section>
       <div class="template-intro wrap">
-        <p>{motionTrades['wedding-09'].intro}</p>
+        <MotionIntro id="wedding-09" />
       </div>
 
       <section class="story section" id="story" aria-labelledby="story-title">

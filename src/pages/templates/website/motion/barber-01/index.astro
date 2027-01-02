@@ -1,7 +1,7 @@
 ---
 import GoogleTag from '../../../../../components/GoogleTag.astro';
 import { templateTheme } from '../../../../../lib/template-theme';
-import { motionTrades } from '../../../../../content/motion-catalogue';
+import MotionIntro from '../../../../../components/templates/MotionIntro.astro';
 import { motionIndustryPages } from '../../../../../content/motion-industries';
 import { seoPages } from '../../../../../content/seo';
 import { structuredData, absoluteURL } from '../../../../../lib/seo';
@@ -127,7 +127,7 @@ const theme = templateTheme('barber-01', THEME);
         >
       </section>
       <div class="template-intro section-pad">
-        <p>{motionTrades['barber-01'].intro}</p>
+        <MotionIntro id="barber-01" />
       </div>
       <div class="ticker" aria-hidden="true">
         <div>

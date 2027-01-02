@@ -3,7 +3,7 @@ import GoogleTag from '../../../../../components/GoogleTag.astro';
 import { templateTheme } from '../../../../../lib/template-theme';
 import { THEME, tailoringDemo as c } from '../../../../../content/tailoring-demo';
 import { demoActions, motionTemplates, motionGallery, templateSocial } from '../../../../../content/templates';
-import { motionTrades } from '../../../../../content/motion-catalogue';
+import MotionIntro from '../../../../../components/templates/MotionIntro.astro';
 import { seoPages } from '../../../../../content/seo';
 import { absoluteURL, structuredData } from '../../../../../lib/seo';
 import TailoringArtwork from '../../../../../components/templates/TailoringArtwork.astro';
@@ -114,7 +114,7 @@ const theme = templateTheme('tailoring-02', THEME);
         </div>
       </section>
       <div class="template-intro wrap">
-        <p>{motionTrades['tailoring-02'].intro}</p>
+        <MotionIntro id="tailoring-02" />
       </div>
       <section class="services wrap section" id="services" aria-labelledby="services-title">
         <div class="section-heading">

@@ -461,6 +461,7 @@ const kinds = {
 export function websiteGuide(
   kindId: keyof typeof kinds,
   industry: { slug: string; title: string; question: string; answer: string },
+  alternative?: [string, string],
 ) {
   const booking = tradeBooking[industry.slug];
   if (!booking) throw new Error(`Missing booking options for ${industry.slug}`);
@@ -476,6 +477,7 @@ export function websiteGuide(
     [industry.question, industry.answer],
     [booking.question, booking.answer],
   ];
+  if (alternative) faqs.push(alternative);
   return {
     booking,
     build: kind.build,

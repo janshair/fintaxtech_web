@@ -10,6 +10,24 @@ import { booking } from '../../src/content/site';
 import { restColours } from './page-settled';
 const demo = motionTemplates[0];
 
+test('each industry offers a relevant 3D design and a consultation from the motion demo', async ({
+  page,
+  request,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  for (const industry of motionIndustryPages) {
+    const guide = await (await request.get(industry.route)).text();
+    expect(guide).toContain(industry.threeDQuestion);
+    expect(guide).toContain(industry.threeDExample);
+    await page.goto(industry.demoHref);
+    const offer = page.locator('.template-intro aside');
+    await expect(offer.locator('span:visible')).toHaveText(industry.threeDExample);
+    await expect(offer.getByRole('link')).toHaveAttribute('href', booking.route);
+    await expect(offer.getByRole('link')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+});
+
 test('gallery and demo have correct static metadata, assets and sitemap rules', async ({
   request,
 }) => {

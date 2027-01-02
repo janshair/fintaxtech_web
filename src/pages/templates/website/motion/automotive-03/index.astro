@@ -3,7 +3,7 @@ import GoogleTag from '../../../../../components/GoogleTag.astro';
 import { templateTheme } from '../../../../../lib/template-theme';
 import { THEME, PRICES, automotiveDemo as c } from '../../../../../content/automotive-demo';
 import { demoActions, motionTemplates, motionGallery, templateSocial } from '../../../../../content/templates';
-import { motionTrades } from '../../../../../content/motion-catalogue';
+import MotionIntro from '../../../../../components/templates/MotionIntro.astro';
 import { seoPages } from '../../../../../content/seo';
 import { absoluteURL, structuredData } from '../../../../../lib/seo';
 import AutomotiveArtwork from '../../../../../components/templates/AutomotiveArtwork.astro';
@@ -118,7 +118,7 @@ const examplePhone = c.visit.phone.trim().startsWith('+')
         </div>
       </section>
       <div class="template-intro wrap">
-        <p>{motionTrades['automotive-03'].intro}</p>
+        <MotionIntro id="automotive-03" />
       </div>
       <section class="trust-strip" aria-label={c.trustLabel}>
         <ul class="wrap trust-list">

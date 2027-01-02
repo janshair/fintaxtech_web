@@ -69,7 +69,9 @@ const publicPrices = (file, html) => {
       file.startsWith(`dist${route}`) &&
       /^(?:[a-z-]+\/)?index\.html$/.test(file.slice(`dist${route}`.length))
     )
-      return [money(price)];
+      return route === '/templates/website/motion/'
+        ? [money(price), money(templatePrices['/templates/website/3d/'])]
+        : [money(price)];
   if (file === 'dist/blog/how-much-does-a-3d-website-cost/index.html')
     return [money(templatePrices['/templates/website/3d/'])];
   // Priced service pages and their location variants, but not the location alias redirects.

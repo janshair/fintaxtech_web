@@ -4,7 +4,7 @@ import '@fontsource/archivo/latin-800.css';
 import { templateTheme } from '../../../../../lib/template-theme';
 import { THEME, gymDemo as c } from '../../../../../content/gym-demo';
 import { demoActions, motionTemplates, motionGallery, templateSocial } from '../../../../../content/templates';
-import { motionTrades } from '../../../../../content/motion-catalogue';
+import MotionIntro from '../../../../../components/templates/MotionIntro.astro';
 import { seoPages } from '../../../../../content/seo';
 import { absoluteURL, structuredData } from '../../../../../lib/seo';
 import GymArtwork from '../../../../../components/templates/GymArtwork.astro';
@@ -131,7 +131,7 @@ const asset = (file: string) => `${c.route}${file}`;
         </div>
       </section>
       <div class="template-intro wrap">
-        <p>{motionTrades['gym-06'].intro}</p>
+        <MotionIntro id="gym-06" />
       </div>
       <div class="ticker" aria-label="Example highlights">
         <span>Open gym floor</span><span aria-hidden="true">●</span><span>Small group classes</span

@@ -3,7 +3,7 @@ import GoogleTag from '../../../../../components/GoogleTag.astro';
 import { templateTheme } from '../../../../../lib/template-theme';
 import { THEME, cleaningDemo as baseCopy } from '../../../../../content/cleaning-demo';
 import { demoActions, motionTemplates, motionGallery, templateSocial } from '../../../../../content/templates';
-import { motionTrades } from '../../../../../content/motion-catalogue';
+import MotionIntro from '../../../../../components/templates/MotionIntro.astro';
 import { seoPages } from '../../../../../content/seo';
 import { absoluteURL, structuredData } from '../../../../../lib/seo';
 import CleaningArtwork from '../../../../../components/templates/CleaningArtwork.astro';
@@ -109,7 +109,7 @@ const theme = templateTheme('cleaning-04', THEME);
         </div>
       </section>
       <div class="template-intro wrap">
-        <p>{motionTrades['cleaning-04'].intro}</p>
+        <MotionIntro id="cleaning-04" />
       </div>
       <div class="promise-band" aria-label="Example services">
         <span>Homes & small offices</span><span aria-hidden="true">✳</span><span

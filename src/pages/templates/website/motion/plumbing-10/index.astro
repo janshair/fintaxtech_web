@@ -2,7 +2,7 @@
 import GoogleTag from '../../../../../components/GoogleTag.astro';
 import { plumbingDemo as c } from '../../../../../content/plumbing-demo';
 import { demoActions, motionTemplates, motionGallery, templateSocial } from '../../../../../content/templates';
-import { motionTrades } from '../../../../../content/motion-catalogue';
+import MotionIntro from '../../../../../components/templates/MotionIntro.astro';
 import { seoPages } from '../../../../../content/seo';
 import { absoluteURL, structuredData } from '../../../../../lib/seo';
 const template = motionTemplates.find((item) => item.id === c.id)!;
@@ -171,7 +171,7 @@ const business = JSON.stringify({
         </div>
       </section>
       <div class="template-intro wrap">
-        <p>{motionTrades['plumbing-10'].intro}</p>
+        <MotionIntro id="plumbing-10" />
       </div>
 
       <div class="emergency">

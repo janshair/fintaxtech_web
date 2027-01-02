@@ -5,7 +5,7 @@ import '@fontsource/ibm-plex-sans/latin-600.css';
 import { templateTheme } from '../../../../../lib/template-theme';
 import { THEME, consultantDemo as c, rolePresets } from '../../../../../content/consultant-demo';
 import { demoActions, motionTemplates, motionGallery, templateSocial } from '../../../../../content/templates';
-import { motionTrades } from '../../../../../content/motion-catalogue';
+import MotionIntro from '../../../../../components/templates/MotionIntro.astro';
 import { seoPages } from '../../../../../content/seo';
 import { absoluteURL, structuredData } from '../../../../../lib/seo';
 import ConsultantArtwork from '../../../../../components/templates/ConsultantArtwork.astro';
@@ -127,7 +127,7 @@ const theme = templateTheme('consultant-07', THEME);
         </div>
       </section>
       <div class="template-intro wrap">
-        <p>{motionTrades['consultant-07'].intro}</p>
+        <MotionIntro id="consultant-07" />
       </div>
       <section
         class="section wrap"
