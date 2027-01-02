@@ -769,6 +769,22 @@ const fixtures: Record<
     },
     files: ['Photos of the shop: the window, the counter and the frames you’re proudest of'],
   },
+  'physio-28': {
+    name: 'Canal Street Physio',
+    answers: { physioHelpSource: ownWords },
+    rows: {
+      physioHelp: [
+        { name: 'Knees', line: 'We’ll watch you walk,  then talk.' },
+        { name: 'Shoulders', line: 'We start with how yours moves.' },
+        { name: 'Ankles and feet', line: 'Bring your usual shoes.' },
+        { name: 'Backs and necks', line: 'We’ll look at how you bend.' },
+        { name: 'Sports injuries', line: 'Tell us what you play.' },
+        { name: 'After an operation', line: 'Bring your notes.' },
+        { name: 'Work aches', line: 'Tell us about your day.' },
+      ],
+    },
+    files: ['Photos of the clinic: the front door, the waiting area and the rooms'],
+  },
 
 };
 export const templateIds = Object.keys(fixtures);

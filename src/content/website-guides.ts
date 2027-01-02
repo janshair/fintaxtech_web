@@ -259,6 +259,22 @@ const tradeBooking: Record<string, TradeBooking> = {
     ],
     tools: ['Optix', 'Ocuco'],
   },
+  physiotherapists: {
+    noun: 'a physiotherapy clinic',
+    goal: 'patients can book a visit',
+    question: 'Can patients book physiotherapy on a website?',
+    answer:
+      'Yes. Patients can request a visit for your team to confirm, or book a live slot if your clinic software offers online booking. Keep symptoms and medical history out of the website form, and tell people with urgent problems who to call.',
+    options: [
+      ['Visit request', 'The kind of appointment, who it is for and when suits them.'],
+      ['Live booking', 'Free times from your clinic software, shown or linked on your own page.'],
+      [
+        'Quick repeat booking',
+        'Returning patients pick a time for the next session without filling in everything again.',
+      ],
+    ],
+    tools: ['Cliniko', 'TM3'],
+  },
   barbershops: {
     noun: 'a barbershop',
     goal: 'customers can book a cut',

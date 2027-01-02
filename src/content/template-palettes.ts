@@ -421,6 +421,21 @@ export const templatePalettes = {
       '--on-accent-ffffff': ['accent', '#ffffff'],
     },
   },
+  'physio-28': {
+    brand: '#34122c',
+    accent: '#ee5a45',
+    paper: '#ebe3ea',
+    dark: false,
+    // Tints are mixed in CSS with color-mix(). The stand is the one authored shade.
+    tones: {
+      '#34122c': 'brand',
+      '#3a1631': 'brand',
+      '#ee5a45': 'accent',
+    },
+    foregrounds: {
+      '--on-brand-f8f4f2': ['brand', '#f8f4f2'],
+    },
+  },
   'joinery-20': {
     brand: '#26231f',
     accent: '#8c2a21',

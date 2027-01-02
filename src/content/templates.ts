@@ -506,6 +506,24 @@ export const threeDTemplates: readonly MotionTemplate[] = [
       'Preview a 3D website demo for a fictional optician. See blurred letters turn sharp through the lenses, change the frames, save your picks and try a sample booking.',
     noindex: true,
   },
+  {
+    id: 'physio-28',
+    name: 'Give & Take',
+    industry: 'Physiotherapists',
+    description:
+      'Heather, aubergine and a stretch of coral. A knee on a stand that bends as you drag, with your name on the front. Swap it for a shoulder, an ankle or a back, lift the layers apart, and book a visit or the next one without phoning.',
+    route: '/templates/website/3d/physio-28/',
+    preview: {
+      src: '/templates/website/3d/physio-28/preview.webp',
+      alt: 'The Give & Take physiotherapy demo: “Clever things, knees.” beside a bent 3D knee in pale wood with coral and teal bands for muscles, on a dark stand that carries the clinic’s name.',
+      width: 1200,
+      height: 900,
+    },
+    seoTitle: 'Give & Take — Physiotherapy website demo by FinTaxTech',
+    seoDescription:
+      'Preview a 3D website demo for a fictional physiotherapy clinic. Bend a knee, shoulder, ankle or back, lift the layers apart and try a sample booking.',
+    noindex: true,
+  },
 ];
 // Use the same descriptive heading on catalogue cards and their structured data.
 export const threeDTemplateHeading = (template: MotionTemplate) =>

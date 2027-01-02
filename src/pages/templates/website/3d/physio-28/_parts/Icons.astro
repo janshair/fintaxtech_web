@@ -1,0 +1,36 @@
+---
+// Every small drawing on the page, drawn for this template. One pen, one weight.
+const drawings: Record<string, string> = {
+  // What we help with.
+  knees:
+    '<path d="M6 15c13-3 25-3 32 1 6 3 8 9 6 15l-6 18c-1 4 2 6 6 7h9"/><path d="M6 33c7 1 13 1 17 3 4 2 4 5 3 9l-3 13h12"/><path d="M36 21c4 2 5 6 3 10"/>',
+  shoulders:
+    '<path d="M25 7v8c0 5-4 7-9 9-7 2-10 7-10 14v19"/><path d="M39 7v8c0 5 4 7 9 9 7 2 10 7 10 14v19"/><path d="M17 57V42M47 57V42"/><path d="M19 31c7 4 19 4 26 0"/>',
+  ankles:
+    '<path d="M17 6v24c0 6-7 8-8 15-1 6 1 11 6 11h37c5 0 7-4 5-8-3-6-10-6-15-10-5-3-6-7-6-13V6"/><path d="M25 36a3.4 3.4 0 1 0 .1 0Z"/><path d="M44 47c3-1 6 0 8 2"/>',
+  backs:
+    '<path d="M25 5v6c0 6-14 5-16 15-1 7 3 11 4 17 1 5 1 9 0 15"/><path d="M39 5v6c0 6 14 5 16 15 1 7-3 11-4 17-1 5-1 9 0 15"/><path d="M29 18h6M29 26h6M29 34h6M29 42h6M29 50h6"/>',
+  sport:
+    '<path d="M7 41c0-8 2-15 4-20 4 6 11 6 15 0l18 15c5 4 14 3 16 10 1 4-1 7-5 7H11c-3 0-4-5-4-12Z"/><path d="M8 46h51"/><path d="m27 29 4-5M33 34l4-5M39 39l4-5"/>',
+  operation:
+    '<path d="M9 7h15M12 8l4 34M21 8l-4 34M13 23h7M16 42v15M13 58h7"/><path d="M40 7h15M43 8l4 34M52 8l-4 34M44 23h7M47 42v15M44 58h7"/>',
+  desk: '<path d="M28 32h31M55 32v26M32 31V16h18v15"/><path d="M9 17v20h15M24 40v8M24 48l-8 10M24 48l8 10M9 37h17"/>',
+  // Small ones.
+  arrow: '<path d="M12 32h38M36 18l14 14-14 14"/>',
+  back: '<path d="M52 32H14M28 18 14 32l14 14"/>',
+  phone:
+    '<path d="M21 9 12 13c-3 2-4 6-3 10 4 16 16 28 32 32 4 1 8 0 10-3l4-9-13-8-6 6c-6-3-10-7-13-13l6-6Z"/>',
+  chat: '<path d="M10 54l4-12A22 22 0 1 1 23 51Z"/><path d="M23 28h19M23 36h12"/>',
+  mail: '<path d="M8 15h48v34H8Z"/><path d="m9 17 23 18 23-18"/>',
+  'step-free': '<path d="M6 52h52M6 52 46 30h12"/><path d="M36 15a4 4 0 1 0 .1 0ZM36 25l-4 10"/>',
+  apart: '<path d="M14 24h36M14 40h36"/><path d="M32 16V6M26 11l6-6 6 6M32 48v10M26 53l6 6 6-6"/>',
+};
+---
+
+<svg class="icon-sprite" aria-hidden="true">
+  {
+    Object.entries(drawings).map(([id, d]) => (
+      <symbol id={`i-${id}`} viewBox="0 0 64 64" set:html={d} />
+    ))
+  }
+</svg>

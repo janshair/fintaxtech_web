@@ -1,0 +1,34 @@
+---
+// A picture of a joint for before, or instead of, the 3D. The name on the stand is
+// real text on a curve, so it can change. Sizes and the curve come from stills.json,
+// which _checks/stills.mjs writes from the live scene.
+import stills from './stills.json';
+interface Props {
+  id: string;
+  look: keyof typeof stills;
+  src: string;
+  alt: string;
+  name: string;
+  eager?: boolean;
+}
+const { id, look, src, alt, name, eager } = Astro.props;
+const { w, h, plate, size } = stills[look];
+---
+
+<div class="still" data-still={look}>
+  <img
+    {src}
+    {alt}
+    width={w}
+    height={h}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+    decoding="async"
+  />
+  <svg viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+    <path id={`plate-${id}`} d={plate}></path>
+    <text font-size={size}
+      ><textPath href={`#plate-${id}`} startOffset="50%" data-business>{name}</textPath></text
+    >
+  </svg>
+</div>

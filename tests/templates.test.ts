@@ -1669,3 +1669,135 @@ describe('3D optician demonstration', () => {
     expect(missing({ ...empty(), been: 'new', whom: 'child' }, 2, now)).toMatchObject({ at: 'person' });
   });
 });
+describe('3D physiotherapy demonstration', () => {
+  const physio = threeDTemplates.find((t) => t.id === 'physio-28')!;
+  const route = physio.route;
+  const page = readFileSync(`src/pages${route}index.astro`, 'utf8');
+  const runtimeFiles = Object.fromEntries(
+    readdirSync(`src/pages${route}_runtime`)
+      .filter((f) => /\.[jt]s$/.test(f))
+      .map((f) => [f, readFileSync(`src/pages${route}_runtime/${f}`, 'utf8')]),
+  );
+  const runtime = Object.values(runtimeFiles).join('\n');
+  it('takes the next globally unique number, joins the 3D gallery and stays out of search', () => {
+    expect(Number(physio.id.split('-').at(-1))).toBe(28);
+    expect(route).toBe('/templates/website/3d/physio-28/');
+    expect(physio.noindex).toBe(true);
+    expect(indexablePaths).not.toContain(route);
+  });
+  it('ships light stills of every joint, and licensed files', async () => {
+    const { joints } = await import('../src/content/physio-demo');
+    const files = ['preview', ...joints.flatMap((j) => ['rest', 'bent', 'apart'].map((s) => `${j.id}-${s}`))];
+    expect(files).toHaveLength(13);
+    for (const file of files) {
+      const { size } = statSync(`public${route}${file}.webp`);
+      expect(size, file).toBeGreaterThan(1000);
+      expect(size, file).toBeLessThanOrEqual(95_000);
+    }
+    for (const j of joints) expect(statSync(`public${route}${j.id}.bin`).size, j.id).toBeLessThan(180_000);
+    expect(readdirSync(`public${route}fonts`).filter((f) => f.endsWith('.txt'))).toHaveLength(2);
+    expect(existsSync(`public${route}three-LICENSE.txt`)).toBe(true);
+    expect(readFileSync(`public${route}CREDITS.md`, 'utf8')).toMatch(/Poly Haven[^\n]*CC0/);
+  });
+  it('names every piece of every joint once', async () => {
+    const { joints, help } = await import('../src/content/physio-demo');
+    const { JOINTS } = await import('../src/pages/templates/website/3d/physio-28/_runtime/joints');
+    for (const j of joints) {
+      const real = JOINTS[j.id];
+      const pieces = [
+        ...Object.keys(real.bones),
+        ...real.bands.map((b) => b.id),
+        ...(real.discs ?? []).map((_, i) => `disc${i + 1}`),
+      ];
+      expect(j.parts.flatMap((p) => p.keys).sort(), j.id).toEqual(pieces.sort());
+    }
+    expect(help.map((h) => h.joint)).toEqual(
+      ['knee', 'shoulder', 'ankle', 'spine', 'ankle', 'knee', 'spine'],
+    );
+  });
+  it('follows the healthcare advertising rules', async () => {
+    const mod = await import('../src/content/physio-demo');
+    expect(mod.help).toHaveLength(7);
+    expect(mod.moments).toHaveLength(4);
+    expect(mod.URGENT).toBe(
+      'Call 999 or go to A&E if you have back pain with new numbness around your bottom or genitals, trouble peeing or pooing, or weakness in both legs, or if you’ve had a serious accident. Not sure? Call NHS 111.',
+    );
+    for (const words of [
+      'Demo: nothing is booked.',
+      'Website template by FinTaxTech. Fictional clinic for demonstration. Not a real practice, and nothing here is medical advice.',
+      'Example opening hours',
+      'We’ll ask what’s going on privately, at your visit.',
+      'Wear something comfortable you can move in.',
+      'You can bring someone with you.',
+    ])
+      expect(page.replace(/\s+/g, ' ')).toContain(words);
+    const content = (
+      page +
+      JSON.stringify(mod) +
+      runtimeFiles['page.ts'] +
+      runtimeFiles['plan.ts'] +
+      physio.description
+    ).replace(/step-free|stepfree/gi, '');
+    expect(content).not.toMatch(
+      /£|\$\d|\bprices?\b|\bfree\b|packages?\b|\bcures?\b|\bfix(es|ed)?\b|\bheal(s|ing)?\b|\brelie(f|ve|ves)\b|pain-free|guarantee|proven|\bbest\b|leading|\bawards?\b|specialist|consultant|\bDr\b|HCPC|\bCSP\b|\bCQC\b|insurer|insurance|01632/i,
+    );
+    expect(content).not.toMatch(
+      /sciatica|arthritis|acupuncture|shockwave|injection|holistic|tailored|elevate|unleash|seamless|journey|second to none|next level|hands-on|physiotherapists?\b|symptom/i,
+    );
+    expect(content).not.toMatch(/\bNHS\b(?! 111)/);
+  });
+  it('asks for nothing about health, and sends nothing', () => {
+    expect(page).not.toMatch(/<textarea|medication|medical history/i);
+    expect(page).not.toMatch(/<form[^>]*action=/);
+    expect(page + runtime).not.toMatch(/XMLHttpRequest|sendBeacon|FormData|gtag|dataLayer/);
+    expect(runtimeFiles['page.ts'] + runtimeFiles['memory.ts'] + runtimeFiles['controller.ts']).not.toMatch(
+      /\bfetch\(/,
+    );
+    expect(runtime).not.toMatch(/name-dialog|showModal|#change-name/);
+    // The mobile number and email have no name, so nothing can read them by it.
+    expect(page).toMatch(/<input id="mobile" type="tel"/);
+    expect(page).toMatch(/<input id="email" type="email"/);
+  });
+  it('remembers only a first name, clinic or video, and a time of day', async () => {
+    const memory = await import('../src/pages/templates/website/3d/physio-28/_runtime/memory');
+    const parsed = memory.parse(
+      JSON.stringify({ name: 'Asha', place: 'video', time: 'early', mobile: '07000', joint: 'knee' }),
+    );
+    expect(parsed).toEqual({ name: 'Asha', place: 'video', time: 'early' });
+    const store = new Map<string, string>();
+    vi.stubGlobal('localStorage', {
+      setItem: (k: string, v: string) => store.set(k, v),
+      removeItem: (k: string) => store.delete(k),
+    });
+    memory.remember({ ...parsed!, mobile: '07000', joint: 'knee' } as never);
+    expect([...store]).toEqual([['physio-28-last', '{"name":"Asha","place":"video","time":"early"}']]);
+    memory.remember(null);
+    expect(store.size).toBe(0);
+    vi.unstubAllGlobals();
+    for (const bad of [null, '', '{', '[]', '3', '{"name":"","place":"clinic","time":"day"}', '{"name":"A","place":"home","time":"day"}'])
+      expect(memory.parse(bad), String(bad)).toBeNull();
+  });
+  it('offers only times the clinic is open, in the visitor’s own future', async () => {
+    const { daysFor, slotsFor, empty, missing, nextType, placesFor } = await import(
+      '../src/pages/templates/website/3d/physio-28/_runtime/plan'
+    );
+    const now = new Date(2026, 11, 31, 20, 0);
+    for (const time of ['early', 'day', 'evening'] as const)
+      for (const day of daysFor(time, now)) {
+        const on = new Date(day + 'T12:00');
+        expect(on.getTime()).toBeGreaterThan(now.getTime());
+        expect(on.getDay()).not.toBe(0);
+        if (time !== 'day') expect(on.getDay()).not.toBe(6);
+        for (const slot of slotsFor(time, day)) {
+          const hour = Number(slot.split(':')[0]);
+          expect(hour).toBeGreaterThanOrEqual(on.getDay() === 6 ? 9 : 7);
+          expect(hour).toBeLessThan(on.getDay() === 6 ? 13 : 20);
+        }
+      }
+    expect(nextType('first')).toBe('follow');
+    expect(nextType('massage')).toBe('massage');
+    expect(placesFor('massage').map((p) => p.id)).toEqual(['clinic']);
+    expect(missing({ ...empty(), type: 'call' }, 1, now)).toBeNull();
+    expect(missing({ ...empty(), type: 'first' }, 1, now)).toMatchObject({ at: 'place' });
+  });
+});

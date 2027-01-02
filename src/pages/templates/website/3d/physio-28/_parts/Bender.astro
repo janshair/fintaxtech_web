@@ -1,0 +1,26 @@
+---
+// The labelled slider that bends the joint. It does everything a drag does, and it
+// is how the joint is moved from a keyboard or a screen reader.
+import type { joints } from '../../../../../../content/physio-demo';
+interface Props {
+  id: string;
+  joint: (typeof joints)[number];
+}
+const { id, joint } = Astro.props;
+---
+
+<div class="bender" data-bender>
+  <label class="sr-only" for={id} data-slider-name>{joint.slider}</label>
+  <span aria-hidden="true" data-from>{joint.ends[0]}</span>
+  <input
+    {id}
+    type="range"
+    min="0"
+    max="100"
+    value="0"
+    autocomplete="off"
+    aria-valuetext={joint.ends[0]}
+    data-bend
+  />
+  <span aria-hidden="true" data-to>{joint.ends[1]}</span>
+</div>

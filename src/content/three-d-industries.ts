@@ -252,6 +252,21 @@ const industries: Record<string, IndustryCopy> = {
       'A booking that remembers returning customers and their saved frames on their own device',
     ],
   },
+  'physio-28': {
+    slug: 'physiotherapists',
+    title: '3D Website Design for Physiotherapists',
+    intro:
+      'FinTaxTech can build a physiotherapy clinic’s website where people bend a joint in 3D, see what is inside it, learn what happens at a first visit and book without phoning.',
+    demo: 'Give & Take puts one joint on a stand, with the clinic’s name on the front. Visitors bend a knee, shoulder, ankle or back, lift its layers apart and tap a part to hear what it does. A sample booking then remembers them next time.',
+    question: 'What should a physiotherapy website ask when someone books?',
+    answer:
+      'Ask what sort of visit they want, whether it is at the clinic or by video, whether they have been before, who is coming and when suits them. Ask about step-free access too. Leave questions about symptoms and medical history for the visit, because an ordinary website booking is the wrong place for them. Tell people with urgent problems who to call.',
+    scope: [
+      'Plain-English pages for the areas you help with and what happens at a first visit',
+      'Interactive joints that bend, name their parts and come apart in layers',
+      'A booking that lets returning patients pick their next session quickly',
+    ],
+  },
 };
 
 export const threeDIndustryPages = threeDTemplates.map((template) => {

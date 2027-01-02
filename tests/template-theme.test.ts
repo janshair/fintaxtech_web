@@ -32,6 +32,7 @@ import { THEME as electrical } from '../src/content/electrical-demo';
 import { THEME as photography } from '../src/content/photography-demo';
 import { THEME as dental } from '../src/content/dental-demo';
 import { THEME as optical } from '../src/content/optical-demo';
+import { THEME as physio } from '../src/content/physio-demo';
 const themes = {
   'barber-01': barber,
   'tailoring-02': tailoring,
@@ -57,6 +58,7 @@ const themes = {
   'photography-25': photography,
   'dental-26': dental,
   'optical-27': optical,
+  'physio-28': physio,
 };
 
 describe('build-time template colours', () => {
@@ -67,7 +69,7 @@ describe('build-time template colours', () => {
       expect(result.accent).toBe(templatePalettes[id as TemplateID].accent);
       for (const original of Object.keys(templatePalettes[id as TemplateID].tones))
         expect(result.variables['--tone-' + original.slice(1)]).toBe(original);
-      const route = ['juice-bar-05', 'kitchens-13', 'pasta-14', 'repairs-15', 'driving-16', 'consulting-17', 'garden-18', 'accounts-19', 'joinery-20', 'design-21', 'roofing-22', 'grooming-23', 'electrical-24', 'photography-25', 'dental-26', 'optical-27'].includes(id) ? '3d' : 'motion';
+      const route = ['juice-bar-05', 'kitchens-13', 'pasta-14', 'repairs-15', 'driving-16', 'consulting-17', 'garden-18', 'accounts-19', 'joinery-20', 'design-21', 'roofing-22', 'grooming-23', 'electrical-24', 'photography-25', 'dental-26', 'optical-27', 'physio-28'].includes(id) ? '3d' : 'motion';
       const page = readFileSync(`src/pages/templates/website/${route}/${id}/index.astro`, 'utf8');
       expect(page).toContain(`templateTheme('${id}', THEME)`);
       expect(page).toContain('style={theme.style}');
