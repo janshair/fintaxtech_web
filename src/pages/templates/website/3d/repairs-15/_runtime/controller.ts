@@ -262,7 +262,8 @@ const labelList = () => [...layersPin.querySelectorAll<HTMLElement>('[data-layer
 function placeLabels() {
   if (!scene) return;
   const labels = labelList();
-  const on = mode === 'layers' && explode > 0.02;
+  // The labels describe the chosen device: wait until it is the one on show.
+  const on = mode === 'layers' && explode > 0.02 && scene.device === model.hero;
   layersPin.style.setProperty('--o', String(on ? Math.min(1, explode * 1.4) : 0));
   if (!on) {
     if (leaders.childElementCount) leaders.replaceChildren();

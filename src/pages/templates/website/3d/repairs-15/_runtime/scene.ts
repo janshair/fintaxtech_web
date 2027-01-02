@@ -975,7 +975,8 @@ export async function createRepairScene(
         swapScale = 0.45 + ease(t) * 0.55;
         swapSpin = -1.2 * (1 - ease(t));
         if (t >= 1) {
-          swap = undefined;
+          // Another device may have been asked for while this one spun in.
+          swap = current && current.id !== swap.to ? { to: swap.to, t: 0, built: false } : undefined;
           swapScale = 1;
           swapSpin = 0;
         }
