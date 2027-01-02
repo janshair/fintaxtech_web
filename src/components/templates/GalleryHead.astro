@@ -8,7 +8,16 @@ import type { motionGallery } from '../../content/templates';
 interface Props {
   gallery: Pick<
     typeof motionGallery,
-    'title' | 'intro' | 'note' | 'bookingLabel' | 'quotePrompt' | 'quoteExample'
+    | 'title'
+    | 'intro'
+    | 'note'
+    | 'bookingLabel'
+    | 'quotePrompt'
+    | 'quoteExample'
+    | 'quoteTitle'
+    | 'headline'
+    | 'explore'
+    | 'priceNote'
   > & { route: string };
 }
 const { gallery } = Astro.props;
@@ -17,11 +26,12 @@ const { gallery } = Astro.props;
 <header class="gallery-head">
   <div>
     <h1>{gallery.title}</h1>
-    <p class="lead">{gallery.intro}</p>
+    <p class="lead"><strong>{gallery.headline}</strong></p>
+    <p>{gallery.intro}</p>
     <p class="muted">{gallery.note}</p>
     <div class="actions">
-      <a class="button primary" href={booking.route}>{gallery.bookingLabel}</a>
-      <a class="button to-templates" href="#templates">See the templates</a>
+      <a class="button primary" href="#templates">{gallery.explore}</a>
+      <a class="button" href={booking.route}>{gallery.bookingLabel}</a>
     </div>
     <div class="gallery-price">
       <ServiceFacts
@@ -30,14 +40,19 @@ const { gallery } = Astro.props;
           {
             label: 'Starting price',
             value: templatePriceLabel(gallery.route as keyof typeof templatePrices),
-            note: 'The final price depends on your pages and features.',
+            note: gallery.priceNote,
           },
         ]}
       />
     </div>
   </div>
   <div class="gallery-quote">
-    <QuoteCard service="websites" prompt={gallery.quotePrompt} example={gallery.quoteExample} />
+    <QuoteCard
+      service="websites"
+      title={gallery.quoteTitle}
+      prompt={gallery.quotePrompt}
+      example={gallery.quoteExample}
+    />
   </div>
 </header>
 
@@ -55,10 +70,6 @@ const { gallery } = Astro.props;
     .gallery-head {
       grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
       align-items: start;
-    }
-    /* Only needed where the form comes between the introduction and the templates. */
-    .to-templates {
-      display: none;
     }
   }
 </style>

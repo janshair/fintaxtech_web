@@ -2,7 +2,7 @@
 import GoogleTag from '../../../../../components/GoogleTag.astro';
 import { templateTheme } from '../../../../../lib/template-theme';
 import { THEME, cleaningDemo as baseCopy } from '../../../../../content/cleaning-demo';
-import { motionTemplates, motionGallery, templateSocial } from '../../../../../content/templates';
+import { demoActions, motionTemplates, motionGallery, templateSocial } from '../../../../../content/templates';
 import { motionTrades } from '../../../../../content/motion-catalogue';
 import { seoPages } from '../../../../../content/seo';
 import { absoluteURL, structuredData } from '../../../../../lib/seo';
@@ -67,7 +67,7 @@ const theme = templateTheme('cleaning-04', THEME);
       <span class="demo-id">{c.label}</span>
       <a href={motionGallery.route}>All templates</a>
       <a class="agency-contact" href="/contact/">Discuss this website</a>
-      <button type="button" data-edit>Change name <span aria-hidden="true">↗</span></button>
+      <button type="button" data-edit>{demoActions.tryName} <span aria-hidden="true">↗</span></button>
     </aside>
     <header class="business-header wrap">
       <a class="brand" href="#home" aria-label="Back to the top"
@@ -384,7 +384,7 @@ const theme = templateTheme('cleaning-04', THEME);
           <span class="offer-flower" aria-hidden="true">✳</span><div>
             <p class="eyebrow">FRESH START / CLEANING-04 · BY FINTAXTECH</p><h2 id="offer-title">
               Picture your business here?<br /><em>We’ll make it yours.</em>
-            </h2><p>A website for <span data-business>{c.name}</span>, shaped around your work.</p>
+            </h2><p>{template.invitation}</p>
           </div><a class="button" href="/contact/" data-agency-link
             >Talk to FinTaxTech <span aria-hidden="true">↗</span></a
           >
@@ -485,15 +485,15 @@ const theme = templateTheme('cleaning-04', THEME);
         </p><p>
           No quote, cleaning visit, payment or message is submitted. A real business would confirm
           price and availability.
-        </p><button class="text-button" type="button" data-restart>Try another clean</button><a
+        </p><button class="text-button" type="button" data-restart>Try another clean</button><p class="brief-invitation"><strong>FinTaxTech</strong> · {template.invitation} {demoActions.help}</p><a
           class="button"
           href="/client/website-brief/templates/?template=cleaning-04"
           data-brief-link
-          >Want this for <span data-business>{c.name}</span>? Talk to FinTaxTech <span
+          >{demoActions.brief} <span
             aria-hidden="true">↗</span
           ></a
         ><a class="text-link brief-contact" href="/contact/" data-agency-link
-          >Or ask FinTaxTech a question first</a
+          >{demoActions.contact}</a
         >
       </div>
     </dialog>

@@ -13,7 +13,7 @@ for (const template of motionTemplates) {
     await page.goto(motionGallery.route);
     await expect(page.locator('.template-card')).toHaveCount(motionTemplates.length);
     const link = page.getByRole('link', {
-      name: `${motionGallery.previewLabel} ${template.name}`,
+      name: `${template.previewAction} ${template.industry}`,
       exact: true,
     });
     await link.focus();
@@ -193,7 +193,7 @@ test('all services complete the fitting journey without a request, then lead to 
     await expect(page.locator('.demo-result')).toHaveText(c.booking.final);
     await expect(page.locator('#booking-summary')).toHaveText(`${service.name} · Saturday · 14:00`);
     await expect(page.locator('.final-offer')).toHaveText(
-      'Want this for Test Business? Talk to FinTaxTech',
+      'Start my website brief',
     );
     await page.getByRole('button', { name: c.booking.restart }).click();
     await expect(page.locator('#booking-service')).toBeFocused();

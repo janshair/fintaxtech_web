@@ -10,7 +10,7 @@ import {
   supplierTypes,
   allergenLine,
 } from '../../../../../content/wedding-demo';
-import { motionTemplates, motionGallery, templateSocial } from '../../../../../content/templates';
+import { demoActions, motionTemplates, motionGallery, templateSocial } from '../../../../../content/templates';
 import { motionTrades } from '../../../../../content/motion-catalogue';
 import { seoPages } from '../../../../../content/seo';
 import { absoluteURL, structuredData } from '../../../../../lib/seo';
@@ -108,7 +108,7 @@ const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
       <span class="demo-id">{w.label}</span>
       <a class="gallery-link" href={motionGallery.route}>All templates</a>
       <a class="agency-contact" href="/contact/" data-agency-link>Discuss this website</a>
-      <button type="button" data-edit>Change name</button>
+      <button type="button" data-edit>{demoActions.tryName}</button>
     </aside>
     <header class="business-header wrap">
       <a class="brand" href="#home" aria-label="Back to the top"
@@ -503,10 +503,7 @@ const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
           <div>
             <p class="eyebrow">SAVE THE DATE / WEDDING-09 · BY FINTAXTECH</p>
             <h2 id="offer-title">Picture your business here? <em>We’ll make it yours.</em></h2>
-            <p>
-              A website for <span data-business>{w.name}</span>, with your portfolio, packages and
-              date checker.
-            </p>
+            <p>{types.map((k) => <span data-only={k}>{presets[k].invitation}</span>)}</p>
           </div>
           <a class="button accent" href="/contact/" data-agency-link
             >Talk to FinTaxTech <span aria-hidden="true">→</span></a
@@ -640,7 +637,7 @@ const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
           }</select
         >
         <button class="button accent" type="submit"
-          >Check availability <span aria-hidden="true">→</span></button
+          >Preview date check <span aria-hidden="true">→</span></button
         ><button class="text-button" type="button" data-restart>Back</button>
       </form>
       <div id="date-final" hidden>
@@ -661,14 +658,14 @@ const json = (value: unknown) => JSON.stringify(value).replace(/</g, '\\u003c');
           This is where couples would check availability and send an enquiry on your finished
           website. <strong>Demo only — nothing is sent.</strong>
         </p>
-        <a
+        <p class="brief-invitation"><strong>FinTaxTech</strong> · {types.map((k) => <span data-only={k}>{presets[k].invitation}</span>)} {demoActions.help}</p><a
           class="button accent"
           href="/client/website-brief/templates/?template=wedding-09"
           data-brief-link
-          ><span>Want this for <span data-business>{w.name}</span>? Talk to FinTaxTech</span>
+          ><span>{demoActions.brief}</span>
           <span aria-hidden="true">→</span></a
         ><a class="text-link brief-contact" href="/contact/" data-agency-link
-          >Or ask FinTaxTech a question first</a
+          >{demoActions.contact}</a
         ><button class="text-button" type="button" data-restart>Check another date</button>
       </div>
     </dialog>

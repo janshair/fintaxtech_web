@@ -16,7 +16,7 @@ import {
   seats,
   woods,
 } from '../../../../../content/joinery-demo';
-import { threeDTemplates, threeDGallery, websiteDemoNotice } from '../../../../../content/templates';
+import { demoActions, threeDTemplates, threeDGallery, websiteDemoNotice } from '../../../../../content/templates';
 import { seoPages } from '../../../../../content/seo';
 import { absoluteURL, structuredData } from '../../../../../lib/seo';
 const template = threeDTemplates.find((item) => item.id === c.id)!;
@@ -496,7 +496,7 @@ const steps = ['Piece', 'Wood', 'Size', 'Details', 'Visit'];
                 >Next <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button
               >
               <button class="button" type="submit" data-finish hidden
-                >Book the visit <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button
+                >Preview my visit <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button
               >
             </div>
             <p class="flow-foot">
@@ -622,12 +622,13 @@ const steps = ['Piece', 'Wood', 'Size', 'Details', 'Visit'];
       <section class="agency" aria-labelledby="agency-title">
         <div class="wrap">
           <p class="agency-kicker"><span data-business>{c.name}</span> · joinery-20 · by FinTaxTech</p>
-          <h2 id="agency-title">Want this for <span data-business>{c.name}</span>?</h2>
-          <p>Your name, your pieces and your area, on a website that builds your work in front of your customers.</p>
+          <h2 id="agency-title">{demoActions.offer}</h2>
+          <p>{template.invitation}</p>
+          <p>{demoActions.help}</p>
           <div class="agency-actions">
             <a class="button" href="/client/website-brief/templates/?template=joinery-20" data-brief-link
-              >Talk to FinTaxTech</a
-            ><a class="text-link" href="/contact/" data-agency-link>Ask a question first</a>
+              >{demoActions.brief}</a
+            ><a class="text-link" href="/contact/" data-agency-link>{demoActions.contact}</a>
           </div>
           <AgencyContact template="joinery-20" variant="agency" />
         </div>

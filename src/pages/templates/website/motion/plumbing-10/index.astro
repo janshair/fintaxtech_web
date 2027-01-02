@@ -1,7 +1,7 @@
 ---
 import GoogleTag from '../../../../../components/GoogleTag.astro';
 import { plumbingDemo as c } from '../../../../../content/plumbing-demo';
-import { motionTemplates, motionGallery, templateSocial } from '../../../../../content/templates';
+import { demoActions, motionTemplates, motionGallery, templateSocial } from '../../../../../content/templates';
 import { motionTrades } from '../../../../../content/motion-catalogue';
 import { seoPages } from '../../../../../content/seo';
 import { absoluteURL, structuredData } from '../../../../../lib/seo';
@@ -244,7 +244,7 @@ const business = JSON.stringify({
               <label for="pc">Postcode</label>
               <input id="pc" placeholder="e.g. AB1 2CD" autocomplete="postal-code" />
               <button class="btn btn-copper" style="width:100%;justify-content:center" type="submit"
-                >Send for a quote</button
+                >Preview my request</button
               >
               <div class="demo-note">
                 Demo only: nothing is sent. Your real website connects to your own inbox or booking
@@ -252,18 +252,18 @@ const business = JSON.stringify({
               </div>
             </form>
             <div class="done" id="qdone">
-              <div class="tick">✓</div><h3>Thanks, that's with us</h3><p style="color:var(--muted)">
+              <div class="tick">✓</div><h3>Sample request complete</h3><p style="color:var(--muted)">
                 In a live site, <span data-business>Copperwell</span> would get your photo and postcode
                 straight away and reply with a quote.
-              </p><button class="btn btn-ghost" id="qagain" type="button">Try again</button><a
+              </p><button class="btn btn-ghost" id="qagain" type="button">Try again</button><p class="brief-invitation"><strong>FinTaxTech</strong> · {template.invitation} {demoActions.help}</p><a
                 class="btn btn-copper brief-offer"
                 href="/client/website-brief/templates/?template=plumbing-10"
                 data-brief-link
-                >Want this for <span data-business>{c.name}</span>? Talk to FinTaxTech <span
+                >{demoActions.brief} <span
                   aria-hidden="true">↗</span
                 ></a
               ><a class="brief-contact" href="/contact/" data-agency-link
-                >Or ask FinTaxTech a question first</a
+                >{demoActions.contact}</a
               >
             </div>
           </div>
@@ -277,13 +277,13 @@ const business = JSON.stringify({
               <div class="eyebrow">Free reminder</div><h2 style="font-size:32px">
                 Never miss a boiler service
               </h2><p style="color:#4c6573;margin:0">
-                We'll send you one friendly message when your yearly service is due. That's it.
+                Try a sample service reminder with made-up details. No message will be sent.
               </p>
             </div>
             <form id="remind-form">
               <input placeholder="Mobile or email" aria-label="Mobile or email" /><button
                 class="btn btn-navy"
-                type="submit">Remind me</button
+                type="submit">Preview reminder</button
               >
             </form>
           </div>

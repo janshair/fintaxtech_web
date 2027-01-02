@@ -1,3 +1,4 @@
+import { templatePriceLabel } from './pricing';
 import { booking } from './site';
 
 export interface MotionTemplate {
@@ -9,11 +10,14 @@ export interface MotionTemplate {
   preview: { src: string; alt: string; width: number; height: number };
   seoTitle: string;
   seoDescription: string;
-  // Keep this demo out of search results; the gallery still links to it.
-  noindex?: boolean;
+  previewAction?: string;
+  invitation?: string;
   // Motion templates: the trade named in their neutral link preview.
   trade?: string;
 }
+
+// Required for all public demos. Landing and placeholder cards keep the default preview label.
+type PublicDemo = MotionTemplate & Required<Pick<MotionTemplate, 'previewAction' | 'invitation'>>;
 
 export const websiteDemoNotice =
   'Fictional business shown in a FinTaxTech website demo. Sample forms do not send enquiries, make bookings or take payments.';
@@ -29,32 +33,32 @@ export const templateSocial = (template: MotionTemplate) => ({
   description: 'Preview a website made for your business. Designed by FinTaxTech.',
 });
 
-export const motionGallery = {
-  route: '/templates/website/motion/',
-  title: 'Motion Website Templates',
-  seoTitle: 'Animated Website Design for UK Businesses | FinTaxTech',
-  intro:
-    'Explore animated websites for small businesses and try a demo with your business name. FinTaxTech can adapt the design and motion to your brand, services and the steps customers take to enquire or book.',
-  description:
-    'Explore animated website design for UK businesses. Try FinTaxTech motion demos for barbers, salons, garages and more, or book a call to discuss your site.',
-  bookingLabel: booking.label,
-  previewLabel: 'Preview template',
-  backLabel: 'Browse motion templates',
-  note: 'These demos feature fictional businesses. The sample forms inside them do not send enquiries or make bookings.',
-  quotePrompt: 'Tell us which template you like and what you need.',
-  quoteExample: 'For example, the barbershop template with my own prices',
-  contactLabel: 'Discuss your website',
+export const demoActions = {
+  personalise: 'Enquire & personalise',
+  brief: 'Start my website brief',
+  contact: 'Ask FinTaxTech a question',
+  offer: 'Like this design?',
+  help: 'Complete your brief in one sitting. You can review your answers before sending them.',
+  tryName: 'Try my business name',
+  closing: 'Like the design? Let’s plan your version.',
+  consultation:
+    'Bring a demo you like and one task your customers need to complete. In a 30-minute Google Meet, we’ll discuss what to keep, what to change and which tools you already use.',
 };
+
+const galleryNotice =
+  'These demos feature fictional businesses. The sample forms inside them do not send enquiries, make bookings, place orders or take payments. Quote requests and consultation bookings go to FinTaxTech.';
 
 // Register only implemented demos. Use a real capture, with intrinsic dimensions,
 // from a tracked source/public folder for each preview.
-export const motionTemplates: readonly MotionTemplate[] = [
+export const motionTemplates: readonly PublicDemo[] = [
   {
     id: 'barber-01',
     name: 'The Brass Standard',
     industry: 'Barbershops',
-    description:
-      'A characterful barber website with brass tones, animated tools and a sample booking journey. Try it with your own business name.',
+    description: 'Pick a skin fade or beard trim, check the time it takes and try choosing a slot.',
+    previewAction: 'Try a sample booking',
+    invitation:
+      'We can put your cuts, prices and booking link together so a first-time customer knows what to choose.',
     route: '/templates/website/motion/barber-01/',
     preview: {
       src: '/templates/website/motion/barber-01/preview.webp',
@@ -72,8 +76,10 @@ export const motionTemplates: readonly MotionTemplate[] = [
     id: 'tailoring-02',
     name: 'The Fold Atelier',
     industry: 'Tailoring & alterations',
-    description:
-      'An editorial tailoring studio in warm ivory and ink, with garment illustrations, a scroll-stitched seam and a sample fitting journey.',
+    description: 'Follow the stitched seam, choose an alteration and try arranging a fitting.',
+    previewAction: 'Try a fitting request',
+    invitation:
+      'We can show the work you take on and explain what customers should bring to a fitting.',
     route: '/templates/website/motion/tailoring-02/',
     preview: {
       src: '/templates/website/motion/tailoring-02/preview.webp',
@@ -92,7 +98,10 @@ export const motionTemplates: readonly MotionTemplate[] = [
     name: 'Vector Motorworks',
     industry: 'Car repair garages & mechanics',
     description:
-      'A premium garage website in midnight blue and amber, with an animated car, a road-line service journey and a sample quote request.',
+      'Follow the car through the workshop services, then try a sample vehicle quote request.',
+    previewAction: 'Try the garage quote',
+    invitation:
+      'We can ask for the vehicle and the problem up front so the right person can call back.',
     route: '/templates/website/motion/automotive-03/',
     preview: {
       src: '/templates/website/motion/automotive-03/preview.webp',
@@ -111,7 +120,10 @@ export const motionTemplates: readonly MotionTemplate[] = [
     name: 'Fresh Start',
     industry: 'Cleaning companies',
     description:
-      'A friendly local cleaning website in mint and coral, with original room illustrations, a scroll-driven cleaning pass and a complete sample quote journey.',
+      'Watch the room change as you scroll, then choose the space and frequency for a sample quote.',
+    previewAction: 'Try the cleaning quote',
+    invitation:
+      'We can ask about room count, frequency and the type of clean before you price the work.',
     route: '/templates/website/motion/cleaning-04/',
     preview: {
       src: '/templates/website/motion/cleaning-04/preview.webp',
@@ -130,7 +142,10 @@ export const motionTemplates: readonly MotionTemplate[] = [
     name: 'Full Circuit',
     industry: 'Gyms & fitness centres',
     description:
-      'A friendly local gym website in plum and lime, with a barbell that loads as you scroll, an example class timetable and a sample free-visit booking.',
+      'Find a class that fits your week, compare memberships and try booking a first visit.',
+    previewAction: 'Plan a sample gym visit',
+    invitation:
+      'We can put your timetable, joining options and first visit in one place for prospective members.',
     route: '/templates/website/motion/gym-06/',
     preview: {
       src: '/templates/website/motion/gym-06/preview.webp',
@@ -149,7 +164,10 @@ export const motionTemplates: readonly MotionTemplate[] = [
     name: 'Signature',
     industry: 'Freelancers & consultants',
     description:
-      'A refined personal-brand website in ink and rose, with a large name and monogram, a scroll that turns a tangle into a clear plan, and a free discovery-call demo.',
+      'Watch a tangle turn into a plan, browse example projects and pick a topic for a discovery call.',
+    previewAction: 'Try the discovery call',
+    invitation:
+      'We can connect your strongest project examples to a call about the kind of help a client needs.',
     route: '/templates/website/motion/consultant-07/',
     preview: {
       src: '/templates/website/motion/consultant-07/preview.webp',
@@ -167,8 +185,10 @@ export const motionTemplates: readonly MotionTemplate[] = [
     id: 'beauty-08',
     name: 'Top Coat',
     industry: 'Beauty, nail & lash salons',
-    description:
-      'A soft boutique salon website in plum and rose, with a polish bottle that paints the name, a scroll-told manicure, lash and brow scenes, and a sample booking.',
+    description: 'Compare treatments, check timings and choose a technician in a sample booking.',
+    previewAction: 'Try a salon booking',
+    invitation:
+      'We can show clients which treatment to choose and when to allow extra time for removal.',
     route: '/templates/website/motion/beauty-08/',
     preview: {
       src: '/templates/website/motion/beauty-08/preview.webp',
@@ -187,7 +207,9 @@ export const motionTemplates: readonly MotionTemplate[] = [
     name: 'Save the Date',
     industry: 'Wedding photographers, florists & cake makers',
     description:
-      'A romantic editorial website in ivory, sage and blush for wedding suppliers, with a shutter, bouquet or cake that builds as you scroll and a “Check your date” demo.',
+      'Watch a shutter open, a bouquet take shape or a cake rise tier by tier. Try a sample wedding date enquiry.',
+    previewAction: 'Try the wedding demo',
+    invitation: 'Show couples your style and ask for the date, venue and plans for their day.',
     route: '/templates/website/motion/wedding-09/',
     preview: {
       src: '/templates/website/motion/wedding-09/preview.webp',
@@ -206,7 +228,10 @@ export const motionTemplates: readonly MotionTemplate[] = [
     name: 'Copperwell',
     industry: 'Plumbers & heating engineers',
     description:
-      'A phone-first plumbing and heating website in deep blue and copper, with falling water drops, a flickering flame mark, a photo quote demo and a boiler service reminder. Try it with your own business name.',
+      'Try a photo quote for a repair, then see how a boiler service reminder could work.',
+    previewAction: 'Try the photo quote',
+    invitation:
+      'We can make your number easy to find for urgent jobs and offer a photo enquiry for planned work.',
     route: '/templates/website/motion/plumbing-10/',
     preview: {
       src: '/templates/website/motion/plumbing-10/preview.webp',
@@ -232,13 +257,16 @@ export const barberRedirect = {
 };
 
 // Parallel categories share one card contract; allTemplates is the SEO/uniqueness source.
-export const threeDTemplates: readonly MotionTemplate[] = [
+export const threeDTemplates: readonly PublicDemo[] = [
   {
     id: 'juice-bar-05',
     name: 'Tumble Cup',
     industry: 'Juice and smoothie bars',
     description:
-      'Lemon, berry and spinach green. Spin a 3D cup, meet six drinks with first names, then build your own cup and pick a collection time.',
+      'Build a smoothie, pick a collection time and see the ticket your team would work from.',
+    previewAction: 'Try the drink builder',
+    invitation:
+      'Which extras do customers ask for at the counter? We can put those choices on your menu before they arrive.',
     route: '/templates/website/3d/juice-bar-05/',
     preview: {
       src: '/templates/website/3d/juice-bar-05/preview.webp',
@@ -254,8 +282,10 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     id: 'kitchens-13',
     name: 'Plinth & Plumb',
     industry: 'Kitchen and bathroom fitters',
-    description:
-      'Stone, slate, oak and one bold cobalt. Walk round a 3D kitchen, restyle it in six looks, design your own and book a design visit.',
+    description: 'Compare oak and slate in the same kitchen, then try requesting a design visit.',
+    previewAction: 'Compare kitchen finishes',
+    invitation:
+      'Show us the finishes you offer. We can help homeowners narrow down a look before you visit.',
     route: '/templates/website/3d/kitchens-13/',
     preview: {
       src: '/templates/website/3d/kitchens-13/preview.webp',
@@ -271,8 +301,10 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     id: 'pasta-14',
     name: 'Saucy Shapes',
     industry: 'Pasta shops and takeaways',
-    description:
-      'Tomato, basil and parmesan cream. Spin a 3D pasta bowl, meet six signature bowls, then build your own in five steps and pick a collection time.',
+    description: 'Pick a pasta shape, add sauce and extras, then see the collection ticket.',
+    previewAction: 'Build a pasta order',
+    invitation:
+      'We can turn your menu into a step-by-step order that follows the way your kitchen works.',
     route: '/templates/website/3d/pasta-14/',
     preview: {
       src: '/templates/website/3d/pasta-14/preview.webp',
@@ -283,12 +315,16 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     seoTitle: 'Saucy Shapes — Pasta shop website demo by FinTaxTech',
     seoDescription:
       'Preview a 3D website demo for a fictional pasta shop. Spin the bowl, choose ingredients and try a sample order-ahead ticket.',
-  },  {
+  },
+  {
     id: 'repairs-15',
     name: 'Spudger & Co',
     industry: 'Phone, laptop and gadget repair shops',
     description:
-      'Ink, cobalt and a green repair mat. Spin five 3D devices, watch them come apart in layers, then pick a fault, see it fixed and book a drop-off.',
+      'Choose a device and a fault. See the parts come apart in 3D, then try the drop-off request.',
+    previewAction: 'Try a repair request',
+    invitation:
+      'Which devices do you repair? We can ask customers for the model and fault before they come in.',
     route: '/templates/website/3d/repairs-15/',
     preview: {
       src: '/templates/website/3d/repairs-15/preview.webp',
@@ -305,7 +341,10 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     name: 'Steady On',
     industry: 'Driving schools and instructors',
     description:
-      'Tarmac grey, L-plate red and indicator amber. A little learner car drives a 3D road island: roundabouts, parking and hill starts, then book a lesson in four steps.',
+      'Watch a car take a roundabout, then see how a learner can ask for help with a manoeuvre.',
+    previewAction: 'Try a sample lesson request',
+    invitation:
+      'Tell us where you teach and what learners ask about. We can build those answers into your lesson enquiry.',
     route: '/templates/website/3d/driving-16/',
     preview: {
       src: '/templates/website/3d/driving-16/preview.webp',
@@ -322,7 +361,10 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     name: 'Hartley & Lane',
     industry: 'Business consultants and small consultancies',
     description:
-      'Linen, ink and five warm colours. Five wooden blocks sit in a jumbled pile: pick what’s stuck, watch them settle into order and book a discovery call.',
+      'Pick a business challenge, watch the blocks fall into place and try requesting a discovery call.',
+    previewAction: 'Explore a business challenge',
+    invitation:
+      'We can use the problems your clients recognise to guide them towards the right conversation.',
     route: '/templates/website/3d/consulting-17/',
     preview: {
       src: '/templates/website/3d/consulting-17/preview.webp',
@@ -339,7 +381,10 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     name: 'Bramble & Edge',
     industry: 'Gardeners and landscapers',
     description:
-      'Dew green, hedge and clay. A floating back garden goes from jungle to striped lawn: add a patio, decking or planting, watch it go in and book a garden visit.',
+      'Compare decking, patio and planting ideas in one garden, then try arranging a visit.',
+    previewAction: 'Explore the garden',
+    invitation:
+      'Show the work you want more of, from regular maintenance to full garden redesigns.',
     route: '/templates/website/3d/garden-18/',
     preview: {
       src: '/templates/website/3d/garden-18/preview.webp',
@@ -356,7 +401,10 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     name: 'Kettle & Ledger',
     industry: 'Accountants and bookkeepers',
     description:
-      'Paper white, ink and five stationery tabs. A storm of receipts files itself into one marbled binder: say who you are, pick the help you need and book a call.',
+      'Watch receipts sort into a binder, then choose the help you need and try requesting a call.',
+    previewAction: 'Explore the 3D binder',
+    invitation:
+      'We can turn the questions clients ask about bookkeeping, payroll and VAT into a clear first enquiry.',
     route: '/templates/website/3d/accounts-19/',
     preview: {
       src: '/templates/website/3d/accounts-19/preview.webp',
@@ -373,7 +421,10 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     name: 'Scribe & Shaving',
     industry: 'Carpenters and joiners',
     description:
-      'Linen, timber and workshop red. One piece of furniture in real oak, walnut, ash or cherry that builds itself joint by joint: pick a piece, wood and size and book a measuring visit.',
+      'See a piece come together joint by joint. Choose timber and size, then try a measuring request.',
+    previewAction: 'Plan a sample commission',
+    invitation:
+      'Show how you make each piece and give customers a way to describe the fit and finish they want.',
     route: '/templates/website/3d/joinery-20/',
     preview: {
       src: '/templates/website/3d/joinery-20/preview.webp',
@@ -390,7 +441,10 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     name: 'Kern & Cut',
     industry: 'Graphic designers and video editors',
     description:
-      'Paper white, ink and playhead red. One brand block whose six faces redraw live: shape a logo, palette, type and a short branded video, then book a creative chat.',
+      'Explore a logo, colours and video together, then put together a sample creative brief.',
+    previewAction: 'Try the creative brief',
+    invitation:
+      'We can connect each portfolio piece to a brief for the kind of work you want to win.',
     route: '/templates/website/3d/design-21/',
     preview: {
       src: '/templates/website/3d/design-21/preview.webp',
@@ -407,7 +461,10 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     name: 'Tingle & Batten',
     industry: 'Roofers',
     description:
-      'Wet slate, chalk and lichen. One cut-away roof in the rain: mend the slipped slate, pull it apart layer by layer, then chalk a cross where it leaks and book a look.',
+      'Lift the layers of a roof, follow a leak and try marking the problem for an inspection.',
+    previewAction: 'Explore the cutaway roof',
+    invitation:
+      'We can help customers describe what they’ve noticed from indoors or ground level before you call back.',
     route: '/templates/website/3d/roofing-22/',
     preview: {
       src: '/templates/website/3d/roofing-22/preview.webp',
@@ -424,7 +481,10 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     name: 'The Big Shake',
     industry: 'Dog groomers',
     description:
-      'Oat, bath-time mint and tomato red. One scruffy dog on a grooming table: scroll to bath, dry and trim it, then name your own, pick its coat and book a drop-off.',
+      'Watch a full groom, choose a coat type and try booking a drop-off for a sample dog.',
+    previewAction: 'Try the grooming preview',
+    invitation:
+      'We can show owners what each groom includes and ask the coat and size questions you usually cover by phone.',
     route: '/templates/website/3d/grooming-23/',
     preview: {
       src: '/templates/website/3d/grooming-23/preview.webp',
@@ -441,7 +501,10 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     name: 'Upstairs Lights',
     industry: 'Electricians',
     description:
-      'Clean white, graphite and earth green. One consumer unit on a wall: open the door, flip a breaker and watch part of the house go dark, then tap the one that trips and book a visit.',
+      'Switch a circuit in the model house, see which rooms go dark and try a visit request.',
+    previewAction: 'Try the virtual fuse board',
+    invitation:
+      'We can help customers describe the rooms affected and ask for a visit in plain English.',
     route: '/templates/website/3d/electrical-24/',
     preview: {
       src: '/templates/website/3d/electrical-24/preview.webp',
@@ -457,8 +520,9 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     id: 'photography-25',
     name: 'Shoot by Inse',
     industry: 'Photographers',
-    description:
-      'Darkroom black, proof-paper cream and safelight red. One camera on a plinth: open the aperture, swap the lens for each kind of shoot, try four looks on the same photo and leave with a contact sheet.',
+    description: 'Swap lenses and compare four edits of one photo before trying a shoot request.',
+    previewAction: 'Compare photo styles',
+    invitation: 'Give clients a way to show you the look they want when they ask about a shoot.',
     route: '/templates/website/3d/photography-25/',
     preview: {
       src: '/templates/website/3d/photography-25/preview.webp',
@@ -474,8 +538,10 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     id: 'dental-26',
     name: 'Hushwell',
     industry: 'Dental practices',
-    description:
-      'Porcelain white, soft stone and ultramarine. One model tooth on a plinth: pick a treatment to see how it works, take the tooth apart layer by layer, then book a visit, and the next one, without phoning.',
+    description: 'Look inside a model tooth, explore a treatment and try requesting a visit.',
+    previewAction: 'Explore the model tooth',
+    invitation:
+      'We can bring your practice’s own explanations and appointment options together on one page.',
     route: '/templates/website/3d/dental-26/',
     preview: {
       src: '/templates/website/3d/dental-26/preview.webp',
@@ -486,14 +552,16 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     seoTitle: 'Hushwell — Dental practice website demo by FinTaxTech',
     seoDescription:
       'Preview a 3D website demo for a fictional dental practice. Watch how each treatment works, take a tooth apart layer by layer and try a sample booking.',
-    noindex: true,
   },
   {
     id: 'optical-27',
     name: 'Small Print',
     industry: 'Opticians',
     description:
-      'Warm ivory, espresso and emerald. One pair of glasses on a block, with your name behind them: blurred all around, sharp through the lenses. Change the frames, save three picks and book a visit, or the next one, without phoning.',
+      'Change the shape and colour of a frame, save a shortlist and try a sample appointment.',
+    previewAction: 'Try the frame selector',
+    invitation:
+      'We can help visitors narrow down styles online and plan a visit to try frames in person.',
     route: '/templates/website/3d/optical-27/',
     preview: {
       src: '/templates/website/3d/optical-27/preview.webp',
@@ -504,14 +572,16 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     seoTitle: 'Small Print — Optician website demo by FinTaxTech',
     seoDescription:
       'Preview a 3D website demo for a fictional optician. See blurred letters turn sharp through the lenses, change the frames, save your picks and try a sample booking.',
-    noindex: true,
   },
   {
     id: 'physio-28',
     name: 'Give & Take',
     industry: 'Physiotherapists',
     description:
-      'Heather, aubergine and a stretch of coral. A knee on a stand that bends as you drag, with your name on the front. Swap it for a shoulder, an ankle or a back, lift the layers apart, and book a visit or the next one without phoning.',
+      'Move the model knee, explore its layers and see how a first appointment request could work.',
+    previewAction: 'Explore the joint model',
+    invitation:
+      'We can pair your clinicians’ explanations with a simple route to a first appointment.',
     route: '/templates/website/3d/physio-28/',
     preview: {
       src: '/templates/website/3d/physio-28/preview.webp',
@@ -522,24 +592,52 @@ export const threeDTemplates: readonly MotionTemplate[] = [
     seoTitle: 'Give & Take — Physiotherapy website demo by FinTaxTech',
     seoDescription:
       'Preview a 3D website demo for a fictional physiotherapy clinic. Bend a knee, shoulder, ankle or back, lift the layers apart and try a sample booking.',
-    noindex: true,
   },
 ];
 // Use the same descriptive heading on catalogue cards and their structured data.
 export const threeDTemplateHeading = (template: MotionTemplate) =>
   `3D website template for ${template.industry.toLowerCase()}`;
 
+export const motionGallery = {
+  route: '/templates/website/motion/',
+  title: 'Motion Website Templates',
+  seoTitle: `Motion Website Templates | ${motionTemplates.length} Animated Demos | FinTaxTech`,
+  headline: 'Help customers choose a service and take the next step.',
+  intro:
+    'See how a new client could pick a haircut, find a gym class or ask a garage for a quote. Choose a design and FinTaxTech will build it around your services, prices and how you take enquiries.',
+  description: `Explore animated website design for UK businesses. Try a barber, gym or garage demo. FinTaxTech builds your site ${templatePriceLabel('/templates/website/motion/').replace('From', 'from')}.`,
+  explore: `Explore ${motionTemplates.length} animated demos`,
+  priceNote:
+    'Demos are free to try. We’ll agree the pages, animation, booking tools and third-party costs in writing before we build your website.',
+  quoteTitle: 'How should customers get in touch?',
+  bookingLabel: booking.label,
+  previewLabel: 'Preview template',
+  backLabel: 'Browse motion templates',
+  note: galleryNotice,
+  quotePrompt:
+    'Tell us which template you like and whether you want calls, quote requests or bookings.',
+  quoteExample:
+    'We run a salon. We’d like to show treatment times and link to our booking calendar.',
+  contactLabel: 'Discuss your website',
+};
+
 export const threeDGallery = {
   ...motionGallery,
   route: '/templates/website/3d/',
   title: '3D Website Templates',
-  seoTitle: '3D Website Templates – Interactive Live Demos | FinTaxTech',
+  seoTitle: `3D Website Templates | ${threeDTemplates.length} Interactive Demos | FinTaxTech`,
+  headline: 'Let customers try the options before they ask for a quote.',
   intro:
-    'Browse interactive 3D website templates by FinTaxTech, built for businesses such as repair shops, accountants and creative studios. Try the live demos with your business name and see how we can tailor the design, services and enquiry journey.',
-  description:
-    `Explore interactive 3D website templates for businesses. Try ${threeDTemplates.length} live demos, personalise them with your business name and discuss a custom website.`,
-  bookingLabel: booking.label,
-  quoteExample: 'For example, the dog groomer template for my salon',
+    'Compare kitchen finishes or take a phone apart on screen. Pick a demo that fits the way you sell. FinTaxTech can build it around your products, services and the questions you need answered.',
+  description: `Explore ${threeDTemplates.length} interactive 3D website templates. Compare finishes, build sample orders and see how FinTaxTech can tailor a site to your business ${templatePriceLabel('/templates/website/3d/').replace('From', 'from')}.`,
+  explore: `Explore ${threeDTemplates.length} interactive demos`,
+  priceNote:
+    'Demos are free to try. We’ll confirm the cost of your website, 3D models, integrations and any third-party fees in a written proposal.',
+  quoteTitle: 'What would you like customers to try?',
+  quotePrompt:
+    'Tell us which template caught your eye and what you’d like customers to choose or compare.',
+  quoteExample:
+    'We fit kitchens. We’d like customers to compare door finishes and request a design visit.',
   questionsTitle: 'Planning a 3D website for your business',
   costGuide: {
     href: '/blog/how-much-does-a-3d-website-cost/',
@@ -553,12 +651,12 @@ export const threeDGallery = {
     {
       question: 'Can I try a 3D website template for free?',
       answer:
-        'Yes. Open a live demo and try it with your own business name. Explore the interactive scenes and sample enquiry or order forms in your browser. FinTaxTech can adapt your preferred design as a custom website under an agreed project scope.',
+        'Yes. You can try every sample without giving contact details. To personalise a demo without sending an enquiry, change the business name inside it. Explore the interactive scenes and sample enquiry or order forms in your browser. FinTaxTech can adapt your preferred design as a custom website under an agreed project scope.',
     },
     {
       question: 'How much does a 3D website cost?',
       answer:
-        'A 3D website from FinTaxTech starts from £999 + VAT. The final price depends on the pages, complexity and number of 3D models, custom artwork, customer journeys and business integrations. Choose a demo you like and share your requirements. FinTaxTech agrees the design, functionality, price and delivery plan in a written proposal.',
+        'A 3D website from FinTaxTech starts from £999 + VAT. The price depends on the pages, 3D models, artwork and integrations you need. We confirm the scope, price and delivery plan in writing.',
     },
     {
       question: 'Can a 3D website work well on a mobile phone?',
@@ -573,7 +671,7 @@ export const threeDGallery = {
     {
       question: 'When is interactive 3D worth using on a website?',
       answer:
-        'Use 3D when it helps customers understand a product, see how something works or make a choice. A repair shop might show how a device comes apart, for example. Keep essential information and actions accessible through text and standard controls.',
+        'Use 3D when customers need to compare options or see how something works. A repair shop could show how a device comes apart. If customers mainly want prices and a way to book, consider a simpler animated website.',
     },
     {
       question: 'How do I choose a company to build a 3D website?',
@@ -582,7 +680,6 @@ export const threeDGallery = {
     },
   ],
   backLabel: 'Browse 3D templates',
-  note: 'These demos feature fictional businesses. The sample forms inside them do not place orders, make bookings or take payments.',
 };
 export const allTemplates = [...motionTemplates, ...threeDTemplates];
 

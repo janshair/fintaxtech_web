@@ -2,8 +2,9 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import ServiceFacts from '../services/ServiceFacts.astro';
 import DemoPreview from './DemoPreview.astro';
+import { featuredWork } from '../../content/work';
 import { booking } from '../../content/site';
-import type { MotionTemplate } from '../../content/templates';
+import { demoActions, type MotionTemplate } from '../../content/templates';
 import { threeDIndustryCopy as c, type IndustryCopy } from '../../content/three-d-industries';
 import { websiteGuideCopy as g, type websiteGuide } from '../../content/website-guides';
 
@@ -46,10 +47,13 @@ const design = `${template.name}, ${industry.title}`;
   <div class="container industry-page">
     <header class="page-head">
       <h1>{industry.title}</h1>
-      <p class="lead">{industry.intro}</p>
+      <p class="lead"><strong>{industry.headline}</strong></p>
+      <p>{industry.intro}</p>
       <div class="actions">
         <a class="button primary" href={booking.route}>{gallery.bookingLabel}</a>
-        <a class="button" href={demoHref} data-demo-preview={design}>{c.demoLabel}</a>
+        <a class="button" href={demoHref} data-template-preview
+          >{industry.previewAction ?? template.previewAction}</a
+        >
       </div>
     </header>
 
@@ -73,8 +77,8 @@ const design = `${template.name}, ${industry.title}`;
         <h2 id="demo-title">{template.name}</h2>
         <p>{industry.demo}</p>
         <p class="muted">{c.demoNote}</p>
-        <a class="text-link" href={demoHref} data-demo-preview={design}
-          >{c.demoLabel}<span class="sr-only"> on the {template.name} demo</span></a
+        <a class="text-link" hidden href={demoHref} data-demo-preview={design}
+          >{demoActions.personalise}<span class="sr-only"> with {template.name}</span></a
         >
       </div>
     </section>
@@ -84,6 +88,17 @@ const design = `${template.name}, ${industry.title}`;
       <ul>
         {industry.scope.map((item) => <li>{item}</li>)}
       </ul>
+      {
+        ['repairs-15', 'automotive-03', 'electrical-24', 'roofing-22', 'plumbing-10'].includes(
+          template.id,
+        ) && (
+          <p>
+            <a class="text-link" href={featuredWork.route}>
+              See how FinTaxTech built a WhatsApp enquiry for {featuredWork.name}
+            </a>
+          </p>
+        )
+      }
       <h3>{g.buildTitle}</h3>
       <ul>
         {guide.build.map((item) => <li>{item}</li>)}
@@ -124,6 +139,10 @@ const design = `${template.name}, ${industry.title}`;
     <section class="industry-section" aria-labelledby="industry-question">
       <h2 id="industry-question">{question[0]}</h2>
       <p>{question[1]}</p>
+    </section>
+    <section class="industry-section">
+      <h2>{industry.prompt}</h2>
+      <p>{demoActions.consultation}</p>
       <div class="actions">
         <a class="button primary" href={booking.route}>{gallery.bookingLabel}</a>
         <a class="text-link" href={gallery.route}>{gallery.backLabel}</a>

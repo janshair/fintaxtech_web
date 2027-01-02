@@ -13,6 +13,7 @@ export type SupplierType = (typeof supplierTypes)[number];
 
 export const presets = {
   photographer: {
+    invitation: 'We can show couples a whole wedding in your style and ask for their date, venue and preferred coverage.',
     match: 'photo',
     label: 'Wedding photography',
     hero: {
@@ -109,6 +110,7 @@ export const presets = {
     fairs: 'Come and see printed albums and sample galleries, and ask anything about your day.',
   },
   florist: {
+    invitation: 'We can show your arrangements by setting and ask about the venue, flowers and date in one enquiry.',
     match: 'florist|flower|floral',
     label: 'Wedding flowers',
     hero: {
@@ -204,6 +206,7 @@ export const presets = {
     fairs: 'Come and see sample bouquets and buttonholes, and bring your colour ideas.',
   },
   cakes: {
+    invitation: 'We can help couples match a design to their guest count and tell you where and when to deliver.',
     match: 'cake|bakery|baker',
     label: 'Wedding cakes',
     hero: {

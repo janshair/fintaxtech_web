@@ -237,7 +237,7 @@ for (const width of [320, 390, 768, 1440]) {
       await expect(page.locator('#visit-service')).toHaveValue(item.id);
       await page.getByRole('button', { name: 'Next: pick a time' }).click();
       await expect(page.locator('#when-form h3')).toBeFocused();
-      await page.getByRole('button', { name: 'See my visit' }).click();
+      await page.getByRole('button', { name: 'Preview my visit' }).click();
       await expect(page.locator('#visit-final')).toContainText('Demo only, nothing is sent.');
       await expect(page.locator('#visit-summary')).toHaveText(
         `${item.name} · Monday · ${c.flow.times[0][1]} · ${c.flow.levels[0]}`,
@@ -265,10 +265,10 @@ for (const width of [320, 390, 768, 1440]) {
     await page.getByRole('button', { name: 'Next: pick a time' }).click();
     await expect(page.locator('#visit-day')).toHaveValue('Thursday');
     await expect(page.locator('#visit-time')).toHaveValue('evening');
-    await page.getByRole('button', { name: 'See my visit' }).click();
+    await page.getByRole('button', { name: 'Preview my visit' }).click();
     await expect(page.locator('#visit-summary')).toContainText('Kettlebell basics · Thursday');
     const enquiry = page.locator('#visit-final [data-brief-link]');
-    await expect(enquiry).toContainText('Want this for Test Business? Talk to FinTaxTech');
+    await expect(enquiry).toContainText('Start my website brief');
     await page.locator('#visit-dialog [data-close]').click();
     await page.locator('[data-edit]').click();
     await page.locator('#name-dialog [data-close]').click();
@@ -404,10 +404,10 @@ test('letter link on a 375 × 812 phone: instant hero, continuous scroll, tap-th
   // Tap straight through the booking flow without typing.
   await page.locator('.mobile-contact [data-book]').click();
   await page.getByRole('button', { name: 'Next: pick a time' }).click();
-  await page.getByRole('button', { name: 'See my visit' }).click();
+  await page.getByRole('button', { name: 'Preview my visit' }).click();
   await expect(page.locator('#visit-final')).toContainText('Demo only, nothing is sent.');
   await expect(page.locator('#visit-final [data-brief-link]')).toContainText(
-    "Want this for Jay's Cuts & Co?",
+    'Start my website brief',
   );
   expect(
     await page.evaluate(() => [Object.keys(localStorage), Object.keys(sessionStorage)]),
@@ -614,7 +614,7 @@ test.describe('scroll scenes below the hero', () => {
     await expect(page.locator('#perks-1')).toBeHidden();
     await page.locator('.hero .button').click();
     await page.getByRole('button', { name: 'Next: pick a time' }).click();
-    await page.getByRole('button', { name: 'See my visit' }).click();
+    await page.getByRole('button', { name: 'Preview my visit' }).click();
     await expect(page.locator('.pass-card .pass-name')).toHaveText('Dundee Fitness');
     await expect
       .poll(() =>

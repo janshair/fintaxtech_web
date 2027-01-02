@@ -317,7 +317,7 @@ test('the sample calendar marks booked dates, moves months and never blocks', as
   await expect(page.locator('#cal-month')).toHaveText('September 2027');
   await expect(page.getByRole('button', { name: 'Next month' })).toBeDisabled();
   await page.getByRole('button', { name: 'Next: your day' }).click();
-  await page.getByRole('button', { name: 'Check availability' }).click();
+  await page.getByRole('button', { name: 'Preview date check' }).click();
   await expect(page.locator('#date-summary')).toHaveText(
     `Sunday 18 July 2027 · Wedding · ${presets.photographer.packages[0].name} · ${w.flow.defaultGuests}`,
   );
@@ -353,7 +353,7 @@ for (const [index, width] of [320, 390, 768, 1440].entries()) {
       await expect(page.locator('#day-package option')).toHaveText(
         presets[type].packages.map((x) => x.name),
       );
-      await page.getByRole('button', { name: 'Check availability' }).click();
+      await page.getByRole('button', { name: 'Preview date check' }).click();
       await expect(page.locator('#date-final')).toContainText(
         'This is where couples would check availability and send an enquiry on your finished website.',
       );
@@ -364,7 +364,7 @@ for (const [index, width] of [320, 390, 768, 1440].entries()) {
       );
       await expect(page.locator('.checked-name')).toHaveText('Test Business');
       await expect(page.locator('#date-final [data-brief-link]')).toContainText(
-        'Want this for Test Business? Talk to FinTaxTech',
+        'Start my website brief',
       );
       await page.keyboard.press('Escape');
       await expect(link).toBeFocused();
@@ -478,7 +478,7 @@ for (const type of supplierTypes) {
     // The final screen's delight: falling sprinkles/petals, or a developing print.
     await page.locator('.mobile-contact [data-book]').click();
     await page.getByRole('button', { name: 'Next: your day' }).click();
-    await page.getByRole('button', { name: 'Check availability' }).click();
+    await page.getByRole('button', { name: 'Preview date check' }).click();
     await expect(page.locator('.checked-card')).toBeVisible();
     const delight = await page.evaluate(() => ({
       pieces: [...document.querySelectorAll('.confetti i')].filter((n) => n.getAnimations().length)
@@ -572,10 +572,10 @@ for (const type of supplierTypes) {
       .toBe(0);
     await page.locator('.mobile-contact [data-book]').click();
     await page.getByRole('button', { name: 'Next: your day' }).click();
-    await page.getByRole('button', { name: 'Check availability' }).click();
+    await page.getByRole('button', { name: 'Preview date check' }).click();
     await expect(page.locator('#date-final')).toContainText('Demo only — nothing is sent.');
     await expect(page.locator('#date-final [data-brief-link]')).toContainText(
-      "Want this for Jay's Cuts & Co?",
+      'Start my website brief',
     );
     expect(
       new URL(

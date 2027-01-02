@@ -593,6 +593,7 @@ html:is([data-three='fallback'], [data-three='static']) .hint {
 .hero-tools {
   grid-area: tools;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   width: min(560px, 100%);
   margin: 8px auto 0;
@@ -2048,10 +2049,11 @@ dialog .close {
   }
   .swap {
     justify-content: space-between;
+    flex-wrap: wrap;
   }
   .swap span {
-    padding-inline: 13px;
-    font-size: 21px;
+    padding-inline: clamp(4px, 10vw - 28px, 13px);
+    font-size: clamp(17px, 5.5vw, 21px);
   }
   .hero .actions .button,
   .visit-words > .button,

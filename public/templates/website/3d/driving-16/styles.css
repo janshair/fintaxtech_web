@@ -1604,7 +1604,7 @@ dialog .close {
    you work through PRACTISE AND BOOK. */
 @media (max-width: 860px) {
   .book-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
   .book-stage {
@@ -1642,6 +1642,12 @@ dialog .close {
   }
 }
 
+@media (max-width: 359px) {
+  .stepbar button {
+    padding-inline: 4px;
+    gap: 4px;
+  }
+}
 @media (max-width: 700px) {
   body {
     font-size: 17px;

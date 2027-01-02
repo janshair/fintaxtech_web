@@ -4,7 +4,10 @@ import { websiteGuide } from './website-guides';
 export interface IndustryCopy {
   slug: string;
   title: string;
+  headline: string;
   intro: string;
+  prompt: string;
+  previewAction?: string;
   demo: string;
   question: string;
   answer: string;
@@ -15,8 +18,10 @@ const industries: Record<string, IndustryCopy> = {
   'juice-bar-05': {
     slug: 'juice-and-smoothie-bars',
     title: '3D Website Design for Juice and Smoothie Bars',
+    headline: 'How would you like your customers to order ahead?',
     intro:
-      'FinTaxTech can build a juice bar website that lets customers explore your drinks, choose their ingredients and see how to collect an order before they visit.',
+      'Let customers choose their ingredients while they’re still on the way. We can build a menu around your sizes, extras and collection times, with a clear handover to the person making the drinks.',
+    prompt: 'How do you want new orders to reach the counter?',
     demo: 'Tumble Cup uses a rotating smoothie cup and a build-your-own drink flow to show how a customer can go from browsing a menu to choosing a collection time.',
     question: 'Can a smoothie bar website let customers customise a drink?',
     answer:
@@ -30,8 +35,10 @@ const industries: Record<string, IndustryCopy> = {
   'kitchens-13': {
     slug: 'kitchen-and-bathroom-fitters',
     title: '3D Web Design for Kitchen and Bathroom Fitters',
+    headline: 'Give the first design visit a starting point',
     intro:
-      'FinTaxTech can build a website that helps homeowners compare finishes, see examples of your installations and give you enough detail to prepare for a design visit.',
+      'A customer who likes a photo may struggle to explain why. Let them compare worktops and doors in the same room, then tell you which combination they’d like to discuss.',
+    prompt: 'Which finishes would you show a homeowner first?',
     demo: 'Plinth & Plumb lets visitors move around a sample kitchen, try different looks and step through a design visit request.',
     question: 'Can a 3D kitchen website help customers pick finishes?',
     answer:
@@ -45,8 +52,10 @@ const industries: Record<string, IndustryCopy> = {
   'pasta-14': {
     slug: 'pasta-shops-and-takeaways',
     title: '3D Website Design for Pasta Shops and Takeaways',
+    headline: 'Make a custom order easy to read at the pass',
     intro:
-      'FinTaxTech can build a takeaway website that shows what’s on the menu, helps customers put together a meal and makes your collection process clear on a phone.',
+      'Start with your most popular bowls. Show which swaps cost extra and let customers check the whole order before choosing collection. We’ll agree how tickets should reach your kitchen.',
+    prompt: 'What needs to appear on every kitchen ticket?',
     demo: 'Saucy Shapes pairs a 3D pasta bowl with a flow for choosing a pasta, sauce and extras, followed by a sample collection ticket.',
     question: 'How could a pasta takeaway website handle busy collection times?',
     answer:
@@ -60,8 +69,10 @@ const industries: Record<string, IndustryCopy> = {
   'repairs-15': {
     slug: 'gadget-repair-shops',
     title: '3D Website Design for Gadget Repair Shops',
+    headline: 'Find out what’s broken before the drop-off',
     intro:
-      'FinTaxTech can build a gadget repair website that helps customers identify their device, explain the fault and request a drop-off before bringing it in.',
+      '“My screen’s gone” could mean a cracked phone or a laptop that won’t turn on. We can guide customers through a few plain-English choices so your team has a useful starting point for a reply.',
+    prompt: 'Which details do you need before you can discuss a repair?',
     demo: 'Spudger & Co shows phones and other devices in an interactive exploded view, then lets visitors choose a device, select a fault and try the drop-off flow.',
     question: 'Can a phone repair website collect enough detail before a drop-off?',
     answer:
@@ -75,8 +86,10 @@ const industries: Record<string, IndustryCopy> = {
   'driving-16': {
     slug: 'driving-schools',
     title: '3D Website Design for Driving Schools',
+    headline: 'Help learners ask for the right lesson',
     intro:
-      'FinTaxTech can build a driving school website where learners can check lesson types, see where instructors pick up and enquire with the details you need to respond.',
+      'Some learners want their first hour behind the wheel. Others want another go at parking. Show what you teach, where you collect and how to ask for a suitable lesson.',
+    prompt: 'What do you ask a new pupil before offering a slot?',
     demo: 'Steady On uses a miniature road scene to show manoeuvres such as roundabouts and parking, then takes visitors through a sample lesson booking.',
     question: 'What should a driving lesson enquiry ask for?',
     answer:
@@ -90,8 +103,10 @@ const industries: Record<string, IndustryCopy> = {
   'consulting-17': {
     slug: 'business-consultants',
     title: '3D Website Design for Business Consultants',
+    headline: 'Give a prospect a reason to book the first call',
     intro:
-      'FinTaxTech can build a consultancy website that explains the problems you solve, presents relevant evidence and helps prospective clients prepare for a discovery call.',
+      'A business owner may recognise missed deadlines long before they search for process consulting. Start with the symptom, show a relevant example of your work and ask what they’ve tried.',
+    prompt: 'Which client problem opens your most useful conversations?',
     demo: 'Hartley & Lane uses wooden blocks that settle into order as visitors choose a business challenge. The interaction leads into a sample discovery call request.',
     question: 'How can a consulting website help prospects decide which service they need?',
     answer:
@@ -105,8 +120,10 @@ const industries: Record<string, IndustryCopy> = {
   'garden-18': {
     slug: 'gardeners-and-landscapers',
     title: '3D Website Design for Gardeners and Landscapers',
+    headline: 'Separate a tidy-up from a full redesign',
     intro:
-      'FinTaxTech can build a landscaping website that helps customers explore what they could change in their garden and provide enough context for a first visit.',
+      'A homeowner after a monthly trim needs a different first conversation from someone planning a patio. We can show both paths, with local project photos and the right questions for each.',
+    prompt: 'Which jobs are worth a site visit for your team?',
     demo: 'Bramble & Edge shows a garden transformation and lets visitors try features such as decking, planting and a patio before making a sample visit request.',
     question: 'Can a landscaping website show clients different garden options?',
     answer:
@@ -120,8 +137,10 @@ const industries: Record<string, IndustryCopy> = {
   'accounts-19': {
     slug: 'accountants-and-bookkeepers',
     title: '3D Website Design for Accountants and Bookkeepers',
+    headline: 'Help new clients choose the right conversation',
     intro:
-      'FinTaxTech can build an accountant or bookkeeper website that explains who you help, makes your services easy to compare and guides prospective clients to an initial consultation.',
+      'Someone with a shoebox of receipts may have no idea which service to ask for. We can start with everyday tasks, explain where your team can help and invite a call without asking for financial documents.',
+    prompt: 'What do you need to know before a first call?',
     demo: 'Kettle & Ledger files receipts and invoices into a 3D binder, then lets visitors choose the kind of help they need and try a consultation request.',
     question: 'What should an accounting practice ask for on its website enquiry form?',
     answer:
@@ -135,8 +154,10 @@ const industries: Record<string, IndustryCopy> = {
   'joinery-20': {
     slug: 'carpenters-and-joiners',
     title: '3D Website Design for Carpenters and Joiners',
+    headline: 'Give a bespoke enquiry some shape',
     intro:
-      'FinTaxTech can build a joinery website that shows the quality of your work, explains material choices and helps customers describe a bespoke commission.',
+      '“Can you build me a wardrobe?” is a start. Show fitted examples, offer a choice of timber and ask for rough dimensions before you arrange a measuring visit.',
+    prompt: 'Which details help you decide whether to visit?',
     demo: 'Scribe & Shaving assembles a piece of furniture joint by joint, then lets visitors choose a piece, timber and size before requesting a sample measuring visit.',
     question: 'Can customers configure bespoke furniture before requesting a quote?',
     answer:
@@ -150,8 +171,10 @@ const industries: Record<string, IndustryCopy> = {
   'design-21': {
     slug: 'graphic-designers-and-video-editors',
     title: '3D Web Design for Graphic Designers and Video Editors',
+    headline: 'Turn “I like this” into a useful creative brief',
     intro:
-      'FinTaxTech can build a creative studio website that shows your work in context, helps clients understand your services and captures the basics of a creative brief.',
+      'Show how one identity works on packaging, on screen and in motion. A buyer can then point to an example, choose the assets they need and explain where they’ll use them.',
+    prompt: 'What would you like a new client to send with their brief?',
     demo: 'Kern & Cut uses a 3D block to show a logo, colours, typography and a short video together before inviting visitors to try a creative enquiry.',
     question: 'How can a creative studio show branding and video in the same portfolio?',
     answer:
@@ -165,8 +188,10 @@ const industries: Record<string, IndustryCopy> = {
   'roofing-22': {
     slug: 'roofers',
     title: '3D Website Design for Roofers',
+    headline: 'Find out what the homeowner can see',
     intro:
-      'FinTaxTech can build a roofing website that shows customers what goes wrong with a roof, explains the work in plain words and helps them tell you where the problem is.',
+      'A damp patch is easier to describe than a failed flashing. Use a roof model to explain the work, then ask where the problem shows up and when it started. Keep the inspection with your team.',
+    prompt: 'Which details help you prioritise a call-back?',
     demo: 'Tingle & Batten shows a cut-away roof in the rain. Visitors mend a slipped slate, pull the roof apart layer by layer, then mark where they think the problem is and request a sample inspection visit.',
     question: 'How can a roofing website help customers describe a leak?',
     answer:
@@ -180,8 +205,10 @@ const industries: Record<string, IndustryCopy> = {
   'grooming-23': {
     slug: 'dog-groomers',
     title: '3D Website Design for Dog Groomers',
+    headline: 'Help owners choose between a tidy-up and a full groom',
     intro:
-      'FinTaxTech can build a grooming website that shows what each groom does, asks the right questions about a dog’s coat and lets regulars book again without ringing you.',
+      'Show what happens at each stage, from bath to trim. We can tailor the enquiry to the dog’s size and coat so you can advise on the right appointment length.',
+    prompt: 'What changes the time you allow for a groom?',
     demo: 'The Big Shake puts one scruffy dog on a grooming table. Visitors scroll to bath, dry and trim it, then enter their own dog’s name, size and coat, choose a groom and request a sample drop-off.',
     question: 'How can a dog grooming website cut down on phone calls?',
     answer:
@@ -195,8 +222,10 @@ const industries: Record<string, IndustryCopy> = {
   'electrical-24': {
     slug: 'electricians',
     title: '3D Website Design for Electricians',
+    headline: 'Get a clearer description of the job',
     intro:
-      'FinTaxTech can build an electrician’s website that explains what is behind the cover, asks which circuit is playing up before you visit and lets returning customers book without phoning.',
+      'Let a homeowner describe where the lights went out or where they want extra sockets. A simple diagram can explain the terms while your team handles the diagnosis.',
+    prompt: 'What do you need to know before arranging a visit?',
     demo: 'Upstairs Lights puts one consumer unit on a wall beside a drawing of a home. Visitors flip breakers, watch rooms go dark, look inside the board, then tap the circuit that trips and request a sample visit.',
     question: 'What should an electrician’s website ask before a visit?',
     answer:
@@ -210,8 +239,10 @@ const industries: Record<string, IndustryCopy> = {
   'photography-25': {
     slug: 'photographers',
     title: '3D Website Design for Photographers',
+    headline: 'Let a client point to the look they love',
     intro:
-      'FinTaxTech can build a photographer’s website that shows your work by kind of shoot, lets clients try a look before they choose it and takes the booking without a week of emails.',
+      '“Natural” means something different to everyone. Show a few treatments of the same shot, then invite clients to share their favourite alongside the occasion, location and date.',
+    prompt: 'Which shoots would you like to feature first?',
     demo: 'Shoot by Inse puts one camera on a plinth. Visitors open the aperture, swap the lens for each kind of shoot, see inside a lens, regrade a sample photo in four looks and finish with a contact sheet for a sample booking.',
     question: 'What should a photographer’s website ask before a shoot?',
     answer:
@@ -225,8 +256,10 @@ const industries: Record<string, IndustryCopy> = {
   'dental-26': {
     slug: 'dentists',
     title: '3D Website Design for Dentists',
+    headline: 'Make the first visit easier to picture',
     intro:
-      'FinTaxTech can build a dental practice website that shows how each treatment works, lets nervous patients say so before they arrive and takes the next check-up booking without a phone call.',
+      'Someone returning after years away may simply want to know what to expect. Use practice-approved illustrations, introduce the team and give patients a clear way to request a first appointment.',
+    prompt: 'Which questions come up most often at reception?',
     demo: 'Hushwell puts one model tooth on a plinth. Visitors pick a treatment and watch it happen, take a tooth and an implant apart layer by layer, then try a sample booking that remembers them next time.',
     question: 'What should a dental website ask when someone books?',
     answer:
@@ -240,8 +273,10 @@ const industries: Record<string, IndustryCopy> = {
   'optical-27': {
     slug: 'opticians',
     title: '3D Website Design for Opticians',
+    headline: 'Give shoppers a shortlist to bring into the practice',
     intro:
-      'FinTaxTech can build an independent optician’s website where people change a pair of frames in 3D, save the ones they like and book an eye examination or an adjustment without phoning.',
+      'People can remember a shape more easily than a model number. Let them compare frames from your range and bring their choices to a fitting or ask about an eye examination.',
+    prompt: 'Which collections would you put in the frame selector?',
     demo: 'Small Print puts one pair of glasses on a block, with the shop’s name blurred behind them and sharp through the lenses. Visitors change the shape, colour and lenses, see what a pair is made of, save three picks and try a sample booking that remembers them next time.',
     question: 'What should an optician’s website ask when someone books?',
     answer:
@@ -255,8 +290,10 @@ const industries: Record<string, IndustryCopy> = {
   'physio-28': {
     slug: 'physiotherapists',
     title: '3D Website Design for Physiotherapists',
+    headline: 'Explain the first session before a patient books',
     intro:
-      'FinTaxTech can build a physiotherapy clinic’s website where people bend a joint in 3D, see what is inside it, learn what happens at a first visit and book without phoning.',
+      'Show what an assessment involves, how long to allow and what to bring. An interactive joint can support your team’s explanation while visitors choose how to contact the clinic.',
+    prompt: 'What do first-time patients ask before making an appointment?',
     demo: 'Give & Take puts one joint on a stand, with the clinic’s name on the front. Visitors bend a knee, shoulder, ankle or back, lift its layers apart and tap a part to hear what it does. A sample booking then remembers them next time.',
     question: 'What should a physiotherapy website ask when someone books?',
     answer:
@@ -284,7 +321,6 @@ export const threeDIndustryPages = threeDTemplates.map((template) => {
 
 export const threeDIndustryCopy = {
   linkSuffix: 'website planning guide',
-  demoLabel: 'See your business site now',
   scopeTitle: 'What your website could include',
   demoNote:
     'The demo features a fictional business. Sample forms do not send enquiries, make bookings or take payments.',

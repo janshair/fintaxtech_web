@@ -16,7 +16,7 @@ import {
   ways,
 } from '../../../../../content/design-demo';
 import { bizInfo, palettes, typeStyles } from './_runtime/brand';
-import { threeDTemplates, threeDGallery, websiteDemoNotice } from '../../../../../content/templates';
+import { demoActions, threeDTemplates, threeDGallery, websiteDemoNotice } from '../../../../../content/templates';
 import { seoPages } from '../../../../../content/seo';
 import { absoluteURL, structuredData } from '../../../../../lib/seo';
 const template = threeDTemplates.find((item) => item.id === c.id)!;
@@ -695,14 +695,15 @@ const sliders = [
       <section class="agency" aria-labelledby="agency-title">
         <div class="wrap">
           <p class="agency-kicker">Kern &amp; Cut · design-21 · by FinTaxTech</p>
-          <h2 id="agency-title">Want this for <span data-business>{c.name}</span>?</h2>
-          <p>Your name, your services and your own work, on a website people actually play with.</p>
+          <h2 id="agency-title">{demoActions.offer}</h2>
+          <p>{template.invitation}</p>
+          <p>{demoActions.help}</p>
           <div class="agency-actions">
             <a
               class="button"
               href="/client/website-brief/templates/?template=design-21"
-              data-brief-link>Talk to FinTaxTech</a
-            ><a class="text-link" href="/contact/" data-agency-link>Ask a question first</a>
+              data-brief-link>{demoActions.brief}</a
+            ><a class="text-link" href="/contact/" data-agency-link>{demoActions.contact}</a>
           </div>
           <AgencyContact template="design-21" variant="agency" />
         </div>

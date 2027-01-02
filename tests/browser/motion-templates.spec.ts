@@ -66,7 +66,7 @@ for (const width of [320, 390, 768, 1440]) {
     await expect(page.locator('footer.site-footer')).toHaveCount(1);
     for (const template of motionTemplates) {
       await expect(
-        page.getByRole('link', { name: `${gallery.previewLabel} ${template.name}` }),
+        page.getByRole('link', { name: `${template.previewAction} ${template.industry}` }),
       ).toHaveAttribute('href', template.route);
       const img = page.locator(`.template-card img[src="${template.preview.src}"]`);
       await expect
@@ -74,7 +74,7 @@ for (const width of [320, 390, 768, 1440]) {
         .toBe(template.preview.width);
     }
     await expect(
-      page.getByRole('link', { name: `${gallery.previewLabel} ${demo.name}` }),
+      page.getByRole('link', { name: `${demo.previewAction} ${demo.industry}` }),
     ).toHaveAttribute('href', demo.route);
     for (const theme of ['light', 'dark']) {
       await page.evaluate((theme) => {
@@ -97,7 +97,7 @@ for (const width of [320, 390, 768, 1440]) {
           fullPage: true,
         });
     }
-    const link = page.getByRole('link', { name: `${gallery.previewLabel} ${demo.name}` });
+    const link = page.getByRole('link', { name: `${demo.previewAction} ${demo.industry}` });
     await link.focus();
     await link.press('Enter');
     await expect(page).toHaveURL(demo.route);
@@ -177,7 +177,7 @@ test('old demo links preserve queries and fragments through the shared redirect'
 test('the cleaning gallery card opens the implemented Fresh Start demo', async ({ page }) => {
   const cleaning = motionTemplates.find((template) => template.id === 'cleaning-04')!;
   await page.goto(gallery.route);
-  await page.getByRole('link', { name: `${gallery.previewLabel} ${cleaning.name}` }).click();
+  await page.getByRole('link', { name: `${cleaning.previewAction} ${cleaning.industry}` }).click();
   await expect(page).toHaveURL(cleaning.route);
   await expect(page.locator('h1')).toContainText('A clean home.');
 });
@@ -185,7 +185,7 @@ test('the cleaning gallery card opens the implemented Fresh Start demo', async (
 test('the gym gallery card opens the implemented Full Circuit demo', async ({ page }) => {
   const gym = motionTemplates.find((template) => template.id === 'gym-06')!;
   await page.goto(gallery.route);
-  await page.getByRole('link', { name: `${gallery.previewLabel} ${gym.name}` }).click();
+  await page.getByRole('link', { name: `${gym.previewAction} ${gym.industry}` }).click();
   await expect(page).toHaveURL(gym.route);
   await expect(page.locator('h1')).toContainText('Stronger starts');
   await expect(page.locator('[data-business]').first()).toHaveText('Hillmoor Fitness Club');
@@ -194,7 +194,7 @@ test('the gym gallery card opens the implemented Full Circuit demo', async ({ pa
 test('the consultant gallery card opens the implemented Signature demo', async ({ page }) => {
   const consultant = motionTemplates.find((template) => template.id === 'consultant-07')!;
   await page.goto(gallery.route);
-  await page.getByRole('link', { name: `${gallery.previewLabel} ${consultant.name}` }).click();
+  await page.getByRole('link', { name: `${consultant.previewAction} ${consultant.industry}` }).click();
   await expect(page).toHaveURL(consultant.route);
   await expect(page.locator('h1')).toHaveText('Morgan Ellis');
 });
@@ -202,7 +202,7 @@ test('the consultant gallery card opens the implemented Signature demo', async (
 test('the beauty gallery card opens the implemented Top Coat demo', async ({ page }) => {
   const beauty = motionTemplates.find((template) => template.id === 'beauty-08')!;
   await page.goto(gallery.route);
-  await page.getByRole('link', { name: `${gallery.previewLabel} ${beauty.name}` }).click();
+  await page.getByRole('link', { name: `${beauty.previewAction} ${beauty.industry}` }).click();
   await expect(page).toHaveURL(beauty.route);
   await expect(page.locator('h1')).toHaveText('Plum & Polish Studio');
 });
@@ -210,7 +210,7 @@ test('the beauty gallery card opens the implemented Top Coat demo', async ({ pag
 test('the wedding gallery card opens the implemented Save the Date demo', async ({ page }) => {
   const wedding = motionTemplates.find((template) => template.id === 'wedding-09')!;
   await page.goto(gallery.route);
-  await page.getByRole('link', { name: `${gallery.previewLabel} ${wedding.name}` }).click();
+  await page.getByRole('link', { name: `${wedding.previewAction} ${wedding.industry}` }).click();
   await expect(page).toHaveURL(wedding.route);
   await expect(page.locator('h1')).toHaveText('Hazel & Wren');
   await expect(page.locator('.badge')).toHaveText('Now booking 2027 weddings · example');

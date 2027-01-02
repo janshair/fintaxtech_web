@@ -1903,7 +1903,7 @@ dialog .close {
     padding-top: 0;
   }
   .garden-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding-inline: 0;
     gap: 0;
   }
@@ -1963,6 +1963,12 @@ dialog .close {
   .tidy-handle {
     gap: 10px;
     font-size: 13px;
+  }
+  .stepbar button {
+    padding-inline: 4px;
+  }
+  .stepbar li + li::before {
+    flex-basis: 6px;
   }
   .stepbar span {
     display: none;

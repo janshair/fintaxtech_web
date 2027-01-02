@@ -198,7 +198,7 @@ for (const width of [320, 390, 768, 1440]) {
       await expect(page.locator('#call-topic')).toHaveValue(item.id);
       await page.getByRole('button', { name: 'Next: pick a time' }).click();
       await expect(page.locator('#time-form h3')).toBeFocused();
-      await page.getByRole('button', { name: 'See my booking' }).click();
+      await page.getByRole('button', { name: 'Preview booking' }).click();
       await expect(page.locator('#call-final')).toContainText('Demo only, nothing is booked.');
       await expect(page.locator('#call-final')).toContainText(
         'This is where clients would book a call.',
@@ -207,7 +207,7 @@ for (const width of [320, 390, 768, 1440]) {
         `${rolePresets.bookkeeper.topics[index]} · ${c.flow.days[0]} · ${c.flow.times[0]} · 15 minutes`,
       );
       await expect(page.locator('#call-final [data-brief-link]')).toContainText(
-        'Want this for Sarah Reid? Talk to FinTaxTech',
+        'Start my website brief',
       );
       await page.getByRole('button', { name: 'Try another booking' }).click();
       await expect(page.locator('#topic-form')).toBeVisible();
@@ -395,7 +395,7 @@ test('every scroll scene runs once in order, above the contact bar, on a 375 × 
   // The booking's final screen draws a tick on the example slot card.
   await page.locator('.mobile-contact [data-book]').click();
   await page.getByRole('button', { name: 'Next: pick a time' }).click();
-  await page.getByRole('button', { name: 'See my booking' }).click();
+  await page.getByRole('button', { name: 'Preview booking' }).click();
   await expect(page.locator('.booked-card')).toBeVisible();
   expect(
     await page.locator('.booked-card path').evaluate((node) => node.getAnimations().length),
@@ -501,10 +501,10 @@ test('letter link on a 375 × 812 phone: instant hero, continuous scroll, tap-th
     .toBe(0);
   await page.locator('.mobile-contact [data-book]').click();
   await page.getByRole('button', { name: 'Next: pick a time' }).click();
-  await page.getByRole('button', { name: 'See my booking' }).click();
+  await page.getByRole('button', { name: 'Preview booking' }).click();
   await expect(page.locator('#call-final')).toContainText('Demo only, nothing is booked.');
   await expect(page.locator('#call-final [data-brief-link]')).toContainText(
-    "Want this for Jay's Cuts & Co?",
+    'Start my website brief',
   );
   expect(
     await page.evaluate(() => [Object.keys(localStorage), Object.keys(sessionStorage)]),

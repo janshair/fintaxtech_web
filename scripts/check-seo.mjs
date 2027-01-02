@@ -137,10 +137,51 @@ for (const file of (await files('dist')).filter((f) => f.endsWith('.html'))) {
   assert(org.description.includes('Dundee, Scotland'), path);
   assert(org.description.includes('engineering-led technology company'), path);
   assert(org.description.includes("We don't provide accounting, tax or payroll services."), path);
+  if (/^\/templates\/website\/(3d|motion)\//.test(path)) {
+    assert(!noindex, path);
+    const links = elements(doc, 'a');
+    const direct = links.filter((a) => attr(a, 'data-template-preview') !== undefined && attr(a, 'href'));
+    const enquiry = links.filter((a) => attr(a, 'data-demo-preview'));
+    const webpage = graph.find((node) => node['@id'] === canonical[0] + '#webpage');
+    if (/-\d+\/$/.test(path)) {
+      assert.equal(webpage.author['@id'], org['@id'], path);
+      assert(links.some((a) => attr(a, 'data-brief-link') !== undefined), path);
+    } else {
+      assert(direct.length > 0, path);
+      assert.deepEqual(enquiry.map((a) => attr(a, 'href')), direct.map((a) => attr(a, 'href')), path);
+      if (/^\/templates\/website\/(3d|motion)\/$/.test(path)) {
+        const list = graph.find((node) => node['@type'] === 'ItemList');
+        assert.deepEqual(
+          list.itemListElement.map((item) => item.url),
+          direct.map((a) => origin + attr(a, 'href')),
+          path,
+        );
+        if (path === '/templates/website/3d/') {
+          const faq = graph.find((node) => node['@type'] === 'FAQPage');
+          const section = elements(doc, 'section').find((node) => attr(node, 'id') === 'faq');
+          const pairs = elements(section, 'div').filter((node) => elements(node, 'h3').length);
+          assert(pairs.length > 0, path);
+          assert.deepEqual(
+            faq.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]),
+            pairs.map((pair) => [text(elements(pair, 'h3')[0]), text(elements(pair, 'p')[0])]),
+            path,
+          );
+        }
+      } else {
+        const service = graph.find((node) => node['@type'] === 'Service');
+        assert.equal(service.provider['@id'], org['@id'], path);
+        assert.equal(webpage.relatedLink, origin + attr(direct[0], 'href').split('?')[0], path);
+        for (const question of webpage.mainEntity) {
+          assert(elements(doc, 'h2').some((heading) => text(heading) === question.name), path);
+          assert(elements(doc, 'p').some((answer) => text(answer) === question.acceptedAnswer.text), path);
+        }
+      }
+    }
+  }
   if (path === '/' || path === '/templates/website/motion/') {
     const faq = graph.find((n) => [n['@type']].flat().includes('FAQPage'));
     const details = elements(doc, 'main').flatMap((n) => elements(n, 'details'));
-    assert.equal(faq?.mainEntity.length, path === '/' ? 5 : 8);
+    assert.equal(faq?.mainEntity.length, path === '/' ? 5 : 9);
     assert.deepEqual(
       faq.mainEntity.map(({ name }) => name),
       details.map((n) => text(elements(n, 'summary')[0])),

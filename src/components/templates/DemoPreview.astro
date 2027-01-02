@@ -9,13 +9,18 @@ const service = contactServices.find(({ id }) => id === 'websites')!.label;
 ---
 
 <dialog id="demo-preview" aria-labelledby="demo-preview-title">
-  <h2 id="demo-preview-title">See your business on this website</h2>
-  <p>Fill this in and the demo opens with your business name on it.</p>
+  <h2 id="demo-preview-title">See this design with your name</h2>
+  <p>
+    Send FinTaxTech a website enquiry and open a personalised sample. Your business name and any
+    town you enter will appear in the preview link.
+  </p>
   <form id="demo-preview-form" class="contact-fields" novalidate data-service={service}>
     <div hidden>
       <label for="dp-website">Website</label>
       <input id="dp-website" name="website" type="text" autocomplete="off" tabindex="-1" />
     </div>
+    <a class="text-link" id="dp-sample" data-template-preview>View sample without sending details</a
+    >
     <div class="form-row">
       <label for="dp-business">Business name</label>
       <input
@@ -56,8 +61,10 @@ const service = contactServices.find(({ id }) => id === 'websites')!.label;
       <a id="dp-open">open the demo without sending them</a>.
     </div>
     <div class="actions">
-      <button type="submit" class="button primary" id="dp-submit">Show me my website</button>
-      <button type="button" class="button" id="dp-close">Close</button>
+      <button type="submit" class="button primary" id="dp-submit"
+        >Send enquiry &amp; open preview</button
+      >
+      <button type="button" class="button" id="dp-close">Cancel</button>
     </div>
   </form>
   <p id="dp-sending" class="sr-only" role="status"></p>
@@ -93,6 +100,7 @@ const service = contactServices.find(({ id }) => id === 'websites')!.label;
   }
 
   for (const link of links) {
+    link.hidden = false;
     link.setAttribute('aria-haspopup', 'dialog');
     link.addEventListener('click', (event) => {
       // Someone who asks for a new tab or window still gets the sample demo.
@@ -102,6 +110,7 @@ const service = contactServices.find(({ id }) => id === 'websites')!.label;
         chosen = link;
         submissionId = undefined;
       }
+      dialog.querySelector<HTMLAnchorElement>('#dp-sample')!.href = link.href;
       errorBox.hidden = true;
       dialog.showModal();
       track('demo_form_opened', parameters);

@@ -492,7 +492,7 @@ export function websiteGuide(
 export const websiteGuideCopy = {
   priceLabel: 'Starting price',
   priceNote: 'The final price depends on your pages and features.',
-  bookingLabel: 'Booking',
+  bookingLabel: 'What customers could do',
   paymentLabel: 'Payment',
   paymentValue: 'In three stages',
   paymentNote: `${paymentStages.websites}.`,

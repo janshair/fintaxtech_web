@@ -7,12 +7,14 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
     {
       slug: 'barbershops',
       title: 'Animated Website Design for Barbershops',
+      headline: 'Make the right cut easy to book',
       intro:
-        'FinTaxTech can build a barbershop website where customers can choose a cut, check prices and find your shop or book from their phone.',
+        'A regular knows what to ask for. A first-time visitor might need a photo, a price and a sense of how long the cut takes. We can show all three beside your booking link.',
+      prompt: 'Which services do new customers often mix up?',
       demo: 'The Brass Standard uses animated barber tools to introduce the shop and shows how a visitor can choose a service and try an appointment flow.',
-      question: 'Can a barbershop website link to my existing booking system?',
+      question: 'What if my barbershop takes walk-ins as well as bookings?',
       answer:
-        'Yes. We can link to your existing booking page or explore an integration supported by your provider. Agree how you handle walk-ins, barber selection and cancellations before setting up the customer journey.',
+        'Show walk-in hours beside the booking link. Explain which cuts need an appointment, how customers can choose a barber and what to do if they need to cancel.',
       scope: [
         'A price list for cuts, beard trims and packages',
         'Photos of your work alongside information about the barbers',
@@ -24,8 +26,10 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
     {
       slug: 'tailors-and-alterations',
       title: 'Animated Website Design for Tailors and Alteration Shops',
+      headline: 'Get the garment and the deadline in the first enquiry',
       intro:
-        'FinTaxTech can build a tailoring website that shows the garments you work with, explains your alterations and helps customers prepare for a first fitting.',
+        'A trouser hem and a wedding dress call for different appointments. We can show close-ups of each type of work and ask what needs altering, when it’s needed and whether a fitting is required.',
+      prompt: 'Which jobs need a fitting before you can quote?',
       demo: 'The Fold Atelier uses a seam that stitches as visitors scroll, with garment illustrations and an example fitting request.',
       question: 'What information should customers provide before a fitting?',
       answer:
@@ -41,8 +45,10 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
     {
       slug: 'car-repair-garages',
       title: 'Animated Website Design for Garages and Mechanics',
+      headline: 'Give your service desk a head start',
       intro:
-        'FinTaxTech can build a garage website that helps drivers find servicing and repair information and describe a problem before calling or requesting a quote.',
+        'A driver who needs an MOT already knows what to book. Someone hearing a rattle needs to describe it. We can separate routine bookings from repair enquiries and collect the details your workshop uses.',
+      prompt: 'Which jobs can drivers book directly?',
       demo: 'Vector Motorworks uses an animated car and a service journey drawn as a road. Visitors can try a sample enquiry for work on their vehicle.',
       question: 'Should a garage website let drivers book an MOT or request a repair quote?',
       answer:
@@ -58,8 +64,10 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
     {
       slug: 'cleaning-companies',
       title: 'Animated Website Design for Cleaning Companies',
+      headline: 'Make “How much for a clean?” easier to answer',
       intro:
-        'FinTaxTech can build a cleaning website that explains what each service includes and helps customers describe their property before you prepare a quote.',
+        'A weekly clean and an end-of-tenancy clean can cover the same rooms but take very different amounts of time. Show what’s included, check the area and ask about the property before you quote.',
+      prompt: 'Which extras affect your quotes most?',
       demo: 'Fresh Start demonstrates a scroll-driven cleaning pass through an illustrated room and a sample quote process.',
       question: 'What should a cleaning quote form ask for?',
       answer:
@@ -75,8 +83,10 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
     {
       slug: 'gyms-and-fitness-centres',
       title: 'Animated Website Design for Gyms and Fitness Centres',
+      headline: 'Give a first-time visitor a reason to walk in',
       intro:
-        'FinTaxTech can build a gym website that helps prospective members compare memberships, check classes and see what to expect on their first visit.',
+        'Can a beginner join after work? Show suitable classes, times and costs together, then offer a tour or induction so someone can try the gym before choosing a membership.',
+      prompt: 'Which first visit would you recommend to a beginner?',
       demo: 'Full Circuit loads a barbell as you scroll, then introduces example memberships, a class timetable and a sample gym visit booking.',
       question: 'Can a gym website use the timetable we already manage?',
       answer:
@@ -92,8 +102,10 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
     {
       slug: 'consultants-and-freelancers',
       title: 'Animated Website Design for Consultants and Freelancers',
+      headline: 'Show clients what it’s like to work with you',
       intro:
-        'FinTaxTech can build a personal website that shows what you specialise in, backs it up with examples and gives prospective clients a way to discuss their project.',
+        'A recommendation may get someone to your site. A short example of a problem you solved can help them decide between a one-off session and ongoing support. Let them choose a topic before the call.',
+      prompt: 'Which past project best explains the work you want next?',
       demo: 'Signature introduces a fictional consultant with a personal monogram and uses scroll-driven motion to turn a tangle into a plan, followed by a sample discovery-call flow.',
       question: 'What should a freelance consultant website show before asking people to book?',
       answer:
@@ -109,8 +121,10 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
     {
       slug: 'beauty-nail-and-lash-salons',
       title: 'Animated Website Design for Beauty, Nail and Lash Salons',
+      headline: 'Help clients allow enough time for their appointment',
       intro:
-        'FinTaxTech can build a salon website that makes treatments, prices and preparation instructions clear before customers choose an appointment.',
+        'A fresh set and a removal followed by a new set can need different slots. Put photos, preparation notes, prices and timings together, with a link to your booking system.',
+      prompt: 'Which treatments do clients most often book incorrectly?',
       demo: 'Top Coat paints its name with an animated polish bottle and illustrates manicure, lash and brow treatments before taking visitors through a sample booking.',
       question: 'How should a salon website help customers choose an appointment?',
       answer:
@@ -127,8 +141,11 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
       slug: 'wedding-photographers',
       demoType: 'photographer',
       title: 'Animated Website Design for Wedding Photographers',
+      headline: 'Give couples a feel for the whole day',
       intro:
-        'FinTaxTech can build a wedding photographer website that shows how you cover a whole day, explains your packages and helps couples enquire about their date.',
+        'A favourite portrait can catch someone’s eye. A full gallery shows how you handle a dark ceremony, lively speeches and the first dance. Let couples choose the coverage they like before asking about their date.',
+      prompt: 'Which wedding would you show from start to finish?',
+      previewAction: 'Try the photography demo',
       demo: 'The photographer version of Save the Date uses an animated camera shutter, with example packages and a sample date checker.',
       question: 'What should a wedding photographer’s date enquiry collect?',
       answer:
@@ -143,8 +160,11 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
       slug: 'wedding-florists',
       demoType: 'florist',
       title: 'Animated Website Design for Wedding Florists',
+      headline: 'Move from a favourite bouquet to a floral brief',
       intro:
-        'FinTaxTech can build a wedding florist website that helps couples see your style, explore ceremony and reception flowers and share a brief before the first consultation.',
+        'Couples may know their colours before they know their flowers. Show bouquets, ceremony pieces and tables in real settings, then ask which spaces they need dressed and what they hope to spend.',
+      prompt: 'What do you need before a floral consultation?',
+      previewAction: 'Try the florist demo',
       demo: 'The florist version of Save the Date builds a bouquet as visitors scroll and offers a sample wedding date enquiry.',
       question: 'What should couples include in a wedding flower enquiry?',
       answer:
@@ -159,8 +179,11 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
       slug: 'wedding-cake-makers',
       demoType: 'cakes',
       title: 'Animated Website Design for Wedding Cake Makers',
+      headline: 'Get the details behind the dream cake',
       intro:
-        'FinTaxTech can build a wedding cake website that helps couples explore your designs and flavours and send the details needed for an initial quote.',
+        'A photo gives you the style. A guest count, venue and date help you judge the size and delivery. Bring those details into one enquiry before you discuss flavours or a tasting.',
+      prompt: 'What do you ask before giving a first estimate?',
+      previewAction: 'Try the cake demo',
       demo: 'The cake maker version of Save the Date builds a cake as visitors scroll and lets couples try a sample date enquiry.',
       question: 'What should a wedding cake enquiry include?',
       answer:
@@ -176,8 +199,10 @@ const industries: Record<string, (IndustryCopy & { demoType?: string })[]> = {
     {
       slug: 'plumbers-and-heating-engineers',
       title: 'Animated Web Design for Plumbers and Heating Engineers',
+      headline: 'Give urgent calls and planned work different routes',
       intro:
-        'FinTaxTech can build a plumbing and heating website that puts your phone number and service area within easy reach and helps customers describe routine jobs clearly.',
+        'A leaking pipe and a boiler service need different next steps. Put your phone number and coverage first, then give routine jobs a separate place for a photo and a preferred time.',
+      prompt: 'Which jobs can you assess from a photo?',
       demo: 'Copperwell uses falling water drops and a flickering flame, with a sample photo quote request and boiler service reminder.',
       question: 'How should a plumbing website handle urgent and routine enquiries?',
       answer:

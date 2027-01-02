@@ -40,16 +40,12 @@ describe('website template registry and discovery', () => {
     for (const { route } of [
       motionGallery,
       threeDGallery,
-      ...allTemplates.filter((t) => !t.noindex),
+      ...allTemplates,
       ...motionIndustryPages,
       ...threeDIndustryPages,
     ]) {
       expect(indexablePaths.filter((path) => path === route)).toHaveLength(1);
       expect(seoPages[route]?.canonical ?? route).toBe(route);
-    }
-    for (const { route } of allTemplates.filter((t) => t.noindex)) {
-      expect(indexablePaths).not.toContain(route);
-      expect(seoPages[route].noindex).toBe(true);
     }
     for (const { route } of [...placeholderTemplates, ...landingTemplates, barberRedirect]) {
       expect(indexablePaths).not.toContain(route);
@@ -1142,7 +1138,7 @@ describe('3D roofer demonstration', () => {
   it('takes the next globally unique number, joins the 3D gallery and is open to search', () => {
     expect(Number(roofing.id.split('-').at(-1))).toBe(22);
     expect(route).toBe('/templates/website/3d/roofing-22/');
-    expect(roofing.noindex).toBeUndefined();
+    expect(seoPages[route].noindex).toBeUndefined();
     expect(indexablePaths.filter((path) => path === route)).toHaveLength(1);
   });
   it('ships a light still for every roof, fault and layer view, and licensed fonts', () => {
@@ -1212,7 +1208,7 @@ describe('3D dog groomer demonstration', () => {
   it('takes the next globally unique number, joins the 3D gallery and is open to search', () => {
     expect(Number(grooming.id.split('-').at(-1))).toBe(23);
     expect(route).toBe('/templates/website/3d/grooming-23/');
-    expect(grooming.noindex).toBeUndefined();
+    expect(seoPages[route].noindex).toBeUndefined();
     expect(indexablePaths.filter((path) => path === route)).toHaveLength(1);
   });
   it('ships a light still for every coat and groom, and licensed fonts', () => {
@@ -1302,7 +1298,7 @@ describe('3D electrician demonstration', () => {
   it('takes the next globally unique number, joins the 3D gallery and is open to search', () => {
     expect(Number(electrical.id.split('-').at(-1))).toBe(24);
     expect(route).toBe('/templates/website/3d/electrical-24/');
-    expect(electrical.noindex).toBeUndefined();
+    expect(seoPages[route].noindex).toBeUndefined();
     expect(indexablePaths.filter((path) => path === route)).toHaveLength(1);
   });
   it('ships a light still for every state of the board, and licensed fonts', () => {
@@ -1383,7 +1379,7 @@ describe('3D photographer demonstration', () => {
   it('takes the next globally unique number, joins the 3D gallery and is open to search', () => {
     expect(Number(photography.id.split('-').at(-1))).toBe(25);
     expect(route).toBe('/templates/website/3d/photography-25/');
-    expect(photography.noindex).toBeUndefined();
+    expect(seoPages[route].noindex).toBeUndefined();
     expect(indexablePaths.filter((path) => path === route)).toHaveLength(1);
   });
   it('credits every photo it ships, with a source and a licence', async () => {
@@ -1446,11 +1442,11 @@ describe('3D dental practice demonstration', () => {
       .map((f) => [f, readFileSync(`src/pages${route}_runtime/${f}`, 'utf8')]),
   );
   const runtime = Object.values(runtimeFiles).join('\n');
-  it('takes the next globally unique number, joins the 3D gallery and stays out of search', () => {
+  it('takes the next globally unique number, joins the 3D gallery and is indexable', () => {
     expect(Number(dental.id.split('-').at(-1))).toBe(26);
     expect(route).toBe('/templates/website/3d/dental-26/');
-    expect(dental.noindex).toBe(true);
-    expect(indexablePaths).not.toContain(route);
+    expect(seoPages[route].noindex).toBeFalsy();
+    expect(indexablePaths.filter((path) => path === route)).toHaveLength(1);
   });
   it('ships a light still for every treatment and both layer passes, and licensed files', async () => {
     const { treatments } = await import('../src/content/dental-demo');
@@ -1547,11 +1543,11 @@ describe('3D optician demonstration', () => {
       .map((f) => [f, readFileSync(`src/pages${route}_runtime/${f}`, 'utf8')]),
   );
   const runtime = Object.values(runtimeFiles).join('\n');
-  it('takes the next globally unique number, joins the 3D gallery and stays out of search', () => {
+  it('takes the next globally unique number, joins the 3D gallery and is indexable', () => {
     expect(Number(optical.id.split('-').at(-1))).toBe(27);
     expect(route).toBe('/templates/website/3d/optical-27/');
-    expect(optical.noindex).toBe(true);
-    expect(indexablePaths).not.toContain(route);
+    expect(seoPages[route].noindex).toBeFalsy();
+    expect(indexablePaths.filter((path) => path === route)).toHaveLength(1);
   });
   it('ships a light still for every frame, colour and service, and licensed files', async () => {
     const { services, shapes, finishes } = await import('../src/content/optical-demo');
@@ -1679,11 +1675,11 @@ describe('3D physiotherapy demonstration', () => {
       .map((f) => [f, readFileSync(`src/pages${route}_runtime/${f}`, 'utf8')]),
   );
   const runtime = Object.values(runtimeFiles).join('\n');
-  it('takes the next globally unique number, joins the 3D gallery and stays out of search', () => {
+  it('takes the next globally unique number, joins the 3D gallery and is indexable', () => {
     expect(Number(physio.id.split('-').at(-1))).toBe(28);
     expect(route).toBe('/templates/website/3d/physio-28/');
-    expect(physio.noindex).toBe(true);
-    expect(indexablePaths).not.toContain(route);
+    expect(seoPages[route].noindex).toBeFalsy();
+    expect(indexablePaths.filter((path) => path === route)).toHaveLength(1);
   });
   it('ships light stills of every joint, and licensed files', async () => {
     const { joints } = await import('../src/content/physio-demo');

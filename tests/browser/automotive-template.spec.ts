@@ -152,7 +152,7 @@ test('every service fills the free quote form, validates details and sends nothi
     await expect(page.locator('#quote-final .demo-result')).toHaveText(c.quote.thanks);
     await expect(page.locator('#quote-summary')).toHaveText(`${item.name} · AB12 CDE`);
     await expect(page.locator('.final-offer')).toHaveText(
-      'Want this for Tayside Motorworks? Talk to FinTaxTech',
+      'Start my website brief',
     );
     // The final offer opens the template brief; /contact/ stays as the secondary link.
     await expect(page.locator('.final-offer')).toHaveAttribute(

@@ -14,7 +14,9 @@ import { metoni } from '../content/metoni';
 import { safos } from '../content/safos';
 import { careersCopy } from '../content/careers';
 import {
+  allTemplates,
   motionGallery,
+  motionTemplates,
   templateDirectory,
   threeDGallery,
   threeDTemplateHeading,
@@ -115,6 +117,9 @@ export function structuredData(
   const clientProject = path === featuredWork.route ? featuredWork : undefined;
   const isShowcaseIndex = path === showcaseIndex.route;
   const isThreeDGallery = path === threeDGallery.route;
+  const gallery = isThreeDGallery ? threeDGallery : path === motionGallery.route ? motionGallery : undefined;
+  const entries = isThreeDGallery ? threeDTemplates : motionTemplates;
+  const demo = allTemplates.find((item) => item.route === path);
   const evidencePages = new Set<string>([metoni.route, safos.route, featuredWork.route]);
   const mentionedPages = [
     ...new Set(
@@ -224,7 +229,13 @@ export function structuredData(
         ...(isShowcaseIndex
           ? { mainEntity: [{ '@id': url + '#client-projects' }, { '@id': url + '#kits' }] }
           : {}),
+        ...(demo ? {
+          author: { '@id': organization },
+          image: absoluteURL(demo.preview.src),
+          genre: 'Interactive website demonstration',
+        } : {}),
         ...(isThreeDGallery ? { mainEntity: { '@id': url + '#templates' } } : {}),
+        ...(path === motionGallery.route ? { about: { '@id': url + '#templates' } } : {}),
         ...(mentionedPages.length
           ? {
               mentions: mentionedPages.map((route) => ({
@@ -233,7 +244,10 @@ export function structuredData(
             }
           : {}),
         ...(isPricing ? { about: { '@id': url + '#packages' } } : {}),
-        ...(websiteGuide ? { about: { '@id': url + '#service' } } : {}),
+        ...(websiteGuide ? {
+          about: { '@id': url + '#service' },
+          relatedLink: absoluteURL(websiteGuide.template.route),
+        } : {}),
         ...(pageFaqs
           ? {
               mainEntity: pageFaqs.map(([name, text]) => ({
@@ -275,18 +289,32 @@ export function structuredData(
             },
           ]
         : []),
-      ...(isThreeDGallery
+      ...(gallery
         ? [
             {
               '@type': 'ItemList',
               '@id': url + '#templates',
-              name: threeDGallery.title,
-              itemListElement: threeDTemplates.map((template, index) => ({
+              name: gallery.title,
+              itemListElement: entries.map((template, index) => ({
                 '@type': 'ListItem',
                 position: index + 1,
-                name: threeDTemplateHeading(template),
+                name: isThreeDGallery ? threeDTemplateHeading(template) : template.industry,
                 url: absoluteURL(template.route),
                 image: absoluteURL(template.preview.src),
+              })),
+            },
+          ]
+        : []),
+      ...(isThreeDGallery
+        ? [
+            {
+              '@type': 'FAQPage',
+              '@id': url + '#faq',
+              isPartOf: { '@id': url + '#webpage' },
+              mainEntity: threeDGallery.questions.map(({ question, answer }) => ({
+                '@type': 'Question',
+                name: question,
+                acceptedAnswer: { '@type': 'Answer', text: answer },
               })),
             },
           ]

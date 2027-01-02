@@ -36,25 +36,24 @@ describe('seeing your own business on a demo', () => {
     expect(field('town')).not.toContain('required');
   });
 
-  it('offers no way past the form, unless the details could not be sent', () => {
-    expect(form).not.toMatch(/sample instead/i);
-    expect(form.match(/<a /g)).toHaveLength(2);
+  it('offers the clean sample route before submission and a recovery path on failure', () => {
+    expect(form).toContain('id="dp-sample" data-template-preview');
+    expect(form).toContain("('#dp-sample')!.href = link.href");
     expect(form).toContain('<a id="dp-open">open the demo without sending them</a>');
   });
 
-  it('opens from both demo links on every trade page', () => {
+  it('keeps the direct sample and optional enquiry separate on every trade page', () => {
     const guide = source('components/templates/IndustryGuide.astro');
-    expect(guide.match(/href=\{demoHref\} data-demo-preview=\{design\}/g)).toHaveLength(2);
+    expect(guide.match(/href=\{demoHref\} data-demo-preview=\{design\}/g)).toHaveLength(1);
+    expect(guide).toContain('href={demoHref} data-template-preview');
     expect(guide).toContain('<DemoPreview />');
   });
 
-  it('opens from every Preview template button in the 3D gallery', () => {
+  it('offers personalisation alongside the sample on each catalogue card', () => {
     const gallery = source('pages/templates/website/3d/index.astro');
     expect(gallery).toMatch(/<TemplateCard[^>]*\saskBusiness/);
     expect(gallery).toContain('<DemoPreview />');
-    expect(source('components/templates/TemplateCard.astro')).toContain(
-      'data-demo-preview={askBusiness && ',
-    );
+    expect(source('components/templates/TemplateCard.astro')).toContain('data-demo-preview={`');
   });
 
   it('counts opening and sending in Analytics without saying who it was', () => {

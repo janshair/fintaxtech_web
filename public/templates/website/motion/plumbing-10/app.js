@@ -74,7 +74,7 @@
   const remind = document.getElementById('remind-form');
   remind?.addEventListener('submit', (event) => {
     event.preventDefault();
-    remind.innerHTML = '<b>✓ Demo: reminder set.</b>';
+    remind.innerHTML = '<b>Demo complete. No reminder was scheduled.</b>';
   });
   // reveal
   const io =

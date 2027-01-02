@@ -119,11 +119,12 @@ test('booking ends with a personalised template brief link; review cards contain
   await page.getByLabel(copy.time, { exact: true }).selectOption('11:30');
   await page.getByRole('button', { name: copy.continueBooking }).click();
   await expect(page.locator('#booking-result')).toHaveText(copy.confirmation);
-  const offer = page.getByRole('link', { name: 'Want this for John Barber? Talk to FinTaxTech' });
+  const offer = page.locator('.booking-offer');
+  await expect(offer).toHaveAccessibleName('Start my website brief');
   const brief = `${copy.briefRoute}&name=John+Barber&area=London&phone=07526+699217&ref=L-TEST`;
   await expect(offer).toHaveAttribute('href', brief);
   await expect(page.locator('.enquiry-strip [data-brief-link]')).toHaveAttribute('href', brief);
-  await expect(page.getByRole('link', { name: copy.contactAlternative })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'Ask FinTaxTech a question' })).toHaveAttribute(
     'href',
     '/contact/',
   );

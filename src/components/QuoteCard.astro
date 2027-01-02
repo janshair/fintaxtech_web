@@ -5,15 +5,16 @@ import { company } from '../content/site';
 
 interface Props {
   service: keyof typeof quoteForms;
+  title?: string;
   prompt?: string;
   /** Replaces the service's own example of what to write. */
   example?: string;
 }
-const { service, prompt = 'Tell us what you need.', example } = Astro.props;
+const { service, title, prompt = 'Tell us what you need.', example } = Astro.props;
 ---
 
 <section class="quote-card" aria-labelledby="quote-card-title">
-  <h2 id="quote-card-title">{quoteForms[service].title}</h2>
+  <h2 id="quote-card-title">{title ?? quoteForms[service].title}</h2>
   <p class="muted">{prompt} {company.response}</p>
   <ContactForm quoteFor={service} example={example} />
 </section>

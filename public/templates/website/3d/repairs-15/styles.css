@@ -1129,7 +1129,6 @@ html[data-three='live'] .fault-badge {
 @media (max-width: 420px) {
   .stepbar {
     gap: 4px;
-    flex-wrap: nowrap;
   }
   .stepbar button,
   .stepbar a {

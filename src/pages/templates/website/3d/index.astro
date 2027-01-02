@@ -4,6 +4,7 @@ import GalleryHead from '../../../../components/templates/GalleryHead.astro';
 import DemoPreview from '../../../../components/templates/DemoPreview.astro';
 import TemplateCard from '../../../../components/templates/TemplateCard.astro';
 import {
+  demoActions,
   threeDGallery as c,
   motionGallery,
   threeDTemplateHeading,
@@ -36,7 +37,7 @@ import { websiteEstimateCopy } from '../../../../content/website-estimate';
         ))
       }
     </ul>
-    <section class="gallery-guide" aria-labelledby="gallery-guide-title">
+    <section id="faq" class="gallery-guide" aria-labelledby="gallery-guide-title">
       <h2 id="gallery-guide-title">{c.questionsTitle}</h2>
       {
         c.questions.map(({ question, answer }) => (
@@ -61,6 +62,8 @@ import { websiteEstimateCopy } from '../../../../content/website-estimate';
         }
         <li><a href={motionGallery.route}>Explore motion website templates</a></li>
       </ul>
+      <h2>{demoActions.closing}</h2>
+      <p>{demoActions.consultation}</p>
       <div class="actions">
         <a class="button primary" href={booking.route}>{c.bookingLabel}</a>
         <a class="button" href={websiteEstimateCopy.route}>Get a website estimate</a>

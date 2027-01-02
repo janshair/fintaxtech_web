@@ -3,7 +3,7 @@ import { locations } from '../content/locations';
 import { serviceLocationPages } from '../content/service-locations';
 import { company, homepageFaqs } from '../content/site';
 import { publicProfiles } from '../content/social';
-import { templateCategories, templateDirectory } from '../content/templates';
+import { allTemplates, templateCategories, templateDirectory } from '../content/templates';
 import { threeDIndustryPages } from '../content/three-d-industries';
 import { motionIndustryPages } from '../content/motion-industries';
 import { postURL } from './blog-posts';
@@ -24,13 +24,21 @@ export const templatesText = () =>
   [
     '## Templates and live demos',
     '',
-    'Website demos show fictional businesses. FinTaxTech adapts a design to an agreed custom project.',
+    'FinTaxTech designs and builds websites around a business’s services, branding and enquiry process. Anyone can try a fictional demo without submitting contact details. Sample bookings, orders and payments are illustrative. The separate personalisation enquiry sends details to FinTaxTech.',
     '',
     `- ${link('All templates', templateDirectory.route)}: ${seoPages[templateDirectory.route].description}`,
     ...templateCategories.map(
       ({ title, route }) => `- ${link(`Templates: ${title}`, route)}: ${seoPages[route].description}`,
     ),
     `- ${link('3D Website Templates', '/templates/website/3d/')}: interactive live demos with business-name personalisation and sample customer journeys. Sample forms do not place orders or make bookings.`,
+    '',
+    `- ${link('Motion Website Templates', '/templates/website/motion/')}: animated service menus, sample bookings and quote requests.`,
+    '',
+    '### Fictional website demonstrations',
+    '',
+    ...allTemplates.map(({ route, industry, description }) =>
+      `- ${link(industry, route)}: ${description}`,
+    ),
     '',
     '### Websites by trade',
     '',

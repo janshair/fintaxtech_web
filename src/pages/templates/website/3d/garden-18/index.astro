@@ -24,7 +24,7 @@ import {
   tasks,
   tidyServices,
 } from '../../../../../content/garden-demo';
-import { threeDTemplates, threeDGallery, websiteDemoNotice } from '../../../../../content/templates';
+import { demoActions, threeDTemplates, threeDGallery, websiteDemoNotice } from '../../../../../content/templates';
 import { seoPages } from '../../../../../content/seo';
 import { absoluteURL, structuredData } from '../../../../../lib/seo';
 const template = threeDTemplates.find((item) => item.id === c.id)!;
@@ -553,7 +553,7 @@ const blades = Array.from({ length: 34 }, (_, i) => i);
                 >Next <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button
               >
               <button class="button" type="submit" data-finish hidden
-                >Book my visit <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button
+                >Preview my visit <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button
               >
             </div>
             <p class="flow-foot">
@@ -685,12 +685,13 @@ const blades = Array.from({ length: 34 }, (_, i) => i);
       <section class="agency" aria-labelledby="agency-title">
         <div class="wrap">
           <p class="agency-kicker"><span data-business>{c.name}</span> · garden-18 · by FinTaxTech</p>
-          <h2 id="agency-title">Want this for <span data-business>{c.name}</span>?</h2>
-          <p>Your name, your jobs and your patch, in a website people actually have a go on.</p>
+          <h2 id="agency-title">{demoActions.offer}</h2>
+          <p>{template.invitation}</p>
+          <p>{demoActions.help}</p>
           <div class="agency-actions">
             <a class="button" href="/client/website-brief/templates/?template=garden-18" data-brief-link
-              >Talk to FinTaxTech</a
-            ><a class="text-link" href="/contact/" data-agency-link>Ask a question first</a>
+              >{demoActions.brief}</a
+            ><a class="text-link" href="/contact/" data-agency-link>{demoActions.contact}</a>
           </div>
           <AgencyContact template="garden-18" variant="agency" />
         </div>

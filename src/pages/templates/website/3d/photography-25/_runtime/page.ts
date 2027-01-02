@@ -441,7 +441,10 @@ new IntersectionObserver(
   ([entry], watcher) => {
     if (!entry.isIntersecting) return;
     watcher.disconnect();
-    toStep(step, false);
+    // A keyboard user may have already triggered validation before this first paint.
+    // Render the photo without resetting the active step or its error message.
+    pose();
+    draw();
   },
   { rootMargin: '100% 0px' },
 ).observe($('#plan'));

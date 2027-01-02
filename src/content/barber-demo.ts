@@ -65,12 +65,9 @@ export const barberDemo = {
   reviewNote: 'A place for feedback from your customers.',
   reviewPlaceholder: 'Your Google reviews appear here',
   heroSeparator: ' · ',
-  bookingOfferBefore: 'Want this for ',
-  bookingOfferAfter: '? Talk to FinTaxTech',
   contactRoute: '/contact/',
   // The final offer opens the template brief with the current name, area, phone and ref.
   briefRoute: '/client/website-brief/templates/?template=barber-01',
-  contactAlternative: 'Or ask FinTaxTech a question first',
   locationNote: 'Your location, your opening hours. Example hours shown.',
   call: 'Call',
   whatsapp: 'WhatsApp',
@@ -95,7 +92,7 @@ export const barberDemo = {
   confirmation: 'This is where your customers would book. Demo only, nothing is sent.',
   client: {
     titleSuffix: ' — Barber website demo by FinTaxTech',
-    tryName: 'Try your business name ',
+    tryName: 'Try my business name ',
     changeName: 'Change business name ',
     invalidName: 'Please enter your business name.',
     updated: 'Website preview updated for ',

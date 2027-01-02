@@ -9,7 +9,7 @@ import {
   treatmentGroups,
   treatments,
 } from '../../../../../content/beauty-demo';
-import { motionTemplates, motionGallery, templateSocial } from '../../../../../content/templates';
+import { demoActions, motionTemplates, motionGallery, templateSocial } from '../../../../../content/templates';
 import { motionTrades } from '../../../../../content/motion-catalogue';
 import { seoPages } from '../../../../../content/seo';
 import { absoluteURL, structuredData } from '../../../../../lib/seo';
@@ -78,7 +78,7 @@ const assets = '/templates/website/motion/beauty-08/';
       <span class="demo-id">{b.label}</span>
       <a class="gallery-link" href={motionGallery.route}>All templates</a>
       <a class="agency-contact" href="/contact/" data-agency-link>Discuss this website</a>
-      <button type="button" data-edit>Change name</button>
+      <button type="button" data-edit>{demoActions.tryName}</button>
     </aside>
     <header class="business-header wrap">
       <a class="brand" href="#home" aria-label="Back to the top"
@@ -441,9 +441,7 @@ const assets = '/templates/website/motion/beauty-08/';
           <div>
             <p class="eyebrow">TOP COAT / BEAUTY-08 · BY FINTAXTECH</p>
             <h2 id="offer-title">Picture your business here? <em>We’ll make it yours.</em></h2>
-            <p>
-              A website for <span data-business>{b.name}</span>, with your treatments and booking.
-            </p>
+            <p>{template.invitation}</p>
           </div>
           <a class="button accent" href="/contact/" data-agency-link
             >Talk to FinTaxTech <span aria-hidden="true">→</span></a
@@ -553,7 +551,7 @@ const assets = '/templates/website/motion/beauty-08/';
           >{b.flow.times.map((time) => <option>{time}</option>)}</select
         >
         <button class="button accent" type="submit"
-          >See my booking <span aria-hidden="true">→</span></button
+          >Preview booking <span aria-hidden="true">→</span></button
         ><button class="text-button" type="button" data-restart>Back</button>
       </form>
       <div id="book-final" hidden>
@@ -574,14 +572,14 @@ const assets = '/templates/website/motion/beauty-08/';
             >Demo only — nothing is booked or charged.</strong
           >
         </p>
-        <a
+        <p class="brief-invitation"><strong>FinTaxTech</strong> · {template.invitation} {demoActions.help}</p><a
           class="button accent"
           href="/client/website-brief/templates/?template=beauty-08"
           data-brief-link
-          ><span>Want this for <span data-business>{b.name}</span>? Talk to FinTaxTech</span>
+          ><span>{demoActions.brief}</span>
           <span aria-hidden="true">→</span></a
         ><a class="text-link brief-contact" href="/contact/" data-agency-link
-          >Or ask FinTaxTech a question first</a
+          >{demoActions.contact}</a
         ><button class="text-button" type="button" data-restart>Book something else</button>
       </div>
     </dialog>

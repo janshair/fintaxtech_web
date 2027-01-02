@@ -1,9 +1,15 @@
 ---
 import SiteLayout from '../../../../layouts/SiteLayout.astro';
-import { motionFaqs, motionSteps, motionTrades } from '../../../../content/motion-catalogue';
+import { motionFaqs, motionSteps } from '../../../../content/motion-catalogue';
+import DemoPreview from '../../../../components/templates/DemoPreview.astro';
 import GalleryHead from '../../../../components/templates/GalleryHead.astro';
 import TemplateCard from '../../../../components/templates/TemplateCard.astro';
-import { motionGallery as c, motionTemplates, threeDGallery } from '../../../../content/templates';
+import {
+  demoActions,
+  motionGallery as c,
+  motionTemplates,
+  threeDGallery,
+} from '../../../../content/templates';
 import { motionIndustryPages } from '../../../../content/motion-industries';
 import { quoteLinks } from '../../../../content/services';
 import { booking, ui } from '../../../../content/site';
@@ -16,7 +22,7 @@ import { booking, ui } from '../../../../content/site';
       {
         motionTemplates.map((template) => (
           <li>
-            <TemplateCard template={template}>
+            <TemplateCard template={template} heading={template.industry} askBusiness>
               <ul class="industry-guides" role="list">
                 {motionIndustryPages
                   .filter((industry) => industry.template === template)
@@ -34,17 +40,6 @@ import { booking, ui } from '../../../../content/site';
       }
     </ul>
     <div class="gallery-note prose">
-      {
-        motionTemplates.map((template) => (
-          <section>
-            <h2>{motionTrades[template.id].heading}</h2>
-            <p>{motionTrades[template.id].intro}</p>
-            <a href={template.route} data-template-preview>
-              Preview {template.name}
-            </a>
-          </section>
-        ))
-      }
       <section aria-labelledby="motion-how">
         <h2 id="motion-how">How it works</h2>
         <ol class="steps">
@@ -82,11 +77,14 @@ import { booking, ui } from '../../../../content/site';
         </ul>
         <a class="button" href={quoteLinks.websites.href}>{quoteLinks.websites.label}</a>
       </section>
+      <h2>{demoActions.closing}</h2>
+      <p>{demoActions.consultation}</p>
       <div class="actions">
         <a class="button primary" href={booking.route}>{c.bookingLabel}</a>
         <a class="button" href="/contact/">{ui.contact}</a>
       </div>
     </div>
+    <DemoPreview />
   </div>
 </SiteLayout>
 

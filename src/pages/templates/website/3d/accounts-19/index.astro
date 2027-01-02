@@ -14,7 +14,7 @@ import {
   services,
   tabs,
 } from '../../../../../content/accounts-demo';
-import { threeDTemplates, threeDGallery, websiteDemoNotice } from '../../../../../content/templates';
+import { demoActions, threeDTemplates, threeDGallery, websiteDemoNotice } from '../../../../../content/templates';
 import { seoPages } from '../../../../../content/seo';
 import { absoluteURL, structuredData } from '../../../../../lib/seo';
 const template = threeDTemplates.find((item) => item.id === c.id)!;
@@ -415,7 +415,7 @@ const tillLines = Array.from({ length: 22 }, (_, i) => ({ x: 40 + i * 44, w: 14 
                 >Next <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button
               >
               <button class="button" type="submit" data-finish hidden
-                >Book my call <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button
+                >Preview my call <svg aria-hidden="true"><use href="#i-arrow"></use></svg></button
               >
             </div>
             <p class="flow-foot">
@@ -531,12 +531,13 @@ const tillLines = Array.from({ length: 22 }, (_, i) => ({ x: 40 + i * 44, w: 14 
       <section class="agency" aria-labelledby="agency-title">
         <div class="wrap">
           <p class="agency-kicker"><span data-business>{c.name}</span> · accounts-19 · by FinTaxTech</p>
-          <h2 id="agency-title">Want this for <span data-business>{c.name}</span>?</h2>
-          <p>Your name, your services and your area, on a website that sorts the paperwork in front of your visitors.</p>
+          <h2 id="agency-title">{demoActions.offer}</h2>
+          <p>{template.invitation}</p>
+          <p>{demoActions.help}</p>
           <div class="agency-actions">
             <a class="button" href="/client/website-brief/templates/?template=accounts-19" data-brief-link
-              >Talk to FinTaxTech</a
-            ><a class="text-link" href="/contact/" data-agency-link>Ask a question first</a>
+              >{demoActions.brief}</a
+            ><a class="text-link" href="/contact/" data-agency-link>{demoActions.contact}</a>
           </div>
           <AgencyContact template="accounts-19" variant="agency" />
         </div>

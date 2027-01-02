@@ -4,7 +4,7 @@ import AgencyContact from '../../../../../components/AgencyContact.astro';
 import Icons from './_parts/Icons.astro';
 import { templateTheme } from '../../../../../lib/template-theme';
 import { THEME, devices, repairsDemo as c } from '../../../../../content/repairs-demo';
-import { threeDTemplates, threeDGallery, websiteDemoNotice } from '../../../../../content/templates';
+import { demoActions, threeDTemplates, threeDGallery, websiteDemoNotice } from '../../../../../content/templates';
 import { seoPages } from '../../../../../content/seo';
 import { absoluteURL, structuredData } from '../../../../../lib/seo';
 const template = threeDTemplates.find((item) => item.id === c.id)!;
@@ -112,7 +112,7 @@ const posterAlt = (label: string) =>
       <a href={threeDGallery.route}>All 3D templates</a>
       <a href="/contact/" data-agency-link>Discuss this website ↗</a>
       <AgencyContact template="repairs-15" variant="strip" />
-      <button type="button" data-edit>Change business name</button>
+      <button type="button" data-edit>{demoActions.tryName}</button>
     </aside>
     <header class="bar">
       <a class="brand" href="#devices" data-wipe
@@ -483,7 +483,7 @@ const posterAlt = (label: string) =>
                   ><svg class="ico" aria-hidden="true"><use href="#i-prev"></use></svg>Back</a
                 >
                 <button class="button" type="submit"
-                  >Get my repair ticket <svg class="ico" aria-hidden="true"><use href="#i-next"></use></svg></button
+                  >Preview repair ticket <svg class="ico" aria-hidden="true"><use href="#i-next"></use></svg></button
                 >
               </div>
               <button class="text-button" type="button" data-reset>Start again</button>
@@ -557,12 +557,13 @@ const posterAlt = (label: string) =>
       <section class="agency" aria-labelledby="agency-title">
         <div class="wrap">
           <p class="agency-kicker">Gadget repair template · repairs-15 · by FinTaxTech</p>
-          <h2 id="agency-title">Want this for <span data-business>{c.name}</span>?</h2>
-          <p>Your name, your repairs and your hours, in a website people actually want to poke at.</p>
+          <h2 id="agency-title">{demoActions.offer}</h2>
+          <p>{template.invitation}</p>
+          <p>{demoActions.help}</p>
           <div class="agency-actions">
             <a class="button" href="/client/website-brief/templates/?template=repairs-15" data-brief-link
-              >Talk to FinTaxTech</a
-            ><a class="text-link" href="/contact/" data-agency-link>Ask a question first</a>
+              >{demoActions.brief}</a
+            ><a class="text-link" href="/contact/" data-agency-link>{demoActions.contact}</a>
           </div>
           <AgencyContact template="repairs-15" variant="agency" />
         </div>

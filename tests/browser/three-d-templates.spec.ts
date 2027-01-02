@@ -25,7 +25,7 @@ test('3D gallery keeps official themes and all registered previews', async ({ pa
     await expect(page.getByText(answer, { exact: true })).toBeVisible();
   }
   for (const demo of threeDTemplates) {
-    await expect(page.locator(`a[href="${demo.route}"]`)).toBeVisible();
+    await expect(page.locator(`a[data-template-preview][href="${demo.route}"]`)).toBeVisible();
     await expect(page.locator(`img[src="${demo.preview.src}"]`)).toBeVisible();
     await expect(page.getByRole('heading', { name: threeDTemplateHeading(demo), exact: true })).toBeVisible();
   }
@@ -76,8 +76,7 @@ test('each 3D industry guide is indexable and links to its demo and booking', as
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonical);
     expect(sitemap).toContain(`<loc>${canonical}</loc>`);
     const demo = `<loc>https://fintaxtech.co.uk${industry.template.route}</loc>`;
-    if (industry.template.noindex) expect(sitemap).not.toContain(demo);
-    else expect(sitemap).toContain(demo);
+    expect(sitemap).toContain(demo);
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     await expect(page.locator(`main a[href="${industry.template.route}"]`)).toHaveCount(2);
     await expect(page.locator(`main a[href="${booking.route}"]`)).toHaveCount(2);

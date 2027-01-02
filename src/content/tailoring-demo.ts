@@ -15,7 +15,7 @@ export const tailoringDemo = {
   gallery: 'All templates',
   contact: '/contact/',
   enquire: 'Discuss this website',
-  edit: 'Change business name',
+  edit: 'Try my business name',
   skip: 'Skip to content',
   navLabel: 'Main navigation',
   menu: 'Menu',
@@ -171,8 +171,6 @@ export const tailoringDemo = {
   offer: 'Picture your business here?',
   offerDetail: 'We’ll make it yours.',
   offerAction: 'Talk to FinTaxTech',
-  offerBefore: 'Want this for ',
-  offerAfter: '? Talk to FinTaxTech',
   close: 'Close',
   nameDialog: {
     title: 'Your name.\nYour next chapter.',

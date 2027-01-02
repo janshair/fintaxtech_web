@@ -3,7 +3,7 @@ import GoogleTag from '../../../../../components/GoogleTag.astro';
 import '@fontsource/archivo/latin-800.css';
 import { templateTheme } from '../../../../../lib/template-theme';
 import { THEME, gymDemo as c } from '../../../../../content/gym-demo';
-import { motionTemplates, motionGallery, templateSocial } from '../../../../../content/templates';
+import { demoActions, motionTemplates, motionGallery, templateSocial } from '../../../../../content/templates';
 import { motionTrades } from '../../../../../content/motion-catalogue';
 import { seoPages } from '../../../../../content/seo';
 import { absoluteURL, structuredData } from '../../../../../lib/seo';
@@ -68,7 +68,7 @@ const asset = (file: string) => `${c.route}${file}`;
       <span class="demo-id">{c.label}</span>
       <a class="gallery-link" href={motionGallery.route}>All templates</a>
       <a class="agency-contact" href="/contact/" data-agency-link>Discuss this website</a>
-      <button type="button" data-edit>Change name</button>
+      <button type="button" data-edit>{demoActions.tryName}</button>
     </aside>
     <header class="business-header wrap">
       <a class="brand" href="#home" aria-label="Back to the top"
@@ -521,7 +521,7 @@ const asset = (file: string) => `${c.route}${file}`;
             <h2 id="offer-title">
               Picture your business here? <span class="mark">We’ll make it yours.</span>
             </h2>
-            <p>A website for <span data-business>{c.name}</span>, shaped around your members.</p>
+            <p>{template.invitation}</p>
           </div>
           <a class="button accent" href="/contact/" data-agency-link
             >Talk to FinTaxTech <span aria-hidden="true">→</span></a
@@ -614,7 +614,7 @@ const asset = (file: string) => `${c.route}${file}`;
           >{c.flow.levels.map((level) => <option>{level}</option>)}</select
         >
         <button class="button accent" type="submit"
-          >See my visit <span aria-hidden="true">→</span></button
+          >Preview my visit <span aria-hidden="true">→</span></button
         ><button class="text-button" type="button" data-restart>Back</button>
       </form>
       <div id="visit-final" hidden>
@@ -636,14 +636,14 @@ const asset = (file: string) => `${c.route}${file}`;
           >
         </p>
         <p>No booking, class place, payment or message is submitted.</p>
-        <a
+        <p class="brief-invitation"><strong>FinTaxTech</strong> · {template.invitation} {demoActions.help}</p><a
           class="button accent"
           href="/client/website-brief/templates/?template=gym-06"
           data-brief-link
-          ><span>Want this for <span data-business>{c.name}</span>? Talk to FinTaxTech</span>
+          ><span>{demoActions.brief}</span>
           <span aria-hidden="true">→</span></a
         ><a class="text-link brief-contact" href="/contact/" data-agency-link
-          >Or ask FinTaxTech a question first</a
+          >{demoActions.contact}</a
         ><button class="text-button" type="button" data-restart>Try another booking</button>
       </div>
     </dialog>
